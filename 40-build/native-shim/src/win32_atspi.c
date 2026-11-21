@@ -38,6 +38,9 @@
 #include <stdarg.h>
 #include <unistd.h>
 #include <pthread.h>
+#include <math.h>
+#include <time.h>
+#include <errno.h>
 #include <X11/Xlib.h>
 #include <X11/extensions/XTest.h>
 #include <unistd.h>
@@ -608,6 +611,17 @@ int32_t WindowPattern_WaitForInputIdle(void) { return E_NOTIMPL; }
 /* 【PM-0150】AT-SPI 的「空引用」约定：bus 名空串 + 这个路径 */
 #define WPF_ATSPI_PATH_NULL  "/org/a11y/atspi/null"
 
+/* 【PM-0256】语义状态位（托管 → shim；不是 AT-SPI 位号，映射在本文件的 Cache 组装处） */
+#define WPF_ATSPI_ST_SELECTED    0x0001u
+#define WPF_ATSPI_ST_SELECTABLE  0x0002u
+#define WPF_ATSPI_ST_FOCUSED     0x0004u
+#define WPF_ATSPI_ST_FOCUSABLE   0x0008u
+#define WPF_ATSPI_ST_EXPANDED    0x0010u
+#define WPF_ATSPI_ST_COLLAPSED   0x0020u
+#define WPF_ATSPI_ST_CHECKED     0x0040u
+#define WPF_ATSPI_ST_EXPANDABLE  0x0080u
+#define WPF_ATSPI_ST_ALL         0x00FFu
+
 typedef struct {
     char path[128];                 // D-Bus 对象路径
     char name[256];                 // 窗口标题 / 控件名
@@ -622,9 +636,27 @@ typedef struct {
     int has_action;
     char action_name[64];
     char action_desc[64];
+    /* 【PM-0149】Text / Value 接口载荷。
+       has_text 由**角色**决定（只有文字语义的角色才声明 Text），text 缺省 = 控件名（名字就是
+       AT-SPI 客户端看到的显示文本），托管侧用 wpf_atspi_set_text_value() 覆盖成真实文本；
+       has_value 只由托管侧置位（AutomationPeer 的 IRangeValueProvider / IValueProvider 有真值才置）。 */
+    int has_text;
+    char text[512];
+    int has_value;
+    double value_cur, value_min, value_max, value_inc;
+    /* 【PM-0142】控件 id（= 注册时传入的 id；窗口/root 节点为 -1）。
+       语义动作派发要把它交给托管侧，托管侧才能定位「哪个控件」，而不是只拿得到窗口 hwnd。 */
+    int ctl_id;
+    /* 【PM-0256】语义状态位：托管侧 wpf_atspi_set_state 写入；has_semantic=0 时
+       保持历史常量底盘（ENABLED|SENSITIVE|SHOWING|VISIBLE|RESIZABLE），行为不变。 */
+    uint32_t semantic_flags;
+    int has_semantic;
 } wpf_atspi_node;
 
 static wpf_atspi_node g_nodes[WPF_ATSPI_MAX_NODES];
+/* 【PM-0256/0258】节点表写锁：register 槽位复用与 set_state/set_value/set_text_value/
+   clear_controls 共用同一把（契约 §4）。*/ 
+static pthread_mutex_t g_nodes_lock = PTHREAD_MUTEX_INITIALIZER;
 static int g_node_count = 0;
 
 /* K-1251：AT-SPI DoAction 的「待注入点击」目标窗口（0 = 无待处理） */
@@ -637,6 +669,26 @@ int g_atspi_pending_action_y = -1;
 /* K-1161：WPF 侧注册的「执行 action」回调（Cecil 注入时传入） */
 typedef void (*wpf_atspi_action_invoker_t)(uint64_t hwnd);
 static wpf_atspi_action_invoker_t g_action_invoker = NULL;
+
+/* 【PM-0142】语义动作派发（DoAction → 托管侧 AutomationPeer，**不注入坐标**）：
+   · 托管侧（UiaBridge）用 `wpf_atspi_set_action_invoker2` 注册 (hwnd, ctl_id) → int 回调；
+   · 它非空时，DoAction 只把 (hwnd, ctl_id) 排进队列并唤醒 UI 线程
+     （win32_msg.c 的 GetMessageW 调 `wpf_atspi_run_semantic_action`），
+     **不取 bounds 中心、不进 XTest、不造 WM_LBUTTONDOWN/UP**；
+   · 没有注册时保持原行为，逐位不变（老件/未开 AT-SPI 的应用不受影响）。 */
+typedef int (*wpf_atspi_action_invoker2_t)(uint64_t hwnd, int ctl_id);
+static wpf_atspi_action_invoker2_t g_action_invoker2 = NULL;
+uint64_t g_atspi_pending_semantic_hwnd = 0;
+int g_atspi_pending_semantic_ctl = -1;
+static int g_atspi_semantic_dispatched = 0;
+/* 【PM-0142 返工①】DoAction 必须拿到**真实执行结果**（大肥鱼 11-21 定：失败要回 False）。
+   UI 线程执行完 `wpf_atspi_run_semantic_action` 在这里落结果并广播；
+   D-Bus 线程最多等 WPF_ATSPI_SEMANTIC_TIMEOUT_MS，等不到就按失败返回（不许拿队列 ACK 冒充成功）。 */
+#define WPF_ATSPI_SEMANTIC_TIMEOUT_MS 2000
+static pthread_mutex_t g_sem_mx = PTHREAD_MUTEX_INITIALIZER;
+static pthread_cond_t g_sem_cv = PTHREAD_COND_INITIALIZER;
+static int g_sem_done = 0;
+static int g_sem_result = 0;
 static int g_atspi_tree_ready = 0;
 /* PM-0109：registry 用 Properties.Set 写回来的 Application.Id（-1 = 未设置） */
 static int g_atspi_app_id = -1;
@@ -669,13 +721,29 @@ static uint32_t atspi_role_id_for(const char *role)
     if (strcmp(role, "page tab") == 0) return 37;
     if (strcmp(role, "table cell") == 0) return 56;
     if (strcmp(role, "table") == 0) return 55;
-    if (strcmp(role, "label") == 0) return 28;
+    if (strcmp(role, "label") == 0) return 29;   /* 【PM-0149】Atspi.Role.LABEL=29（原写 28；2.44 实测） */
     if (strcmp(role, "text") == 0) return 61;   /* 【PM-0151】ATSPI_ROLE_TEXT=61（原写 46，与枚举不符） */
     if (strcmp(role, "menu") == 0) return 33;
     if (strcmp(role, "menu item") == 0) return 35;   /* 【PM-0151】MENU_ITEM=35（原 34 错一位） */
     if (strcmp(role, "list item") == 0) return 32;   /* 【PM-0151】LIST_ITEM=32（原缺） */
-    if (strcmp(role, "scroll bar") == 0) return 60;
+    if (strcmp(role, "scroll bar") == 0) return 48;  /* 【PM-0149】Atspi.Role.SCROLL_BAR=48（原写 60） */
     if (strcmp(role, "list") == 0) return 50;
+    return 0;
+}
+
+/* 【PM-0149】哪些 role 该声明 `org.a11y.atspi.Text`：**有文字显示语义**的才声明。
+   不在表里的（application/frame/tool bar/list/table/scroll bar…）不声明 Text，
+   免得客户端拿到一个「声明了却只能回空串」的接口。 */
+static int atspi_role_has_text(const char *role)
+{
+    static const char *const kTextRoles[] = {
+        "text", "label", "push button", "toggle button", "menu item", "table cell",
+        "page tab", "list item", "entry", "combo box", "check box", "tree item",
+        "spin button", "link", "heading", NULL
+    };
+    if (!role || !*role) return 0;
+    for (int i = 0; kTextRoles[i]; ++i)
+        if (strcmp(role, kTextRoles[i]) == 0) return 1;
     return 0;
 }
 
@@ -726,19 +794,100 @@ static const char *atspi_node_parent_path(const wpf_atspi_node *n)
     return WPF_ATSPI_PATH_ROOT;
 }
 
+/* ══ 【PM-0149】Text / Value 的取数原语 ═══════════════════════════════════
+ * AT-SPI 的 `Text.GetText` 偏移是**字符（码点）偏移**，不是字节偏移；
+ * 中文一个字 3 字节，按字节切会切半个字 —— 下面统一按码点切。
+ * 文本来源：托管侧 wpf_atspi_set_text_value() 给的真值（编辑框内容等），
+ * 没给就是控件名（name 就是 AT-SPI 客户端读到的显示文本）。
+ * ═══════════════════════════════════════════════════════════════════════ */
+static const char *atspi_node_text(const wpf_atspi_node *n)
+{
+    if (!n) return "";
+    return n->has_text ? n->text : n->name;
+}
+
+/* 码点个数（UTF-8：非续接字节的个数）。 */
+static int atspi_text_char_count(const char *s)
+{
+    int len = 0;
+    if (!s) return 0;
+    for (const char *p = s; *p; ++p)
+        if (((unsigned char)*p & 0xC0) != 0x80) ++len;
+    return len;
+}
+
+/* 按码点区间切子串：end < 0 表示到末尾（pyatspi `getText(0,-1)`）。
+   返回 malloc 出来的串（调用方 free）；指针永不为 NULL（失败回空串）。 */
+static char *atspi_text_slice(const char *s, int start, int end)
+{
+    if (!s) s = "";
+    size_t blen = strlen(s);
+    int len = atspi_text_char_count(s);
+    if (start < 0) start = 0;
+    if (start > len) start = len;
+    if (end < 0 || end > len) end = len;
+    if (end < start) end = start;
+
+    size_t bo = blen, be = blen;
+    int ci = 0;
+    for (size_t i = 0; i < blen; ++i) {
+        if (((unsigned char)s[i] & 0xC0) == 0x80) continue;
+        if (ci == start) { bo = i; break; }
+        ++ci;
+    }
+    ci = 0;
+    for (size_t i = 0; i < blen; ++i) {
+        if (((unsigned char)s[i] & 0xC0) == 0x80) continue;
+        if (ci == end) { be = i; break; }
+        ++ci;
+    }
+    if (be < bo) be = bo;
+    size_t n = be - bo;
+    char *out = (char *)malloc(n + 1);
+    if (!out) return NULL;
+    memcpy(out, s + bo, n);
+    out[n] = 0;
+    return out;
+}
+
+/* 首个码点（GetCharacterAtOffset 用）。非法序列回首字节，不崩。 */
+static int32_t atspi_utf8_first_cp(const char *s)
+{
+    if (!s || !*s) return 0;
+    const unsigned char *p = (const unsigned char *)s;
+    if (p[0] < 0x80) return p[0];
+    if ((p[0] & 0xE0) == 0xC0 && p[1] && (p[1] & 0xC0) == 0x80)
+        return ((int32_t)(p[0] & 0x1F) << 6) | (p[1] & 0x3F);
+    if ((p[0] & 0xF0) == 0xE0 && p[1] && p[2] && (p[1] & 0xC0) == 0x80 && (p[2] & 0xC0) == 0x80)
+        return ((int32_t)(p[0] & 0x0F) << 12) | ((int32_t)(p[1] & 0x3F) << 6) | (p[2] & 0x3F);
+    if ((p[0] & 0xF8) == 0xF0 && p[1] && p[2] && p[3]
+        && (p[1] & 0xC0) == 0x80 && (p[2] & 0xC0) == 0x80 && (p[3] & 0xC0) == 0x80)
+        return ((int32_t)(p[0] & 0x07) << 18) | ((int32_t)(p[1] & 0x3F) << 12)
+             | ((int32_t)(p[2] & 0x3F) << 6) | (p[3] & 0x3F);
+    return p[0];
+}
+
 /* 【PM-0152】节点的接口列表**只写一份**：Cache.GetItems 与 Accessible.GetInterfaces
    共用，避免「缓存里声明」与「方法里声明」两处各写又互相矛盾。
-   只列真实现了 handler 的接口：Accessible / Action / Component(GetExtents 已实现)；
-   Text / Value 未实现，不列出（PM-0149）。 */
+   只列**真实现了 handler** 的接口：Accessible / Action / Component(GetExtents)；
+   【PM-0149】Text / Value 也走同一个函数：Text 只在有文字语义的角色上声明，
+   Value 只在托管侧报了真数值时声明 —— 声明与 handler 同源，不会出现
+   「声明了但调用回 UnknownMethod」或反过来。
+   `static_core` 的两句注释即判据：接口集合 == atspi_msg_handler 里可达分支的集合。 */
 static void atspi_append_interfaces(DBusMessageIter *arr, const wpf_atspi_node *n)
 {
-    (void)n;
     const char *i_acc = "org.a11y.atspi.Accessible";
     const char *i_act = "org.a11y.atspi.Action";
     const char *i_cmp = "org.a11y.atspi.Component";
+    const char *i_txt = "org.a11y.atspi.Text";
+    const char *i_val = "org.a11y.atspi.Value";
     dbus_message_iter_append_basic(arr, DBUS_TYPE_STRING, &i_acc);
     dbus_message_iter_append_basic(arr, DBUS_TYPE_STRING, &i_act);
     dbus_message_iter_append_basic(arr, DBUS_TYPE_STRING, &i_cmp);
+    if (n && n->has_text)
+        dbus_message_iter_append_basic(arr, DBUS_TYPE_STRING, &i_txt);
+    if (n && n->has_value)
+        dbus_message_iter_append_basic(arr, DBUS_TYPE_STRING, &i_val);
 }
 
 // ── D-Bus 方法处理器 ────────────────────────────────────────────────────────
@@ -761,6 +910,20 @@ static void atspi_append_ref(DBusMessageIter *arr, const char *bus, const char *
  *   libatspi 2.44 实测把 GetItems 发在 app root 上（diag：path=/org/a11y/atspi/accessible/wpf/root）。 */
 static void atspi_reply_cache_items(DBusMessageIter *it)
 {
+    /* 【PM-0149 返工】客户端建接口缓存时到底看到几个 value 节点 —— 这一行就是 E 格的分水岭：
+       若这里 value=0，说明 shim 侧 has_value 没置上（写入链断），与客户端无关；
+       若这里 value>0 而客户端 queryValue() 仍 None，问题在接口声明/缓存消费侧。 */
+    static int cache_calls = 0;
+    if (cache_calls++ < 8) {
+        int nt = 0, nv = 0, na = 0;
+        for (int k = 0; k < g_node_count; ++k) {
+            if (!g_nodes[k].alive) continue;
+            na++;
+            if (g_nodes[k].has_text) nt++;
+            if (g_nodes[k].has_value) nv++;
+        }
+        atspi_diag("[ATSPI] Cache.GetItems 应答：alive=%d text=%d value=%d", na, nt, nv);
+    }
     DBusMessageIter arr;
     dbus_message_iter_open_container(it, DBUS_TYPE_ARRAY,
                                      "((so)(so)(so)iiassusau)", &arr);
@@ -815,6 +978,19 @@ static void atspi_reply_cache_items(DBusMessageIter *it)
         dbus_uint32_t st0 = (1u << 25) | (1u << 30) | (1u << 8) |
                             (1u << 24) | (1u << 21);
         dbus_uint32_t st1 = 0;
+        /* 【PM-0256】托管侧推过语义状态就按节点取值（全量覆盖）；没推过的节点保持
+           上面的历史常量底盘 —— 老托管侧 + 新 shim 行为不变（契约 §2）。 */
+        if (cn->has_semantic) {
+            const uint32_t sf = cn->semantic_flags;
+            if (sf & WPF_ATSPI_ST_SELECTED)   st0 |= (1u << 23);   /* AT-SPI 23 selected   */
+            if (sf & WPF_ATSPI_ST_SELECTABLE) st0 |= (1u << 22);   /* AT-SPI 22 selectable */
+            if (sf & WPF_ATSPI_ST_FOCUSED)    st0 |= (1u << 12);   /* AT-SPI 12 focused    */
+            if (sf & WPF_ATSPI_ST_FOCUSABLE)  st0 |= (1u << 11);   /* 11 focusable         */
+            if (sf & WPF_ATSPI_ST_EXPANDED)   st0 |= (1u << 10);   /* 10 expanded          */
+            if (sf & WPF_ATSPI_ST_COLLAPSED)  st0 |= (1u << 5);    /*  5 collapsed         */
+            if (sf & WPF_ATSPI_ST_CHECKED)    st0 |= (1u << 4);    /*  4 checked           */
+            if (sf & WPF_ATSPI_ST_EXPANDABLE) st0 |= (1u << 9);    /*  9 expandable        */
+        }
         dbus_message_iter_append_basic(&states, DBUS_TYPE_UINT32, &st0);
         dbus_message_iter_append_basic(&states, DBUS_TYPE_UINT32, &st1);
         dbus_message_iter_close_container(&item, &states);
@@ -1070,6 +1246,39 @@ static DBusHandlerResult atspi_msg_handler(DBusConnection *conn, DBusMessage *ms
             dbus_message_iter_open_container(&it, DBUS_TYPE_VARIANT, "i", &var);
             dbus_message_iter_append_basic(&var, DBUS_TYPE_INT32, &aid);
             dbus_message_iter_close_container(&it, &var);
+        } else if (want_prop && (strcmp(want_prop, "CharacterCount") == 0 || strcmp(want_prop, "characterCount") == 0)) {
+            /* 【PM-0149】`org.a11y.atspi.Text.CharacterCount` 是 **属性**（int），
+               不是方法：libatspi 2.44 里只有 "CharacterCount" 这个属性名。
+               回字符数（码点），与 GetText 的偏移口径一致。 */
+            dbus_int32_t cc = (dbus_int32_t)atspi_text_char_count(atspi_node_text(n));
+            dbus_message_iter_open_container(&it, DBUS_TYPE_VARIANT, "i", &var);
+            dbus_message_iter_append_basic(&var, DBUS_TYPE_INT32, &cc);
+            dbus_message_iter_close_container(&it, &var);
+        } else if (want_prop && (strcmp(want_prop, "CaretOffset") == 0 || strcmp(want_prop, "caretOffset") == 0)) {
+            /* 【PM-0149】`CaretOffset` 在 2.44 里是 **Text 的属性**（不是方法）。
+               dbus-monitor 实测：pyatspi 读 `text.caretOffset` 发的是
+               `Properties.Get(org.a11y.atspi.Text, "CaretOffset")`；
+               修前这条走 fallback ⇒ UnknownMethod ⇒ 客户端拿到 -1。
+               shim 没有光标模型，如实回 0（与 GetCaretOffset 同源）。 */
+            dbus_int32_t co = 0;
+            dbus_message_iter_open_container(&it, DBUS_TYPE_VARIANT, "i", &var);
+            dbus_message_iter_append_basic(&var, DBUS_TYPE_INT32, &co);
+            dbus_message_iter_close_container(&it, &var);
+        } else if (want_prop && (strcmp(want_prop, "CurrentValue") == 0
+                                 || strcmp(want_prop, "MaximumValue") == 0
+                                 || strcmp(want_prop, "MinimumValue") == 0
+                                 || strcmp(want_prop, "MinimumIncrement") == 0)) {
+            /* 【PM-0149】`org.a11y.atspi.Value` 的四个属性都是 double。
+               没声明 Value 的节点（has_value=0）也照样应答 —— 回的是 0，客户端
+               不该对未声明接口发属性请求；真发了也不至于 UnknownMethod。 */
+            double dv = 0.0;
+            if (strcmp(want_prop, "CurrentValue") == 0)       dv = n->value_cur;
+            else if (strcmp(want_prop, "MaximumValue") == 0)  dv = n->value_max;
+            else if (strcmp(want_prop, "MinimumValue") == 0)  dv = n->value_min;
+            else                                              dv = n->value_inc;
+            dbus_message_iter_open_container(&it, DBUS_TYPE_VARIANT, "d", &var);
+            dbus_message_iter_append_basic(&var, DBUS_TYPE_DOUBLE, &dv);
+            dbus_message_iter_close_container(&it, &var);
         } else if (want_prop && (strcmp(want_prop, "parent") == 0 || strcmp(want_prop, "Parent") == 0)) {
             /* 【PM-0144 续】与 GetParent 同源：真父（控件→窗口，窗口→root，root→null） */
             const char *pp = atspi_node_parent_path(n);
@@ -1118,9 +1327,132 @@ static DBusHandlerResult atspi_msg_handler(DBusConnection *conn, DBusMessage *ms
         DBusMessageIter arr;
         dbus_message_iter_open_container(&it, DBUS_TYPE_ARRAY, "s", &arr);
         /* 【PM-0152】与 Cache.GetItems 共用 atspi_append_interfaces()，两处同源。
-           Text / Value 未实现，不列出（PM-0149）。 */
+           【PM-0149】Text / Value 由同一函数按节点能力决定是否列出。 */
         atspi_append_interfaces(&arr, n);
         dbus_message_iter_close_container(&it, &arr);
+        /* 【PM-0149 返工】客户端问到这个节点时报一次能力位（只报有 Value 的，免刷屏）：
+           与 Cache 那行合起来就能判定「声明侧到底给没给 Value」。 */
+        if (n->has_value) {
+            static int gi_val = 0;
+            if (gi_val++ < 8)
+                atspi_diag("[ATSPI] GetInterfaces path=%s text=%d value=%d",
+                           path, n->has_text, n->has_value);
+        }
+    /* ══ 【PM-0149】org.a11y.atspi.Text ══════════════════════════════════════
+       规范来源：at-spi2-core 2.44.0-3（libatspi.so.0 里 GetText/GetNSelections/
+       GetRangeExtents/CharacterCount 等成员名与类型实测一致）。
+       偏移一律按**字符（码点）**处理，不是字节 —— 中文一字 3 字节，按字节切会切碎。 */
+    } else if (strcmp(member, "GetText") == 0) {
+        /* (startOffset:i, endOffset:i) → s；endOffset < 0 = 到末尾（pyatspi getText(0,-1)） */
+        dbus_int32_t st = 0, en = -1;
+        DBusMessageIter in;
+        if (dbus_message_iter_init(msg, &in)
+            && dbus_message_iter_get_arg_type(&in) == DBUS_TYPE_INT32) {
+            dbus_message_iter_get_basic(&in, &st);
+            if (dbus_message_iter_next(&in)
+                && dbus_message_iter_get_arg_type(&in) == DBUS_TYPE_INT32)
+                dbus_message_iter_get_basic(&in, &en);
+        }
+        char *txt = atspi_text_slice(atspi_node_text(n), (int)st, (int)en);
+        const char *out_s = txt ? txt : "";
+        dbus_message_iter_append_basic(&it, DBUS_TYPE_STRING, &out_s);
+        atspi_diag("[ATSPI] Text.GetText path=%s [%d,%d) → %d 字符 / %zu 字节",
+                   path, (int)st, (int)en, atspi_text_char_count(out_s), strlen(out_s));
+        free(txt);
+    } else if (strcmp(member, "GetCharacterCount") == 0
+               || strcmp(member, "GetNSelections") == 0
+               || strcmp(member, "GetCaretOffset") == 0) {
+        /* NSelections / CaretOffset 回 0：shim 侧没有文本选区/光标模型，**如实回 0**，不假装。 */
+        dbus_int32_t v = 0;
+        if (strcmp(member, "GetCharacterCount") == 0)
+            v = (dbus_int32_t)atspi_text_char_count(atspi_node_text(n));
+        dbus_message_iter_append_basic(&it, DBUS_TYPE_INT32, &v);
+    } else if (strcmp(member, "GetCharacterAtOffset") == 0) {
+        dbus_int32_t off = 0;
+        DBusMessageIter in;
+        if (dbus_message_iter_init(msg, &in)
+            && dbus_message_iter_get_arg_type(&in) == DBUS_TYPE_INT32)
+            dbus_message_iter_get_basic(&in, &off);
+        char *one = atspi_text_slice(atspi_node_text(n), (int)off, (int)off + 1);
+        dbus_int32_t cp = atspi_utf8_first_cp(one ? one : "");
+        dbus_message_iter_append_basic(&it, DBUS_TYPE_INT32, &cp);
+        free(one);
+    } else if (strcmp(member, "GetSelection") == 0) {
+        /* (i) → **ii**（两个顶层 int，不是 struct）。dbind 实测：
+           `Call to "GetSelection" returned signature (ii); expected ii` ⇒ 写 struct 会被客户端拒绝。
+           没有选区模型：回 (0, 字符数) 而不是空 —— 客户端按 NSelections=0 判断不该取。 */
+        dbus_int32_t s0 = 0;
+        dbus_int32_t e0 = (dbus_int32_t)atspi_text_char_count(atspi_node_text(n));
+        dbus_message_iter_append_basic(&it, DBUS_TYPE_INT32, &s0);
+        dbus_message_iter_append_basic(&it, DBUS_TYPE_INT32, &e0);
+    } else if (strcmp(member, "SetCaretOffset") == 0
+               || strcmp(member, "AddSelection") == 0
+               || strcmp(member, "RemoveSelection") == 0
+               || strcmp(member, "SetSelection") == 0) {
+        /* 文本编辑语义（置光标/建选区/删选区）**不支持**：如实回 FALSE。
+           回 TRUE 会让调用方以为选区/光标已建立，是假成功。 */
+        dbus_bool_t b = FALSE;
+        dbus_message_iter_append_basic(&it, DBUS_TYPE_BOOLEAN, &b);
+    } else if (strcmp(member, "GetRangeExtents") == 0
+               || strcmp(member, "GetCharacterExtents") == 0) {
+        /* (iiu)/(iiu) → **iiii**（四个顶层 int）。dbind 实测：
+           `returned signature (iiii); expected iiii` ⇒ struct 版会被拒。
+           shim 没有逐字几何，回控件 bounds（与 Component.GetExtents 同源）。 */
+        dbus_int32_t ex = n->bounds[0], ey = n->bounds[1];
+        dbus_int32_t ew = n->bounds[2], eh = n->bounds[3];
+        dbus_message_iter_append_basic(&it, DBUS_TYPE_INT32, &ex);
+        dbus_message_iter_append_basic(&it, DBUS_TYPE_INT32, &ey);
+        dbus_message_iter_append_basic(&it, DBUS_TYPE_INT32, &ew);
+        dbus_message_iter_append_basic(&it, DBUS_TYPE_INT32, &eh);
+    } else if (strcmp(member, "GetOffsetAtPoint") == 0) {
+        dbus_int32_t z = 0;
+        dbus_message_iter_append_basic(&it, DBUS_TYPE_INT32, &z);
+    } else if (strcmp(member, "GetAttributes") == 0) {
+        /* (i) → **a{ss}ii**（属性表 + startOffset + endOffset）。dbind 实测：
+           `Expected message signature a{ss}ii but got a{ss}`。
+           没有字体/语言属性可报 ⇒ 空表 + 整段区间。 */
+        DBusMessageIter arr;
+        dbus_message_iter_open_container(&it, DBUS_TYPE_ARRAY, "{ss}", &arr);
+        dbus_message_iter_close_container(&it, &arr);
+        dbus_int32_t s0 = 0;
+        dbus_int32_t e0 = (dbus_int32_t)atspi_text_char_count(atspi_node_text(n));
+        dbus_message_iter_append_basic(&it, DBUS_TYPE_INT32, &s0);
+        dbus_message_iter_append_basic(&it, DBUS_TYPE_INT32, &e0);
+    } else if (strcmp(member, "GetDefaultAttributes") == 0) {
+        DBusMessageIter arr;
+        dbus_message_iter_open_container(&it, DBUS_TYPE_ARRAY, "{ss}", &arr);
+        dbus_message_iter_close_container(&it, &arr);
+    } else if (strcmp(member, "GetAttributeValue") == 0) {
+        const char *av = "";
+        dbus_message_iter_append_basic(&it, DBUS_TYPE_STRING, &av);
+    } else if (strcmp(member, "GetTextAtOffset") == 0
+               || strcmp(member, "GetTextBeforeOffset") == 0
+               || strcmp(member, "GetTextAfterOffset") == 0
+               || strcmp(member, "GetStringAtOffset") == 0) {
+        /* (i,u) → **sii**（实测通过）。本实现没有「单词/行/句」边界模型，
+           回整段 + [0,字符数]，让调用方按 start/end 自行截取；不谎报边界。 */
+        char *full = atspi_text_slice(atspi_node_text(n), 0, -1);
+        const char *fs = full ? full : "";
+        dbus_int32_t s0 = 0, e0 = (dbus_int32_t)atspi_text_char_count(fs);
+        dbus_message_iter_append_basic(&it, DBUS_TYPE_STRING, &fs);
+        dbus_message_iter_append_basic(&it, DBUS_TYPE_INT32, &s0);
+        dbus_message_iter_append_basic(&it, DBUS_TYPE_INT32, &e0);
+        free(full);
+    } else if (strcmp(member, "ScrollSubstringTo") == 0
+               || strcmp(member, "ScrollSubstringToPoint") == 0) {
+        /* 出参是 **b**（布尔），不是 u。dbind 实测 `returned signature u; expected b`。
+           没有滚动/光标定位语义 ⇒ 回 FALSE（失败），不假装滚了。 */
+        dbus_bool_t sc = FALSE;
+        dbus_message_iter_append_basic(&it, DBUS_TYPE_BOOLEAN, &sc);
+    /* ══ 【PM-0149】org.a11y.atspi.Value ═════════════════════════════════════
+       规范来源：at-spi2-core 2.44.0-3。CurrentValue/MinimumValue/MaximumValue/
+       MinimumIncrement 是 **D-Bus 属性**（走 Properties.Get，见下面 "Get" 分支），
+       SetCurrentValue 是方法。 */
+    } else if (strcmp(member, "SetCurrentValue") == 0) {
+        /* 设数值要真能改控件（滚动条要真滚）才算成功；shim 拿不到这层控制面 ⇒ 如实回 FALSE。 */
+        atspi_diag("[ATSPI] Value.SetCurrentValue path=%s 未实现控值驱动 ⇒ FALSE", path);
+        dbus_bool_t b = FALSE;
+        dbus_message_iter_append_basic(&it, DBUS_TYPE_BOOLEAN, &b);
     } else if (strcmp(member, "GetExtents") == 0) {
         /* 【PM-0145 应答】`org.a11y.atspi.Component.GetExtents(coord_type:u)` 规范应答是
            `(iiii)` = (x, y, width, height)。此前 `GetInterfaces` 里**声明了** Component
@@ -1193,6 +1525,54 @@ static DBusHandlerResult atspi_msg_handler(DBusConnection *conn, DBusMessage *ms
         if (n && n->has_action && (idx == 0 || idx == -1))
             target = n->hwnd ? n->hwnd : (uint64_t)(uintptr_t)g_focus_window;
         if (target) {
+            /* 【PM-0142】语义路径优先（判据：不坐标注入、不进 XTest）：
+               托管侧注册了 invoker ⇒ 只把 (hwnd, ctl_id) 排进队列并唤醒 UI 线程，
+               由 UI 线程调 AutomationPeer 的 Invoke / SelectionItem.Select / Expand；
+               下面「bounds 中心取点 → XTest → WM_LBUTTONDOWN/UP 回退」**整段跳过**。 */
+            if (g_action_invoker2) {
+                int ctl = (n && n->parent_index >= 0) ? n->ctl_id : -1;
+                /* 只有**控件节点**（ctl_id >= 0）才走语义派发；窗口/root 没有控件语义，
+                   落回原来的「点击窗口」路径，避免把 frame 级 DoAction 变成空操作。 */
+                if (ctl >= 0) {
+                pthread_mutex_lock(&g_sem_mx);
+                g_sem_done = 0;
+                g_sem_result = 0;
+                pthread_mutex_unlock(&g_sem_mx);
+                g_atspi_pending_semantic_hwnd = target;
+                g_atspi_pending_semantic_ctl = ctl;
+                g_atspi_pending_action_hwnd = 0;
+                g_atspi_pending_action_x = g_atspi_pending_action_y = -1;
+                atspi_diag("[ATSPI-INVOKE] queue hwnd=0x%llx ctl=%d idx=%d semantic=1 xtest=0",
+                           (unsigned long long)target, ctl, (int)idx);
+                if (!PostMessageW((HWND)(uintptr_t)target, 0 /*WM_NULL*/, 0, 0)) {
+                    g_atspi_pending_semantic_hwnd = 0;
+                    g_atspi_pending_semantic_ctl = -1;
+                    atspi_diag("[ATSPI-INVOKE] 唤醒失败，动作取消 hwnd=0x%llx",
+                               (unsigned long long)target);
+                    target = 0;
+                } else {
+                    /* 【PM-0142 返工①】等 UI 线程的真实结果；超时/未执行 ⇒ target=0（DoAction 回 FALSE）。
+                       修前：置队列就 `goto` 返回 TRUE（队列 ACK 冒充成功）⇒ 0142 窗 ctl=37
+                       报 `doAction=True` 而应用侧什么都没发生，客户端分不清成没成。 */
+                    struct timespec ts;
+                    clock_gettime(CLOCK_REALTIME, &ts);
+                    ts.tv_sec += (time_t)(WPF_ATSPI_SEMANTIC_TIMEOUT_MS / 1000);
+                    int timedout = 0;
+                    pthread_mutex_lock(&g_sem_mx);
+                    while (!g_sem_done) {
+                        if (pthread_cond_timedwait(&g_sem_cv, &g_sem_mx, &ts) == ETIMEDOUT) {
+                            timedout = 1;
+                            break;
+                        }
+                    }
+                    int ok = g_sem_done ? g_sem_result : 0;
+                    pthread_mutex_unlock(&g_sem_mx);
+                    atspi_diag("[ATSPI-INVOKE] result ctl=%d ok=%d timeout=%d", ctl, ok, timedout);
+                    target = ok ? target : 0;
+                }
+                goto atspi_action_done;
+                }
+            }
             g_atspi_pending_action_x = g_atspi_pending_action_y = -1;
             /* 【PM-0109 档2】控件有 bounds ⇒ 注入坐标取中心；没有则回退 hwnd/env 默认 */
             if (n && n->parent_index >= 0 && n->bounds[2] > 0 && n->bounds[3] > 0) {
@@ -1327,6 +1707,42 @@ static DBusHandlerResult atspi_msg_handler(DBusConnection *conn, DBusMessage *ms
             "<method name='GetActionDescription'><arg direction='in' type='i'/><arg direction='out' type='s'/></method>"
             "<property name='NActions' type='i' access='read'/>"
             "</interface>"
+            /* 【PM-0149】Text / Value 的规范声明。**只列 atspi_msg_handler 里真有分支的方法**：
+               接口集合与 handler 集合逐项一致，少一条客户端拿到 UnknownMethod，
+               多一条就是「声明了却答不上」。 */
+            "<interface name='org.a11y.atspi.Text'>"
+            "<method name='GetText'><arg direction='in' type='i'/><arg direction='in' type='i'/><arg direction='out' type='s'/></method>"
+            "<method name='GetCharacterCount'><arg direction='out' type='i'/></method>"
+            "<method name='GetTextAtOffset'><arg direction='in' type='i'/><arg direction='in' type='u'/><arg direction='out' type='s'/><arg direction='out' type='i'/><arg direction='out' type='i'/></method>"
+            "<method name='GetTextBeforeOffset'><arg direction='in' type='i'/><arg direction='in' type='u'/><arg direction='out' type='s'/><arg direction='out' type='i'/><arg direction='out' type='i'/></method>"
+            "<method name='GetTextAfterOffset'><arg direction='in' type='i'/><arg direction='in' type='u'/><arg direction='out' type='s'/><arg direction='out' type='i'/><arg direction='out' type='i'/></method>"
+            "<method name='GetStringAtOffset'><arg direction='in' type='i'/><arg direction='in' type='u'/><arg direction='out' type='s'/><arg direction='out' type='i'/><arg direction='out' type='i'/></method>"
+            "<method name='GetCharacterAtOffset'><arg direction='in' type='i'/><arg direction='out' type='i'/></method>"
+            "<method name='GetCharacterExtents'><arg direction='in' type='i'/><arg direction='in' type='i'/><arg direction='in' type='u'/><arg direction='out' type='i'/><arg direction='out' type='i'/><arg direction='out' type='i'/><arg direction='out' type='i'/></method>"
+            "<method name='GetRangeExtents'><arg direction='in' type='i'/><arg direction='in' type='i'/><arg direction='in' type='u'/><arg direction='out' type='i'/><arg direction='out' type='i'/><arg direction='out' type='i'/><arg direction='out' type='i'/></method>"
+            "<method name='GetOffsetAtPoint'><arg direction='in' type='i'/><arg direction='in' type='i'/><arg direction='in' type='u'/><arg direction='out' type='i'/></method>"
+            "<method name='GetNSelections'><arg direction='out' type='i'/></method>"
+            "<method name='GetSelection'><arg direction='in' type='i'/><arg direction='out' type='i'/><arg direction='out' type='i'/></method>"
+            "<method name='AddSelection'><arg direction='in' type='i'/><arg direction='in' type='i'/><arg direction='out' type='b'/></method>"
+            "<method name='RemoveSelection'><arg direction='in' type='i'/><arg direction='out' type='b'/></method>"
+            "<method name='SetSelection'><arg direction='in' type='i'/><arg direction='in' type='i'/><arg direction='in' type='i'/><arg direction='out' type='b'/></method>"
+            "<method name='GetCaretOffset'><arg direction='out' type='i'/></method>"
+            "<method name='SetCaretOffset'><arg direction='in' type='i'/><arg direction='out' type='b'/></method>"
+            "<method name='ScrollSubstringTo'><arg direction='in' type='i'/><arg direction='in' type='i'/><arg direction='in' type='i'/><arg direction='out' type='b'/></method>"
+            "<method name='ScrollSubstringToPoint'><arg direction='in' type='i'/><arg direction='in' type='i'/><arg direction='in' type='i'/><arg direction='in' type='i'/><arg direction='out' type='b'/></method>"
+            "<method name='GetAttributeValue'><arg direction='in' type='i'/><arg direction='in' type='s'/><arg direction='out' type='s'/></method>"
+            "<method name='GetAttributes'><arg direction='in' type='i'/><arg direction='out' type='a{ss}'/><arg direction='out' type='i'/><arg direction='out' type='i'/></method>"
+            "<method name='GetDefaultAttributes'><arg direction='out' type='a{ss}'/></method>"
+            "<property name='CharacterCount' type='i' access='read'/>"
+            "<property name='CaretOffset' type='i' access='read'/>"
+            "</interface>"
+            "<interface name='org.a11y.atspi.Value'>"
+            "<property name='CurrentValue' type='d' access='readwrite'/>"
+            "<property name='MaximumValue' type='d' access='read'/>"
+            "<property name='MinimumIncrement' type='d' access='read'/>"
+            "<property name='MinimumValue' type='d' access='read'/>"
+            "<method name='SetCurrentValue'><arg direction='in' type='d'/><arg direction='out' type='b'/></method>"
+            "</interface>"
             "</node>";
         dbus_message_iter_append_basic(&it, DBUS_TYPE_STRING, &xml);
     } else {
@@ -1425,6 +1841,7 @@ int wpf_atspi_register_control(uint64_t hwnd, int id, const char *name, const ch
     char path[128];
     snprintf(path, sizeof(path), "%s/ctl_%d", parent->path, id);
 
+    pthread_mutex_lock(&g_nodes_lock);
     wpf_atspi_node *n = atspi_node_by_path(path);
     if (!n) {
         /* 【PM-0109 槽位复用修复】`clear_controls` 把子节点 memset 掉（path/alive/registered 全清）
@@ -1446,6 +1863,7 @@ int wpf_atspi_register_control(uint64_t hwnd, int id, const char *name, const ch
                 /* 不许静默失败：下次靠日志就能看出来，不用 12 连采样才反推 */
                 atspi_diag("[ATSPI] 节点表满 %d，拒绝注册 path=%s（槽位未复用或树过大）",
                            WPF_ATSPI_MAX_NODES, path);
+                pthread_mutex_unlock(&g_nodes_lock);
                 return 0;
             }
             n = &g_nodes[g_node_count];
@@ -1454,6 +1872,7 @@ int wpf_atspi_register_control(uint64_t hwnd, int id, const char *name, const ch
         snprintf(n->path, sizeof(n->path), "%s", path);
         if (!dbus_connection_register_object_path(g_bus, n->path, &g_atspi_vtbl, NULL)) {
             atspi_diag("[ATSPI] register_object_path 失败 path=%s", n->path);
+            pthread_mutex_unlock(&g_nodes_lock);
             return 0;
         }
         n->registered = 1;
@@ -1465,15 +1884,30 @@ int wpf_atspi_register_control(uint64_t hwnd, int id, const char *name, const ch
     snprintf(n->name, sizeof(n->name), "%s", name ? name : "");
     snprintf(n->role, sizeof(n->role), "%s", role ? role : "unknown");
     n->role_id = role_id ? role_id : atspi_role_id_for(role);
+    /* 【PM-0149】Text 的缺省口径（每拍重注册都会走到这里，必须重算）：
+       ① 只有**有文字语义的角色**才声明 Text（atspi_role_has_text）；
+       ② text 缺省 = 控件名 —— AT-SPI 客户端读到的 name 就是显示文本；
+          托管侧随后用 wpf_atspi_set_text_value() 覆盖成真值（编辑框内容等，含空串）。
+       ③ has_value 每拍先清 0，只由托管侧按 AutomationPeer 的 RangeValue/Value 模式置位，
+          不让上一拍的值残留（滚动条滚回 0 时不能还报旧值）。 */
+    n->has_text = atspi_role_has_text(n->role) ? 1 : 0;
+    snprintf(n->text, sizeof(n->text), "%s", n->has_text ? n->name : "");
+    n->has_value = 0;
+    n->value_cur = n->value_min = n->value_max = n->value_inc = 0.0;
     n->bounds[0] = x; n->bounds[1] = y; n->bounds[2] = w; n->bounds[3] = h;
     /* 銆怭M-0109 妗?銆戞帶浠惰妭鐐归粯璁ゅ叿澶囥€岀偣鍑汇€嶅姩浣滐細娉ㄥ叆鐐圭敤 bounds 涓績锛沑n       娌℃湁 bounds 鐨勬帶浠舵墠涓嶇粰鍔ㄤ綔锛堟棤娉曞畾浣嶏級銆傛ˉ涓嶄紶 has_action 涔熻兘椹卞姩銆?*/
+    n->has_semantic = 0;          /* 【PM-0256】重注册后必须由托管侧重推，不许沿用旧位 */
+    n->semantic_flags = 0;
     n->has_action = (has_action || (w > 0 && h > 0)) ? 1 : 0;
+    /* 【PM-0142】记住控件 id：语义派发要把它交给托管侧（节点 path 里的 ctl_%d 是给人看的） */
+    n->ctl_id = id;
     /* 【PM-0109 档2】控件节点的动作是「点击」，不再沿用窗口级「激活窗口」 */
     if (n->has_action) {
         snprintf(n->action_name, sizeof(n->action_name), "%s", "点击");
         snprintf(n->action_desc, sizeof(n->action_desc), "%s", n->name);
     }
     atspi_diag("[ATSPI] 注册控件 path=%s name=%s role=%s id=%d", n->path, n->name, n->role, id);
+    pthread_mutex_unlock(&g_nodes_lock);
     return 1;
 }
 
@@ -1483,6 +1917,7 @@ void wpf_atspi_clear_controls(uint64_t hwnd)
     if (!atspi_ensure() || !g_bus) return;
     wpf_atspi_node *parent = atspi_node_find(hwnd);
     if (!parent || parent->hwnd == 0) return;
+    pthread_mutex_lock(&g_nodes_lock);
     int pidx = (int)(parent - g_nodes);
     for (int i = 0; i < g_node_count; ++i) {
         if (!g_nodes[i].alive || g_nodes[i].parent_index != pidx) continue;
@@ -1490,6 +1925,7 @@ void wpf_atspi_clear_controls(uint64_t hwnd)
             dbus_connection_unregister_object_path(g_bus, g_nodes[i].path);
         memset(&g_nodes[i], 0, sizeof(g_nodes[i]));
     }
+    pthread_mutex_unlock(&g_nodes_lock);
     atspi_diag("[ATSPI] 清空控件子树 hwnd=0x%llx", (unsigned long long)hwnd);
 }
 
@@ -1553,4 +1989,136 @@ void wpf_atspi_set_action_invoker(void *fn)
 {
     g_action_invoker = (wpf_atspi_action_invoker_t)fn;
     atspi_diag("[ATSPI] set_action_invoker: %p", fn);
+}
+
+/* ── 【PM-0142】语义动作：注册与派发 ──────────────────────────────────────────
+   `wpf_atspi_set_action_invoker2(fn)`：托管侧注册 `(hwnd, ctl_id) → int` 回调。
+   `wpf_atspi_run_semantic_action(...)`：由 win32_msg.c 在 **UI 线程** 调（GetMessageW 内），
+   返回值只进日志——动作是否生效由「应用侧自证」（节点数/视图切换/`[UIA-INVOKE]` 行）判定，
+   不看 DoAction 的布尔返回（K-1180 的教训：只看返回值会把「什么也没发生」判成成功）。 */
+void wpf_atspi_set_action_invoker2(void *fn)
+{
+    g_action_invoker2 = (wpf_atspi_action_invoker2_t)fn;
+    atspi_diag("[ATSPI-INVOKE] set_action_invoker2: %p", fn);
+}
+
+int wpf_atspi_run_semantic_action(uint64_t hwnd, int ctl)
+{
+    wpf_atspi_action_invoker2_t fn = g_action_invoker2;
+    if (!fn) {
+        atspi_diag("[ATSPI-INVOKE] 无 invoker，语义动作丢弃 hwnd=0x%llx ctl=%d",
+                   (unsigned long long)hwnd, ctl);
+        return 0;
+    }
+    int ok = fn(hwnd, ctl);
+    pthread_mutex_lock(&g_sem_mx);
+    g_sem_result = ok;
+    g_sem_done = 1;
+    pthread_cond_broadcast(&g_sem_cv);
+    pthread_mutex_unlock(&g_sem_mx);
+    g_atspi_semantic_dispatched++;
+    fprintf(stderr, "[ATSPI-INVOKE] exec hwnd=0x%llx ctl=%d ok=%d seq=%d semantic=1\n",
+            (unsigned long long)hwnd, ctl, ok, g_atspi_semantic_dispatched);
+    fflush(stderr);
+    return ok;
+}
+
+/* ── 【PM-0149】Text / Value 的写入侧（托管侧 UiaBridge 在注册之后调）────────────
+   `wpf_atspi_set_text_value(hwnd, ctl_id, text, has_value, cur, min, max, inc)`：
+     · text：控件真值文本（编辑框内容、单元格文字…）。NULL/空串时**不覆盖**注册时的名字，
+       因为 shim 侧没法区分「这个控件本来就没文字」和「托管侧这次没算出来」；
+       要报「空文本」由托管侧传 ""（空串是合法值，非 NULL 即覆盖）。
+     · has_value：1 = 该控件有真实数值区间（AutomationPeer 的 IRangeValueProvider /
+       IValueProvider），shim 才会在 GetInterfaces 里声明 org.a11y.atspi.Value。
+   返回 1 = 找到节点并写入；0 = 节点不存在（这拍还没注册上，下一拍会重试）。 */
+int wpf_atspi_set_text_value(uint64_t hwnd, int ctl_id, const char *text,
+                             int has_value, double cur, double min, double max, double inc)
+{
+    if (!g_bus) return 0;
+    pthread_mutex_lock(&g_nodes_lock);
+    wpf_atspi_node *parent = atspi_node_find(hwnd);
+    if (!parent) {
+        /* 【PM-0149 返工】这条链以前完全静默：托管侧算出 13 个值、树里 0 个 Value，
+           日志里查不出断在哪。窗口/父节点缺失必须留痕（限次，免得刷屏）。 */
+        static int miss_parent = 0;
+        if (miss_parent++ < 4)
+            atspi_diag("[ATSPI] set_text_value MISS：窗口节点不存在 hwnd=0x%llx ctl=%d",
+                       (unsigned long long)hwnd, ctl_id);
+        pthread_mutex_unlock(&g_nodes_lock);
+        return 0;
+    }
+    char path[192];
+    snprintf(path, sizeof(path), "%s/ctl_%d", parent->path, ctl_id);
+    wpf_atspi_node *n = atspi_node_by_path(path);
+    if (!n) {
+        static int miss_node = 0;
+        if (miss_node++ < 8)
+            atspi_diag("[ATSPI] set_text_value MISS：节点未注册 path=%s（清空窗口期或 id 错位）", path);
+        pthread_mutex_unlock(&g_nodes_lock);
+        return 0;
+    }
+    if (n->has_text && text)
+        snprintf(n->text, sizeof(n->text), "%s", text);
+    if (has_value) {
+        n->has_value = 1;
+        n->value_cur = cur;
+        n->value_min = min;
+        n->value_max = max;
+        n->value_inc = inc;
+        /* 【PM-0149 返工】成功的 Value 写入留一条（限次）：E 格要能一眼看出
+           「托管侧算了」→「shim 收下」→「客户端读到」三环里断在哪。 */
+        static int ok_value = 0;
+        if (ok_value++ < 8)
+            atspi_diag("[ATSPI] set_text_value OK path=%s value=%.3f [%.3f,%.3f] inc=%.3f",
+                       path, cur, min, max, inc);
+    }
+    pthread_mutex_unlock(&g_nodes_lock);
+    return 1;
+}
+
+
+/* ══ 【PM-0256 / PM-0258】合并 ABI 扩展（契约 v1，冻结）══════════════════════════
+   两个导出，语义位不上 AT-SPI 位号；全量覆盖（set）；只写节点表、不发 D-Bus 信号。
+   返回：1 成功；0 无此节点（或 AT-SPI 未就绪）；-1 参数非法。
+   锁：与 register_control 的槽位复用共用 g_nodes_lock（契约 §4）。 */
+static wpf_atspi_node *atspi_ctl_lookup_locked(uint64_t hwnd, int ctl_id)
+{
+    wpf_atspi_node *parent = atspi_node_find(hwnd);
+    if (!parent || parent->hwnd == 0) return NULL;
+    char path[192];
+    snprintf(path, sizeof(path), "%s/ctl_%d", parent->path, ctl_id);
+    return atspi_node_by_path(path);
+}
+
+int wpf_atspi_set_state(uint64_t hwnd, int ctl_id, uint32_t semantic_flags)
+{
+    if (semantic_flags & ~WPF_ATSPI_ST_ALL) return -1;      /* 未定义位 ⇒ 参数非法 */
+    (void)hwnd; (void)ctl_id;
+    if (!atspi_ensure() || !g_bus) return 0;
+    pthread_mutex_lock(&g_nodes_lock);
+    wpf_atspi_node *n = atspi_ctl_lookup_locked(hwnd, ctl_id);
+    if (!n) { pthread_mutex_unlock(&g_nodes_lock); return 0; }
+    n->semantic_flags = semantic_flags;
+    n->has_semantic = 1;
+    pthread_mutex_unlock(&g_nodes_lock);
+    return 1;
+}
+
+int wpf_atspi_set_value(uint64_t hwnd, int ctl_id,
+                        double current, double minimum, double maximum, double increment)
+{
+    if (!isfinite(current) || !isfinite(minimum) || !isfinite(maximum) || !isfinite(increment))
+        return -1;                                          /* NaN/Inf ⇒ 参数非法 */
+    if (minimum > maximum) return -1;
+    if (!atspi_ensure() || !g_bus) return 0;
+    pthread_mutex_lock(&g_nodes_lock);
+    wpf_atspi_node *n = atspi_ctl_lookup_locked(hwnd, ctl_id);
+    if (!n) { pthread_mutex_unlock(&g_nodes_lock); return 0; }
+    n->has_value = 1;
+    n->value_cur = current;
+    n->value_min = minimum;
+    n->value_max = maximum;
+    n->value_inc = increment;
+    pthread_mutex_unlock(&g_nodes_lock);
+    return 1;
 }
