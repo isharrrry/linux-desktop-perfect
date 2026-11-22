@@ -980,12 +980,23 @@ static void atspi_emit_add_accessible(const wpf_atspi_node *n)
     DBusMessageIter it, item;
     dbus_message_iter_init_append(m, &it);
     dbus_message_iter_open_container(&it, DBUS_TYPE_STRUCT, NULL, &item);
-    atspi_append_ref(&item, g_bus_name, n->path);
+    /* 【PM-0271 补】信号线程同样不能把 g_nodes[].path 裸指针交给 libdbus：
+       锁内拷到局部缓冲再拼（atspi_safe_path 内部持 g_nodes_lock）。
+       只守 atspi_append_ref 的 `path[0]` 不够——检查通过后 libdbus 才读整串，
+       中间被 clear 的 memset 清空照样 abort（17:18 新件仍崩即此因）。 */
+    char npath[128], ppath_buf[128];
+    atspi_safe_path(n, npath, sizeof npath);
+    atspi_append_ref(&item, g_bus_name, npath);
     atspi_append_ref(&item, g_bus_name, WPF_ATSPI_PATH_ROOT);
     int pi = n->parent_index;
-    const char *ppath = (pi >= 0 && pi < g_node_count && g_nodes[pi].alive)
-                        ? g_nodes[pi].path : WPF_ATSPI_PATH_ROOT;
-    atspi_append_ref(&item, g_bus_name, ppath);
+    snprintf(ppath_buf, sizeof ppath_buf, "%s", WPF_ATSPI_PATH_ROOT);
+    if (pi >= 0 && pi < g_node_count) {
+        pthread_mutex_lock(&g_nodes_lock);
+        if (g_nodes[pi].alive && g_nodes[pi].path[0] == '/')
+            snprintf(ppath_buf, sizeof ppath_buf, "%s", g_nodes[pi].path);
+        pthread_mutex_unlock(&g_nodes_lock);
+    }
+    atspi_append_ref(&item, g_bus_name, ppath_buf);
     int idx = (int)(n - g_nodes);
     dbus_int32_t index = (dbus_int32_t)atspi_child_index_of(idx);
     dbus_int32_t child_count = (dbus_int32_t)atspi_child_count(idx);
@@ -1070,12 +1081,17 @@ static void atspi_reply_cache_items(DBusMessageIter *it)
     for (int k = 0; k < g_node_count; ++k)
         if (g_nodes[k].alive && g_nodes[k].hwnd != 0) ++frame_cnt;
     for (int k = 0; k < g_node_count; ++k) {
+        /* 【PM-0271 补】锁内拷 path；已失效/被清零的节点直接跳过，
+           裸指针绝不交给 libdbus（并发 memset 后断言 abort 的第二条路径）。 */
         if (!g_nodes[k].alive) continue;
+        char npath[128], ppath_buf[128];
+        atspi_safe_path(&g_nodes[k], npath, sizeof npath);
+        if (strcmp(npath, WPF_ATSPI_PATH_NULL) == 0) continue;
         wpf_atspi_node *cn = &g_nodes[k];
         int is_root = (cn->hwnd == 0);
         DBusMessageIter item;
         dbus_message_iter_open_container(&arr, DBUS_TYPE_STRUCT, NULL, &item);
-        atspi_append_ref(&item, g_bus_name, cn->path);
+        atspi_append_ref(&item, g_bus_name, npath);
         atspi_append_ref(&item, g_bus_name, WPF_ATSPI_PATH_ROOT);
         if (is_root)
             atspi_append_ref(&item, "", WPF_ATSPI_PATH_NULL);
@@ -1087,9 +1103,14 @@ static void atspi_reply_cache_items(DBusMessageIter *it)
                libatspi 只按 child_count 读 9 个 ⇒ 控件全部丢失
                （pyatspi 实测「122 个节点全是 frame|SourceTree」就是这个机制）。 */
             int pi = cn->parent_index;
-            const char *ppath = (pi >= 0 && pi < g_node_count && g_nodes[pi].alive)
-                                ? g_nodes[pi].path : WPF_ATSPI_PATH_ROOT;
-            atspi_append_ref(&item, g_bus_name, ppath);
+            snprintf(ppath_buf, sizeof ppath_buf, "%s", WPF_ATSPI_PATH_ROOT);
+            if (pi >= 0 && pi < g_node_count) {
+                pthread_mutex_lock(&g_nodes_lock);
+                if (g_nodes[pi].alive && g_nodes[pi].path[0] == '/')
+                    snprintf(ppath_buf, sizeof ppath_buf, "%s", g_nodes[pi].path);
+                pthread_mutex_unlock(&g_nodes_lock);
+            }
+            atspi_append_ref(&item, g_bus_name, ppath_buf);
         }
         /* 【PM-0152】父内序号（root=-1），不再用全局计数 */
         dbus_int32_t index = (dbus_int32_t)atspi_child_index_of(k);
