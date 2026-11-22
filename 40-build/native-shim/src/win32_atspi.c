@@ -895,18 +895,31 @@ static void atspi_append_interfaces(DBusMessageIter *arr, const wpf_atspi_node *
    clear_controls 在锁内 memset path/alive（:2038），读侧不持锁会读到空串；
    空串不是合法 object path ⇒ libdbus 断言 abort（14:58 pid 3958385 那次崩溃）。
    空 / 未 alive / 不以 '/' 开头，一律回落 WPF_ATSPI_PATH_NULL。 */
+/* 【PM-0271 补丁三】锁内专用：调用方**已持** g_nodes_lock，本函数绝不再加锁。
+   补丁二在 atspi_emit_add_accessible 里调了会加锁的 atspi_safe_path，而该函数
+   只从 atspi_note_ifaces 进、后者两条调用点都在 set_text_value/set_value 的锁区内
+   ⇒ 非递归 mutex 自锁，实例从此不应答。 */
+static void atspi_copy_path_locked(const wpf_atspi_node *n, char *out, size_t cap)
+{
+    if (!out || cap == 0) return;
+    out[0] = '\0';
+    if (n && n->alive && n->path[0] == '/')
+        snprintf(out, cap, "%s", n->path);
+    if (out[0] != '/')
+        snprintf(out, cap, "%s", WPF_ATSPI_PATH_NULL);
+}
+
 static void atspi_safe_path(const wpf_atspi_node *n, char *out, size_t cap)
 {
     if (!out || cap == 0) return;
     out[0] = '\0';
     if (n) {
         pthread_mutex_lock(&g_nodes_lock);
-        if (n->alive && n->path[0] == '/')
-            snprintf(out, cap, "%s", n->path);
+        atspi_copy_path_locked(n, out, cap);
         pthread_mutex_unlock(&g_nodes_lock);
+        return;
     }
-    if (out[0] != '/')
-        snprintf(out, cap, "%s", WPF_ATSPI_PATH_NULL);
+    snprintf(out, cap, "%s", WPF_ATSPI_PATH_NULL);
 }
 
 static void atspi_append_ref(DBusMessageIter *arr, const char *bus, const char *path)
@@ -985,17 +998,16 @@ static void atspi_emit_add_accessible(const wpf_atspi_node *n)
        只守 atspi_append_ref 的 `path[0]` 不够——检查通过后 libdbus 才读整串，
        中间被 clear 的 memset 清空照样 abort（17:18 新件仍崩即此因）。 */
     char npath[128], ppath_buf[128];
-    atspi_safe_path(n, npath, sizeof npath);
+    /* 【PM-0271 补丁三】本函数只从 atspi_note_ifaces 进，后者两条调用点都在
+       set_text_value / set_value 的 g_nodes_lock 区内 ⇒ 这里必须用**不加锁**的拷贝，
+       父路径也直接读（同一把锁已在手），绝不能再 pthread_mutex_lock。 */
+    atspi_copy_path_locked(n, npath, sizeof npath);
     atspi_append_ref(&item, g_bus_name, npath);
     atspi_append_ref(&item, g_bus_name, WPF_ATSPI_PATH_ROOT);
     int pi = n->parent_index;
     snprintf(ppath_buf, sizeof ppath_buf, "%s", WPF_ATSPI_PATH_ROOT);
-    if (pi >= 0 && pi < g_node_count) {
-        pthread_mutex_lock(&g_nodes_lock);
-        if (g_nodes[pi].alive && g_nodes[pi].path[0] == '/')
-            snprintf(ppath_buf, sizeof ppath_buf, "%s", g_nodes[pi].path);
-        pthread_mutex_unlock(&g_nodes_lock);
-    }
+    if (pi >= 0 && pi < g_node_count && g_nodes[pi].alive && g_nodes[pi].path[0] == '/')
+        snprintf(ppath_buf, sizeof ppath_buf, "%s", g_nodes[pi].path);
     atspi_append_ref(&item, g_bus_name, ppath_buf);
     int idx = (int)(n - g_nodes);
     dbus_int32_t index = (dbus_int32_t)atspi_child_index_of(idx);
