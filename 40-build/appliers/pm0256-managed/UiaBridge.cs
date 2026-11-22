@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Reflection;
+using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Automation.Peers;
@@ -53,6 +54,48 @@ namespace LdpFix
         private static bool s_pushOff, s_probeDone;
         private static readonly Dictionary<string, uint> s_stateLast = new Dictionary<string, uint>();
         private static readonly Dictionary<string, double[]> s_valueLast = new Dictionary<string, double[]>();
+
+        // ===== 【PM-0267】句柄级稳定 id =====
+        // 按 (hwnd, UIElement 实例) 分配，元素存活期内跨拍不变；实例消亡后 id 退休、
+        // 本会话不再发放（计数器只增），故「删除后不复用」由结构保证，不靠判据兜。
+        // 注意：ConditionalWeakTable 用的是**实例身份**，不是对象地址；id 与指针无关，
+        // 红线「不许拿对象地址当 id」不被触碰。
+        private sealed class IdBox { public int Id; }
+        private static readonly ConditionalWeakTable<UIElement, IdBox> s_idOf =
+            new ConditionalWeakTable<UIElement, IdBox>();
+        private static readonly Dictionary<IntPtr, int> s_idNext = new Dictionary<IntPtr, int>();
+        private static readonly HashSet<string> s_liveKeys = new HashSet<string>();
+
+        // 首见分配、之后复用；isNew 供调用方打 REBUILD 事件（重建事件由托管侧产生）。
+        private static int IdOf(IntPtr hwnd, UIElement ui, out bool isNew)
+        {
+            IdBox box;
+            if (s_idOf.TryGetValue(ui, out box)) { isNew = false; return box.Id; }
+            int next;
+            if (!s_idNext.TryGetValue(hwnd, out next) || next < 1) next = 1;
+            box = new IdBox { Id = next };
+            s_idNext[hwnd] = next + 1;   // 只增， retirees 的号不再发
+            s_idOf.Add(ui, box);
+            isNew = true;
+            return box.Id;
+        }
+
+        // 本拍没出现的 key 从 last 表摘掉：id 退休后不再回来，表不随累计控件数增长。
+        // 只清「本 hwnd 前缀」的条目，多窗不互相误删。
+        private static void PruneDeadKeys(IntPtr hwnd)
+        {
+            if (s_liveKeys.Count == 0) return;
+            string prefix = ((long)hwnd.ToInt64()).ToString() + ":";
+            var dead = new List<string>();
+            foreach (var k in s_stateLast.Keys)
+                if (k.StartsWith(prefix, StringComparison.Ordinal) && !s_liveKeys.Contains(k)) dead.Add(k);
+            foreach (var k in dead) s_stateLast.Remove(k);
+            dead.Clear();
+            foreach (var k in s_valueLast.Keys)
+                if (k.StartsWith(prefix, StringComparison.Ordinal) && !s_liveKeys.Contains(k)) dead.Add(k);
+            foreach (var k in dead) s_valueLast.Remove(k);
+            s_liveKeys.Clear();
+        }
         private static int s_stateSent, s_stateChg, s_stateRc0, s_stateRcNeg1;
         private static int s_valueSent, s_valueChg, s_valueRc0, s_valueRcNeg1;
         private static DateTime s_summaryAt = DateTime.MinValue;
@@ -120,12 +163,14 @@ namespace LdpFix
             return f;
         }
 
-        // 【§8.1】注册成功后即时推；按 (hwnd:ctl) 记 last，只推变化 —— 选择变了就只推那几行。
+        // 【§8.1】注册成功后即时推；【PM-0256 返工①】每拍无条件调用 native，
+        // s_stateLast/s_valueLast 只决定「打不打 first|chg 行、走不走计数」，不许用来跳过调用。
         private static void PushStateAndValue(IntPtr hwnd, int ctlId, UIElement ui, AutomationPeer peer)
         {
             if (s_pushOff) return;
             if (s_hasState == 0 && s_hasValue == 0) return;
             string key = ((long)hwnd.ToInt64()).ToString() + ":" + ctlId;
+            s_liveKeys.Add(key);   // 【PM-0267】本拍存活集合，拍末用它清退休 id 的 last 条目
 
             if (s_hasState == 1)
             {
@@ -310,6 +355,7 @@ namespace LdpFix
                     s_peers = s_peersNext;   // 【PM-0142】整表换入（注册期不空窗）
                     s_elems = s_elemsNext;
                 }
+                PruneDeadKeys(hwnd);   // 【PM-0267】退休 id 的 last 条目本拍摘掉
                 Console.Error.WriteLine("[UIA] tick=" + s_tick + " hwnd=0x" + hwnd.ToString("x")
                     + " visited=" + visited + " peers=" + peers + " empty=" + empty
                     + " empty_named=" + emptyNamed + " role_skip=" + roleSkip
@@ -422,7 +468,12 @@ namespace LdpFix
             // 【PM-0142】has_action 由「peer 模式」或「元素级回退是否可行」共同决定。
             // 修前这里写死 0，于是 shim 侧只能靠「有 bounds 就给动作」，DoAction 只会点坐标。
             int hasAction = (SupportsAction(peer) || HasElementFallback(ui)) ? 1 : 0;
-            int myId = id++;
+            // 【PM-0267】句柄级稳定 id：同一元素跨拍同号、删除后不复用；不再是每拍 walk 序号。
+            bool idNew;
+            int myId = IdOf(hwnd, ui, out idNew);
+            if (idNew)
+                Console.Error.WriteLine("[UIA] REBUILD role=" + role + " name=" + name
+                    + " ctl=" + myId + " hwnd=0x" + hwnd.ToString("x"));
             RegisterControl(hwnd, myId, name, role, roleId,
                 (int)r.X, (int)r.Y, (int)r.Width, (int)r.Height, hasAction);
             string key = ((long)hwnd.ToInt64()).ToString() + ":" + myId;
