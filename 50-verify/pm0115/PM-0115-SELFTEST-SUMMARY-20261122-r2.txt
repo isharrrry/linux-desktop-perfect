@@ -1,0 +1,13 @@
+MODE=selftest
+TS=2026-11-22T21:55:47+0800
+GAP=3
+GCC_CMD=gcc -std=c11 -O0 -g -Wall -Wextra -Wpedantic -pthread -o selftest-target selftest-target.c
+GCC_BIN_SHA=fd467dde5736cf60d3946961688baae077a8489b58c4177f6077bfc59583b7ca
+PRIVATE_DISPLAY=:57
+XVFB_PID=223739
+XVFB_RESPONSIVE=0
+X10_RC=0
+TOUCHED_X10=0
+:10_XVFB=3386190 Xvfb :10 -screen 0 1600x1000x24 -dpi 96 -ac;
+SELFTEST=PASS
+EXIT=0
