@@ -909,19 +909,6 @@ static void atspi_copy_path_locked(const wpf_atspi_node *n, char *out, size_t ca
         snprintf(out, cap, "%s", WPF_ATSPI_PATH_NULL);
 }
 
-static void atspi_safe_path(const wpf_atspi_node *n, char *out, size_t cap)
-{
-    if (!out || cap == 0) return;
-    out[0] = '\0';
-    if (n) {
-        pthread_mutex_lock(&g_nodes_lock);
-        atspi_copy_path_locked(n, out, cap);
-        pthread_mutex_unlock(&g_nodes_lock);
-        return;
-    }
-    snprintf(out, cap, "%s", WPF_ATSPI_PATH_NULL);
-}
-
 static void atspi_append_ref(DBusMessageIter *arr, const char *bus, const char *path)
 {
     /* 【PM-0271】防御：非法/空 path 绝不交给 libdbus。 */
@@ -1093,11 +1080,10 @@ static void atspi_reply_cache_items(DBusMessageIter *it)
     for (int k = 0; k < g_node_count; ++k)
         if (g_nodes[k].alive && g_nodes[k].hwnd != 0) ++frame_cnt;
     for (int k = 0; k < g_node_count; ++k) {
-        /* 【PM-0271 补】锁内拷 path；已失效/被清零的节点直接跳过，
-           裸指针绝不交给 libdbus（并发 memset 后断言 abort 的第二条路径）。 */
+        /* 【补丁四】调用方（handler / Cache 分支）已持 g_nodes_lock，只用 _locked 版。 */
         if (!g_nodes[k].alive) continue;
         char npath[128], ppath_buf[128];
-        atspi_safe_path(&g_nodes[k], npath, sizeof npath);
+        atspi_copy_path_locked(&g_nodes[k], npath, sizeof npath);
         if (strcmp(npath, WPF_ATSPI_PATH_NULL) == 0) continue;
         wpf_atspi_node *cn = &g_nodes[k];
         int is_root = (cn->hwnd == 0);
@@ -1116,12 +1102,9 @@ static void atspi_reply_cache_items(DBusMessageIter *it)
                （pyatspi 实测「122 个节点全是 frame|SourceTree」就是这个机制）。 */
             int pi = cn->parent_index;
             snprintf(ppath_buf, sizeof ppath_buf, "%s", WPF_ATSPI_PATH_ROOT);
-            if (pi >= 0 && pi < g_node_count) {
-                pthread_mutex_lock(&g_nodes_lock);
-                if (g_nodes[pi].alive && g_nodes[pi].path[0] == '/')
-                    snprintf(ppath_buf, sizeof ppath_buf, "%s", g_nodes[pi].path);
-                pthread_mutex_unlock(&g_nodes_lock);
-            }
+            /* 【补丁四】锁已在手，直接读父节点 path，不再嵌套加锁。 */
+            if (pi >= 0 && pi < g_node_count && g_nodes[pi].alive && g_nodes[pi].path[0] == '/')
+                snprintf(ppath_buf, sizeof ppath_buf, "%s", g_nodes[pi].path);
             atspi_append_ref(&item, g_bus_name, ppath_buf);
         }
         /* 【PM-0152】父内序号（root=-1），不再用全局计数 */
@@ -1204,7 +1187,10 @@ static DBusHandlerResult atspi_msg_handler(DBusConnection *conn, DBusMessage *ms
         DBusMessageIter cit;
         dbus_message_iter_init_append(creply, &cit);
         if (strcmp(member, "GetItems") == 0) {
+            /* 【PM-0271 补丁四】类级修法：构建 reply 全程持锁。 */
+            pthread_mutex_lock(&g_nodes_lock);
             atspi_reply_cache_items(&cit);
+            pthread_mutex_unlock(&g_nodes_lock);
         } else if (strcmp(member, "Get") == 0) {
             const char *want_prop = NULL;
             DBusMessageIter in;
@@ -1245,6 +1231,12 @@ static DBusHandlerResult atspi_msg_handler(DBusConnection *conn, DBusMessage *ms
     const char *bus = g_bus_name;
     DBusMessage *reply = dbus_message_new_method_return(msg);
     if (!reply) return DBUS_HANDLER_RESULT_NEED_MEMORY;
+    /* 【PM-0271 补丁四】类级修法 A 案：整个 reply 构建期间持 g_nodes_lock。
+       此后所有节点字段（path/name/role/desc/text/value/ifaces）都只在这把锁内读，
+       clear_controls 的 memset 不可能插进来 —— 不再逐字段拷贝。
+       持锁区内禁止再调任何会加锁的函数（全部改用 atspi_copy_path_locked 等 _locked 版本）。 */
+    pthread_mutex_lock(&g_nodes_lock);
+    int nodes_lock_held = 1;   /* 【补丁四】DoAction 会在等 UI 回调前主动放锁 */
     DBusMessageIter it;
     dbus_message_iter_init_append(reply, &it);
 
@@ -1307,19 +1299,13 @@ static DBusHandlerResult atspi_msg_handler(DBusConnection *conn, DBusMessage *ms
         int ni = (int)(n - g_nodes);
         for (int i = 0; i < g_node_count; ++i)
         {
-            /* 【PM-0271】读侧短持锁快照：alive/parent/hwnd 与 path 同一把锁下取，
-               避免 clear_controls 的 memset 并发把 path 清成空串。 */
-            int alive, pi; uint64_t h;
-            pthread_mutex_lock(&g_nodes_lock);
-            alive = g_nodes[i].alive;
-            pi = g_nodes[i].parent_index;
-            h = g_nodes[i].hwnd;
-            pthread_mutex_unlock(&g_nodes_lock);
-            if (!alive) continue;
-            int hit = (n->hwnd == 0) ? (h != 0 && pi < 0) : (pi == ni);
+            /* 【补丁四】锁已在手，直接读；只用 _locked 版拷贝，不再嵌套加锁。 */
+            if (!g_nodes[i].alive) continue;
+            int hit = (n->hwnd == 0) ? (g_nodes[i].hwnd != 0 && g_nodes[i].parent_index < 0)
+                                     : (g_nodes[i].parent_index == ni);
             if (!hit) continue;
             char pbuf[128];
-            atspi_safe_path(&g_nodes[i], pbuf, sizeof pbuf);
+            atspi_copy_path_locked(&g_nodes[i], pbuf, sizeof pbuf);
             atspi_append_ref(&arr, bus, pbuf);
         }
         dbus_message_iter_close_container(&it, &arr);
@@ -1341,19 +1327,13 @@ static DBusHandlerResult atspi_msg_handler(DBusConnection *conn, DBusMessage *ms
         if (idx >= 0) {
             int seen = 0;
             for (int i = 0; i < g_node_count; ++i) {
-                /* 【PM-0271】同上：短持锁快照；命中后按锁内拷路径，不把裸指针交给 libdbus。 */
-                int alive, pi; uint64_t h;
-                pthread_mutex_lock(&g_nodes_lock);
-                alive = g_nodes[i].alive;
-                pi = g_nodes[i].parent_index;
-                h = g_nodes[i].hwnd;
-                pthread_mutex_unlock(&g_nodes_lock);
-                if (!alive) continue;
+                /* 【补丁四】锁已在手，直接读、_locked 拷贝。 */
+                if (!g_nodes[i].alive) continue;
                 int is_child = (n->hwnd == 0)
-                    ? (h != 0 && pi < 0)
-                    : (pi == ni);
+                    ? (g_nodes[i].hwnd != 0 && g_nodes[i].parent_index < 0)
+                    : (g_nodes[i].parent_index == ni);
                 if (!is_child) continue;
-                if (seen++ == (int)idx) { atspi_safe_path(&g_nodes[i], cpbuf, sizeof cpbuf); break; }
+                if (seen++ == (int)idx) { atspi_copy_path_locked(&g_nodes[i], cpbuf, sizeof cpbuf); break; }
             }
         }
         const char *cp = cpbuf;
@@ -1366,13 +1346,11 @@ static DBusHandlerResult atspi_msg_handler(DBusConnection *conn, DBusMessage *ms
     } else if (strcmp(member, "GetParent") == 0) {
         /* 【PM-0144 续】真父：控件→所属窗口，窗口→app root，root→空引用。
            修前对所有非 root 节点一律回 root。 */
-        /* 【PM-0271】父路径也在锁内取并拷贝，避免并发 memset 读到空/半清 path。 */
+        /* 【补丁四】锁已在手：父路径直接读 + _locked 拷贝，不再嵌套加锁。 */
         char ppbuf[128];
         snprintf(ppbuf, sizeof ppbuf, "%s", WPF_ATSPI_PATH_NULL);
-        pthread_mutex_lock(&g_nodes_lock);
         const char *ppv = atspi_node_parent_path(n);
         if (ppv && ppv[0] == '/') snprintf(ppbuf, sizeof ppbuf, "%s", ppv);
-        pthread_mutex_unlock(&g_nodes_lock);
         const char *pp = ppbuf;
         const char *pn = (strcmp(pp, WPF_ATSPI_PATH_NULL) == 0) ? "" : bus;
         DBusMessageIter st;
@@ -1473,13 +1451,11 @@ static DBusHandlerResult atspi_msg_handler(DBusConnection *conn, DBusMessage *ms
             dbus_message_iter_close_container(&it, &var);
         } else if (want_prop && (strcmp(want_prop, "parent") == 0 || strcmp(want_prop, "Parent") == 0)) {
             /* 【PM-0144 续】与 GetParent 同源：真父（控件→窗口，窗口→root，root→null） */
-            /* 【PM-0271】同上：父路径锁内取并拷贝。 */
+            /* 【补丁四】锁已在手：直接读 + _locked 拷贝，不再嵌套加锁。 */
             char ppbuf[128];
             snprintf(ppbuf, sizeof ppbuf, "%s", WPF_ATSPI_PATH_NULL);
-            pthread_mutex_lock(&g_nodes_lock);
             const char *ppv = atspi_node_parent_path(n);
             if (ppv && ppv[0] == '/') snprintf(ppbuf, sizeof ppbuf, "%s", ppv);
-            pthread_mutex_unlock(&g_nodes_lock);
             const char *pp = ppbuf;
             const char *pn = (strcmp(pp, WPF_ATSPI_PATH_NULL) == 0) ? "" : bus;
             DBusMessageIter st;
@@ -1490,6 +1466,7 @@ static DBusHandlerResult atspi_msg_handler(DBusConnection *conn, DBusMessage *ms
             dbus_message_iter_close_container(&var, &st);
             dbus_message_iter_close_container(&it, &var);
         } else {
+            if (nodes_lock_held) pthread_mutex_unlock(&g_nodes_lock);
             dbus_message_unref(reply);
             return DBUS_HANDLER_RESULT_NOT_YET_HANDLED;
         }
@@ -1719,16 +1696,28 @@ static DBusHandlerResult atspi_msg_handler(DBusConnection *conn, DBusMessage *ms
         if (dbus_message_iter_init(msg, &din)
             && dbus_message_iter_get_arg_type(&din) == DBUS_TYPE_INT32)
             dbus_message_iter_get_basic(&din, &idx);
+        /* 【补丁四】DoAction 会等 UI 线程回调，而回调要拿 g_nodes_lock ⇒
+           先把所需字段快照下来再放锁；否则语义动作会一直等到 timeout（不是死锁，是自锁）。 */
+        int a_has_action = n ? n->has_action : 0;
+        int a_parent = n ? n->parent_index : -1;
+        int a_ctl = n ? n->ctl_id : -1;
+        uint64_t a_hwnd = n ? n->hwnd : 0;
+        int a_bx = n ? n->bounds[0] : 0, a_by = n ? n->bounds[1] : 0;
+        int a_bw = n ? n->bounds[2] : 0, a_bh = n ? n->bounds[3] : 0;
+        char a_path[128];
+        atspi_copy_path_locked(n, a_path, sizeof a_path);
+        pthread_mutex_unlock(&g_nodes_lock);
+        nodes_lock_held = 0;
         uint64_t target = 0;
-        if (n && n->has_action && (idx == 0 || idx == -1))
-            target = n->hwnd ? n->hwnd : (uint64_t)(uintptr_t)g_focus_window;
+        if (a_has_action && (idx == 0 || idx == -1))
+            target = a_hwnd ? a_hwnd : (uint64_t)(uintptr_t)g_focus_window;
         if (target) {
             /* 【PM-0142】语义路径优先（判据：不坐标注入、不进 XTest）：
                托管侧注册了 invoker ⇒ 只把 (hwnd, ctl_id) 排进队列并唤醒 UI 线程，
                由 UI 线程调 AutomationPeer 的 Invoke / SelectionItem.Select / Expand；
                下面「bounds 中心取点 → XTest → WM_LBUTTONDOWN/UP 回退」**整段跳过**。 */
             if (g_action_invoker2) {
-                int ctl = (n && n->parent_index >= 0) ? n->ctl_id : -1;
+                int ctl = (a_parent >= 0) ? a_ctl : -1;
                 /* 只有**控件节点**（ctl_id >= 0）才走语义派发；窗口/root 没有控件语义，
                    落回原来的「点击窗口」路径，避免把 frame 级 DoAction 变成空操作。 */
                 if (ctl >= 0) {
@@ -1773,17 +1762,17 @@ static DBusHandlerResult atspi_msg_handler(DBusConnection *conn, DBusMessage *ms
             }
             g_atspi_pending_action_x = g_atspi_pending_action_y = -1;
             /* 【PM-0109 档2】控件有 bounds ⇒ 注入坐标取中心；没有则回退 hwnd/env 默认 */
-            if (n && n->parent_index >= 0 && n->bounds[2] > 0 && n->bounds[3] > 0) {
-                g_atspi_pending_action_x = n->bounds[0] + n->bounds[2] / 2;
-                g_atspi_pending_action_y = n->bounds[1] + n->bounds[3] / 2;
+            if (a_parent >= 0 && a_bw > 0 && a_bh > 0) {
+                g_atspi_pending_action_x = a_bx + a_bw / 2;
+                g_atspi_pending_action_y = a_by + a_bh / 2;
                 atspi_diag("[ATSPI] DoAction：控件 bounds=[%d,%d %dx%d] ⇒ 注入点 %d,%d",
-                           n->bounds[0], n->bounds[1], n->bounds[2], n->bounds[3],
+                           a_bx, a_by, a_bw, a_bh,
                            g_atspi_pending_action_x, g_atspi_pending_action_y);
-            } else if (n && n->parent_index >= 0) {
+            } else if (a_parent >= 0) {
                 /* 【PM-0143 收口】控件没有 bounds 就**没有可靠的注入点**。
                    不再回退到写死的窗口坐标，也不接受 env 指定点——那会把不同控件
                    全点到同一处（今天一批假负结果的根源）。直接判失败，让调用方看得见。 */
-                atspi_diag("[ATSPI] DoAction 失败：控件无 bounds，拒绝注入 path=%s", n->path);
+                atspi_diag("[ATSPI] DoAction 失败：控件无 bounds，拒绝注入 path=%s", a_path);
                 target = 0;
                 g_atspi_pending_action_hwnd = 0;
             }
@@ -1945,9 +1934,12 @@ static DBusHandlerResult atspi_msg_handler(DBusConnection *conn, DBusMessage *ms
             "</node>";
         dbus_message_iter_append_basic(&it, DBUS_TYPE_STRING, &xml);
     } else {
+        if (nodes_lock_held) pthread_mutex_unlock(&g_nodes_lock);
         dbus_message_unref(reply);
         return DBUS_HANDLER_RESULT_NOT_YET_HANDLED;
     }
+    /* 【补丁四】reply 已构建完毕，先放锁再发（发送不再读节点表）。 */
+    if (nodes_lock_held) pthread_mutex_unlock(&g_nodes_lock);
     dbus_connection_send(conn, reply, NULL);
     dbus_message_unref(reply);
     return DBUS_HANDLER_RESULT_HANDLED;
