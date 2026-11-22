@@ -300,6 +300,8 @@ namespace LdpFix
         private static DispatcherTimer s_timer;
         private static bool s_disabled;
         private static int s_tick;
+        // 【PM-0270】上一拍出现过的窗口 hwnd：本拍不再出现的要清掉它的控件子树。
+        private static readonly List<IntPtr> s_lastHwnds = new List<IntPtr>();
 
         public static void Install(object element)
         {
@@ -341,32 +343,61 @@ namespace LdpFix
             ProbeExports();   // 【§8.2】一启动就打 exports 行，窗内好认
             try
             {
-                Window win = Window.GetWindow(s_seed);
-                DependencyObject root = (DependencyObject)win ?? s_seed;
-                IntPtr hwnd = HwndOf(win);
-                if (hwnd == IntPtr.Zero) return;
+                /* 【PM-0270】多窗：枚举 Application.Current.Windows，每扇窗按自己的 hwnd
+                   分别 ClearControls + Walk；窗口消失时清掉它的控件子树。
+                   修前只认 seed 那一扇（Window.GetWindow(s_seed)），第二窗控件恒为 0。 */
+                var wins = new List<Window>();
+                try
+                {
+                    if (Application.Current != null)
+                        foreach (Window w in Application.Current.Windows)
+                            if (w != null) wins.Add(w);
+                }
+                catch (Exception) { }
+                Window seedWin = Window.GetWindow(s_seed);
+                if (seedWin != null && !wins.Contains(seedWin)) wins.Add(seedWin);
 
-                ClearControls(hwnd);
                 s_textNodes = s_valueNodes = s_valueWritten = s_tvMiss = 0;   // 【PM-0149】本拍统计清零
                 lock (s_peersLock)
                 {
                     s_peersNext = new Dictionary<string, AutomationPeer>();   // 【PM-0142】新表，填完再换入
                     s_elemsNext = new Dictionary<string, UIElement>();
                 }
-                int id = 1, registered = 0, visited = 0, peers = 0, empty = 0, emptyNamed = 0,
+                int registered = 0, visited = 0, peers = 0, empty = 0, emptyNamed = 0,
                     roleSkip = 0, maxDepth = 0;
                 var sample = new System.Text.StringBuilder();
                 var emptySample = new System.Text.StringBuilder();
-                Walk(root, hwnd, ref id, ref registered, ref visited, ref peers, ref empty,
-                    ref emptyNamed, ref roleSkip, ref maxDepth, 0, sample, emptySample);
+                var liveHwnds = new List<IntPtr>();
+
+                foreach (Window w in wins)
+                {
+                    IntPtr h = HwndOf(w);
+                    if (h == IntPtr.Zero) continue;   // 还没建 HWND 的窗口下一拍再来
+                    liveHwnds.Add(h);
+                    ClearControls(h);
+                    int id = 1;   // 每窗独立序号；真正 id 由 IdOf(hwnd, ui) 分配
+                    Walk((DependencyObject)w, h, ref id, ref registered, ref visited, ref peers,
+                        ref empty, ref emptyNamed, ref roleSkip, ref maxDepth, 0, sample, emptySample);
+                    PruneDeadKeys(h);   // 【PM-0267】退休 id 的 last 条目本拍摘掉
+                }
+                foreach (IntPtr h in s_lastHwnds)
+                {
+                    if (liveHwnds.Contains(h)) continue;
+                    ClearControls(h);    // 窗口没了：不再应答旧 path
+                    PruneDeadKeys(h);
+                }
+                s_lastHwnds.Clear();
+                s_lastHwnds.AddRange(liveHwnds);
+
                 s_tick++;
                 lock (s_peersLock)
                 {
                     s_peers = s_peersNext;   // 【PM-0142】整表换入（注册期不空窗）
                     s_elems = s_elemsNext;
                 }
-                PruneDeadKeys(hwnd);   // 【PM-0267】退休 id 的 last 条目本拍摘掉
-                Console.Error.WriteLine("[UIA] tick=" + s_tick + " hwnd=0x" + hwnd.ToString("x")
+                IntPtr first = liveHwnds.Count > 0 ? liveHwnds[0] : IntPtr.Zero;
+                Console.Error.WriteLine("[UIA] tick=" + s_tick + " hwnd=0x" + first.ToString("x")
+                    + " windows=" + liveHwnds.Count
                     + " visited=" + visited + " peers=" + peers + " empty=" + empty
                     + " empty_named=" + emptyNamed + " role_skip=" + roleSkip
                     + " controls=" + registered + " maxdepth=" + maxDepth
