@@ -66,6 +66,16 @@ namespace LdpFix
         private static readonly Dictionary<IntPtr, int> s_idNext = new Dictionary<IntPtr, int>();
         private static readonly HashSet<string> s_liveKeys = new HashSet<string>();
 
+        // 【PM-0267③】last 表条目数读数：只在 UIA_STATE_TABLE_TRACE=1 时于 tick 行尾追加，
+        // 常驻默认不打印、不增加日志量；不参与推送/清理判定，行为零影响。
+        private static int s_tblTrace = -1;
+        private static bool TableTrace()
+        {
+            if (s_tblTrace < 0)
+                s_tblTrace = Environment.GetEnvironmentVariable("UIA_STATE_TABLE_TRACE") == "1" ? 1 : 0;
+            return s_tblTrace == 1;
+        }
+
         // 首见分配、之后复用；isNew 供调用方打 REBUILD 事件（重建事件由托管侧产生）。
         private static int IdOf(IntPtr hwnd, UIElement ui, out bool isNew)
         {
@@ -361,7 +371,8 @@ namespace LdpFix
                     + " empty_named=" + emptyNamed + " role_skip=" + roleSkip
                     + " controls=" + registered + " maxdepth=" + maxDepth
                     + " texts=" + s_textNodes + " values=" + s_valueNodes
-                    + " vw=" + s_valueWritten + " tvmiss=" + s_tvMiss);   // 【PM-0149】
+                    + " vw=" + s_valueWritten + " tvmiss=" + s_tvMiss
+                    + (TableTrace() ? (" last=" + s_stateLast.Count + "/" + s_valueLast.Count) : ""));   // 【PM-0267③】
                 MaybeSummary();   // 【§8.3】两导出的 10 秒汇总
                 if (s_tick <= 3 && registered > 0)
                     Console.Error.WriteLine("[UIA] sample=[" + sample + "]");
