@@ -908,6 +908,125 @@ static void atspi_append_ref(DBusMessageIter *arr, const char *bus, const char *
 /* 【PM-0109】Cache.GetItems 的应答体：a((so)(so)(so)iiassusau)。
  *   让「规范路径 /org/a11y/atspi/cache」和「app root」两个调用点复用同一份实现：
  *   libatspi 2.44 实测把 GetItems 发在 app root 上（diag：path=/org/a11y/atspi/accessible/wpf/root）。 */
+/* 【ATSPI-GETSTATE】语义位 → AT-SPI 64 位状态位（st0/st1）。
+   同一份逻辑给 Cache.GetItems 与 Accessible.GetState 共用，避免两处漂移。
+   背景：states 原先只出现在 Cache.GetItems 的批量应答里，标准客户端
+   （libatspi 2.44 的 atspi_accessible_get_state）问 Accessible.GetState
+   直接吃 UnknownMethod ⇒ pyatspi `getState()` 读不到 selected。
+   本机 Registry 实测签名：`GetState(out au)`（无 GetStates）。 */
+static void atspi_states_of(const wpf_atspi_node *n, dbus_uint32_t *st0, dbus_uint32_t *st1)
+{
+    dbus_uint32_t a = (1u << 25) | (1u << 30) | (1u << 8) |
+                      (1u << 24) | (1u << 21);
+    dbus_uint32_t b = 0;
+    /* 【PM-0256】托管侧推过语义状态就按节点取值（全量覆盖）；没推过的节点保持
+       上面的历史常量底盘 —— 老托管侧 + 新 shim 行为不变（契约 §2）。 */
+    if (n && n->has_semantic) {
+        const uint32_t sf = n->semantic_flags;
+        if (sf & WPF_ATSPI_ST_SELECTED)   a |= (1u << 23);   /* AT-SPI 23 selected   */
+        if (sf & WPF_ATSPI_ST_SELECTABLE) a |= (1u << 22);   /* AT-SPI 22 selectable */
+        if (sf & WPF_ATSPI_ST_FOCUSED)    a |= (1u << 12);   /* AT-SPI 12 focused    */
+        if (sf & WPF_ATSPI_ST_FOCUSABLE)  a |= (1u << 11);   /* 11 focusable         */
+        if (sf & WPF_ATSPI_ST_EXPANDED)   a |= (1u << 10);   /* 10 expanded          */
+        if (sf & WPF_ATSPI_ST_COLLAPSED)  a |= (1u << 5);    /*  5 collapsed         */
+        if (sf & WPF_ATSPI_ST_CHECKED)    a |= (1u << 4);    /*  4 checked           */
+        if (sf & WPF_ATSPI_ST_EXPANDABLE) a |= (1u << 9);    /*  9 expandable        */
+    }
+    *st0 = a;
+    *st1 = b;
+}
+
+/* 【ATSPI-VALUE-NOTIFY】接口集合变化的缓存刷新通知。
+   客户端（libatspi）的缓存监听规则实测为
+     type='signal',interface='org.a11y.atspi.Cache',member='AddAccessible'
+   ——**没有 sender/path 过滤**（规则串取自 libatspi.so.0），所以本进程在无障碍总线上直接发即可。
+   载荷签名与 Cache.GetItems 的单条相同：((so)(so)(so)iiassusau)。
+   只在某条 path 的「文本/值接口集合」变化时发一次，按键去重 ⇒ 每拍重注册不会刷屏。 */
+#define WPF_ATSPI_EMIT_SLOTS 512
+static struct { char path[128]; int flags; unsigned epoch; } g_emit_seen[WPF_ATSPI_EMIT_SLOTS];
+static int g_emit_next = 0;
+/* 拍号：每次 clear_controls（= 每拍重建前）自增；用于「同一路径每拍最多 1 条」。 */
+static unsigned g_emit_epoch = 1;
+/* 有没有客户端问过我们（GetItems/GetInterfaces/GetState 任一）。
+   没有客户端时不做「定向兜底」，免得启动期白刷总线。 */
+static int g_client_seen = 0;
+
+static void atspi_emit_add_accessible(const wpf_atspi_node *n)
+{
+    if (!g_bus || !n || !n->alive) return;
+    DBusMessage *m = dbus_message_new_signal(WPF_ATSPI_PATH_CACHE,
+                                             "org.a11y.atspi.Cache", "AddAccessible");
+    if (!m) return;
+    DBusMessageIter it, item;
+    dbus_message_iter_init_append(m, &it);
+    dbus_message_iter_open_container(&it, DBUS_TYPE_STRUCT, NULL, &item);
+    atspi_append_ref(&item, g_bus_name, n->path);
+    atspi_append_ref(&item, g_bus_name, WPF_ATSPI_PATH_ROOT);
+    int pi = n->parent_index;
+    const char *ppath = (pi >= 0 && pi < g_node_count && g_nodes[pi].alive)
+                        ? g_nodes[pi].path : WPF_ATSPI_PATH_ROOT;
+    atspi_append_ref(&item, g_bus_name, ppath);
+    int idx = (int)(n - g_nodes);
+    dbus_int32_t index = (dbus_int32_t)atspi_child_index_of(idx);
+    dbus_int32_t child_count = (dbus_int32_t)atspi_child_count(idx);
+    dbus_message_iter_append_basic(&item, DBUS_TYPE_INT32, &index);
+    dbus_message_iter_append_basic(&item, DBUS_TYPE_INT32, &child_count);
+    DBusMessageIter ifs;
+    dbus_message_iter_open_container(&item, DBUS_TYPE_ARRAY, "s", &ifs);
+    atspi_append_interfaces(&ifs, n);
+    dbus_message_iter_close_container(&item, &ifs);
+    const char *nm = n->name;
+    dbus_message_iter_append_basic(&item, DBUS_TYPE_STRING, &nm);
+    dbus_uint32_t role = n->role_id ? n->role_id : ((n->hwnd == 0) ? 75u : 23u);
+    dbus_message_iter_append_basic(&item, DBUS_TYPE_UINT32, &role);
+    const char *desc = "";
+    dbus_message_iter_append_basic(&item, DBUS_TYPE_STRING, &desc);
+    DBusMessageIter st;
+    dbus_message_iter_open_container(&item, DBUS_TYPE_ARRAY, "u", &st);
+    dbus_uint32_t st0 = 0, st1 = 0;
+    atspi_states_of(n, &st0, &st1);
+    dbus_message_iter_append_basic(&st, DBUS_TYPE_UINT32, &st0);
+    dbus_message_iter_append_basic(&st, DBUS_TYPE_UINT32, &st1);
+    dbus_message_iter_close_container(&item, &st);
+    dbus_message_iter_close_container(&it, &item);
+    dbus_connection_send(g_bus, m, NULL);
+    dbus_message_unref(m);
+}
+
+/* 接口集合（Text=1 / Value=2）与上次已通知的不同才发，按键(path)去重。 */
+static void atspi_note_ifaces(const wpf_atspi_node *n)
+{
+    if (!n || !n->alive) return;
+    int flags = (n->has_text ? 1 : 0) | (n->has_value ? 2 : 0);
+    for (int i = 0; i < WPF_ATSPI_EMIT_SLOTS; ++i) {
+        if (g_emit_seen[i].path[0] == 0) continue;
+        if (strcmp(g_emit_seen[i].path, n->path) != 0) continue;
+        /* §1 接口集合变化 ⇒ 发 1 条（去重表跨拍存活，重建后集合没变不发） */
+        if (g_emit_seen[i].flags != flags) {
+            g_emit_seen[i].flags = flags;
+            g_emit_seen[i].epoch = g_emit_epoch;
+            atspi_emit_add_accessible(n);
+            return;
+        }
+        /* §2 同一路径每拍最多 1 条 */
+        if (g_emit_seen[i].epoch == g_emit_epoch) return;
+        /* §3 定向兜底：只在「已有客户端」且该节点声明了 Value 时，每拍补发 1 条。
+           原因：客户端通常在应用启动之后才连上，首拍那条它收不到；而集合不变时 §1 不会再发，
+           缓存就永远刷不到 Value。范围只限 has_value 节点（本 app ≤ 数十条），不做全表重发。 */
+        if (g_client_seen && (flags & 2)) {
+            g_emit_seen[i].epoch = g_emit_epoch;
+            atspi_emit_add_accessible(n);
+        }
+        return;
+    }
+    int slot = g_emit_next;
+    g_emit_next = (g_emit_next + 1) % WPF_ATSPI_EMIT_SLOTS;
+    snprintf(g_emit_seen[slot].path, sizeof(g_emit_seen[slot].path), "%s", n->path);
+    g_emit_seen[slot].flags = flags;
+    g_emit_seen[slot].epoch = g_emit_epoch;
+    atspi_emit_add_accessible(n);
+}
+
 static void atspi_reply_cache_items(DBusMessageIter *it)
 {
     /* 【PM-0149 返工】客户端建接口缓存时到底看到几个 value 节点 —— 这一行就是 E 格的分水岭：
@@ -975,22 +1094,9 @@ static void atspi_reply_cache_items(DBusMessageIter *it)
         dbus_message_iter_open_container(&item, DBUS_TYPE_ARRAY, "u", &states);
         /* 两个 uint32 = 64 位状态位：SHOWING(25)|VISIBLE(30)|ENABLED(8)|
            SENSITIVE(24)|RESIZABLE(21) */
-        dbus_uint32_t st0 = (1u << 25) | (1u << 30) | (1u << 8) |
-                            (1u << 24) | (1u << 21);
-        dbus_uint32_t st1 = 0;
-        /* 【PM-0256】托管侧推过语义状态就按节点取值（全量覆盖）；没推过的节点保持
-           上面的历史常量底盘 —— 老托管侧 + 新 shim 行为不变（契约 §2）。 */
-        if (cn->has_semantic) {
-            const uint32_t sf = cn->semantic_flags;
-            if (sf & WPF_ATSPI_ST_SELECTED)   st0 |= (1u << 23);   /* AT-SPI 23 selected   */
-            if (sf & WPF_ATSPI_ST_SELECTABLE) st0 |= (1u << 22);   /* AT-SPI 22 selectable */
-            if (sf & WPF_ATSPI_ST_FOCUSED)    st0 |= (1u << 12);   /* AT-SPI 12 focused    */
-            if (sf & WPF_ATSPI_ST_FOCUSABLE)  st0 |= (1u << 11);   /* 11 focusable         */
-            if (sf & WPF_ATSPI_ST_EXPANDED)   st0 |= (1u << 10);   /* 10 expanded          */
-            if (sf & WPF_ATSPI_ST_COLLAPSED)  st0 |= (1u << 5);    /*  5 collapsed         */
-            if (sf & WPF_ATSPI_ST_CHECKED)    st0 |= (1u << 4);    /*  4 checked           */
-            if (sf & WPF_ATSPI_ST_EXPANDABLE) st0 |= (1u << 9);    /*  9 expandable        */
-        }
+        /* 【ATSPI-GETSTATE】位计算抽到 atspi_states_of()，GetState 用的是同一份。 */
+        dbus_uint32_t st0 = 0, st1 = 0;
+        atspi_states_of(cn, &st0, &st1);
         dbus_message_iter_append_basic(&states, DBUS_TYPE_UINT32, &st0);
         dbus_message_iter_append_basic(&states, DBUS_TYPE_UINT32, &st1);
         dbus_message_iter_close_container(&item, &states);
@@ -1006,6 +1112,9 @@ static DBusHandlerResult atspi_msg_handler(DBusConnection *conn, DBusMessage *ms
     const char *iface = dbus_message_get_interface(msg);
     const char *member = dbus_message_get_member(msg);
     if (!path || !member) return DBUS_HANDLER_RESULT_NOT_YET_HANDLED;
+    /* 【ATSPI-VALUE-NOTIFY-§3】有客户端在问我们了（任何一个 member 都算）。
+       注意必须在 Cache 分支**之前**置位：GetItems 走的是那个提前 return 的分支。 */
+    g_client_seen = 1;
     /* 【K-628】**关键**：D-Bus 允许**省略 interface 字段**（`iface == NULL`），
      *   AT-SPI 的 `pyatspi` 在调 `GetName`/`GetRole` 时**有时不带 interface**。
      *   原来的白名单（`iface && ...`）看似放行 NULL，但**实际上还有一层
@@ -1089,6 +1198,7 @@ static DBusHandlerResult atspi_msg_handler(DBusConnection *conn, DBusMessage *ms
     /* K-1186：打印每个 member（调试用） */
     atspi_diag("[ATSPI] member=%s iface=%s path=%s", member, iface ? iface : "(null)", path);
 
+
     if (strcmp(member, "GetItems") == 0) {
         /* PM-0109：libatspi 2.44 把 Cache.GetItems 发在 app root 上（实测 path=root），
            不只发规范路径 /org/a11y/atspi/cache —— 两个落点都接。 */
@@ -1104,6 +1214,18 @@ static DBusHandlerResult atspi_msg_handler(DBusConnection *conn, DBusMessage *ms
             const char *nm = n->name;
             dbus_message_iter_append_basic(&it, DBUS_TYPE_STRING, &nm);
         }
+    } else if (strcmp(member, "GetState") == 0) {
+        /* 【ATSPI-GETSTATE】**产品缺口修复**：`org.a11y.atspi.Accessible.GetState`
+           原先根本没实现（handler 无此分支）⇒ 标准客户端拿到 UnknownMethod。
+           本机 Registry（at-spi2-core 2.44.0）introspect 实测签名：`GetState(out au)`。
+           返回两个 uint32 = 64 位状态位，与 Cache.GetItems 的 states 同源。 */
+        dbus_uint32_t gs0 = 0, gs1 = 0;
+        atspi_states_of(n, &gs0, &gs1);
+        DBusMessageIter gsarr;
+        dbus_message_iter_open_container(&it, DBUS_TYPE_ARRAY, "u", &gsarr);
+        dbus_message_iter_append_basic(&gsarr, DBUS_TYPE_UINT32, &gs0);
+        dbus_message_iter_append_basic(&gsarr, DBUS_TYPE_UINT32, &gs1);
+        dbus_message_iter_close_container(&it, &gsarr);
     } else if (strcmp(member, "GetRoleName") == 0) {
         const char *r = n->role;
         dbus_message_iter_append_basic(&it, DBUS_TYPE_STRING, &r);
@@ -1693,6 +1815,7 @@ static DBusHandlerResult atspi_msg_handler(DBusConnection *conn, DBusMessage *ms
             "<method name='GetParent'><arg direction='out' type='(so)'/></method>"
             "<method name='GetApplication'><arg direction='out' type='(so)'/></method>"
             "<method name='GetInterfaces'><arg direction='out' type='as'/></method>"
+            "<method name='GetState'><arg direction='out' type='au'/></method>"
             "</interface>"
             /* K-1159（T3）：AT-SPI Action 接口 —— 最小实现（空 action 列表 + DoAction 返回 false）。
                目的：让 pyatspi 能调 GetActions()/DoAction()，证明接口存在；
@@ -1925,6 +2048,9 @@ void wpf_atspi_clear_controls(uint64_t hwnd)
             dbus_connection_unregister_object_path(g_bus, g_nodes[i].path);
         memset(&g_nodes[i], 0, sizeof(g_nodes[i]));
     }
+    /* 【ATSPI-VALUE-NOTIFY-EPOCH】只推进拍号，**不清去重表**（清表=每拍全量重发）。
+       去重键仍是「path + 接口集合快照」，重建后集合没变就不发。 */
+    g_emit_epoch++;
     pthread_mutex_unlock(&g_nodes_lock);
     atspi_diag("[ATSPI] 清空控件子树 hwnd=0x%llx", (unsigned long long)hwnd);
 }
@@ -2072,6 +2198,7 @@ int wpf_atspi_set_text_value(uint64_t hwnd, int ctl_id, const char *text,
             atspi_diag("[ATSPI] set_text_value OK path=%s value=%.3f [%.3f,%.3f] inc=%.3f",
                        path, cur, min, max, inc);
     }
+    atspi_note_ifaces(n);
     pthread_mutex_unlock(&g_nodes_lock);
     return 1;
 }
@@ -2119,6 +2246,7 @@ int wpf_atspi_set_value(uint64_t hwnd, int ctl_id,
     n->value_min = minimum;
     n->value_max = maximum;
     n->value_inc = increment;
+    atspi_note_ifaces(n);
     pthread_mutex_unlock(&g_nodes_lock);
     return 1;
 }
