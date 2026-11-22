@@ -891,8 +891,28 @@ static void atspi_append_interfaces(DBusMessageIter *arr, const wpf_atspi_node *
 }
 
 // ── D-Bus 方法处理器 ────────────────────────────────────────────────────────
+/* 【PM-0271】读侧安全路径：持 g_nodes_lock 拷到局部缓冲。
+   clear_controls 在锁内 memset path/alive（:2038），读侧不持锁会读到空串；
+   空串不是合法 object path ⇒ libdbus 断言 abort（14:58 pid 3958385 那次崩溃）。
+   空 / 未 alive / 不以 '/' 开头，一律回落 WPF_ATSPI_PATH_NULL。 */
+static void atspi_safe_path(const wpf_atspi_node *n, char *out, size_t cap)
+{
+    if (!out || cap == 0) return;
+    out[0] = '\0';
+    if (n) {
+        pthread_mutex_lock(&g_nodes_lock);
+        if (n->alive && n->path[0] == '/')
+            snprintf(out, cap, "%s", n->path);
+        pthread_mutex_unlock(&g_nodes_lock);
+    }
+    if (out[0] != '/')
+        snprintf(out, cap, "%s", WPF_ATSPI_PATH_NULL);
+}
+
 static void atspi_append_ref(DBusMessageIter *arr, const char *bus, const char *path)
 {
+    /* 【PM-0271】防御：非法/空 path 绝不交给 libdbus。 */
+    if (!path || path[0] != '/') path = WPF_ATSPI_PATH_NULL;
     /* 【K-626】**关键**：AT-SPI 的 `(so)` 里第二个字段是 **object_path**，
      *   不是 string。用 `DBUS_TYPE_STRING` 写会让 libdbus **abort**
      *   （`Array or variant type requires that type object_path be written`），
@@ -1254,18 +1274,20 @@ static DBusHandlerResult atspi_msg_handler(DBusConnection *conn, DBusMessage *ms
         int ni = (int)(n - g_nodes);
         for (int i = 0; i < g_node_count; ++i)
         {
-            if (!g_nodes[i].alive) continue;
-            if (n->hwnd == 0)
-            {
-                /* 应用 root → 顶层窗口 */
-                if (g_nodes[i].hwnd != 0 && g_nodes[i].parent_index < 0)
-                    atspi_append_ref(&arr, bus, g_nodes[i].path);
-            }
-            else if (g_nodes[i].parent_index == ni)
-            {
-                /* 【PM-0109】窗口/节点 → 它下面注册的控件（托管侧 wpf_atspi_register_control 填的） */
-                atspi_append_ref(&arr, bus, g_nodes[i].path);
-            }
+            /* 【PM-0271】读侧短持锁快照：alive/parent/hwnd 与 path 同一把锁下取，
+               避免 clear_controls 的 memset 并发把 path 清成空串。 */
+            int alive, pi; uint64_t h;
+            pthread_mutex_lock(&g_nodes_lock);
+            alive = g_nodes[i].alive;
+            pi = g_nodes[i].parent_index;
+            h = g_nodes[i].hwnd;
+            pthread_mutex_unlock(&g_nodes_lock);
+            if (!alive) continue;
+            int hit = (n->hwnd == 0) ? (h != 0 && pi < 0) : (pi == ni);
+            if (!hit) continue;
+            char pbuf[128];
+            atspi_safe_path(&g_nodes[i], pbuf, sizeof pbuf);
+            atspi_append_ref(&arr, bus, pbuf);
         }
         dbus_message_iter_close_container(&it, &arr);
     } else if (strcmp(member, "GetChildAtIndex") == 0) {
@@ -1280,19 +1302,28 @@ static DBusHandlerResult atspi_msg_handler(DBusConnection *conn, DBusMessage *ms
            GetChildAtIndex，10370 次全部拿到同一个 win_3200003
            ⇒ 每个 app 长出 122 个重复的 frame|SourceTree 子节点。
            越界与无子节点按 AT-SPI 约定回空引用 ("", /org/a11y/atspi/null)。 */
-        const char *cp = WPF_ATSPI_PATH_NULL;
+        char cpbuf[128];
+        snprintf(cpbuf, sizeof cpbuf, "%s", WPF_ATSPI_PATH_NULL);
         int ni = (int)(n - g_nodes);
         if (idx >= 0) {
             int seen = 0;
             for (int i = 0; i < g_node_count; ++i) {
-                if (!g_nodes[i].alive) continue;
+                /* 【PM-0271】同上：短持锁快照；命中后按锁内拷路径，不把裸指针交给 libdbus。 */
+                int alive, pi; uint64_t h;
+                pthread_mutex_lock(&g_nodes_lock);
+                alive = g_nodes[i].alive;
+                pi = g_nodes[i].parent_index;
+                h = g_nodes[i].hwnd;
+                pthread_mutex_unlock(&g_nodes_lock);
+                if (!alive) continue;
                 int is_child = (n->hwnd == 0)
-                    ? (g_nodes[i].hwnd != 0 && g_nodes[i].parent_index < 0)
-                    : (g_nodes[i].parent_index == ni);
+                    ? (h != 0 && pi < 0)
+                    : (pi == ni);
                 if (!is_child) continue;
-                if (seen++ == (int)idx) { cp = g_nodes[i].path; break; }
+                if (seen++ == (int)idx) { atspi_safe_path(&g_nodes[i], cpbuf, sizeof cpbuf); break; }
             }
         }
+        const char *cp = cpbuf;
         const char *cp_bus = (strcmp(cp, WPF_ATSPI_PATH_NULL) == 0) ? "" : bus;
         DBusMessageIter st;
         dbus_message_iter_open_container(&it, DBUS_TYPE_STRUCT, NULL, &st);
@@ -1302,9 +1333,15 @@ static DBusHandlerResult atspi_msg_handler(DBusConnection *conn, DBusMessage *ms
     } else if (strcmp(member, "GetParent") == 0) {
         /* 【PM-0144 续】真父：控件→所属窗口，窗口→app root，root→空引用。
            修前对所有非 root 节点一律回 root。 */
-        const char *pp = atspi_node_parent_path(n);
-        const char *pn = (*pp) ? bus : "";
-        if (!*pp) pp = WPF_ATSPI_PATH_NULL;
+        /* 【PM-0271】父路径也在锁内取并拷贝，避免并发 memset 读到空/半清 path。 */
+        char ppbuf[128];
+        snprintf(ppbuf, sizeof ppbuf, "%s", WPF_ATSPI_PATH_NULL);
+        pthread_mutex_lock(&g_nodes_lock);
+        const char *ppv = atspi_node_parent_path(n);
+        if (ppv && ppv[0] == '/') snprintf(ppbuf, sizeof ppbuf, "%s", ppv);
+        pthread_mutex_unlock(&g_nodes_lock);
+        const char *pp = ppbuf;
+        const char *pn = (strcmp(pp, WPF_ATSPI_PATH_NULL) == 0) ? "" : bus;
         DBusMessageIter st;
         dbus_message_iter_open_container(&it, DBUS_TYPE_STRUCT, NULL, &st);
         dbus_message_iter_append_basic(&st, DBUS_TYPE_STRING, &pn);
@@ -1403,9 +1440,15 @@ static DBusHandlerResult atspi_msg_handler(DBusConnection *conn, DBusMessage *ms
             dbus_message_iter_close_container(&it, &var);
         } else if (want_prop && (strcmp(want_prop, "parent") == 0 || strcmp(want_prop, "Parent") == 0)) {
             /* 【PM-0144 续】与 GetParent 同源：真父（控件→窗口，窗口→root，root→null） */
-            const char *pp = atspi_node_parent_path(n);
-            const char *pn = (*pp) ? bus : "";
-            if (!*pp) pp = WPF_ATSPI_PATH_NULL;
+            /* 【PM-0271】同上：父路径锁内取并拷贝。 */
+            char ppbuf[128];
+            snprintf(ppbuf, sizeof ppbuf, "%s", WPF_ATSPI_PATH_NULL);
+            pthread_mutex_lock(&g_nodes_lock);
+            const char *ppv = atspi_node_parent_path(n);
+            if (ppv && ppv[0] == '/') snprintf(ppbuf, sizeof ppbuf, "%s", ppv);
+            pthread_mutex_unlock(&g_nodes_lock);
+            const char *pp = ppbuf;
+            const char *pn = (strcmp(pp, WPF_ATSPI_PATH_NULL) == 0) ? "" : bus;
             DBusMessageIter st;
             dbus_message_iter_open_container(&it, DBUS_TYPE_VARIANT, "(so)", &var);
             dbus_message_iter_open_container(&var, DBUS_TYPE_STRUCT, NULL, &st);
