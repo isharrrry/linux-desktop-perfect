@@ -117,6 +117,7 @@ int wpf_idle_attr_report_at(unsigned long long now_ms)
     int i, any;
     unsigned dt_paint[IA_SITE_COUNT], dt_timer_id[IA_TIMER_SLOTS], dt_xev[IA_XEV_SLOTS];
     unsigned dt_timers, paint_sum = 0, xev_sum = 0;
+    unsigned long long dt_ms;
     FILE *f;
 
     if (!wpf_idle_attr_enabled()) return 0;
@@ -124,6 +125,7 @@ int wpf_idle_attr_report_at(unsigned long long now_ms)
     if (now_ms < g_ia_last_ms + 1000ull) return 0;
 
     f = ia_out();
+    dt_ms = now_ms - g_ia_last_ms;      /* 真实间隔：两次报表之间的毫秒数（不是常数 1000） */
     for (i = 0; i < IA_SITE_COUNT; ++i) {
         unsigned c = __atomic_load_n(&g_ia_paint[i], __ATOMIC_RELAXED);
         dt_paint[i] = c - g_ia_last_paint[i];
@@ -148,7 +150,8 @@ int wpf_idle_attr_report_at(unsigned long long now_ms)
     }
     g_ia_last_ms = now_ms;
 
-    fprintf(f, "[PUSHSTAT] ts=%llu win_ms=1000 paint=%u timers=%u sites=[", now_ms, paint_sum, dt_timers);
+    fprintf(f, "[PUSHSTAT] ts=%llu win_ms=%llu paint=%u timers=%u sites=[",
+            now_ms, dt_ms, paint_sum, dt_timers);
     any = 0;
     for (i = 0; i < IA_SITE_COUNT; ++i) {
         if (!dt_paint[i]) continue;
