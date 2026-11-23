@@ -567,8 +567,10 @@ void wpf_paint_flush(void)
         fprintf(stderr, "[PAINTPOST] flush n=%d first=%p\n", n, (void *)hs[0]);
         fflush(stderr);
     }
+    wpf_idle_attr_tag("paint_flush");   /* 【PM-0117b】站点：InvalidateRect/UpdateWindow 合并投递 */
     for (int i = 0; i < n; ++i)
         PostMessageW(hs[i], 0x000F /*WM_PAINT*/, 0, 0);
+    wpf_idle_attr_clear();
 }
 
 BOOL InvalidateRect(HWND h, const void *rc, BOOL erase)

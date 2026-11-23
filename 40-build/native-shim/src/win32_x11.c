@@ -1720,6 +1720,7 @@ int wpf_x11_pump_into_queue(wpf_thread *t)
     while (XPending(d)) {
         XEvent ev;
         XNextEvent(d, &ev);
+        wpf_idle_attr_note_xev((unsigned)ev.type);   /* 【PM-0117b】X 事件侧直方图 */
         XUNLOCK();   // 翻译层只碰自有状态；放锁避免和终结器线程上的 XDestroyWindow 互等
 
         // 【D-014】输入法过滤器：被 IM 消费的键事件（预编辑期间的按键）不再翻译成 WM_KEYDOWN/WM_CHAR。
@@ -1790,7 +1791,9 @@ int wpf_x11_pump_into_queue(wpf_thread *t)
                 }
             }
             if (ev.xexpose.count == 0) {
+                wpf_idle_attr_tag("x11_expose");   /* 【PM-0117b】站点：X Expose 直接 push */
                 push(t, (HWND)(uintptr_t)ev.xexpose.window, WM_PAINT, 0, 0, 0, 0);
+                wpf_idle_attr_clear();
                 produced++;
             }
             break;
@@ -1919,7 +1922,9 @@ int wpf_x11_pump_into_queue(wpf_thread *t)
             // 【PM-0116 v5】这条是**有意整窗重绘**（切工作区后 surface 已丢），不走 `g_paint_pending`。
             //   显式记一条整窗脏区 ⇒ `BeginPaint` 的读数落在 `fullnote=` 上，不再混进 `fallback=`。
             { extern void wpf_dirty_note_full(HWND); wpf_dirty_note_full(h); }
+            wpf_idle_attr_tag("x11_mapnotify");   /* 【PM-0117b】站点：MapNotify 补投 */
             PostMessageW(h, WM_PAINT, 0, 0);
+            wpf_idle_attr_clear();
             produced++;
             break;
         }

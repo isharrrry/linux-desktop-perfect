@@ -739,3 +739,15 @@ int wpf_atspi_node_count(void);
 /* K-1161（T3）：Action 接口写入侧 */
 void wpf_atspi_set_action(uint64_t hwnd, const char *name, const char *desc);
 void wpf_atspi_set_action_invoker(void *fn);
+
+/* ── 【PM-0117b】空闲归因打点（win32_idle_attr.c；env WPF_IDLE_ATTR=1，默认关、只读） ──
+   目的：抓「谁 push 了 render / dev commit」的推送侧——WM_PAINT/WM_TIMER 的站点与数量，
+   以及 X 事件侧每秒来了什么。只在 env 打开时输出 [PUSHSTAT]/[XEVSTAT]，不改任何行为。 */
+int  wpf_idle_attr_enabled(void);
+void wpf_idle_attr_tag(const char *site);
+void wpf_idle_attr_clear(void);
+void wpf_idle_attr_note_push(unsigned msg, uintptr_t wparam);
+void wpf_idle_attr_note_xev(unsigned type);
+int  wpf_idle_attr_report_at(unsigned long long now_ms);
+void wpf_idle_attr_tick(void);
+

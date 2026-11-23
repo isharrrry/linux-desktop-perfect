@@ -171,6 +171,9 @@ static void wpf_msgstat_report(void)
 void wpf_queue_push(wpf_thread *t, const WPF_MSG *m)
 {
     if (!t) return;
+    /* 【PM-0117b】空闲归因：只记 WM_PAINT/WM_TIMER 的推送站点（env 关时是一次已缓存的判断） */
+    if (m->message == 0x000F /* WM_PAINT */ || m->message == 0x0113 /* WM_TIMER */)
+        wpf_idle_attr_note_push((unsigned)m->message, (uintptr_t)m->wParam);
     if (m->message == 0x000F /* WM_PAINT */)
         __atomic_add_fetch(&g_paint_count, 1, __ATOMIC_RELAXED);
     else if ((m->message >= 0x0100 && m->message <= 0x010B) /* WM_KEY* */ ||
@@ -1313,6 +1316,7 @@ LRESULT DispatchMessageW(const WPF_MSG *msg)
     if (!msg) return 0;
     __atomic_add_fetch(&g_stat_dispatch, 1, __ATOMIC_RELAXED);
     wpf_msgstat_report();
+    wpf_idle_attr_tick();   /* 【PM-0117b】每秒 [PUSHSTAT]/[XEVSTAT] */
     // ComponentDispatcher.RaiseThreadMessage 之外的正常路径；
     // Dispatcher 只在未处理时才会调到这里。
     // [D-K1 · 波 20] 派发期间把"这条消息的修饰位快照"暴露出去 ⇒ `GetKeyState` 在**派发期**读到的
@@ -1680,6 +1684,7 @@ DWORD MsgWaitForMultipleObjectsEx(DWORD nCount, const HANDLE *pHandles, DWORD ms
         if (!infinite && wpf_now_ms() >= deadline) return WAIT_TIMEOUT;
         int timeout = infinite ? 50 : (int)(deadline - wpf_now_ms());
         if (timeout > 50) timeout = 50;   // 分片等待，及时响应 X 输入（MWMO_INPUTAVAILABLE）
+        wpf_idle_attr_tick();   /* 【PM-0117b】完全空闲也要每秒出一次 [PUSHSTAT]/[XEVSTAT] */
         wait_for_input(t, timeout);
         wpf_queue_drain_wake(t);
     }
