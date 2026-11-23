@@ -89,6 +89,14 @@ namespace WpfGfx.Linux.Windowing
             _window.Present(frame);
         }
 
+        /// <summary>【PM-0102 M1】带脏区的呈现；damage 为空或 forceFullFrame 时走整帧。</summary>
+        public void Present(SKImage frame, System.Collections.Generic.IReadOnlyList<WpfGfx.Linux.Interop.MilRectI> damage,
+                            bool forceFullFrame)
+        {
+            ThrowIfDisposed();
+            _window.Present(frame, damage, forceFullFrame);
+        }
+
         /// <summary>
         /// 为**本呈现连接**订阅 Expose / 结构事件（M7c 轨道 C）。
         ///

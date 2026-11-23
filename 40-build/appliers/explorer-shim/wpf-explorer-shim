@@ -1,0 +1,100 @@
+#!/bin/bash
+# wpf-explorer-shim —— 把 Windows 风格的 explorer.exe 调用翻成 Linux 文件管理器动作。
+#
+# 为什么要它：SourceTree 的「资源管理器」按钮是
+#   SourceTree.Utils.WindowsOSHelper::ShowPathInExplorer
+#   → Process.Start("explorer.exe", "/select, \"<path>\"")   文件分支
+#   → Process.Start("explorer.exe", "<path>")                目录分支
+# 端口没有任何 Win→Linux 程序名映射，.NET 的 Process.Start 直接 execvp("explorer.exe")
+# ⇒ ENOENT ⇒ 用户看到报错。补丁把两条 ldstr 换成这个 shim 的绝对路径，逻辑仍走 Process.Start。
+#
+# 三级降级（大肥鱼 2026-11-17 定）：
+#   ① org.freedesktop.FileManager1.ShowItems（已运行的 nautilus，真正「选中」）
+#   ② nautilus --select <path>（/ 非 select 模式直接 nautilus <dir>）
+#   ③ xdg-open <dir>
+#   全失败 ⇒ 退出码 1（让应用报错，绝不静默）
+#
+# 只读取诊断：设 WPF_EXPLORER_DRY=1 只打印解析结果、不真的调起管理器。
+# 审计日志：/tmp/wpf-explorer-shim.log（每行带上解析出的 MODE/TARGET 与命中的层级）。
+
+set -u
+
+LOG=/tmp/wpf-explorer-shim.log
+DRY="${WPF_EXPLORER_DRY:-0}"
+
+log() { printf '%s %s\n' "$(date '+%F %T')" "$*" >>"$LOG" 2>/dev/null || true; }
+
+MODE=open
+RAW="$*"
+case "$RAW" in
+    /select,*|/SELECT,*) MODE=select; TARGET="${RAW#*,}" ;;
+    *)                   TARGET="$RAW" ;;
+esac
+
+# 去首尾空白，再去掉一层引号（Process.Start 的参数字符串里带引号）
+TARGET="${TARGET#"${TARGET%%[![:space:]]*}"}"
+TARGET="${TARGET%"${TARGET##*[![:space:]]}"}"
+case "$TARGET" in
+    \"*\") TARGET="${TARGET%\"}"; TARGET="${TARGET#\"}" ;;
+esac
+TARGET="${TARGET%"${TARGET##*[![:space:]]}"}"
+TARGET="${TARGET#"${TARGET%%[![:space:]]*}"}"
+
+if [ -z "$TARGET" ]; then
+    log "MODE=$MODE TARGET=EMPTY RESULT=1_empty"
+    exit 1
+fi
+
+uri_of() {
+    python3 -c 'import sys, urllib.parse; print("file://" + urllib.parse.quote(sys.argv[1]))' "$1" 2>/dev/null
+}
+
+DIR="$TARGET"
+if [ -f "$TARGET" ]; then
+    DIR=$(dirname -- "$TARGET")
+fi
+
+if [ "$DRY" != "0" ]; then
+    echo "DRY MODE=$MODE TARGET=$TARGET DIR=$DIR URI=$(uri_of "$TARGET")"
+    log "MODE=$MODE TARGET=$TARGET DIR=$DIR RESULT=dry"
+    exit 0
+fi
+
+# ① FileManager1（D-Bus）：URI 是 file:// 形式，目标是「选中」；目录模式同样能定位
+URI=$(uri_of "$TARGET")
+if [ -n "$URI" ] && command -v gdbus >/dev/null 2>&1; then
+    if timeout 5 gdbus call --session \
+            --dest org.freedesktop.FileManager1 \
+            --object-path /org/freedesktop/FileManager1 \
+            --method org.freedesktop.FileManager1.ShowItems \
+            "['$URI']" "" >/dev/null 2>&1; then
+        log "MODE=$MODE TARGET=$TARGET RESULT=ok_tier1_filemanager1"
+        exit 0
+    fi
+fi
+
+# ② nautilus：文件用 --select（在父目录里选中），目录直接打开
+if command -v nautilus >/dev/null 2>&1; then
+    if [ "$MODE" = select ]; then
+        if timeout 8 nautilus --select "$TARGET" >/dev/null 2>&1; then
+            log "MODE=$MODE TARGET=$TARGET RESULT=ok_tier2_nautilus_select"
+            exit 0
+        fi
+    else
+        if timeout 8 nautilus "$DIR" >/dev/null 2>&1; then
+            log "MODE=$MODE TARGET=$TARGET RESULT=ok_tier2_nautilus"
+            exit 0
+        fi
+    fi
+fi
+
+# ③ xdg-open：只打开目录（不选中）
+if command -v xdg-open >/dev/null 2>&1; then
+    if timeout 8 xdg-open "$DIR" >/dev/null 2>&1; then
+        log "MODE=$MODE TARGET=$TARGET RESULT=ok_tier3_xdg_open"
+        exit 0
+    fi
+fi
+
+log "MODE=$MODE TARGET=$TARGET RESULT=1_all_tiers_failed"
+exit 1

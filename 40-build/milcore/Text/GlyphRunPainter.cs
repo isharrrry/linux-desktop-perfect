@@ -13,6 +13,7 @@
 
 using System;
 using SkiaSharp;
+using WpfGfx.Linux.Interop;
 
 namespace WpfGfx.Linux.Text
 {
@@ -39,7 +40,9 @@ namespace WpfGfx.Linux.Text
             if (blob == null) return false;
 
             // 坐标已经写在 blob 里，这里的 (0,0) 是"不再额外平移"。
+            long __s1C = PresentPhaseTimers.SplitT0();
             canvas.DrawText(blob, 0f, 0f, paint);
+            PresentPhaseTimers.AddC(__s1C);
             return true;
         }
     }

@@ -143,9 +143,10 @@ chmod +x "$HOME/bin/which" "$HOME/bin/git" "$HOME/bin/hg"
 # 这里为常见仓库位置补同名包装（存在才写，避免污染无关目录）。
 for repo in /tmp/stgit /tmp; do
   [ -d "$repo" ] || continue
-  printf '#!/bin/sh\nsleep 0.05\n/usr/bin/git "$@"\nrc=$?\nsleep 0.05\nexit $rc\n' > "$repo/bin\git.exe"
-  chmod +x "$repo/bin\git.exe"
-  echo "   已写 $repo/bin\git.exe"
+  mkdir -p "$repo/bin"
+  printf '#!/bin/sh\nsleep 0.05\n/usr/bin/git "$@"\nrc=$?\nsleep 0.05\nexit $rc\n' > "$repo/bin/git.exe"
+  chmod +x "$repo/bin/git.exe"
+  echo "   已写 $repo/bin/git.exe"
 done
 echo "   已写 $HOME/bin/{which,git,hg}"
 

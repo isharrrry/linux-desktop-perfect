@@ -31,9 +31,11 @@
 //   异常而不是画出一屏乱码。Xvfb 默认与 CI 常用的都是 TrueColor/DirectColor。
 
 using System;
+using System.Collections.Generic;
 using System.Numerics;
 using System.Runtime.InteropServices;
 using SkiaSharp;
+using WpfGfx.Linux.Interop;
 
 namespace WpfGfx.Linux.Windowing
 {
@@ -75,6 +77,37 @@ namespace WpfGfx.Linux.Windowing
 
         // SKImage → RGBA8888 的中转位图，同样复用
         private SKBitmap _staging;
+
+        // ── 【PM-0102 M1】脏区（damage）呈现 ─────────────────────────────────
+        //   不透明覆盖整窗 = 每次 ReadPixels + 逐像素打包 + 整窗 XPutImage。
+        //   局部呈现只读 damage 矩形、只打包它、XPutImage 带偏移贴回去。
+        private SKBitmap _partialStaging;                 // 单个 damage 矩形的中转位图
+        private uint[] _partialPixels = Array.Empty<uint>();
+        private GCHandle _partialPixelsHandle;
+
+        // PRESENT_VERIFY：整帧与局部两条路径逐像素比对 + 「漏报 damage」检测。
+        //   漏报检测 = 本帧全帧包结果 vs 上一帧全帧包结果，差异像素必须全部落在
+        //   damage 内；否则落盘 + 强制整帧。默认关。
+        private readonly bool _presentVerify =
+            Environment.GetEnvironmentVariable("WPF_LINUX_PRESENT_VERIFY") != null;
+        private uint[] _prevFull = Array.Empty<uint>();
+        private int _prevFullW, _prevFullH;
+
+        // 自测用：没有上游 damage 时手工造一块矩形来跑局部路径（仅诊断）。
+        private static readonly (bool Set, MilRectI Rect) _testDamage = ParseTestDamage();
+
+        private static (bool, MilRectI) ParseTestDamage()
+        {
+            string s = Environment.GetEnvironmentVariable("WPF_LINUX_TEST_DAMAGE");
+            if (string.IsNullOrEmpty(s)) return (false, default);
+            string[] p = s.Split(',');
+            if (p.Length != 4) return (false, default);
+            if (!int.TryParse(p[0], out int x0) || !int.TryParse(p[1], out int y0) ||
+                !int.TryParse(p[2], out int x1) || !int.TryParse(p[3], out int y1))
+                return (false, default);
+            if (x1 <= x0 || y1 <= y0) return (false, default);
+            return (true, new MilRectI(x0, y0, x1, y1));
+        }
 
         public X11Window(X11Display display, int width, int height,
             string title = "WPF on Linux", int x = 0, int y = 0)
@@ -256,7 +289,15 @@ namespace WpfGfx.Linux.Windowing
         /// 把一帧图像画到窗口上。帧尺寸与窗口尺寸不一致时，只呈现两者重叠的
         /// 左上角区域（X server 自己也会裁，这里显式算清楚，避免画到窗口外）。
         /// </summary>
-        public void Present(SKImage frame)
+        public void Present(SKImage frame) => Present(frame, null, false);
+
+        /// <summary>
+        /// 【PM-0102 M1】带脏区的呈现。damage 为空或 forceFullFrame ⇒ 整帧；
+        /// 否则只读 damage 矩形、只贴那几块。
+        /// <para>PRESENT_VERIFY=1 时：整帧与局部结果逐像素比对；并把本帧全帧
+        /// 包结果与上一帧比较，检测「漏报 damage」。不一致 ⇒ 落盘 + 强制整帧。</para>
+        /// </summary>
+        public void Present(SKImage frame, IReadOnlyList<MilRectI> damage, bool forceFullFrame)
         {
             ThrowIfDisposed();
             if (frame == null) throw new ArgumentNullException(nameof(frame));
@@ -265,11 +306,171 @@ namespace WpfGfx.Linux.Windowing
             int height = Math.Min(frame.Height, _height);
             if (width <= 0 || height <= 0) return;
 
-            EnsureBuffers(width, height);
-            ReadFrame(frame, width, height);
-            BlitToWindow(width, height);
+            // 自测钩子：没有上游 damage 时，用 env 指定一块矩形跑局部路径（仅诊断）。
+            bool full = forceFullFrame || damage == null || damage.Count == 0;
+            if (full && !forceFullFrame && _testDamage.Set && _testDamage.Rect.Right <= width
+                && _testDamage.Rect.Bottom <= height)
+            {
+                damage = new[] { _testDamage.Rect };
+                full = false;
+            }
 
+            EnsureBuffers(width, height);
+
+            // 整帧路径或自检模式需要完整像素；纯局部路径只读 damage 矩形。
+            bool needFullPixels = full || _presentVerify;
+            long __p3t = WpfGfx.Linux.Interop.PresentPhaseTimers.On ? System.Diagnostics.Stopwatch.GetTimestamp() : 0;
+            if (needFullPixels)
+            {
+                ReadFrame(frame, width, height);
+                PackRegion(_staging, _pixels, width, height);
+            }
+            long __p3b = 0;
+            if (__p3t != 0)
+            {
+                WpfGfx.Linux.Interop.PresentPhaseTimers.AddRead(WpfGfx.Linux.Interop.PresentPhaseTimers.ElapsedMs(__p3t));
+                __p3b = System.Diagnostics.Stopwatch.GetTimestamp();
+            }
+
+            bool verifyFallback = false;
+            if (_presentVerify)
+                verifyFallback = VerifyPartial(frame, damage, full, width, height);
+
+            if (!full && !verifyFallback)
+            {
+                foreach (MilRectI r in damage)
+                {
+                    MilRectI rr = r;
+                    if (!ClampRect(ref rr, width, height)) continue;
+                    PresentRect(frame, rr);
+                }
+            }
+            else
+            {
+                if (!needFullPixels)
+                {
+                    ReadFrame(frame, width, height);
+                    PackRegion(_staging, _pixels, width, height);
+                }
+                BlitBuffer(_pixels, _pixelsHandle.AddrOfPinnedObject(), width, height, 0, 0);
+            }
+
+            if (__p3b != 0)
+                WpfGfx.Linux.Interop.PresentPhaseTimers.AddXfer(WpfGfx.Linux.Interop.PresentPhaseTimers.ElapsedMs(__p3b));
+            if (_presentVerify) RememberFullFrame(width, height);
             X11Native.XFlush(_display.Handle);
+        }
+
+        /// <summary>把一个 damage 矩形单独读、打包、贴回。</summary>
+        private void PresentRect(SKImage frame, MilRectI r)
+        {
+            int rw = r.Width, rh = r.Height;
+            if (rw <= 0 || rh <= 0) return;
+            EnsurePartialBuffers(rw, rh);
+
+            var info = new SKImageInfo(rw, rh, SKColorType.Rgba8888, SKAlphaType.Premul);
+            if (!frame.ReadPixels(info, _partialStaging.GetPixels(), _partialStaging.RowBytes,
+                                  r.Left, r.Top))
+                throw new InvalidOperationException("SKImage.ReadPixels(rect) 失败");
+            long __p3r = WpfGfx.Linux.Interop.PresentPhaseTimers.On ? System.Diagnostics.Stopwatch.GetTimestamp() : 0;
+            PackRegion(_partialStaging, _partialPixels, rw, rh);
+            if (__p3r != 0)
+            {
+                WpfGfx.Linux.Interop.PresentPhaseTimers.AddRead(WpfGfx.Linux.Interop.PresentPhaseTimers.ElapsedMs(__p3r));
+                __p3r = System.Diagnostics.Stopwatch.GetTimestamp();
+            }
+            BlitBuffer(_partialPixels, _partialPixelsHandle.AddrOfPinnedObject(), rw, rh, r.Left, r.Top);
+            if (__p3r != 0)
+                WpfGfx.Linux.Interop.PresentPhaseTimers.AddXfer(WpfGfx.Linux.Interop.PresentPhaseTimers.ElapsedMs(__p3r));
+        }
+
+        /// <summary>矩形裁到 [0,w)×[0,h)；空则返回 false。</summary>
+        private static bool ClampRect(ref MilRectI r, int w, int h)
+        {
+            int l = Math.Max(0, r.Left), t = Math.Max(0, r.Top);
+            int rr = Math.Min(w, r.Right), b = Math.Min(h, r.Bottom);
+            r = new MilRectI(l, t, rr, b);
+            return r.Width > 0 && r.Height > 0;
+        }
+
+        /// <summary>
+        /// 校验局部路径：① 局部打包结果 vs 整帧对应区域逐像素；② 漏报检测。
+        /// 返回 true 表示必须回退整帧。
+        /// </summary>
+        private bool VerifyPartial(SKImage frame, IReadOnlyList<MilRectI> damage, bool full, int width, int height)
+        {
+            if (full || damage == null) return false;
+            int mismatch = 0, rects = 0;
+            foreach (MilRectI raw in damage)
+            {
+                MilRectI r = raw;
+                if (!ClampRect(ref r, width, height)) continue;
+                ++rects;
+                EnsurePartialBuffers(r.Width, r.Height);
+                var info = new SKImageInfo(r.Width, r.Height, SKColorType.Rgba8888, SKAlphaType.Premul);
+                if (!frame.ReadPixels(info, _partialStaging.GetPixels(), _partialStaging.RowBytes,
+                                      r.Left, r.Top))
+                    return true;
+                PackRegion(_partialStaging, _partialPixels, r.Width, r.Height);
+                for (int y = 0; y < r.Height; ++y)
+                {
+                    int rowPartial = y * r.Width;
+                    int rowFull = (r.Top + y) * width + r.Left;
+                    for (int x = 0; x < r.Width; ++x)
+                        if (_partialPixels[rowPartial + x] != _pixels[rowFull + x]) ++mismatch;
+                }
+            }
+
+            int missing = 0;
+            if (_prevFull.Length == width * height && _prevFullW == width && _prevFullH == height)
+            {
+                for (int y = 0; y < height; ++y)
+                {
+                    int row = y * width;
+                    for (int x = 0; x < width; ++x)
+                    {
+                        if (_prevFull[row + x] == _pixels[row + x]) continue;
+                        if (!CoveredBy(damage, x, y, width, height)) ++missing;
+                    }
+                }
+            }
+
+            if (mismatch == 0 && missing == 0)
+            {
+                Console.Error.WriteLine($"[PRESENT-VERIFY] ok rects={rects} size={width}x{height}");
+                return false;
+            }
+
+            string dump = $"/tmp/present-verify-{Environment.ProcessId}-{Environment.TickCount64}.txt";
+            try
+            {
+                using var w = new System.IO.StreamWriter(dump);
+                w.WriteLine($"[PRESENT-VERIFY] MISMATCH mismatch={mismatch} missing={missing} rects={rects} size={width}x{height}");
+                foreach (MilRectI raw in damage) w.WriteLine($"  rect={raw}");
+            }
+            catch { /* 落盘失败不掩盖问题，下面照样回退 */ }
+            Console.Error.WriteLine($"[PRESENT-VERIFY] MISMATCH mismatch={mismatch} missing={missing} rects={rects} dump={dump}");
+            return true;   // 强制整帧
+        }
+
+        private static bool CoveredBy(IReadOnlyList<MilRectI> damage, int x, int y, int w, int h)
+        {
+            foreach (MilRectI raw in damage)
+            {
+                MilRectI r = raw;
+                if (!ClampRect(ref r, w, h)) continue;
+                if (x >= r.Left && x < r.Right && y >= r.Top && y < r.Bottom) return true;
+            }
+            return false;
+        }
+
+        private void RememberFullFrame(int width, int height)
+        {
+            int n = width * height;
+            if (_prevFull.Length != n) _prevFull = new uint[n];
+            Array.Copy(_pixels, _prevFull, n);
+            _prevFullW = width;
+            _prevFullH = height;
         }
 
         public void Flush() => X11Native.XFlush(_display.Handle);
@@ -513,8 +714,8 @@ namespace WpfGfx.Linux.Windowing
             }
         }
 
-        /// <summary>暂存位图 → X 像素缓冲区 → XPutImage。</summary>
-        private unsafe void BlitToWindow(int width, int height)
+        /// <summary>暂存位图 → X 像素缓冲区（逐像素 alpha 合成 + visual 掩码打包）。</summary>
+        private unsafe void PackRegion(SKBitmap src, uint[] dst, int width, int height)
         {
             // 窗口背景色（XCreateSimpleWindow 用的是 XWhitePixel）。
             const byte bgR = 255, bgG = 255, bgB = 255;
@@ -526,22 +727,22 @@ namespace WpfGfx.Linux.Windowing
             int greenBits = BitOperations.PopCount(_greenMask);
             int blueBits = BitOperations.PopCount(_blueMask);
 
-            byte* stagingBase = (byte*)_staging.GetPixels().ToPointer();
+            byte* stagingBase = (byte*)src.GetPixels().ToPointer();
 
             for (int y = 0; y < height; y++)
             {
-                uint* row = (uint*)(stagingBase + (nint)y * _staging.RowBytes);
+                uint* row = (uint*)(stagingBase + (nint)y * src.RowBytes);
                 int destRow = y * width;
 
                 for (int x = 0; x < width; x++)
                 {
-                    uint src = row[x];
+                    uint s = row[x];
 
                     // RGBA8888 小端：0xAABBGGRR
-                    byte r = (byte)(src & 0xFF);
-                    byte g = (byte)((src >> 8) & 0xFF);
-                    byte b = (byte)((src >> 16) & 0xFF);
-                    byte a = (byte)((src >> 24) & 0xFF);
+                    byte r = (byte)(s & 0xFF);
+                    byte g = (byte)((s >> 8) & 0xFF);
+                    byte b = (byte)((s >> 16) & 0xFF);
+                    byte a = (byte)((s >> 24) & 0xFF);
 
                     if (a != 255)
                     {
@@ -559,20 +760,24 @@ namespace WpfGfx.Linux.Windowing
                         }
                     }
 
-                    _pixels[destRow + x] = (uint)(
+                    dst[destRow + x] = (uint)(
                         (Scale(r, redBits) << redShift) |
                         (Scale(g, greenBits) << greenShift) |
                         (Scale(b, blueBits) << blueShift));
                 }
             }
+        }
 
+        /// <summary>把一块已打包的 X 像素缓冲贴到窗口的 (dstX,dstY)。</summary>
+        private void BlitBuffer(uint[] buffer, nint bufferPtr, int width, int height, int dstX, int dstY)
+        {
             nint image = X11Native.XCreateImage(
                 _display.Handle,
                 VisualOfWindow(),
                 (uint)_depth,
                 ZPixmap,
                 0,
-                _pixelsHandle.AddrOfPinnedObject(),
+                bufferPtr,
                 (uint)width, (uint)height,
                 32,   // bitmap_pad：32 位对齐，与 Xvfb 的 scanline_pad 一致
                 0);   // bytes_per_line = 0 → 由 Xlib 按 depth/bpp 计算
@@ -582,7 +787,7 @@ namespace WpfGfx.Linux.Windowing
             try
             {
                 X11Native.XPutImage(
-                    _display.Handle, Id, _gc, image, 0, 0, 0, 0, (uint)width, (uint)height);
+                    _display.Handle, Id, _gc, image, 0, 0, dstX, dstY, (uint)width, (uint)height);
             }
             finally
             {
@@ -590,6 +795,22 @@ namespace WpfGfx.Linux.Windowing
                 // 先把 data 置空再销毁，否则 Xlib 会对 GC 堆指针调 free —— 直接崩。
                 Marshal.WriteIntPtr(image, XImageDataOffset, IntPtr.Zero);
                 X11Native.XDestroyImage(image);
+            }
+        }
+
+        /// <summary>局部呈现用的 staging 与像素缓冲（按需增长，复用）。</summary>
+        private void EnsurePartialBuffers(int w, int h)
+        {
+            if (_partialStaging == null || _partialStaging.Width < w || _partialStaging.Height < h)
+            {
+                _partialStaging?.Dispose();
+                _partialStaging = new SKBitmap(new SKImageInfo(w, h, SKColorType.Rgba8888, SKAlphaType.Premul));
+            }
+            if (_partialPixels.Length < w * h)
+            {
+                if (_partialPixelsHandle.IsAllocated) _partialPixelsHandle.Free();
+                _partialPixels = new uint[w * h];
+                _partialPixelsHandle = GCHandle.Alloc(_partialPixels, GCHandleType.Pinned);
             }
         }
 

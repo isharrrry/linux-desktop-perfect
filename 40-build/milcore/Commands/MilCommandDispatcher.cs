@@ -335,6 +335,7 @@ namespace WpfGfx.Linux.Commands
                     if (HResult.Failed(hr)) return hr;
                     var s = MilCommandDecoder.ReadFixed<S.MILCMD_TARGET_UPDATEWINDOWSETTINGS>(c);
                     t.WindowRect = s.WindowRect;
+                    MilTarget.SettingsUpdates++;
                     t.WindowLayerType = s.WindowLayerType;
                     t.TransparencyMode = s.TransparencyMode;
                     t.ConstantAlpha = s.ConstantAlpha;
@@ -392,7 +393,32 @@ namespace WpfGfx.Linux.Commands
                 {
                     int hr = Require<MilTarget>(ch, c, out MilTarget t);
                     if (HResult.Failed(hr)) return hr;
-                    t.InvalidRect = MilCommandDecoder.ReadFixed<S.MILCMD_TARGET_INVALIDATE>(c).Rc;
+                    var __rc = MilCommandDecoder.ReadFixed<S.MILCMD_TARGET_INVALIDATE>(c).Rc;
+                    t.InvalidRect = __rc;
+                    t.PendingDamage = t.PendingHasDamage ? MilTarget.Union(t.PendingDamage, __rc) : __rc;
+                    t.PendingHasDamage = true;
+                    t.PendingClips++;
+                    MilTarget.Invalidates++;
+                    if (MilTarget.InvalidateTraceLeft > 0
+                        && System.Environment.GetEnvironmentVariable("WPF_LINUX_DAMAGE_TRACE") != null)
+                    {
+                        MilTarget.InvalidateTraceLeft--;
+                        string __st = System.Environment.StackTrace;
+                        var __sb = new System.Text.StringBuilder();
+                        int __idx = 0, __nl = 0;
+                        while (__nl < 4 && __idx < __st.Length)
+                        {
+                            int __e = __st.IndexOf('\n', __idx);
+                            if (__e < 0) break;
+                            __sb.Append(__st.Substring(__idx, __e - __idx).Trim()).Append(" <- ");
+                            __idx = __e + 1;
+                            __nl++;
+                        }
+                        System.Console.Error.WriteLine(
+                            $"[INV] n={t.InvalidateCount} rc=({__rc.Left},{__rc.Top})-({__rc.Right},{__rc.Bottom}) " +
+                            $"win=({t.WindowRect.Left},{t.WindowRect.Top})-({t.WindowRect.Right},{t.WindowRect.Bottom}) " +
+                            $"dpi={t.DpiX:F1}/{t.DpiY:F1} same={( __rc.Equals(t.WindowRect) ? 1 : 0)} st={__sb}");
+                    }
                     t.InvalidateCount++;
                     return HResult.S_OK;
                 }

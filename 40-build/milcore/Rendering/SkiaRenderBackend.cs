@@ -172,13 +172,19 @@ namespace WpfGfx.Linux.Rendering
 
         public void RenderVisualTree(MilVisual root, SKCanvas canvas, RenderContext ctx)
         {
+            long __s1Traversal = 0L;
+            try
+            {
             if (canvas == null) throw new ArgumentNullException(nameof(canvas));
             ctx ??= new RenderContext();
 
             Diagnostics.Reset();
             GlyphRunCensus.FrameBegin();      // 只读普查（缺省关，见 GlyphRunCensus 注释）
             DrawInstructionCensus.FrameBegin();
+            long __s1FixClear = PresentPhaseTimers.SplitT0();
             canvas.Clear(ctx.ClearColor);
+            PresentPhaseTimers.AddFixed(__s1FixClear);
+            __s1Traversal = PresentPhaseTimers.SplitT0();   // 遍历从 Clear 之后起算，不与固定段重复
             _dirty = false;
 
             _frameContext = ctx;
@@ -197,6 +203,8 @@ namespace WpfGfx.Linux.Rendering
             GlyphRunCensus.FrameEnd();
             DrawInstructionCensus.ReferenceCheck(_provider);
             DrawInstructionCensus.FrameEnd();
+            }
+            finally { PresentPhaseTimers.AddTraversal(__s1Traversal); }
         }
 
         // ==================================================================
@@ -208,6 +216,7 @@ namespace WpfGfx.Linux.Rendering
             SKCanvas canvas, RenderContext ctx, SKMatrix deviceBase, int depth)
         {
             if (v == null || depth > MaxDepth) return;
+            PresentPhaseTimers.CountVisual();
 
             SKMatrix world = SKMatrix.Concat(
                 SKMatrix.Concat(parentWorld, v.Transform),
@@ -338,6 +347,11 @@ namespace WpfGfx.Linux.Rendering
             MilDrawInstruction instr, byte[] raw,
             SKCanvas canvas, RenderContext ctx, SKMatrix deviceBase, int entry)
         {
+            bool __s1Top = PresentPhaseTimers.BeginExecute();
+            long __s1B = __s1Top ? PresentPhaseTimers.SplitT0() : 0L;
+            try
+            {
+            PresentPhaseTimers.CountDrawCall();
             DrawInstructionCensus.Count(instr.Command);   // 只读：指令执行次数普查
 
             switch (instr.Command)
@@ -603,6 +617,8 @@ namespace WpfGfx.Linux.Rendering
                     Diagnostics.RecordNotDrawn(instr.Command);
                     break;
             }
+            }
+            finally { PresentPhaseTimers.EndExecute(__s1Top ? __s1B : 0L); }
         }
 
         // ==================================================================
@@ -624,14 +640,24 @@ namespace WpfGfx.Linux.Rendering
             if (!brush.IsNull)
             {
                 using SKPaint fill = SkiaBrush.CreateFill(_provider, brush, bounds, ctx.Antialias, _scalingMode);
-                if (fill != null) canvas.DrawPath(path, fill);
+                if (fill != null)
+                {
+                    long __s1C = PresentPhaseTimers.SplitT0();
+                    canvas.DrawPath(path, fill);
+                    PresentPhaseTimers.AddC(__s1C);
+                }
                 else Diagnostics.RecordNotDrawn(command);
             }
 
             if (!pen.IsNull)
             {
                 using SKPaint stroke = SkiaPen.CreateStroke(_provider, pen, bounds, ctx.Antialias, _scalingMode);
-                if (stroke != null) canvas.DrawPath(path, stroke);
+                if (stroke != null)
+                {
+                    long __s1C = PresentPhaseTimers.SplitT0();
+                    canvas.DrawPath(path, stroke);
+                    PresentPhaseTimers.AddC(__s1C);
+                }
                 else Diagnostics.RecordNotDrawn(command);
             }
         }

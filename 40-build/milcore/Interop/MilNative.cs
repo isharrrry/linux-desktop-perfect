@@ -134,6 +134,52 @@ namespace WpfGfx.Linux.Interop
             return hr;
         }
 
+        // ── 【PM-0102 空批跳帧】env `WPF_LINUX_SKIP_EMPTY_COMMIT=1` ─────────────
+        //   自上次上屏以来没有派发任何命令、且本通道已至少上过一屏 ⇒ 跳过
+        //   `PresentChannel`（不整树渲染、不上屏）。空批 commit 在这条移植链上
+        //   每次都会整树渲染，是 PM-0102 空转的主体。默认关、日志有界、只作试验。
+        private static readonly bool s_skipEmptyCommit =
+            System.Environment.GetEnvironmentVariable("WPF_LINUX_SKIP_EMPTY_COMMIT") != null;
+        private static int s_skipEmptyLogBudget = 2000;
+        private static long s_skippedEmptyCommits;
+
+        /// <summary>兜底上屏改为「时间制 + 按窗口面积自适应」：小窗空闲 N 秒兜底一次，大窗（最大化）M 秒一次。</summary>
+        private static readonly int s_skipEmptyFallbackMs = ReadEnvInt("WPF_LINUX_SKIP_EMPTY_FALLBACK_MS", 30000);
+        private static readonly int s_skipEmptyFallbackBigMs = ReadEnvInt("WPF_LINUX_SKIP_EMPTY_FALLBACK_BIG_MS", 60000);
+        private static readonly long s_skipEmptyBigPx = ReadEnvInt("WPF_LINUX_SKIP_EMPTY_BIG_PX", 2000000);
+
+        private static int ReadEnvInt(string name, int dflt)
+        {
+            string s = System.Environment.GetEnvironmentVariable(name);
+            return int.TryParse(s, out int v) && v > 0 ? v : dflt;
+        }
+
+        /// <summary>该通道最大 target 的像素面积（无 target 时为 0）。</summary>
+        private static long MaxTargetArea(MilChannel channel)
+        {
+            long best = 0;
+            var targets = MilPresentation.CollectTargets(channel);
+            for (int i = 0; i < targets.Count; ++i)
+            {
+                MilTarget t = targets[i];
+                long a = (long)t.Width * t.Height;
+                if (a > best) best = a;
+            }
+            return best;
+        }
+
+        /// <summary>空批且未到兜底时间窗 ⇒ 跳过这一次整树渲染+上屏。</summary>
+        private static bool ShouldSkipEmpty(MilChannel channel)
+        {
+            if (!s_skipEmptyCommit) return false;
+            if (!channel.HasPresentedOnce) return false;
+            if (channel.CommandsSincePresent != 0) return false;
+            long now = System.Environment.TickCount64;
+            long since = channel.LastPresentMs == 0 ? long.MaxValue : now - channel.LastPresentMs;
+            long limit = channel.LastAreaPx >= s_skipEmptyBigPx ? s_skipEmptyFallbackBigMs : s_skipEmptyFallbackMs;
+            return since < limit;
+        }
+
         /// <summary>
         /// 提交：按入队顺序解码执行整批命令，**并把结果呈现到窗口上**。
         ///
@@ -186,6 +232,18 @@ namespace WpfGfx.Linux.Interop
             }
 
             // ↓↓↓ 对应原生 MilCore 渲染线程那一步（没有它，像素永远留在通道里）↓↓↓
+            // 【PM-0102 试验】空批且未到兜底时间窗 ⇒ 跳过整树渲染+上屏。
+            //   兜底：时间制 + 按窗口面积自适应（大窗 60s/小窗 30s 一次），防 X 侧 expose/DPMS 等不走命令流的状态。
+            if (ShouldSkipEmpty(channel))
+            {
+                ++channel.SkippedSincePresent;
+                long n = System.Threading.Interlocked.Increment(ref s_skippedEmptyCommits);
+                if (n <= s_skipEmptyLogBudget)
+                    Console.Error.WriteLine(
+                        $"[SKIP-EMPTY] ch={channel.Id} skipped={n} age={System.Environment.TickCount64 - channel.LastPresentMs}ms area={channel.LastAreaPx}");
+                return hr;
+            }
+
             int presented = MilPresentation.PresentChannel(channel);
             if (HResult.Failed(presented))
             {
@@ -193,6 +251,11 @@ namespace WpfGfx.Linux.Interop
                     $"[commit] ★E_HANDLE#3 PresentChannel 失败 hr=0x{presented:x8}（通道 {channel.Id}）");
                 return presented;
             }
+            channel.CommandsSincePresent = 0;
+            channel.SkippedSincePresent = 0;
+            channel.LastPresentMs = System.Environment.TickCount64;
+            channel.LastAreaPx = MaxTargetArea(channel);
+            channel.HasPresentedOnce = true;
             return hr;
         }
 
@@ -223,8 +286,30 @@ namespace WpfGfx.Linux.Interop
                 if (HResult.Failed(one) && HResult.Succeeded(hr)) hr = one;
                 if (HResult.Failed(one)) continue;
 
+                // 【PM-0102 试验】与 MilConnection_CommitChannel 同一条跳过规则（时间制兜底）。
+                if (ShouldSkipEmpty(channel))
+                {
+                    ++channel.SkippedSincePresent;
+                    long n = System.Threading.Interlocked.Increment(ref s_skippedEmptyCommits);
+                    if (n <= s_skipEmptyLogBudget)
+                        Console.Error.WriteLine(
+                            $"[SKIP-EMPTY] ch={channel.Id} skipped={n} age={System.Environment.TickCount64 - channel.LastPresentMs}ms area={channel.LastAreaPx} via=all");
+                    continue;
+                }
+
                 int presented = MilPresentation.PresentChannel(channel);
-                if (HResult.Failed(presented) && HResult.Succeeded(hr)) hr = presented;
+                if (HResult.Failed(presented))
+                {
+                    if (HResult.Succeeded(hr)) hr = presented;
+                }
+                else
+                {
+                    channel.CommandsSincePresent = 0;
+                    channel.SkippedSincePresent = 0;
+                    channel.LastPresentMs = System.Environment.TickCount64;
+                    channel.LastAreaPx = MaxTargetArea(channel);
+                    channel.HasPresentedOnce = true;
+                }
             }
             return hr;
         }

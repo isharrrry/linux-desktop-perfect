@@ -1,0 +1,88 @@
+// PM-0102 阶段 3：present 三段计时（env WPF_LINUX_PRESENT3=1，默认关）。
+// 【格式冻结（大肥鱼 18:3x 定）】每帧一行，一个字段都不改：
+//   [PRESENT] ts_us=<CLOCK_MONOTONIC微秒> total_ms= s1_draw_ms= s2_readback_ms= s3_xfer_ms= damage=x,y,w,h;...
+//   s1 = RenderChannel（整树绘制）；s2 = ReadFrame/ReadPixels+PackRegion；s3 = XPutImage+XFlush+XSync。
+//   ts_us 用 CLOCK_MONOTONIC（与质量的外部采样器同一时钟源），否则采样帧与 damage 对不上。
+using System;
+using System.Diagnostics;
+using System.Runtime.InteropServices;
+using System.Text;
+
+namespace WpfGfx.Linux.Interop
+{
+    internal static class PresentPhaseTimers
+    {
+        private static int _on = -1;
+        internal static bool On
+        {
+            get
+            {
+                if (_on < 0) _on = Environment.GetEnvironmentVariable("WPF_LINUX_PRESENT3") == "1" ? 1 : 0;
+                return _on == 1;
+            }
+        }
+
+        [StructLayout(LayoutKind.Sequential)]
+        private struct Timespec { public long tv_sec; public long tv_nsec; }
+
+        [DllImport("libc", EntryPoint = "clock_gettime", SetLastError = false)]
+        private static extern int ClockGetTime(int clkId, out Timespec ts);
+
+        private const int CLOCK_MONOTONIC = 1;
+
+        private static long FrameStartTicks;
+        private static double DrawMs, ReadMs, XferMs;
+
+        internal static double ElapsedMs(long t0) =>
+            (Stopwatch.GetTimestamp() - t0) * 1000.0 / Stopwatch.Frequency;
+
+        internal static void BeginFrame()
+        {
+            if (!On) return;
+            DrawMs = ReadMs = XferMs = 0;
+            FrameStartTicks = Stopwatch.GetTimestamp();
+        }
+
+        internal static void NoteDraw()
+        {
+            if (!On) return;
+            DrawMs = ElapsedMs(FrameStartTicks);
+        }
+
+        internal static void AddRead(double ms) { if (On) ReadMs += ms; }
+        internal static void AddXfer(double ms) { if (On) XferMs += ms; }
+
+        internal static void EndFrame(int w, int h, System.Collections.Generic.IReadOnlyList<MilRectI> damage, bool full)
+        {
+            if (!On) return;
+            double total = ElapsedMs(FrameStartTicks);
+            long tsUs = 0;
+            if (ClockGetTime(CLOCK_MONOTONIC, out Timespec ts) == 0)
+                tsUs = ts.tv_sec * 1000000L + ts.tv_nsec / 1000L;
+
+            var sb = new StringBuilder(96);
+            sb.Append("[PRESENT] ts_us=").Append(tsUs)
+              .Append(" total_ms=").Append(total.ToString("F2"))
+              .Append(" s1_draw_ms=").Append(DrawMs.ToString("F2"))
+              .Append(" s2_readback_ms=").Append(ReadMs.ToString("F2"))
+              .Append(" s3_xfer_ms=").Append(XferMs.ToString("F2"))
+              .Append(" damage=");
+            if (full || damage == null || damage.Count == 0)
+            {
+                sb.Append('0').Append(',').Append('0').Append(',').Append(w).Append(',').Append(h);
+            }
+            else
+            {
+                for (int i = 0; i < damage.Count; i++)
+                {
+                    if (i > 0) sb.Append(';');
+                    MilRectI r = damage[i];
+                    sb.Append(r.Left).Append(',').Append(r.Top).Append(',')
+                      .Append(r.Width).Append(',').Append(r.Height);
+                }
+            }
+            Console.Error.WriteLine(sb.ToString());
+            Console.Error.Flush();
+        }
+    }
+}

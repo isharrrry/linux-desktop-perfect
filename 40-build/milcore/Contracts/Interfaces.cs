@@ -161,6 +161,13 @@ internal interface IPresentationTarget
 
     void Resize(int w, int h);
     void Present(SKImage frame);
+
+    /// <summary>
+    /// 【PM-0102 M1】带脏区的呈现（设备像素坐标）。
+    /// <para>damage 为 null/空 或 forceFullFrame ⇒ 整帧（保守默认）。</para>
+    /// <para>damage 已由上游 union 合并，调用方保证矩形落在 [0,Width)×[0,Height)。</para>
+    /// </summary>
+    void Present(SKImage frame, System.Collections.Generic.IReadOnlyList<MilRectI> damage, bool forceFullFrame);
 }
 
 /// <summary>

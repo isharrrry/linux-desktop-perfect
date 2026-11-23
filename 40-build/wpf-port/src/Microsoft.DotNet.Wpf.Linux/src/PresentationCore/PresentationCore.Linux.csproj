@@ -1689,4 +1689,10 @@
   </ItemGroup>
   <!-- ==== T2 · 补丁 R：图像解码失败降级 END ==== -->
   <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+  <!-- ==== PM-0102：MediaContext 渲染时钟只读诊断（本文件由 40-build/native-shim/tools/patch-presentationcore-renderclock-trace.py 生成）==== -->
+  <ItemGroup>
+    <Compile Remove="$(UpstreamWpfRoot)src/Microsoft.DotNet.Wpf/src/PresentationCore/System/Windows/Media/MediaContext.cs" />
+    <Compile Include="$(WpfLinuxRoot)src/Microsoft.DotNet.Wpf.Linux/src/PresentationCore/MediaContext.Linux.cs" />
+  </ItemGroup>
+  <!-- ==== /PM-0102 ==== -->
 </Project>

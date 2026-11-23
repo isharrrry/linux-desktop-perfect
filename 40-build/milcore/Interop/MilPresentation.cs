@@ -68,6 +68,8 @@ namespace WpfGfx.Linux.Interop
         // ---- 诊断计数（测试断言用；每帧不清零，Reset() 清）----
         private static long _presentCalls;
         private static long _framesPresented;
+        internal static IReadOnlyList<MilRectI> PendingPresentDamage;
+        internal static bool PendingPresentForceFullFrame;
         private static long _bindAttempts;
         private static long _bindFailures;
 
@@ -506,14 +508,22 @@ namespace WpfGfx.Linux.Interop
 
                 foreach (string path in files)
                 {
-                    try
+                    string fileName = System.IO.Path.GetFileName(path);
+                    // PM-0147 方案 A：兜底也按集合枚举，口径与 FontSet.FromDirectory 一致
+                    //   （否则兜底会再次只看到 index 0，把"第一个面"判成另一个族）。
+                    bool isCollection = fileName.EndsWith(".ttc", StringComparison.OrdinalIgnoreCase);
+                    int maxFaces = isCollection ? 64 : 1;
+                    for (int faceIndex = 0; faceIndex < maxFaces; faceIndex++)
                     {
-                        // [W8 / D-F1c 内存半边] 兜底扫目录只为取 FamilyName —— 但 `FromFile` **每调一次 mmap 一整份**。
-                        //   改走按路径共享的 `SKData`（本行 `using` 释放的是 typeface，共享后备由缓存持有 ⇒ 不重复映射）。
-                        using SkiaSharp.SKTypeface face = SkiaFontFileCache.CreateFace(path, 0);
-                        if (face != null && !string.IsNullOrEmpty(face.FamilyName)) return face.FamilyName;
+                        try
+                        {
+                            // [W8 / D-F1c 内存半边] 走按路径共享的 `SKData`（否则每调一次 mmap 一整份）。
+                            using SkiaSharp.SKTypeface face = SkiaFontFileCache.CreateFace(path, faceIndex);
+                            if (face == null) break;
+                            if (!string.IsNullOrEmpty(face.FamilyName)) return face.FamilyName;
+                        }
+                        catch { break; /* 坏文件跳过，与 FontSet 同一口径 */ }
                     }
-                    catch { /* 坏文件跳过，与 FontSet 同一口径 */ }
                 }
             }
             catch { /* 兜底失败就不要兜底 */ }
@@ -1158,8 +1168,22 @@ namespace WpfGfx.Linux.Interop
             string notDrawnSummary;
             try
             {
+                long __rcT = System.Environment.GetEnvironmentVariable("WPF_LINUX_RENDER_T") != null
+                    ? System.Diagnostics.Stopwatch.GetTimestamp() : 0;
+                PresentPhaseTimers.BeginFrame();
                 frame = RenderChannel(channel, root, width, height, target.ClearColor);
+                PresentPhaseTimers.NoteDraw();
+                if (__rcT != 0)
+                {
+                    double __ms = (System.Diagnostics.Stopwatch.GetTimestamp() - __rcT) * 1000.0
+                                  / System.Diagnostics.Stopwatch.Frequency;
+                    System.Console.Error.WriteLine(
+                        $"[RENDER_T] hwnd=0x{(long)hwnd:x} target=0x{target.Root.Value:x} size={width}x{height} render_channel_ms={__ms:F2}");
+                }
                 drawn = DrawnCommands; notDrawn = NotDrawnCommands; notDrawnSummary = NotDrawnSummary;
+                if (System.Environment.GetEnvironmentVariable("WPF_LINUX_RENDER_T") != null)
+                    System.Console.Error.WriteLine(
+                        $"[RENDER_CMDS] hwnd=0x{(long)hwnd:x} target=0x{target.Root.Value:x} size={width}x{height} drawn={drawn} notdrawn={notDrawn}");
                 MilPresentProbe.OnPresent(callNo, hwnd, width, height, drawn, notDrawn, root, channel);
             }
             catch (Exception ex)
@@ -1179,8 +1203,62 @@ namespace WpfGfx.Linux.Interop
             {
                 try
                 {
-                    presentation.Present(frame);
+                    PendingPresentDamage = null;
+                    PendingPresentForceFullFrame = false;
+                    {
+                        const double CoverageLimit = 0.6;
+                        long winArea = (long)width * height;
+                        MilRectI __raw = target.PendingDamage;
+                        double __sx = 1.0, __sy = 1.0;
+                        if (target.WindowRect.Width > 0 && target.WindowRect.Height > 0)
+                        {
+                            __sx = width / (double)target.WindowRect.Width;
+                            __sy = height / (double)target.WindowRect.Height;
+                        }
+                        else if (target.DpiX >= 32.0 && target.DpiY >= 32.0)
+                        {
+                            // 实测出现过 DpiX=DpiY=1.0（窗口设置未下发），必须挡掉，否则 rect 会被缩成 1/96。
+                            __sx = target.DpiX / 96.0;
+                            __sy = target.DpiY / 96.0;
+                        }
+                        if (__sx < 0.25 || __sx > 4.0) __sx = 1.0;
+                        if (__sy < 0.25 || __sy > 4.0) __sy = 1.0;
+                        int __l = (int)System.Math.Round(__raw.Left * __sx);
+                        int __t = (int)System.Math.Round(__raw.Top * __sy);
+                        int __r = (int)System.Math.Round(__raw.Right * __sx);
+                        int __b = (int)System.Math.Round(__raw.Bottom * __sy);
+                        if (__l < 0) __l = 0;
+                        if (__t < 0) __t = 0;
+                        if (__r > width) __r = width;
+                        if (__b > height) __b = height;
+                        MilRectI __dev = new MilRectI(__l, __t, __r, __b);
+                        long dmgArea = (long)__dev.Width * __dev.Height;
+                        bool forceFull = !target.PendingHasDamage
+                                         || target.PendingClips > 8
+                                         || winArea <= 0
+                                         || __dev.Width <= 0 || __dev.Height <= 0
+                                         || (double)dmgArea / winArea > CoverageLimit;
+                        if (!forceFull)
+                            PendingPresentDamage = new[] { __dev };
+                        PendingPresentForceFullFrame = forceFull || PendingPresentDamage == null;
+                        if (System.Environment.GetEnvironmentVariable("WPF_LINUX_DAMAGE_DIAG") != null)
+                            System.Console.Error.WriteLine(
+                                $"[DAMAGE] target=0x{target.Root.Value:x} clips={target.PendingClips} " +
+                                $"raw=({__raw.Left},{__raw.Top})-({__raw.Right},{__raw.Bottom}) " +
+                                $"sx={__sx:F4} sy={__sy:F4} dev=({__dev.Left},{__dev.Top})-({__dev.Right},{__dev.Bottom}) " +
+                                $"cov={(winArea > 0 ? (double)dmgArea / winArea : 1):F3} forceFull={(PendingPresentForceFullFrame ? 1 : 0)} " +
+                                $"n={PendingPresentDamage?.Count ?? 0}");
+                    }
+                    presentation.Present(frame, PendingPresentDamage, PendingPresentForceFullFrame);
+                    long __p3s = PresentPhaseTimers.On ? System.Diagnostics.Stopwatch.GetTimestamp() : 0;
                     presentation.Sync();     // xwd 截屏要的是"server 上真的有这一帧"
+                    if (__p3s != 0)
+                    {
+                        PresentPhaseTimers.AddXfer(PresentPhaseTimers.ElapsedMs(__p3s));
+                        PresentPhaseTimers.EndFrame(width, height, PendingPresentDamage, PendingPresentForceFullFrame);
+                    }
+                    target.PendingHasDamage = false;
+                    target.PendingClips = 0;
                 }
                 catch (Exception ex)
                 {
@@ -1235,11 +1313,48 @@ namespace WpfGfx.Linux.Interop
             var backend = new SkiaRenderBackend(provider);
 
             var info = new SKImageInfo(width, height, SKColorType.Rgba8888, SKAlphaType.Premul);
+            long __s1FixCreate = PresentPhaseTimers.SplitT0();
             using SKSurface surface = SKSurface.Create(info);
+            PresentPhaseTimers.AddFixed(__s1FixCreate);
             if (surface == null)
                 throw new InvalidOperationException("SKSurface.Create 失败（Skia CPU 后端不可用）");
 
             backend.RenderVisualTree(root, surface.Canvas, context);
+            if (System.Environment.GetEnvironmentVariable("WPF_LINUX_TOOLBAR_PIX_LOG") != null)
+            {
+                using SKPixmap pm = new SKPixmap();
+                if (surface.PeekPixels(pm))
+                {
+                    int minLum = 255, minA = 255, nLow = 0;
+                    int y0 = 70, y1 = System.Math.Min(height, 150);
+                    int x1 = System.Math.Min(width, 260);
+                    for (int yy = y0; yy < y1; yy++)
+                        for (int xx = 0; xx < x1; xx++)
+                        {
+                            SKColor cc = pm.GetPixelColor(xx, yy);
+                            int lum = (cc.Red * 77 + cc.Green * 150 + cc.Blue * 29) >> 8;
+                            if (lum < minLum) minLum = lum;
+                            if (cc.Alpha < minA) minA = cc.Alpha;
+                            if (cc.Alpha < 250) nLow++;
+                        }
+                    // 判据冻解框：在本机 625x540 清晰基线上用垂直投影定出（文字带 y100..110、文字块 x22..172），
+                    // 一经定下不再换算；清晰基线上该框 min 必须 <120，否则说明框没盖到字。
+                    int qy0 = 100, qy1 = System.Math.Min(height, 111);
+                    int qx0 = 22, qx1 = System.Math.Min(width, 172);
+                    int qMin = 255, qMinA = 255;
+                    for (int yy = qy0; yy < qy1; yy++)
+                        for (int xx = qx0; xx < qx1; xx++)
+                        {
+                            SKColor cc = pm.GetPixelColor(xx, yy);
+                            int lum = (cc.Red * 77 + cc.Green * 150 + cc.Blue * 29) >> 8;
+                            if (lum < qMin) qMin = lum;
+                            if (cc.Alpha < qMinA) qMinA = cc.Alpha;
+                        }
+                    System.Console.Error.WriteLine(
+                        $"[TOOLBAR_PIX] size={width}x{height} surface_min={minLum} minA={minA} nA_lt250={nLow} " +
+                        $"qband=({qx0},{qy0})-({qx1},{qy1}) qMin={qMin} qMinA={qMinA}");
+                }
+            }
 
             NotDrawnCommands = backend.Diagnostics.NotDrawn.Count;
             // 与 NotDrawnCommands **同刻取、同一本账**：尾部类名后缀（空态为空串 ⇒ 前缀逐字不变）。
@@ -1257,7 +1372,10 @@ namespace WpfGfx.Linux.Interop
             // 只读 census 汇总（缺省关；仅供 (乙) 归因，不进任何 runner 判据）
             Text.GlyphFaceCensus.Report($"帧 {width}x{height}");
 
-            return surface.Snapshot();
+            long __s1FixSnap = PresentPhaseTimers.SplitT0();
+            SKImage __s1Image = surface.Snapshot();
+            PresentPhaseTimers.AddFixed(__s1FixSnap);
+            return __s1Image;
         }
 
         /// <summary>

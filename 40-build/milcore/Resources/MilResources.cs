@@ -458,6 +458,21 @@ namespace WpfGfx.Linux.Resources
 
         /// <summary>累计 Invalidate 次数（测试与诊断用）。</summary>
         public int InvalidateCount;
+
+        // ---- damage 累加（PM-0116 M1）----
+        public MilRectI PendingDamage;
+        public int PendingClips;
+        public bool PendingHasDamage;
+
+        public static long SettingsUpdates;
+        public static long Invalidates;
+        public static int InvalidateTraceLeft = 6;
+
+        public static MilRectI Union(MilRectI a, MilRectI b) => new MilRectI(
+            a.Left < b.Left ? a.Left : b.Left,
+            a.Top < b.Top ? a.Top : b.Top,
+            a.Right > b.Right ? a.Right : b.Right,
+            a.Bottom > b.Bottom ? a.Bottom : b.Bottom);
     }
 
     internal sealed class MilHwndTarget : MilTarget

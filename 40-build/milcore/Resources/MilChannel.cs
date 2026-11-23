@@ -81,6 +81,22 @@ namespace WpfGfx.Linux.Resources
         /// <summary>被 Dispatch 返回失败码的命令数。</summary>
         public long FailedCommands;
 
+        // ── 【PM-0102 空批跳帧】自上次上屏以来派发的命令数 ─────────────────────
+        //   在 `AccountDispatchResult`（批内与独立批两条派发路径都经过它）自增；
+        //   由 `MilNative.MilConnection_CommitChannel` / `WgxConnection_SameThreadPresent`
+        //   在上屏成功后清零。`HasPresentedOnce` 保证首帧一定上屏。
+        public long CommandsSincePresent;
+        public bool HasPresentedOnce;
+
+        /// <summary>【PM-0102】连续跳过的空批次数（仅计数/日志用）。</summary>
+        public int SkippedSincePresent;
+
+        /// <summary>【PM-0102】上次真正上屏的时刻（Environment.TickCount64，毫秒）。</summary>
+        public long LastPresentMs;
+
+        /// <summary>【PM-0102】上次上屏时该通道最大 target 的像素面积（自适应兜底用）。</summary>
+        public long LastAreaPx;
+
         // ── 波62 · D-G58：「接受了但效果不渲染」的只读台账（0x6c / 0x70）──
         //   为什么必须有：这两条从 E_NOTIMPL 改成 S_OK 之后进程**不再 abort**，
         //   但"效果并没有被渲染"这件事**绝不许因此消失** —— 静默 no-op 就是"假装实现"
@@ -371,6 +387,10 @@ namespace WpfGfx.Linux.Resources
         /// <summary>提交：按入队顺序解码执行整批命令，然后清空缓冲。</summary>
         public int Commit()
         {
+            // 【PM-0102 按需渲染】调用方取证：env 门控、默认关、1 次/秒、上限 20 条。
+            if (Environment.GetEnvironmentVariable("WPF_LINUX_COMMIT_STACK") == "1")
+                DumpCommitStack();
+
             if (_openStart >= 0) { CmdLog($"ch={Id} Commit **被拒**（命令未关闭，E_UNEXPECTED）"); return HResult.E_UNEXPECTED; }
 
             // 波46 · `D-G54`：**这里是提交的唯一汇聚点**（四条调用路径全经过它）⇒ 预检放这里
@@ -394,8 +414,24 @@ namespace WpfGfx.Linux.Resources
             return hr;
         }
 
+        private static int _commitStackBudget = 20;
+        private static long _commitStackLastTicks;
+
+        private static void DumpCommitStack()
+        {
+            long now = Environment.TickCount64;
+            if (_commitStackBudget <= 0 || now - _commitStackLastTicks < 1000) return;
+            _commitStackLastTicks = now;
+            _commitStackBudget--;
+            Console.Error.WriteLine("[COMMIT-STACK] " + Environment.StackTrace);
+            Console.Error.Flush();
+        }
+
         private void AccountDispatchResult(int hr, ReadOnlySpan<byte> cmd)
         {
+            // 【PM-0102 空批跳帧】任何一次派发（批内 / 独立批）都算「内容可能变了」。
+            ++CommandsSincePresent;
+
             if (hr == HResult.E_NOTIMPL)
             {
                 NotImplCommands++;
