@@ -693,15 +693,23 @@ static int g_atspi_tree_ready = 0;
 /* PM-0109：registry 用 Properties.Set 写回来的 Application.Id（-1 = 未设置） */
 static int g_atspi_app_id = -1;
 
-static wpf_atspi_node *atspi_node_find(uint64_t hwnd)
+static wpf_atspi_node *atspi_node_by_path(const char *path)
 {
     for (int i = 0; i < g_node_count; ++i)
-        if (g_nodes[i].alive && g_nodes[i].hwnd == hwnd) return &g_nodes[i];
+        if (g_nodes[i].alive && strcmp(g_nodes[i].path, path) == 0) return &g_nodes[i];
     return NULL;
 }
 
-static wpf_atspi_node *atspi_node_by_path(const char *path)
+/* 【PM-0270 T3-① ②】只认「窗口节点」。控件节点注册时也写 n->hwnd（register_control），
+   而控件优先复用低号死槽、窗口节点是追加 ⇒ 用 atspi_node_find(hwnd) 当父解析时，
+   新窗第一条控件一落槽，父就翻到该控件上：路径嵌套（win_x/ctl_1/ctl_N）、
+   clear 清错子树（只清 ctl_1 的孩子）、关窗后 win_x 与 win_x/ctl_1 残留。
+   凡「这个 hwnd 的窗口」语义一律走本函数。 */
+static wpf_atspi_node *atspi_window_node(uint64_t hwnd)
 {
+    char path[128];
+    snprintf(path, sizeof(path), "/org/a11y/atspi/accessible/wpf/win_%llx",
+             (unsigned long long)hwnd);
     for (int i = 0; i < g_node_count; ++i)
         if (g_nodes[i].alive && strcmp(g_nodes[i].path, path) == 0) return &g_nodes[i];
     return NULL;
@@ -1965,7 +1973,7 @@ static const DBusObjectPathVTable g_atspi_vtbl = { NULL, atspi_msg_handler, NULL
 static int atspi_register_node(const char *path, const char *name, const char *role, uint64_t hwnd)
 {
     if (!g_bus) return 0;
-    wpf_atspi_node *n = atspi_node_find(hwnd);
+    wpf_atspi_node *n = atspi_node_by_path(path);   /* 【PM-0270 T3】按 path 去重 */
     if (n) {
         snprintf(n->name, sizeof(n->name), "%s", name ? name : "");
         return 1;
@@ -2036,7 +2044,7 @@ int wpf_atspi_register_control(uint64_t hwnd, int id, const char *name, const ch
                    (unsigned long long)hwnd, id, name ? name : "?");
         return 0;
     }
-    wpf_atspi_node *parent = atspi_node_find(hwnd);
+    wpf_atspi_node *parent = atspi_window_node(hwnd);
     if (!parent || parent->hwnd == 0) {
         atspi_diag("[ATSPI] ctl 注册诊断：父窗口未注册 hwnd=0x%llx id=%d name=%s 节点数=%d",
                    (unsigned long long)hwnd, id, name ? name : "?", g_node_count);
@@ -2121,7 +2129,7 @@ int wpf_atspi_register_control(uint64_t hwnd, int id, const char *name, const ch
 void wpf_atspi_clear_controls(uint64_t hwnd)
 {
     if (!atspi_ensure() || !g_bus) return;
-    wpf_atspi_node *parent = atspi_node_find(hwnd);
+    wpf_atspi_node *parent = atspi_window_node(hwnd);
     if (!parent || parent->hwnd == 0) return;
     pthread_mutex_lock(&g_nodes_lock);
     int pidx = (int)(parent - g_nodes);
@@ -2148,7 +2156,7 @@ void wpf_atspi_update_name(uint64_t hwnd, const char *title)
                (unsigned long long)hwnd, title ? title : "(null)");
     if (!atspi_ensure()) { atspi_diag("[ATSPI] update_name: atspi_ensure 失败"); return; }
     if (!title || !*title) { atspi_diag("[ATSPI] update_name: title 空"); return; }
-    wpf_atspi_node *n = atspi_node_find(hwnd);
+    wpf_atspi_node *n = atspi_window_node(hwnd);
     if (!n) {
         atspi_diag("[ATSPI] update_name: node 找不到 hwnd=0x%llx（已注册的节点：）",
                    (unsigned long long)hwnd);
@@ -2165,8 +2173,24 @@ void wpf_atspi_update_name(uint64_t hwnd, const char *title)
 // 【对外】窗口销毁时标记
 void wpf_atspi_unregister_window(uint64_t hwnd)
 {
-    wpf_atspi_node *n = atspi_node_find(hwnd);
-    if (n) n->alive = 0;
+    if (!atspi_ensure() || !g_bus) return;
+    wpf_atspi_node *n = atspi_window_node(hwnd);
+    if (!n) return;
+    pthread_mutex_lock(&g_nodes_lock);
+    int pidx = (int)(n - g_nodes);
+    for (int i = 0; i < g_node_count; ++i) {
+        if (!g_nodes[i].alive || g_nodes[i].parent_index != pidx) continue;
+        if (g_nodes[i].registered)
+            dbus_connection_unregister_object_path(g_bus, g_nodes[i].path);
+        memset(&g_nodes[i], 0, sizeof(g_nodes[i]));
+    }
+    if (n->registered)
+        dbus_connection_unregister_object_path(g_bus, n->path);
+    /* 窗口节点一并置死：关窗后该 hwnd 子树必须为 0（判据 §九）。 */
+    memset(n, 0, sizeof(*n));
+    g_emit_epoch++;
+    pthread_mutex_unlock(&g_nodes_lock);
+    atspi_diag("[ATSPI] 注销窗口 hwnd=0x%llx（子树已清、节点置死）", (unsigned long long)hwnd);
 }
 
 // 【对外】查询是否已注册任意窗口（供诊断）
@@ -2245,7 +2269,7 @@ int wpf_atspi_set_text_value(uint64_t hwnd, int ctl_id, const char *text,
 {
     if (!g_bus) return 0;
     pthread_mutex_lock(&g_nodes_lock);
-    wpf_atspi_node *parent = atspi_node_find(hwnd);
+    wpf_atspi_node *parent = atspi_window_node(hwnd);
     if (!parent) {
         /* 【PM-0149 返工】这条链以前完全静默：托管侧算出 13 个值、树里 0 个 Value，
            日志里查不出断在哪。窗口/父节点缺失必须留痕（限次，免得刷屏）。 */
@@ -2293,7 +2317,7 @@ int wpf_atspi_set_text_value(uint64_t hwnd, int ctl_id, const char *text,
    锁：与 register_control 的槽位复用共用 g_nodes_lock（契约 §4）。 */
 static wpf_atspi_node *atspi_ctl_lookup_locked(uint64_t hwnd, int ctl_id)
 {
-    wpf_atspi_node *parent = atspi_node_find(hwnd);
+    wpf_atspi_node *parent = atspi_window_node(hwnd);
     if (!parent || parent->hwnd == 0) return NULL;
     char path[192];
     snprintf(path, sizeof(path), "%s/ctl_%d", parent->path, ctl_id);

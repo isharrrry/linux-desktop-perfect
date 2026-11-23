@@ -1274,6 +1274,8 @@ BOOL DestroyWindow(HWND hwnd)
     }
     pthread_mutex_unlock(&g_wpf.lock);
 
+    /* 【PM-0270 T3-②】窗口销毁：AT-SPI 窗口节点与其子树一并注销置死（关窗后子树=0）。 */
+    wpf_atspi_unregister_window((uint64_t)hwnd);
     wpf_x11_destroy_window(hwnd);
 
     wpf_lock();
