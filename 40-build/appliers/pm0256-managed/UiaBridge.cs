@@ -302,6 +302,9 @@ namespace LdpFix
         private static int s_tick;
         // 【PM-0270】上一拍出现过的窗口 hwnd：本拍不再出现的要清掉它的控件子树。
         private static readonly List<IntPtr> s_lastHwnds = new List<IntPtr>();
+        // 【PM-0270 T3】窗口 walk 顺序（最近走过的在末尾）；>8 扇只保留最近 8 扇，其余本拍跳过。
+        private static readonly List<IntPtr> s_walkOrder = new List<IntPtr>();
+        private const int MaxWindowsPerTick = 8;
 
         public static void Install(object element)
         {
@@ -343,19 +346,40 @@ namespace LdpFix
             ProbeExports();   // 【§8.2】一启动就打 exports 行，窗内好认
             try
             {
-                /* 【PM-0270】多窗：枚举 Application.Current.Windows，每扇窗按自己的 hwnd
-                   分别 ClearControls + Walk；窗口消失时清掉它的控件子树。
-                   修前只认 seed 那一扇（Window.GetWindow(s_seed)），第二窗控件恒为 0。 */
+                /* 【PM-0270 T3】多窗：逐窗 ClearControls + Walk；只取本 Dispatcher 的窗；
+                   每拍全走（v1 不降频），>8 扇按「最久未 walk」保留 8 扇、其余 WINDOW_SKIP；
+                   单窗异常只跳过该窗，不 disabled；枚举异常本拍跳过、下一拍重试。 */
+                int otherDispatcher = 0, noHwnd = 0, skipped = 0, windowEx = 0;
                 var wins = new List<Window>();
                 try
                 {
                     if (Application.Current != null)
                         foreach (Window w in Application.Current.Windows)
-                            if (w != null) wins.Add(w);
+                        {
+                            if (w == null) continue;
+                            if (w.Dispatcher != Dispatcher.CurrentDispatcher) { otherDispatcher++; continue; }
+                            wins.Add(w);
+                        }
                 }
                 catch (Exception) { }
                 Window seedWin = Window.GetWindow(s_seed);
-                if (seedWin != null && !wins.Contains(seedWin)) wins.Add(seedWin);
+                if (seedWin != null && !wins.Contains(seedWin)
+                    && seedWin.Dispatcher == Dispatcher.CurrentDispatcher) wins.Add(seedWin);
+                int windowsSeen = wins.Count + otherDispatcher;
+
+                // 排序：new 窗（不在上拍 walk 表里）最前；已走过的按上拍顺序，越靠前越久未走
+                if (wins.Count > 1)
+                    wins.Sort((a, b) =>
+                    {
+                        int ia = s_walkOrder.IndexOf(HwndOf(a));
+                        int ib = s_walkOrder.IndexOf(HwndOf(b));
+                        return (ia < 0 ? -1 : ia).CompareTo(ib < 0 ? -1 : ib);
+                    });
+                if (wins.Count > MaxWindowsPerTick)
+                {
+                    skipped = wins.Count - MaxWindowsPerTick;
+                    wins.RemoveRange(MaxWindowsPerTick, skipped);
+                }
 
                 s_textNodes = s_valueNodes = s_valueWritten = s_tvMiss = 0;   // 【PM-0149】本拍统计清零
                 lock (s_peersLock)
@@ -368,17 +392,31 @@ namespace LdpFix
                 var sample = new System.Text.StringBuilder();
                 var emptySample = new System.Text.StringBuilder();
                 var liveHwnds = new List<IntPtr>();
+                s_tick++;
 
                 foreach (Window w in wins)
                 {
-                    IntPtr h = HwndOf(w);
-                    if (h == IntPtr.Zero) continue;   // 还没建 HWND 的窗口下一拍再来
-                    liveHwnds.Add(h);
-                    ClearControls(h);
-                    int id = 1;   // 每窗独立序号；真正 id 由 IdOf(hwnd, ui) 分配
-                    Walk((DependencyObject)w, h, ref id, ref registered, ref visited, ref peers,
-                        ref empty, ref emptyNamed, ref roleSkip, ref maxDepth, 0, sample, emptySample);
-                    PruneDeadKeys(h);   // 【PM-0267】退休 id 的 last 条目本拍摘掉
+                    IntPtr h = IntPtr.Zero;
+                    try
+                    {
+                        h = HwndOf(w);
+                        if (h == IntPtr.Zero) { noHwnd++; continue; }
+                        liveHwnds.Add(h);
+                        int vis0 = visited, peers0 = peers;
+                        ClearControls(h);
+                        int id = 1;   // 每窗独立序号；真正 id 由 IdOf(hwnd, ui) 分配
+                        Walk((DependencyObject)w, h, ref id, ref registered, ref visited, ref peers,
+                            ref empty, ref emptyNamed, ref roleSkip, ref maxDepth, 0, sample, emptySample);
+                        PruneDeadKeys(h);   // 【PM-0267】退休 id 的 last 条目本拍摘掉
+                        Console.Error.WriteLine("[UIA] tick=" + s_tick + " hwnd=0x" + h.ToString("x")
+                            + " visited=" + (visited - vis0) + " peers=" + (peers - peers0));   // 【PM-0270】每窗一行
+                    }
+                    catch (Exception e)
+                    {
+                        windowEx++;
+                        Console.Error.WriteLine("[UIA] window EX hwnd=0x" + h.ToString("x")
+                            + " " + e.GetType().Name + ": " + e.Message);
+                    }
                 }
                 foreach (IntPtr h in s_lastHwnds)
                 {
@@ -388,8 +426,9 @@ namespace LdpFix
                 }
                 s_lastHwnds.Clear();
                 s_lastHwnds.AddRange(liveHwnds);
+                s_walkOrder.Clear();
+                s_walkOrder.AddRange(liveHwnds);
 
-                s_tick++;
                 lock (s_peersLock)
                 {
                     s_peers = s_peersNext;   // 【PM-0142】整表换入（注册期不空窗）
@@ -397,7 +436,9 @@ namespace LdpFix
                 }
                 IntPtr first = liveHwnds.Count > 0 ? liveHwnds[0] : IntPtr.Zero;
                 Console.Error.WriteLine("[UIA] tick=" + s_tick + " hwnd=0x" + first.ToString("x")
-                    + " windows=" + liveHwnds.Count
+                    + " windows=" + windowsSeen + " walked=" + liveHwnds.Count
+                    + " skipped=" + skipped + " other_dispatcher=" + otherDispatcher
+                    + " no_hwnd=" + noHwnd + " window_ex=" + windowEx
                     + " visited=" + visited + " peers=" + peers + " empty=" + empty
                     + " empty_named=" + emptyNamed + " role_skip=" + roleSkip
                     + " controls=" + registered + " maxdepth=" + maxDepth
@@ -412,7 +453,7 @@ namespace LdpFix
             }
             catch (Exception e)
             {
-                s_disabled = true;
+                // 【PM-0270 T3】整拍异常：本拍跳过，不 disabled，下一拍重试
                 Console.Error.WriteLine("[UIA] register EX " + e.GetType().Name + ": " + e.Message);
             }
         }
