@@ -725,7 +725,7 @@ static uint32_t atspi_role_id_for(const char *role)
     if (strcmp(role, "dialog") == 0) return 16;
     if (strcmp(role, "panel") == 0) return 39;
     if (strcmp(role, "push button") == 0) return 43;
-    if (strcmp(role, "toggle button") == 0) return 44;
+    if (strcmp(role, "toggle button") == 0) return 62;  /* 【PM-0151】ATSPI_ROLE_TOGGLE_BUTTON=62（原 44 错） */
     if (strcmp(role, "page tab") == 0) return 37;
     if (strcmp(role, "table cell") == 0) return 56;
     if (strcmp(role, "table") == 0) return 55;
@@ -735,7 +735,14 @@ static uint32_t atspi_role_id_for(const char *role)
     if (strcmp(role, "menu item") == 0) return 35;   /* 【PM-0151】MENU_ITEM=35（原 34 错一位） */
     if (strcmp(role, "list item") == 0) return 32;   /* 【PM-0151】LIST_ITEM=32（原缺） */
     if (strcmp(role, "scroll bar") == 0) return 48;  /* 【PM-0149】Atspi.Role.SCROLL_BAR=48（原写 60） */
-    if (strcmp(role, "list") == 0) return 50;
+    if (strcmp(role, "list") == 0) return 31;           /* 【PM-0151】ATSPI_ROLE_LIST=31（原 50 错） */
+    if (strcmp(role, "entry") == 0) return 79;          /* 【PM-0151】ATSPI_ROLE_ENTRY=79 */
+    if (strcmp(role, "combo box") == 0) return 11;      /* 【PM-0151】ATSPI_ROLE_COMBO_BOX=11 */
+    if (strcmp(role, "check box") == 0) return 7;       /* 【PM-0151】ATSPI_ROLE_CHECK_BOX=7 */
+    if (strcmp(role, "tree item") == 0) return 91;      /* 【PM-0151】ATSPI_ROLE_TREE_ITEM=91 */
+    if (strcmp(role, "spin button") == 0) return 52;    /* 【PM-0151】ATSPI_ROLE_SPIN_BUTTON=52 */
+    if (strcmp(role, "link") == 0) return 88;           /* 【PM-0151】ATSPI_ROLE_LINK=88 */
+    if (strcmp(role, "heading") == 0) return 83;        /* 【PM-0151】ATSPI_ROLE_HEADING=83 */
     return 0;
 }
 
