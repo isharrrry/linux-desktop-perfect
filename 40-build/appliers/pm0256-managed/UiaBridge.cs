@@ -960,8 +960,8 @@ namespace LdpFix
                 case AutomationControlType.CheckBox: role = "check box"; roleId = 7; return true;
                 case AutomationControlType.Edit: role = "entry"; roleId = 79; return true;
                 case AutomationControlType.ToolBar: role = "tool bar"; roleId = 53; return true;
-                case AutomationControlType.Tree: role = "tree"; roleId = 68; return true;
-                case AutomationControlType.TreeItem: role = "tree item"; roleId = 69; return true;
+                case AutomationControlType.Tree: role = "tree"; roleId = 65; return true;
+                case AutomationControlType.TreeItem: role = "tree item"; roleId = 91; return true;
                 case AutomationControlType.ComboBox: role = "combo box"; roleId = 11; return true;
                 case AutomationControlType.List: role = "list"; roleId = 31; return true;
                 // 【PM-0149】数值类控件：AT-SPI 里 Value 接口的典型宿主。
