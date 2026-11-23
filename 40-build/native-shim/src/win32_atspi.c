@@ -909,6 +909,19 @@ static void atspi_copy_path_locked(const wpf_atspi_node *n, char *out, size_t ca
         snprintf(out, cap, "%s", WPF_ATSPI_PATH_NULL);
 }
 
+/* 【PM-0170 诊断】语义派发开关：默认 1（行为与改动前逐字一致）。
+   WPF_ATSPI_SEMANTIC_DISPATCH=0 时**跳过**语义派发分支，让控件 DoAction 走到
+   下面的 XTest / 消息回退路径——只用于诊断窗验证 XTest 单注入，不是用户路径开关。 */
+static int atspi_semantic_dispatch_enabled(void)
+{
+    static int cached = -1;
+    if (cached < 0) {
+        const char *e = getenv("WPF_ATSPI_SEMANTIC_DISPATCH");
+        cached = (e && e[0] == '0' && e[1] == '\0') ? 0 : 1;
+    }
+    return cached;
+}
+
 static void atspi_append_ref(DBusMessageIter *arr, const char *bus, const char *path)
 {
     /* 【PM-0271】防御：非法/空 path 绝不交给 libdbus。 */
@@ -1716,7 +1729,9 @@ static DBusHandlerResult atspi_msg_handler(DBusConnection *conn, DBusMessage *ms
                托管侧注册了 invoker ⇒ 只把 (hwnd, ctl_id) 排进队列并唤醒 UI 线程，
                由 UI 线程调 AutomationPeer 的 Invoke / SelectionItem.Select / Expand；
                下面「bounds 中心取点 → XTest → WM_LBUTTONDOWN/UP 回退」**整段跳过**。 */
-            if (g_action_invoker2) {
+            if (g_action_invoker2 && !atspi_semantic_dispatch_enabled())
+                atspi_diag("[ATSPI] DoAction：语义派发被 WPF_ATSPI_SEMANTIC_DISPATCH=0 关闭，走 XTest/回退路径");
+            if (g_action_invoker2 && atspi_semantic_dispatch_enabled()) {
                 int ctl = (a_parent >= 0) ? a_ctl : -1;
                 /* 只有**控件节点**（ctl_id >= 0）才走语义派发；窗口/root 没有控件语义，
                    落回原来的「点击窗口」路径，避免把 frame 级 DoAction 变成空操作。 */
