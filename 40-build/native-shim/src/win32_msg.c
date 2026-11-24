@@ -315,7 +315,7 @@ int wpf_queue_count(wpf_thread *t)
 //   推进**调用者线程**的队列 ⇒ 若 EventPump 在别的线程上跑，WM_CHAR 会进"错的队列"，两侧一比即现。
 #define WPF_MSGFLOW_MAX_DEFAULT 200   // 缺省上限（保持「有界」原则）
 #define WPF_MSGFLOW_MAX_CEILING 200000
-#define WPF_MSGFLOW_OTHER_MAX 40
+#define WPF_MSGFLOW_OTHER_MAX 40      // 非关注类采样额度缺省值
 static int wpf_msgflow_on(void)
 {
     static int on = -1;
@@ -337,6 +337,22 @@ static int wpf_msgflow_max(void)
         if (e && *e) n = strtol(e, &end, 10);
         if (!e || !*e || !end || end == e) v = WPF_MSGFLOW_MAX_DEFAULT;   // 未设/解析失败
         else if (n < 1) v = 1;                                           // 钳位下界
+        else if (n > WPF_MSGFLOW_MAX_CEILING) v = WPF_MSGFLOW_MAX_CEILING; // 钳位上界
+        else v = (int)n;
+    }
+    return v;
+}
+// 【PM-0107-c】非关注类采样额度可配：env `WPF_LINUX_MSGFLOW_OTHER_MAX=<n>`，钳位 [1,200000]（复用 WPF_MSGFLOW_MAX_CEILING），解析失败回退 WPF_MSGFLOW_OTHER_MAX（40）；只读一次 env（静态缓存）。
+static int wpf_msgflow_other_max(void)
+{
+    static int v = -1;
+    if (v < 0) {
+        const char *e = getenv("WPF_LINUX_MSGFLOW_OTHER_MAX");
+        long n = 0;
+        char *end = NULL;
+        if (e && *e) n = strtol(e, &end, 10);
+        if (!e || !*e || !end || end == e) v = WPF_MSGFLOW_OTHER_MAX;   // 未设/解析失败
+        else if (n < 1) v = 1;                                          // 钳位下界
         else if (n > WPF_MSGFLOW_MAX_CEILING) v = WPF_MSGFLOW_MAX_CEILING; // 钳位上界
         else v = (int)n;
     }
@@ -522,13 +538,13 @@ int wpf_queue_pop(wpf_thread *t, WPF_MSG *out, HWND hwndFilter, UINT lo, UINT hi
                         (unsigned)last_mods, snap, (void *)t, wpf_msgflow_tid());
         } else {
             static int s_other = 0;
-            if (s_other < WPF_MSGFLOW_OTHER_MAX) {
+            if (s_other < wpf_msgflow_other_max()) {
                 s_other++;
                 wpf_msgflow("pop api=%s msg=%u(0x%04x %s) hwnd=0x%llx 剩余=%d 队列=%p tid=%lu（非关注类，采样 %d/%d）",
                             s_pop_api, (unsigned)out->message, (unsigned)out->message,
                             wpf_msg_name(out->message),
                             (unsigned long long)(uintptr_t)out->hwnd, wpf_queue_count(t),
-                            (void *)t, wpf_msgflow_tid(), s_other, WPF_MSGFLOW_OTHER_MAX);
+                            (void *)t, wpf_msgflow_tid(), s_other, wpf_msgflow_other_max());
             }
         }
     }
