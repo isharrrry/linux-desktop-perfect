@@ -30,8 +30,8 @@ paths:
 artifacts:
   - id: shim.native
     path: "/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/libwpfwin32.so"
-    sha256: "f42fae1d775ef2d93cfd80067267e4c8937824f9dc68e874c4f705460d4e977c"
-    bytes: 843360
+    sha256: "3e4599f9eadaf6378f7540455ce61c218ad18285bdca1660473bc3acf899085e"
+    bytes: 844280
     ticket: "PM-0154 + PM-0151（合一件、同一次换件）"
     role: "WPF Win32/GDI/AT-SPI 原生垫片；PM-0154 静默回退 + PM-0151 合并件"
     installed_at: "2026-11-19T19:45:53+0800"
@@ -344,7 +344,7 @@ snapshots:
     status: current
     note: "现役集合，已换入 PM-0112 修后件 e453e714…（2026-11-20 12:2x）。known-good：签署记录 deploy-artifacts/pm0112/PM-0112-known-good-签署-20261120.md（64 行 / 5,394 B / d3bfc129…）已出但被撤回（原撤回理由「16 B = PDB GUID 对不上」已被质量独立复核证实，而「构建期生成、非源码常量」判据成立）⇒ **重签口径统一用这句，逐字不改**：「同宿主、同 dotnet 10.0.401、同 recipe 重建，`.text` 逐字节相同，构建期元数据不同，字节不等机制未观测」；差异集按对写（`e453e714`↔`99fe4626` 40 B 三簇、↔`e3888ba8` 56 B 四簇）；**禁止写「从仓库一键重建出 e453e714」**。另：字体面（实际面=Noto Sans CJK SC）在现役件上的读数仍未核；2026-11-20 20:2x 核账：shim 成员由 3a5a4a72… 改为现役 17538e0d…（11-19 19:45 换件）"
     members:
-      shim.native: "f42fae1d775ef2d93cfd80067267e4c8937824f9dc68e874c4f705460d4e977c"
+      shim.native: "3e4599f9eadaf6378f7540455ce61c218ad18285bdca1660473bc3acf899085e"
       wpfgfx.timer: "0ddfc118e48ba94a919e864e9151ea0aa497e8a622f290734ee56b073f83d9b6"
       wpfgfx.timer.dll: "0ddfc118e48ba94a919e864e9151ea0aa497e8a622f290734ee56b073f83d9b6"
       presentationcore: "ca0a2e6e0b685746acb6763f6dcd09435c3cb4842810b23324d122e01f11c5a2"
@@ -413,3 +413,4 @@ corrections:
   - "2026-11-20 22:2x：`pm0138-fx` 三件引用缺失的处置决定见 `design/PM-0166-pm0138-fx引用缺失-处置决定-20261120.md`：**补进仓优先、不改 csproj**——三件/四件（含 System.Xaml）在工作区已找到并与部署件、构建输出对上 sha（见 `helper.pm0138.rebuild.refs_found`），补进 `40-build/appliers/pm0138-fx/` 并附 SOURCES；只补引用不等于 `Pm0138Fix` 可重建，Linux SDK 10.0.401 重跑字节相等前 `reproducible` 保持 `false`"
   - "2026-11-20 22:1x：pm0138fix 重建定论（系统底层实测，证据 /home/links-dev/deploy-artifacts/pm0166/PM-0166-pm0138fix-REBUILD-20261120.txt，c8f584b4…）：可重建、PE 结构等同，逐字节不等只因构建元数据（时间戳/MVID/PDB 路径）——25 簇 / 260 B（TimeDateStamp、MVID×2、PDB 路径串、_CorDllMain/mscoree.dll 位移、5 处单字节），方法体区无成段差异；reproducible 保持 false。四件引用已随 98044e8 入仓（SOURCES.txt b5252f08…，构建期引用、不入部署）。本行取代上一条（:413）「只补引用不等于可重建 / 重跑字节相等前保持 false」的措辞；上条作历史保留"
   - "2026-11-24 运维更正（PM-0155 定稿）：按现场实读更新四处现役件 —— `shim.native` 17538e0d→f42fae1d / 825,200→843,360 B（第十二批常驻）；`wpfgfx.timer` 与 `.dll` e453e714→0ddfc118 / 5,156,304→5,164,496 B（第十四批常驻，`WPF_LINUX_DIFF_DAMAGE` 默认关）；`helper.uiabridge` a101c648→8a4d31e0 / 9,728→26,112 B（第十二批常驻托管件）；`current-2026-11-19T1945` 的 members 同步改。改后 `verify-manifest.sh` 应为 `VERDICT=OK`。"
+  - "2026-11-24 运维（PM-0277 常驻）：`shim.native` 由 f42fae1d / 843,360 B 同步为 3e4599f9 / 844,280 B（语义队列消费修复件；`current-2026-11-19T1945` 成员同步）；回滚件在 `deploy-artifacts/pm-atspi-action/rollback/libwpfwin32.f42fae1d.so`。"
