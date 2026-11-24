@@ -36,6 +36,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 #include <unistd.h>
 #include <unistd.h>
 
@@ -312,7 +313,8 @@ int wpf_queue_count(wpf_thread *t)
 //   其余只采样前 40 条 —— 否则泵里几千条 WM_PAINT/WM_TIMER 会把 200 行吃光、恰好把 WM_CHAR 挤掉。
 // 【跨线程线索】入队/出队两侧都打「线程队列指针 + tid」：`wpf_x11_pump_into_queue(t)` 是把事件
 //   推进**调用者线程**的队列 ⇒ 若 EventPump 在别的线程上跑，WM_CHAR 会进"错的队列"，两侧一比即现。
-#define WPF_MSGFLOW_MAX 200
+#define WPF_MSGFLOW_MAX_DEFAULT 200   // 缺省上限（保持「有界」原则）
+#define WPF_MSGFLOW_MAX_CEILING 200000
 #define WPF_MSGFLOW_OTHER_MAX 40
 static int wpf_msgflow_on(void)
 {
@@ -323,15 +325,38 @@ static int wpf_msgflow_on(void)
     }
     return on;
 }
+// 【PM-0107】上限可配：`WPF_LINUX_MSGFLOW_MAX=<n>`，钳位到 [1,200000]，解析失败回退 200。
+//   只读一次 env（静态缓存），写法与 `wpf_msgflow_on()` 一致。
+static int wpf_msgflow_max(void)
+{
+    static int v = -1;
+    if (v < 0) {
+        const char *e = getenv("WPF_LINUX_MSGFLOW_MAX");
+        long n = 0;
+        char *end = NULL;
+        if (e && *e) n = strtol(e, &end, 10);
+        if (!e || !*e || !end || end == e) v = WPF_MSGFLOW_MAX_DEFAULT;   // 未设/解析失败
+        else if (n < 1) v = 1;                                           // 钳位下界
+        else if (n > WPF_MSGFLOW_MAX_CEILING) v = WPF_MSGFLOW_MAX_CEILING; // 钳位上界
+        else v = (int)n;
+    }
+    return v;
+}
 static void wpf_msgflow(const char *fmt, ...)
 {
     if (!wpf_msgflow_on()) return;
     static int s_lines = 0;
-    if (s_lines >= WPF_MSGFLOW_MAX) return;
+    if (s_lines >= wpf_msgflow_max()) return;
     s_lines++;
     va_list ap;
     va_start(ap, fmt);
     fputs("[MSGFLOW] ", stderr);
+    // 【PM-0107】统一时间戳前缀：CLOCK_MONOTONIC 毫秒（dispatch 行自带的 t=…ms 保持原样 ⇒ 允许两个 t= 字段）。
+    {
+        struct timespec ts;
+        clock_gettime(CLOCK_MONOTONIC, &ts);
+        fprintf(stderr, "t=%lldms ", (long long)ts.tv_sec * 1000LL + (long long)(ts.tv_nsec / 1000000L));
+    }
     vfprintf(stderr, fmt, ap);
     fputc('\n', stderr);
     va_end(ap);
@@ -341,7 +366,10 @@ static int wpf_msgflow_interesting(UINT m)
 {
     return m == WM_CHAR || m == WM_KEYDOWN || m == WM_KEYUP || m == WM_SYSKEYDOWN ||
            m == WM_SYSKEYUP || m == WM_SYSCHAR || m == 0x0103 /* WM_DEADCHAR：win32_internal.h 未定义 */ ||
-           m == WM_SETFOCUS || m == WM_KILLFOCUS || m == WM_QUIT;
+           m == WM_SETFOCUS || m == WM_KILLFOCUS || m == WM_QUIT ||
+           // 【PM-0107】PAINT/TIMER 是「裸 DoPaint 对应哪条消息」的**被观测对象**，不能算非关注类采样。
+           m == WM_PAINT || m == WM_TIMER || m == WM_ERASEBKGND ||
+           m == 0x0085 /* WM_NCPAINT：win32_internal.h 未定义 */;
 }
 static unsigned long wpf_msgflow_tid(void) { return (unsigned long)(uintptr_t)pthread_self(); }
 

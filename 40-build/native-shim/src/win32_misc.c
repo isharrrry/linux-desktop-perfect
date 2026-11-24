@@ -20,6 +20,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 #include <unistd.h>
 
 // ── GDI 面 ─────────────────────────────────────────────────────────────────
@@ -375,8 +376,11 @@ BOOL BeginPaint(HWND h, WPF_PAINTSTRUCT *ps)
                 if (getenv("WPF_LINUX_DIRTY_DIAG")) {
                     static int dn = 0;
                     if (dn++ < 200) {
-                        fprintf(stderr, "[DIRTY] hwnd=%p rc=(%d,%d)-(%d,%d) taken=%ld fallback=%ld rgnfb=%ld"
+                        struct timespec ts;   // 【PM-0107】CLOCK_MONOTONIC 毫秒，与 [MSGFLOW] 同一时基可对齐
+                        clock_gettime(CLOCK_MONOTONIC, &ts);
+                        fprintf(stderr, "[DIRTY] t=%lldms hwnd=%p rc=(%d,%d)-(%d,%d) taken=%ld fallback=%ld rgnfb=%ld"
                                         " req=%d acc=%ld exp=%d fullnote=%ld\n",
+                                (long long)ts.tv_sec * 1000LL + (long long)(ts.tv_nsec / 1000000L),
                                 (void *)h, (int)ps->rcPaint.left, (int)ps->rcPaint.top,
                                 (int)ps->rcPaint.right, (int)ps->rcPaint.bottom,
                                 g_dirty_taken, g_dirty_fallback_full, g_dirty_rgn_fallbacks,
