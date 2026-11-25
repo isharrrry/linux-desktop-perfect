@@ -1079,6 +1079,26 @@ BOOL GetMessageW(WPF_MSG *msg, HWND hwnd, UINT lo, UINT hi)
         }
     }
 
+    /* 【PM-0109 B1】语义动作队列消费端：DoAction（D-Bus 线程）只置 pending，
+       由这里（UI 线程的 GetMessageW 内）执行 AutomationPeer 语义动作。第十四批复建
+       丢了本块（现役 .so 0 个调用点），语义队列只排不消费。env
+       `WPF_LINUX_ATSPI_SEMANTIC=1` 门控（缺省关，保持现役行为逐位不变）；
+       本分支**不产生** WM_LBUTTONDOWN/UP 或 XTest，先于下面的坐标注入。 */
+    {
+        static int sem_env = -1;
+        if (sem_env < 0) {
+            const char *sv = getenv("WPF_LINUX_ATSPI_SEMANTIC");
+            sem_env = (sv && strcmp(sv, "1") == 0) ? 1 : 0;
+        }
+        if (sem_env && g_atspi_pending_semantic_hwnd) {
+            uint64_t sem_hwnd = g_atspi_pending_semantic_hwnd;
+            int sem_ctl = g_atspi_pending_semantic_ctl;
+            g_atspi_pending_semantic_hwnd = 0;
+            g_atspi_pending_semantic_ctl = -1;
+            wpf_atspi_run_semantic_action(sem_hwnd, sem_ctl);
+        }
+    }
+
     /* K-1251：AT-SPI `DoAction` 置了标志 ⇒ 在这里（UI 线程的 GetMessageW 内）
        注入一对合成的 WM_LBUTTONDOWN/UP。机制与 `WPF_FAKE_CLICK` 完全一致
        （K-1228/K-1239 验证有效），避开 K-1227 的线程路由崩溃。 */

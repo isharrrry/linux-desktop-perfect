@@ -468,6 +468,12 @@ void wpf_global_init(void);
 extern HWND g_focus_window;
 /* K-1251：AT-SPI DoAction 的待注入点击目标（0=无） */
 extern uint64_t g_atspi_pending_action_hwnd;
+/* 【PM-0109 B1】语义动作队列：D-Bus 线程（DoAction）置、GetMessageW（UI 线程）消费。
+   第十四批复建把**消费端**丢了（现役 .so 里 0 个调用点），这里补声明并提交。
+   消费端由 env `WPF_LINUX_ATSPI_SEMANTIC=1` 门控（缺省关，见 win32_msg.c）。 */
+extern uint64_t g_atspi_pending_semantic_hwnd;
+extern int g_atspi_pending_semantic_ctl;
+int wpf_atspi_run_semantic_action(uint64_t hwnd, int ctl);
 /* 【PM-0109 档2】控件动作注入坐标（-1 = 未设置） */
 extern int g_atspi_pending_action_x;
 extern int g_atspi_pending_action_y;

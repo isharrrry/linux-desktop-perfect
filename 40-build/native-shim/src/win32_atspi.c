@@ -1786,6 +1786,12 @@ static DBusHandlerResult atspi_msg_handler(DBusConnection *conn, DBusMessage *ms
                     pthread_mutex_unlock(&g_sem_mx);
                     atspi_diag("[ATSPI-INVOKE] result ctl=%d ok=%d timeout=%d", ctl, ok, timedout);
                     target = ok ? target : 0;
+                    /* 【PM-0109 B1】失败/超时就把语义队列清干净：旧代码超时后仍留着
+                       pending，下一次 WM_NULL 唤醒会执行一个**陈旧目标**。 */
+                    if (!ok) {
+                        g_atspi_pending_semantic_hwnd = 0;
+                        g_atspi_pending_semantic_ctl = -1;
+                    }
                 }
                 goto atspi_action_done;
                 }
