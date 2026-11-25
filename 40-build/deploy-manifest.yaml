@@ -30,9 +30,9 @@ paths:
 artifacts:
   - id: shim.native
     path: "/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/libwpfwin32.so"
-    sha256: "3e4599f9eadaf6378f7540455ce61c218ad18285bdca1660473bc3acf899085e"
-    bytes: 844280
-    ticket: "PM-0154 + PM-0151（合一件、同一次换件）"
+    sha256: "f92850fe058d96dd8e853a41c48596e986a5c05a7b408927047dbdaf3ded775d"
+    bytes: 844384
+    ticket: "PM-0154 + PM-0151（合一件、同一次换件）+ PM-0107"
     role: "WPF Win32/GDI/AT-SPI 原生垫片；PM-0154 静默回退 + PM-0151 合并件"
     installed_at: "2026-11-19T19:45:53+0800"
     evidence: "换件备份 deploy-backup/shim-20261119-194553/（.orig=3a5a4a72…/825,120 B）；expected-shim.sha=17538e0d…；2026-11-20 20:2x verify-manifest.sh 实测 sha=17538e0d bytes=825200"
@@ -43,7 +43,7 @@ artifacts:
       subdir: "40-build/native-shim"
       commit: "2c346489830328161233fcb8247ef0d5ea96f08b"
       command: "bash /home/links-dev/netTest/GitProj/linux-desktop-perfect/40-build/native-shim/build-shim.sh"
-      note: "现役件由提交 2c34648 的 native-shim 子树构建，字节相同（deploy-artifacts/pm0170/rebuild-pre-20261120-201708/）；候选 3d72befa 由 946157f 构建，字节相同（rebuild-20261120-200941/）；两提交该子树只差 win32_atspi.c 一处 +5/−1，45,715 B 差异由该改动引起，两件不是同一件的重编译。冻件当时未留 build log，工具链断言只限今天这台（gcc 11.4.0）。证据 PM0170-SRC-TO-ARTIFACT-20261120.md（40 行 / 3,462 B / d82dbde6…）"
+      note: "现役件由提交 2c34648 的 native-shim 子树构建，字节相同（deploy-artifacts/pm0170/rebuild-pre-20261120-201708/）；候选 3d72befa 由 946157f 构建，字节相同（rebuild-20261120-200941/）；两提交该子树只差 win32_atspi.c 一处 +5/−1，45,715 B 差异由该改动引起，两件不是同一件的重编译。冻件当时未留 build log，工具链断言只限今天这台（gcc 11.4.0）。证据 PM0170-SRC-TO-ARTIFACT-20261120.md（40 行 / 3,462 B / d82dbde6…）；2026-11-24 PM-0107 的 OTHER_MAX 可配件（本地提交 b3971a3），含 t=CLOCK_MONOTONIC 时间戳。"
     rollback:
       path: "/home/links-dev/deploy-freeze/rollback-3a5a4a72/libwpfwin32.so"
       sha256: "3a5a4a7274d6a274528b4d9a9bf38dfa3d68c9dd8d2243b20ec9960782eccbf0"
@@ -344,7 +344,7 @@ snapshots:
     status: current
     note: "现役集合，已换入 PM-0112 修后件 e453e714…（2026-11-20 12:2x）。known-good：签署记录 deploy-artifacts/pm0112/PM-0112-known-good-签署-20261120.md（64 行 / 5,394 B / d3bfc129…）已出但被撤回（原撤回理由「16 B = PDB GUID 对不上」已被质量独立复核证实，而「构建期生成、非源码常量」判据成立）⇒ **重签口径统一用这句，逐字不改**：「同宿主、同 dotnet 10.0.401、同 recipe 重建，`.text` 逐字节相同，构建期元数据不同，字节不等机制未观测」；差异集按对写（`e453e714`↔`99fe4626` 40 B 三簇、↔`e3888ba8` 56 B 四簇）；**禁止写「从仓库一键重建出 e453e714」**。另：字体面（实际面=Noto Sans CJK SC）在现役件上的读数仍未核；2026-11-20 20:2x 核账：shim 成员由 3a5a4a72… 改为现役 17538e0d…（11-19 19:45 换件）"
     members:
-      shim.native: "3e4599f9eadaf6378f7540455ce61c218ad18285bdca1660473bc3acf899085e"
+      shim.native: "f92850fe058d96dd8e853a41c48596e986a5c05a7b408927047dbdaf3ded775d"
       wpfgfx.timer: "0ddfc118e48ba94a919e864e9151ea0aa497e8a622f290734ee56b073f83d9b6"
       wpfgfx.timer.dll: "0ddfc118e48ba94a919e864e9151ea0aa497e8a622f290734ee56b073f83d9b6"
       presentationcore: "ca0a2e6e0b685746acb6763f6dcd09435c3cb4842810b23324d122e01f11c5a2"
