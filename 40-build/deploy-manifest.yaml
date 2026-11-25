@@ -30,24 +30,24 @@ paths:
 artifacts:
   - id: shim.native
     path: "/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/libwpfwin32.so"
-    sha256: "f92850fe058d96dd8e853a41c48596e986a5c05a7b408927047dbdaf3ded775d"
-    bytes: 844384
-    ticket: "PM-0154 + PM-0151（合一件、同一次换件）+ PM-0107"
-    role: "WPF Win32/GDI/AT-SPI 原生垫片；PM-0154 静默回退 + PM-0151 合并件"
-    installed_at: "2026-11-19T19:45:53+0800"
-    evidence: "换件备份 deploy-backup/shim-20261119-194553/（.orig=3a5a4a72…/825,120 B）；expected-shim.sha=17538e0d…；2026-11-20 20:2x verify-manifest.sh 实测 sha=17538e0d bytes=825200"
+    sha256: "11d3fd930e2788c56def0430762d1cebe03840d422bfb29238583fc236d8f24d"
+    bytes: 844432
+    ticket: "PM-0109（B15-S4-G：兜底点击件常驻 + PM-0279 回测）"
+    role: "WPF Win32/GDI/AT-SPI 原生垫片；PM-0109 B2 兜底：语义未命中且 WPF_LINUX_ATSPI_ACTION_XY 非空 ⇒ 保留控件 target、落回 bounds 坐标 XTest（零宽 bounds 用左缘中点）；语义命中/未设 env 时行为不变"
+    installed_at: "2026-11-25T14:34:07+0800"
+    evidence: "换件备份 deploy-artifacts/pm0109/rollback/libwpfwin32.f92850fe.so（f92850fe…/844,384 B）；常驻记录 deploy-artifacts/pm0109/PM-0109-RESIDENT-20261125.txt；候选构建日志 deploy-artifacts/pm0109/fallback-build2.log（源 40-build/native-shim/src/win32_atspi.c + 补丁 deploy-artifacts/pm0109/fallback-patch.diff）"
     rebuild:
-      reproducible: true
+      reproducible: false
       kind: repo-build
       repo: "/home/links-dev/netTest/GitProj/linux-desktop-perfect"
       subdir: "40-build/native-shim"
-      commit: "2c346489830328161233fcb8247ef0d5ea96f08b"
-      command: "bash /home/links-dev/netTest/GitProj/linux-desktop-perfect/40-build/native-shim/build-shim.sh"
-      note: "现役件由提交 2c34648 的 native-shim 子树构建，字节相同（deploy-artifacts/pm0170/rebuild-pre-20261120-201708/）；候选 3d72befa 由 946157f 构建，字节相同（rebuild-20261120-200941/）；两提交该子树只差 win32_atspi.c 一处 +5/−1，45,715 B 差异由该改动引起，两件不是同一件的重编译。冻件当时未留 build log，工具链断言只限今天这台（gcc 11.4.0）。证据 PM0170-SRC-TO-ARTIFACT-20261120.md（40 行 / 3,462 B / d82dbde6…）；2026-11-24 PM-0107 的 OTHER_MAX 可配件（本地提交 b3971a3），含 t=CLOCK_MONOTONIC 时间戳。"
+      commit: "4995a9e"
+      command: "bash /home/links-dev/netTest/GitProj/linux-desktop-perfect/40-build/native-shim/build-shim.sh --all"
+      note: "本件为 2026-11-25 B15-S4-B 候选：由 HEAD 4995a9e 的工作区叠加 PM-0109 B2 兜底补丁（win32_atspi.c，未提交；补丁见 deploy-artifacts/pm0109/fallback-patch.diff）构建，日志 fallback-build2.log；不是 commit 2c34648 的产物（后者=旧件 f92850fe）。"
     rollback:
-      path: "/home/links-dev/deploy-freeze/rollback-3a5a4a72/libwpfwin32.so"
-      sha256: "3a5a4a7274d6a274528b4d9a9bf38dfa3d68c9dd8d2243b20ec9960782eccbf0"
-      bytes: 825120
+      path: "/home/links-dev/deploy-artifacts/pm0109/rollback/libwpfwin32.f92850fe.so"
+      sha256: "f92850fe058d96dd8e853a41c48596e986a5c05a7b408927047dbdaf3ded775d"
+      bytes: 844384
 
   - id: wpfgfx.timer
     path: "/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/wpfgfx_cor3.so"
@@ -345,7 +345,7 @@ snapshots:
     status: current
     note: "现役集合，已换入 PM-0112 修后件 e453e714…（2026-11-20 12:2x）。known-good：签署记录 deploy-artifacts/pm0112/PM-0112-known-good-签署-20261120.md（64 行 / 5,394 B / d3bfc129…）已出但被撤回（原撤回理由「16 B = PDB GUID 对不上」已被质量独立复核证实，而「构建期生成、非源码常量」判据成立）⇒ **重签口径统一用这句，逐字不改**：「同宿主、同 dotnet 10.0.401、同 recipe 重建，`.text` 逐字节相同，构建期元数据不同，字节不等机制未观测」；差异集按对写（`e453e714`↔`99fe4626` 40 B 三簇、↔`e3888ba8` 56 B 四簇）；**禁止写「从仓库一键重建出 e453e714」**。另：字体面（实际面=Noto Sans CJK SC）在现役件上的读数仍未核；2026-11-20 20:2x 核账：shim 成员由 3a5a4a72… 改为现役 17538e0d…（11-19 19:45 换件）"
     members:
-      shim.native: "f92850fe058d96dd8e853a41c48596e986a5c05a7b408927047dbdaf3ded775d"
+      shim.native: "11d3fd930e2788c56def0430762d1cebe03840d422bfb29238583fc236d8f24d"
       wpfgfx.timer: "0ddfc118e48ba94a919e864e9151ea0aa497e8a622f290734ee56b073f83d9b6"
       wpfgfx.timer.dll: "0ddfc118e48ba94a919e864e9151ea0aa497e8a622f290734ee56b073f83d9b6"
       presentationcore: "99d0a070ff11be3539b3797ae6cf09142f7975333132cc986ae9cfc9bab8f6e1"
@@ -415,3 +415,4 @@ corrections:
   - "2026-11-20 22:1x：pm0138fix 重建定论（系统底层实测，证据 /home/links-dev/deploy-artifacts/pm0166/PM-0166-pm0138fix-REBUILD-20261120.txt，c8f584b4…）：可重建、PE 结构等同，逐字节不等只因构建元数据（时间戳/MVID/PDB 路径）——25 簇 / 260 B（TimeDateStamp、MVID×2、PDB 路径串、_CorDllMain/mscoree.dll 位移、5 处单字节），方法体区无成段差异；reproducible 保持 false。四件引用已随 98044e8 入仓（SOURCES.txt b5252f08…，构建期引用、不入部署）。本行取代上一条（:413）「只补引用不等于可重建 / 重跑字节相等前保持 false」的措辞；上条作历史保留"
   - "2026-11-24 运维更正（PM-0155 定稿）：按现场实读更新四处现役件 —— `shim.native` 17538e0d→f42fae1d / 825,200→843,360 B（第十二批常驻）；`wpfgfx.timer` 与 `.dll` e453e714→0ddfc118 / 5,156,304→5,164,496 B（第十四批常驻，`WPF_LINUX_DIFF_DAMAGE` 默认关）；`helper.uiabridge` a101c648→8a4d31e0 / 9,728→26,112 B（第十二批常驻托管件）；`current-2026-11-19T1945` 的 members 同步改。改后 `verify-manifest.sh` 应为 `VERDICT=OK`。"
   - "2026-11-24 运维（PM-0277 常驻）：`shim.native` 由 f42fae1d / 843,360 B 同步为 3e4599f9 / 844,280 B（语义队列消费修复件；`current-2026-11-19T1945` 成员同步）；回滚件在 `deploy-artifacts/pm-atspi-action/rollback/libwpfwin32.f42fae1d.so`。"
+  - "2026-11-25 运维（PM-0109 常驻，B15-S4-G）：`shim.native` 由 f92850fe / 844,384 B 同步为 11d3fd93 / 844,432 B（B15-S4-B 候选兜底点击件：语义未命中且 `WPF_LINUX_ATSPI_ACTION_XY` 非空时落回 bounds 坐标 XTest；`current-2026-11-19T1945` 成员同步）；回滚件 `deploy-artifacts/pm0109/rollback/libwpfwin32.f92850fe.so`；常驻记录 `deploy-artifacts/pm0109/PM-0109-RESIDENT-20261125.txt`（PM-0279 两目标 DoAction ret=True/ok=1）。"
