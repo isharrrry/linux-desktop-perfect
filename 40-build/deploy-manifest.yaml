@@ -140,13 +140,13 @@ artifacts:
 
   - id: appdll.uia
     path: "/home/links-dev/stpkg/SourceTree/app-3.4.15/SourceTree.Api.UI.Wpf.dll"
-    sha256: "197ae2f60f2a690a3249631d4ecb910bc6d27e9964ec4449cec583fc688c00b4"
+    sha256: "8bda39d73d70e30ee08ab851939f3a6be050937628387331cd300e7c3c8b3df2"
     bytes: 2132480
-    ticket: "PM-0109, PM-0119"
+    ticket: "PM-0109, PM-0119, PM-0140"
     role: "SourceTree 主 app dll（含 drag ret 降级、OpenBookmark 自愈、BookmarksPanel_Loaded 注入）；explorer-shim（PM-0119：两处 ldstr 改指 /home/links-dev/bin/wpf-explorer-shim，IL_001d/IL_0037）"
     rebuild:
       reproducible: unknown
-      note: "冻件 SOURCES.sha256 记了三处补丁点与 BASE_APP_DLL=3b09162b，但补丁器本体未入库；2026-11-24 PM-0119 换入 explorer-shim 补丁件 197ae2f6/2132480（回滚件 deploy-artifacts/pm0119/rollback/SourceTree.Api.UI.Wpf.87a0fad8.dll，sha 87a0fad8/2131968）"
+      note: "冻件 SOURCES.sha256 记了三处补丁点与 BASE_APP_DLL=3b09162b，但补丁器本体未入库；2026-11-24 PM-0119 换入 explorer-shim 补丁件 197ae2f6/2132480（回滚件 deploy-artifacts/pm0119/rollback/SourceTree.Api.UI.Wpf.87a0fad8.dll，sha 87a0fad8/2131968）；2026-11-25 修法件：`RepoProcess::DetermineSuccess` 把 `pop; ldc.i4.0` 换回 `callvirt Process::get_ExitCode()`（PM-0140 根因，逐方法比对 changed=1/7249）"
 
   - id: helper.gitselfheal
     path: "/home/links-dev/stpkg/SourceTree/app-3.4.15/GitSelfHeal.dll"
@@ -350,7 +350,7 @@ snapshots:
       wpfgfx.timer.dll: "0ddfc118e48ba94a919e864e9151ea0aa497e8a622f290734ee56b073f83d9b6"
       presentationcore: "99d0a070ff11be3539b3797ae6cf09142f7975333132cc986ae9cfc9bab8f6e1"
       windowsbase: "06c470e05dab76efa18c4b0460476a3963a7763440e66f38b79198570b1cdd9e"
-      appdll.uia: "197ae2f60f2a690a3249631d4ecb910bc6d27e9964ec4449cec583fc688c00b4"
+      appdll.uia: "8bda39d73d70e30ee08ab851939f3a6be050937628387331cd300e7c3c8b3df2"
       helper.gitselfheal: "753ae5f3bb3df5bd8e4b3ecbfa1f7db1e35c9fe0d28575caf5cb1b09ba610521"
       helper.uiabridge: "8a4d31e0c611f00b402e713f60a746e9b2fc68546c23e04a53ac5156c2c10224"
       applib.gong: "c595b8cc1f71f36327a89fe97a312a7d102420d0fc8781c27485767bb070d654"
