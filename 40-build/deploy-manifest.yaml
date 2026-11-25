@@ -107,25 +107,26 @@ artifacts:
 
   - id: presentationcore
     path: "/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/PresentationCore.dll"
-    sha256: "ca0a2e6e0b685746acb6763f6dcd09435c3cb4842810b23324d122e01f11c5a2"
-    bytes: 3609088
-    ticket: "PM-0132/PM-0133"
-    role: "WPF 托管核心（PM-0132 HbTextLine 修复构建；fix-only，无 LdpTiming DRAW 插桩）"
-    freeze_dir: "/home/links-dev/deploy-freeze/pm0132-pc-ca0a2e6e0b6857"
-    frozen_at: "2026-11-18T09:00+0800"
+    sha256: "99d0a070ff11be3539b3797ae6cf09142f7975333132cc986ae9cfc9bab8f6e1"
+    bytes: 3610112
+    ticket: "PM-0132/PM-0133；B15-S4-A 新基线（2026-11-25）"
+    role: "WPF 托管核心；B15-S4-A 采用当前 HEAD 重编件为新基线（HEAD 已含 PM-0102 MediaContext.Linux.cs 替换，旧件 ca0a2e6e 无法与改件分离归因）"
+    freeze_dir: "/home/links-dev/deploy-artifacts/pm-build/freeze/pc-99d0a070"
+    frozen_at: "2026-11-25T12:33:58+0800"
+    previous_baseline: "ca0a2e6e0b685746acb6763f6dcd09435c3cb4842810b23324d122e01f11c5a2 / 3,609,088 B（旧冻件目录 /home/links-dev/deploy-freeze/pm0132-pc-ca0a2e6e0b6857；回滚件 deploy-artifacts/pm-build/rollback/PresentationCore.dll.ca0a2e6e.dll）"
     rebuild:
       reproducible: true
       kind: repo-commit
       repo: "/home/links-dev/netTest/GitProj/linux-desktop-perfect"
-      commit: "f13cd2720e49ccccc653ccff2a0fab332c4811c6"
-      commit_note: "含 PM-0132 修复提交 c2bdc7e"
+      commit: "1730fe26729e4517a74192016dd6b499b5f18ad4"
+      commit_note: "B15-S4-A 新基线：实际 HEAD（任务书写 b9b2376，b9b2376 是 HEAD 祖先）；40-build/wpf-port 子树 b9b2376..HEAD 无改动（git diff --stat 为空）⇒ 构建输入等同 b9b2376。旧冻件基线为 f13cd272（含 PM-0132 c2bdc7e）"
       build_script: "40-build/wpf-port/build-port.mjs"
       build_cmd: "/home/links-dev/node/bin/node 40-build/wpf-port/build-port.mjs --only PresentationCore --upstream 40-build/build/wpf"
       toolchain: "node v24.22.3（/home/links-dev/node/bin/node）；非交互 shell 的 PATH 里没有 node，命令必须写绝对路径（实测 bare node 报 rc=127）"
       output: "40-build/wpf-port/src/Microsoft.DotNet.Wpf.Linux/src/PresentationCore/bin/Release/PresentationCore.dll"
-      measured: "2026-11-19 16:57 重建 26,394 ms，产物 ca0a2e6e… 3,609,088 B，与部署件逐字节相同"
+      measured: "2026-11-25 12:32 重建 29,641 ms，产物 99d0a070… 3,610,112 B（较旧基线 ca0a2e6e…/3,609,088 B +1,024 B）；跨日两次同命令产物字节数一致（2026-11-24 17:58 与 2026-11-25 12:32 均 3,610,112 B）"
       baseline: "9a9504f8c85597502378a580f9863b2bd2dbfca270824c92fb97602a43b284e2"
-      note: "fix-only build, no LdpTiming DRAW instrumentation；renderclock 插桩脚本 bcc8acb 不是本件生产者"
+      note: "fix-only build, no LdpTiming DRAW instrumentation；renderclock 插桩脚本 bcc8acb 不是本件生产者。B15-S4-A 2026-11-25：本件已换入现役（冒烟三证过，见 deploy-artifacts/pm-build/BUILD-BASELINE-20261125.txt）；旧基线回滚件见 previous_baseline"
 
   - id: windowsbase
     path: "/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/WindowsBase.dll"
@@ -347,7 +348,7 @@ snapshots:
       shim.native: "f92850fe058d96dd8e853a41c48596e986a5c05a7b408927047dbdaf3ded775d"
       wpfgfx.timer: "0ddfc118e48ba94a919e864e9151ea0aa497e8a622f290734ee56b073f83d9b6"
       wpfgfx.timer.dll: "0ddfc118e48ba94a919e864e9151ea0aa497e8a622f290734ee56b073f83d9b6"
-      presentationcore: "ca0a2e6e0b685746acb6763f6dcd09435c3cb4842810b23324d122e01f11c5a2"
+      presentationcore: "99d0a070ff11be3539b3797ae6cf09142f7975333132cc986ae9cfc9bab8f6e1"
       windowsbase: "06c470e05dab76efa18c4b0460476a3963a7763440e66f38b79198570b1cdd9e"
       appdll.uia: "197ae2f60f2a690a3249631d4ecb910bc6d27e9964ec4449cec583fc688c00b4"
       helper.gitselfheal: "753ae5f3bb3df5bd8e4b3ecbfa1f7db1e35c9fe0d28575caf5cb1b09ba610521"
