@@ -128,29 +128,29 @@ artifacts:
 
   - id: presentationcore
     path: "/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/PresentationCore.dll"
-    sha256: "1a4099eb13fc58f768dc45b4edca189dbf3f91fb9e631b92eb5b8e1f841a6574"
-    bytes: 5000192
-    ticket: "PM-0132/PM-0133；B15-S4-A 新基线（2026-11-25）；B15-S4-AB 字体索引（2026-11-26）；B15-S4-AO 自建 Linux R2R（批次 035f467d）；B15-S4-AU 字体面令牌桥探测路径（2026-11-26，cl-a 中文不显示）；B15-S4-AV 在 AU 修法上重跑 crossgen2 恢复 Linux R2R（2026-11-26）"
-    role: "WPF 托管核心；B15-S4-A 采用当前 HEAD 重编件为新基线（HEAD 已含 PM-0102 MediaContext.Linux.cs 替换，旧件 ca0a2e6e 无法与改件分离归因）；B15-S4-AB 增 HbFontCandidates.EnsureScan 共享字体索引快路径（命中 0 次字体 open，未命中/过期逐字回退全量扫描）；B15-S4-AO 换为按自产闭包 crossgen 的 Linux R2R 件（R2R 开启后省 JIT）；B15-S4-AU 换为纯 IL 修件：FontBridge.CandidateMilLibraryPaths 增加「PresentationCore 自己所在目录」（wpfgfx_cor3.so 绝对路径）⇒ MilFontFace_RegisterFromFile 可探测 ⇒ 字体面令牌跨运行时可达；修前 registerExport=未找到 ⇒ 渲染器全 run 回落 DejaVu Sans ⇒ CJK 整段不画；修后 status=NativeAotExport、按句柄命中 11/11、License+主窗口中文全出；**B15-S4-AV 以 AU 的 bade64e1 纯 IL 为输入重跑 crossgen2 --targetos linux -O 生成 Linux R2R 件（MVID 保持 AD9A534E…、IL 保留），AU 的 FontBridge 修复随 IL 保留 ⇒ 中文正常 + R2R 启动收益恢复（同部署位 A/B 20.77%）**"
-    freeze_dir: "/home/links-dev/deploy-artifacts/pm-build/freeze/fontbridge-r2r-1a4099eb/linux-r2r"
+    sha256: "ff56c39ad4227dd49d930e8ed2a742763be85d617538e5e60490f4b4c22464be"
+    bytes: 5005312
+    ticket: "PM-0132/PM-0133；B15-S4-A 新基线（2026-11-25）；B15-S4-AB 字体索引（2026-11-26）；B15-S4-AO 自建 Linux R2R（批次 035f467d）；B15-S4-AU 字体面令牌桥探测路径（2026-11-26，cl-a 中文不显示）；B15-S4-AV 在 AU 修法上重跑 crossgen2 恢复 Linux R2R（2026-11-26）；cl-a 图标-3 pack 字体族（2026-11-26）"
+    role: "WPF 托管核心；B15-S4-A 采用当前 HEAD 重编件为新基线（HEAD 已含 PM-0102 MediaContext.Linux.cs 替换，旧件 ca0a2e6e 无法与改件分离归因）；B15-S4-AB 增 HbFontCandidates.EnsureScan 共享字体索引快路径（命中 0 次字体 open，未命中/过期逐字回退全量扫描）；B15-S4-AO 换为按自产闭包 crossgen 的 Linux R2R 件（R2R 开启后省 JIT）；B15-S4-AU 换为纯 IL 修件：FontBridge.CandidateMilLibraryPaths 增加「PresentationCore 自己所在目录」（wpfgfx_cor3.so 绝对路径）⇒ MilFontFace_RegisterFromFile 可探测 ⇒ 字体面令牌跨运行时可达；修前 registerExport=未找到 ⇒ 渲染器全 run 回落 DejaVu Sans ⇒ CJK 整段不画；修后 status=NativeAotExport、按句柄命中 11/11、License+主窗口中文全出；B15-S4-AV 以 AU 的 bade64e1 纯 IL 为输入重跑 crossgen2 --targetos linux -O 生成 Linux R2R 件；**cl-a 图标-3（2026-11-26）：packfix（FontCacheUtil.Linux.cs 放开 pack application scheme + PresentationCore.Factory.Linux.cs 把 file:///<Asm>;component/… 还原 pack 目录、FontSourceCollection 枚举 .g.resources、字体字节落 /tmp/wpf-linux-packfonts/*.ttf 保住路径令牌）⇒ Theme.xaml 的 pack://application:,,,/Common.Resources;component/Fonts/#iconfont 可被解析，标题栏 btMin/btMax/btClose 的 U+E7E6/U+E694/U+E653 由 ukai 汉字改为 iconfont 图标；重建 IL 3,614,208 B / 43bca2bf…，crossgen2 后本件 5,005,312 B / ff56c39a… / r2r=YES"
+    freeze_dir: "/home/links-dev/deploy-artifacts/pm-build/freeze/iconfont-ff56c39a/linux-r2r"
     rollback:
-      path: "/home/links-dev/deploy-artifacts/pm-build/freeze/fontbridge-r2r-1a4099eb/rollback-bade64e1.dll"
-      sha256: "bade64e18c332c6b2c6d6029316f08c89f1e231eee4153c638289171cc194eeb"
-      bytes: 3612672
-    frozen_at: "2026-11-26T15:18:00+0800"
-    installed_at: "2026-11-26T15:16:30+0800"
-    evidence: "B15-S4-AV：deploy-artifacts/pm0281/cl-a-r2r-20261126.md + b15s4av/（logs/crossgen-PC.log、logs/peinfo.txt、r2r/PresentationCore.dll、backup/PresentationCore.dll.bade64e1-il、logs/cl-a-r2r-diag.log、shots/r2r-license-root-20261126.png 5de61b7e…、shots/r2r-main-window-20261126.png 34bd69f2…、runs/A1,B1,B2,A2、stats.py/stats.json）；crossgen2 10.0.12-servicing.26422.108+95017c71…、rc=0、1.22 s、产物 1a4099eb…/5,000,192 B、RTR 标记 1（`strings -a -n 3`；默认 min-4 不显示 3 字节签名）；R2R 下 cl-a 中文：[glyph-census] 按句柄命中=11 / 回落族名=0 / 有句柄但解析失败=0，[FACE_HANDOFF] NativeAotExport；冒烟 0 InvalidProgram/Unhandled/BadImageFormat；A/B A 中位 20.5906 s / B 中位 16.3143 s，REAL_IMPROVE_PCT=20.77%。前史：B15-S4-AU deploy-artifacts/pm0281/cl-a-cjk-20261126.md；B15-S4-AO 冻件批次 deploy-artifacts/pm0281/b15s4an/（ilcmp REAL_DIFF=0）"
-    previous_baseline: "bade64e18c332c6b2c6d6029316f08c89f1e231eee4153c638289171cc194eeb / 3,612,672 B（B15-S4-AU 纯 IL 修件，即 rollback.path；冻件 deploy-artifacts/pm-build/freeze/fontbridge-bade64e1/linux-il）；f8084002c23edd27d073c594540d1b81d86db12c0fc0c9b52d7a7683db3eb51f / 4,999,168 B（B15-S4-AO Linux R2R；冻件 deploy-artifacts/pm-build/freeze/r2r-035f467d/linux-r2r）；0b60ae9c2b3c97a3b86d61e5accc1915801cea7515186dae7cdea993a8a21bbd / 3,612,160 B（B15-S4-AB 纯 IL，冻件 deploy-artifacts/pm-build/freeze/pc-0b60ae9c）；更早 99d0a070… / 3,610,112 B（回滚件 deploy-artifacts/pm0281/b15s4ab/backup/PresentationCore.dll.orig-99d0a070）"
+      path: "/home/links-dev/deploy-artifacts/pm-build/freeze/iconfont-ff56c39a/rollback-1a4099eb.dll"
+      sha256: "1a4099eb13fc58f768dc45b4edca189dbf3f91fb9e631b92eb5b8e1f841a6574"
+      bytes: 5000192
+    frozen_at: "2026-11-26T17:34:00+0800"
+    installed_at: "2026-11-26T17:34:00+0800"
+    evidence: "cl-a 图标-3：deploy-artifacts/pm0281/cl-a-icons3-20261126.md + cl-a-icons3-20261126/（logs/run-11.log、logs/run-10-diag.log、logs/run-10-handoff.log、logs/lines10.txt、shots/before-11-root.png、shots/after-11-root.png、shots/after-10-root.png）；[FONT_PACK] collection uri=pack://application:,,,/Common.Resources;component/Fonts/ files=1 paths=[/tmp/wpf-linux-packfonts/B2434AE0….ttf]；[FACE_HANDOFF] 登记#3 token=0x2000000a path=/tmp/wpf-linux-packfonts/B2434AE0….ttf faceIndex=0；截图前后：−/□/×（iconfont）替换 珲/骓/忾（ukai 回退）；中文回归 [glyph-census] 按句柄命中=11 / 回落族名=0 / 有句柄但解析失败=0；冒烟 0 InvalidProgram/Unhandled/BadImageFormat。重建：build-port.mjs --only PresentationCore ⇒ 3,614,208 B / 43bca2bf…（纯 IL）；crossgen2 10.0.12-servicing.26422.108+95017c71…、rc=0、2.51 s ⇒ ff56c39a…/5,005,312 B、MVID 67A9BB3B-848D-4659-AF8D-44A23EAB81B5、r2r=YES major=16 flags=0x49"
+    previous_baseline: "1a4099eb13fc58f768dc45b4edca189dbf3f91fb9e631b92eb5b8e1f841a6574 / 5,000,192 B（B15-S4-AV Linux R2R，即 rollback.path；冻件 deploy-artifacts/pm-build/freeze/fontbridge-r2r-1a4099eb/linux-r2r）；bade64e18c332c6b2c6d6029316f08c89f1e231eee4153c638289171cc194eeb / 3,612,672 B（B15-S4-AU 纯 IL 修件；冻件 deploy-artifacts/pm-build/freeze/fontbridge-bade64e1/linux-il）；f8084002… / 4,999,168 B（B15-S4-AO Linux R2R）；0b60ae9c… / 3,612,160 B（B15-S4-AB 纯 IL）；更早 99d0a070… / 3,610,112 B"
     rebuild:
       reproducible: true
       kind: crossgen2
       repo: "/home/links-dev/netTest/GitProj/linux-desktop-perfect"
-      commit: "aa05615"
-      note: "输入 = B15-S4-AU 的 build-port 纯 IL 件 bade64e1…（冻件 fontbridge-bade64e1/linux-il；其 build_port 重建见 AU 同链：commit aa05615 + build-port.mjs --only PresentationCore）。crossgen2 10.0.12-servicing.26422.108+95017c71…（与运行期 10.0.12 commit 相同）单次生成，本件未重复跑；同工具对旧输入在 B15-S4-AJ/AL 两次生成逐字节相同（确定性已证）。旧件 f8084002 与新件均 5 MB 级，差异来自源 IL 变化（FontBridge 24 行）"
-      command: "/home/links-dev/deploy-artifacts/pm0281/b15s4w/tools/extracted/tools/crossgen2 @/home/links-dev/deploy-artifacts/pm0281/b15s4w/tools/refs-fw.rsp /home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/PresentationCore.dll -o:<out>/PresentationCore.dll -O --targetos linux"
+      commit: "aa05615 + cl-a 图标-3 本地 commit（branch b15s4au-fontbridge，未 push）"
+      note: "输入 = 本任务 build-port 纯 IL 件 43bca2bf…（3,614,208 B；源 = 40-build/wpf-port 的 FontCacheUtil.Linux.cs + shims/PresentationCore.Factory.Linux.cs packfix 7251d31a，叠加在 B15-S4-AV 源链上）。crossgen2 10.0.12-servicing.26422.108+95017c71… 单次生成，rc=0 / 2.51 s；产物 5,005,312 B（比输入大 ~1.39 MB 的原生代码）。旧件 1a4099eb 的源为 AU bade64e1；本件源 IL 变化来自 packfix 79 insertions / 5 deletions"
+      command: "node 40-build/wpf-port/build-port.mjs --only PresentationCore && /home/links-dev/deploy-artifacts/pm0281/b15s4w/tools/extracted/tools/crossgen2 @/home/links-dev/deploy-artifacts/pm0281/b15s4w/tools/refs-fw.rsp 40-build/wpf-port/src/Microsoft.DotNet.Wpf.Linux/src/PresentationCore/bin/Release/PresentationCore.dll -o:<out>/PresentationCore.dll -O --targetos linux"
       tool_version: "10.0.12-servicing.26422.108+95017c711e6afc1085133d440e42b4bd78155701"
-      input_sha256: "bade64e18c332c6b2c6d6029316f08c89f1e231eee4153c638289171cc194eeb"
-      measured: "2026-11-26 15:16 rc=0 / 1.22 s / 1a4099eb… 5,000,192 B（MVID 与输入一致 AD9A534E-738C-46DF-9522-CBC123F62550；RTR n3=1；peinfo r2r=YES major=16 flags=0x49）"
+      input_sha256: "43bca2bfa6ef78d1f52c0f0fea28b18763c55c78975a4ce8178aaac6a07b6880"
+      measured: "2026-11-26 17:32 rc=0 / 2.51 s / ff56c39a… 5,005,312 B（MVID 67A9BB3B-848D-4659-AF8D-44A23EAB81B5；peinfo r2r=YES major=16 flags=0x49）"
 
   - id: windowsbase
     path: "/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/WindowsBase.dll"
@@ -734,12 +734,12 @@ bypasses:
 snapshots:
   - id: current-2026-11-26-cl-a-r2r
     status: current
-    note: "B15-S4-AV 现役集合（2026-11-26 15:16 换件）：presentationcore = 1a4099eb…（5,000,192 B，Linux R2R；输入为 AU 的 bade64e1 纯 IL，crossgen2 10.0.12 --targetos linux -O；FontBridge 修复随 IL 保留 ⇒ 中文 + R2R 双满足）；其余成员与 current-2026-11-26-cl-a-fontbridge 相同。WB/PF 仍为 AO 批次 035f467d 的 d57ebc37/8d153c80；`r2r.strip-batch` 仍指 035f467d 冻件 MANIFEST.tsv（其 linux-r2r 行的 PC 记录为 AO 时代 f8084002，历史留档；现役 PC 以本快照 presentationcore 成员为准）"
+    note: "B15-S4-AV 现役集合（2026-11-26 15:16 换件；2026-11-26 17:34 cl-a 图标-3 换入 pack 字体族修件）：presentationcore = ff56c39a…（5,005,312 B，Linux R2R；输入为图标-3 build-port 纯 IL 43bca2bf…，源含 packfix 7251d31a；crossgen2 10.0.12 --targetos linux -O）；其余成员与 current-2026-11-26-cl-a-fontbridge 相同。WB/PF 仍为 AO 批次 035f467d 的 d57ebc37/8d153c80；`r2r.strip-batch` 仍指 035f467d 冻件 MANIFEST.tsv（其 linux-r2r 行的 PC 记录为 AO 时代 f8084002，历史留档；现役 PC 以本快照 presentationcore 成员为准）"
     members:
       shim.native: "f214da8864ab69703b011a601249b041d00a50e37e8d908d83529b92a41d92b8"
       wpfgfx.timer: "0ddfc118e48ba94a919e864e9151ea0aa497e8a622f290734ee56b073f83d9b6"
       wpfgfx.timer.dll: "0ddfc118e48ba94a919e864e9151ea0aa497e8a622f290734ee56b073f83d9b6"
-      presentationcore: "1a4099eb13fc58f768dc45b4edca189dbf3f91fb9e631b92eb5b8e1f841a6574"
+      presentationcore: "ff56c39ad4227dd49d930e8ed2a742763be85d617538e5e60490f4b4c22464be"
       presentationframework: "8d153c8018a58c91a0db6a965d618587801097cd491955b75ad826be0c81a53e"
       windowsbase: "d57ebc37f6006e56b47d6878ebd63a3c5e546c6c3ff1affbebfc6f00ad94e9cf"
       appdll.uia: "a64538e7c3edadf41d4a892a3dcf77165ae00dddbddfaaec699ddcea9042107c"

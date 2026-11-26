@@ -271,6 +271,11 @@ namespace MS.Internal.Text.TextInterface
         {
             if (uri == null) throw new ArgumentNullException(nameof(uri));
 
+            // pack://application 资源目录：① 家族引用 "/Asm;component/Fonts/" 在 Linux 上被
+            // Uri.TryCreate(...,Absolute) 误判为 file:///Asm;component/Fonts/ ⇒ 不存在则还原 pack；
+            // ② pack 目录按 FontSourceCollection 枚举（.g.resources 清单），字体落文件保住路径令牌。
+            uri = TryRedirectPackPart(uri);
+
             if (IsLocalUri(uri))
             {
                 string localPath = uri.LocalPath;
@@ -289,11 +294,74 @@ namespace MS.Internal.Text.TextInterface
                 }
             }
 
-            // 非本地（资源字体集合）：单个字体面的集合
-            IFontSource fontSource = _fontSourceFactory.Create(uri.AbsoluteUri);
-            fontSource.TestFileOpenable();
-            byte[] bytes = ReadFontSourceBytes(fontSource);
+            // 非本地：pack 目录可能含多个字体文件，按 FontSourceCollection 枚举，不能当单文件读流。
+            if (string.Equals(uri.Scheme, System.IO.Packaging.PackUriHelper.UriSchemePack, StringComparison.OrdinalIgnoreCase))
+            {
+                try
+                {
+                    IFontSourceCollection fontSources = _fontSourceCollectionFactory.Create(uri.AbsoluteUri);
+                    var fontFiles = new List<string>();
+                    foreach (IFontSource fontSource in fontSources)
+                    {
+                        fontSource.TestFileOpenable();
+                        byte[] fontBytes = ReadFontSourceBytes(fontSource);
+                        fontFiles.Add(MaterializePackFont(fontBytes, fontSource.Uri?.AbsoluteUri ?? uri.AbsoluteUri));
+                    }
+                    Console.Error.WriteLine("[FONT_PACK] collection uri=" + uri.AbsoluteUri
+                        + " files=" + fontFiles.Count + " paths=[" + string.Join(",", fontFiles) + "]");
+                    return new FontCollection(LinuxFontCollection.FromFiles(fontFiles));
+                }
+                catch (Exception e)
+                {
+                    // 失败=该资源目录没有可用字体面（与上游"找不到族"同语义）；日志留证，不炸进程。
+                    Console.Error.WriteLine("[FONT_PACK] load failed uri=" + uri.AbsoluteUri
+                        + " error=" + e.GetType().Name + ": " + e.Message);
+                    return new FontCollection(LinuxFontCollection.FromFiles(Array.Empty<string>()));
+                }
+            }
+
+            // 其它非本地协议：单个字体面的集合
+            IFontSource singleSource = _fontSourceFactory.Create(uri.AbsoluteUri);
+            singleSource.TestFileOpenable();
+            byte[] bytes = ReadFontSourceBytes(singleSource);
             return new FontCollection(LinuxFontCollection.FromBytes(bytes, 0, uri.AbsoluteUri));
+        }
+
+        /// <summary>file:///&lt;Asm&gt;;component/... 本地不存在时还原成 pack://application:,,,&lt;path&gt;。</summary>
+        private static Uri TryRedirectPackPart(Uri uri)
+        {
+            if (uri == null || !uri.IsAbsoluteUri || !uri.IsFile) return uri;
+            string path = uri.LocalPath;
+            if (string.IsNullOrEmpty(path) || path.IndexOf(";component/", StringComparison.OrdinalIgnoreCase) < 0) return uri;
+            if (Directory.Exists(path) || File.Exists(path)) return uri;
+            try
+            {
+                // 触发 PackUriHelper 静态构造（注册 pack 解析器），否则 "Invalid port specified"。
+                _ = System.IO.Packaging.PackUriHelper.UriSchemePack;
+                Uri packUri = new Uri("pack://application:,,," + path, UriKind.Absolute);
+                Console.Error.WriteLine("[FONT_PACK] redirect file-uri=" + uri.AbsoluteUri + " -> " + packUri.AbsoluteUri);
+                return packUri;
+            }
+            catch (Exception e)
+            {
+                Console.Error.WriteLine("[FONT_PACK] redirect failed uri=" + uri.AbsoluteUri
+                    + " error=" + e.GetType().Name + ": " + e.Message);
+                return uri;
+            }
+        }
+
+        /// <summary>pack 字节落成真实文件（Provider 跨运行时令牌按路径；FromBytes 的 SourcePath=null）。</summary>
+        private static string MaterializePackFont(byte[] bytes, string uriString)
+        {
+            string dir = Path.Combine(Path.GetTempPath(), "wpf-linux-packfonts");
+            Directory.CreateDirectory(dir);
+            string hash;
+            using (var sha = System.Security.Cryptography.SHA256.Create())
+                hash = Convert.ToHexString(sha.ComputeHash(System.Text.Encoding.UTF8.GetBytes(uriString ?? string.Empty)));
+            string path = Path.Combine(dir, hash + ".ttf");
+            if (!File.Exists(path) || new FileInfo(path).Length != bytes.Length)
+                File.WriteAllBytes(path, bytes);
+            return path;
         }
 
         // =================================================================================

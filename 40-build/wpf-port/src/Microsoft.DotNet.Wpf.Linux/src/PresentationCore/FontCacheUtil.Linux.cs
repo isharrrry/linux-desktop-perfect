@@ -516,7 +516,13 @@ namespace MS.Internal.FontCache
         internal static bool IsSupportedSchemeForAbsoluteFontFamilyUri(Uri absoluteUri)
         {
             // The only absolute URIs we allow in font family references are "file:" URIs.
-            return absoluteUri.IsFile;
+            if (absoluteUri.IsFile)
+                return true;
+
+            // WPF-on-Linux：内嵌 iconfont 走 pack://application 资源（PackWebRequest/ResourceManager）。
+            // Windows 上这条由 pack URI 规范化承担；Linux 侧此前只认 file: ⇒ 资源字体族一律 Unresolved。
+            return string.Equals(absoluteUri.Scheme, PackUriHelper.UriSchemePack, StringComparison.OrdinalIgnoreCase)
+                && BaseUriHelper.IsPackApplicationUri(absoluteUri);
         }
 
 
