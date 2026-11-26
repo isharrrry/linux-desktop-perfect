@@ -132,10 +132,10 @@ artifacts:
     bytes: 3612160
     ticket: "PM-0132/PM-0133；B15-S4-A 新基线（2026-11-25）；B15-S4-AB 字体索引（2026-11-26）"
     role: "WPF 托管核心；B15-S4-A 采用当前 HEAD 重编件为新基线（HEAD 已含 PM-0102 MediaContext.Linux.cs 替换，旧件 ca0a2e6e 无法与改件分离归因）；B15-S4-AB 增 HbFontCandidates.EnsureScan 共享字体索引快路径（命中 0 次字体 open，未命中/过期逐字回退全量扫描）"
-    freeze_dir: "/home/links-dev/deploy-artifacts/pm-build/freeze/pc-99d0a070"
-    frozen_at: "2026-11-25T12:33:58+0800"
+    freeze_dir: "/home/links-dev/deploy-artifacts/pm-build/freeze/pc-0b60ae9c"
+    frozen_at: "2026-11-26T10:21:53+0800"
     installed_at: "2026-11-26T10:09:00+0800"
-    evidence: "B15-S4-AB：deploy-artifacts/pm0281/b15s4ab/（A/B 4 次、strace openat A=1335/B=424、截图 B-trace-window/B-diff-panel2、回滚件 backup/PresentationCore.dll.orig-99d0a070）；旧基线冻件见 freeze_dir（仅 99d0a070）"
+    evidence: "B15-S4-AB：deploy-artifacts/pm0281/b15s4ab/（A/B 4 次、strace openat A=1335/B=424、截图 B-trace-window/B-diff-panel2、回滚件 backup/PresentationCore.dll.orig-99d0a070）；现行基线冻件见 freeze_dir（pc-0b60ae9c），历史冻件保留在 deploy-artifacts/pm-build/freeze/pc-99d0a070（未删）"
     previous_baseline: "ca0a2e6e0b685746acb6763f6dcd09435c3cb4842810b23324d122e01f11c5a2 / 3,609,088 B（旧冻件目录 /home/links-dev/deploy-freeze/pm0132-pc-ca0a2e6e0b6857；回滚件 deploy-artifacts/pm-build/rollback/PresentationCore.dll.ca0a2e6e.dll）；直接前版 99d0a070… / 3,610,112 B（回滚件 deploy-artifacts/pm0281/b15s4ab/backup/PresentationCore.dll.orig-99d0a070）"
     rebuild:
       reproducible: true
@@ -371,7 +371,7 @@ snapshots:
       shim.native: "11d3fd930e2788c56def0430762d1cebe03840d422bfb29238583fc236d8f24d"
       wpfgfx.timer: "0ddfc118e48ba94a919e864e9151ea0aa497e8a622f290734ee56b073f83d9b6"
       wpfgfx.timer.dll: "0ddfc118e48ba94a919e864e9151ea0aa497e8a622f290734ee56b073f83d9b6"
-      presentationcore: "99d0a070ff11be3539b3797ae6cf09142f7975333132cc986ae9cfc9bab8f6e1"
+      presentationcore: "0b60ae9c2b3c97a3b86d61e5accc1915801cea7515186dae7cdea993a8a21bbd"
       windowsbase: "06c470e05dab76efa18c4b0460476a3963a7763440e66f38b79198570b1cdd9e"
       appdll.uia: "8bda39d73d70e30ee08ab851939f3a6be050937628387331cd300e7c3c8b3df2"
       helper.gitselfheal: "753ae5f3bb3df5bd8e4b3ecbfa1f7db1e35c9fe0d28575caf5cb1b09ba610521"
@@ -439,3 +439,4 @@ corrections:
   - "2026-11-24 运维更正（PM-0155 定稿）：按现场实读更新四处现役件 —— `shim.native` 17538e0d→f42fae1d / 825,200→843,360 B（第十二批常驻）；`wpfgfx.timer` 与 `.dll` e453e714→0ddfc118 / 5,156,304→5,164,496 B（第十四批常驻，`WPF_LINUX_DIFF_DAMAGE` 默认关）；`helper.uiabridge` a101c648→8a4d31e0 / 9,728→26,112 B（第十二批常驻托管件）；`current-2026-11-19T1945` 的 members 同步改。改后 `verify-manifest.sh` 应为 `VERDICT=OK`。"
   - "2026-11-24 运维（PM-0277 常驻）：`shim.native` 由 f42fae1d / 843,360 B 同步为 3e4599f9 / 844,280 B（语义队列消费修复件；`current-2026-11-19T1945` 成员同步）；回滚件在 `deploy-artifacts/pm-atspi-action/rollback/libwpfwin32.f42fae1d.so`。"
   - "2026-11-25 运维（PM-0109 常驻，B15-S4-G）：`shim.native` 由 f92850fe / 844,384 B 同步为 11d3fd93 / 844,432 B（B15-S4-B 候选兜底点击件：语义未命中且 `WPF_LINUX_ATSPI_ACTION_XY` 非空时落回 bounds 坐标 XTest；`current-2026-11-19T1945` 成员同步）；回滚件 `deploy-artifacts/pm0109/rollback/libwpfwin32.f92850fe.so`；常驻记录 `deploy-artifacts/pm0109/PM-0109-RESIDENT-20261125.txt`（PM-0279 两目标 DoAction ret=True/ok=1）。"
+  - "2026-11-26 运维（B15-S4-AC，清单补齐）：B15-S4-AB 换入 presentationcore 0b60ae9c / 3,612,160 B 时只改了 artifact 条目，冻件与快照两处没跟上 ⇒ `verify-manifest.sh` 报 `fail_drift=2`。本轮新建冻件目录 `deploy-artifacts/pm-build/freeze/pc-0b60ae9c/`（`cp -p` 现役件，sha 与现役逐字节相同）并把 `freeze_dir` 指过去；旧冻件目录 `pc-99d0a070/`（99d0a070 / 3,610,112 B）保留不删。`current-2026-11-19T1945.members.presentationcore` 同步为 0b60ae9c…。改后 `verify-manifest.sh` 应为 `rc=0 / VERDICT=OK / fail_drift=0`。证据件 `deploy-artifacts/ledger/MANIFEST-AB-SYNC-20261126.txt`。"
