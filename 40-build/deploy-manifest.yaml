@@ -128,32 +128,32 @@ artifacts:
 
   - id: presentationcore
     path: "/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/PresentationCore.dll"
-    sha256: "f8084002c23edd27d073c594540d1b81d86db12c0fc0c9b52d7a7683db3eb51f"
-    bytes: 4999168
-    ticket: "PM-0132/PM-0133；B15-S4-A 新基线（2026-11-25）；B15-S4-AB 字体索引（2026-11-26）；B15-S4-AO 自建 Linux R2R（批次 035f467d）"
-    role: "WPF 托管核心；B15-S4-A 采用当前 HEAD 重编件为新基线（HEAD 已含 PM-0102 MediaContext.Linux.cs 替换，旧件 ca0a2e6e 无法与改件分离归因）；B15-S4-AB 增 HbFontCandidates.EnsureScan 共享字体索引快路径（命中 0 次字体 open，未命中/过期逐字回退全量扫描）；B15-S4-AO 换为按自产闭包 crossgen 的 Linux R2R 件（R2R 开启后省 JIT）"
-    freeze_dir: "/home/links-dev/deploy-artifacts/pm-build/freeze/r2r-035f467d/linux-r2r"
+    sha256: "bade64e18c332c6b2c6d6029316f08c89f1e231eee4153c638289171cc194eeb"
+    bytes: 3612672
+    ticket: "PM-0132/PM-0133；B15-S4-A 新基线（2026-11-25）；B15-S4-AB 字体索引（2026-11-26）；B15-S4-AO 自建 Linux R2R（批次 035f467d）；B15-S4-AU 字体面令牌桥探测路径（2026-11-26，cl-a 中文不显示）"
+    role: "WPF 托管核心；B15-S4-A 采用当前 HEAD 重编件为新基线（HEAD 已含 PM-0102 MediaContext.Linux.cs 替换，旧件 ca0a2e6e 无法与改件分离归因）；B15-S4-AB 增 HbFontCandidates.EnsureScan 共享字体索引快路径（命中 0 次字体 open，未命中/过期逐字回退全量扫描）；B15-S4-AO 换为按自产闭包 crossgen 的 Linux R2R 件（R2R 开启后省 JIT）；**B15-S4-AU 换为纯 IL 修件：FontBridge.CandidateMilLibraryPaths 增加「PresentationCore 自己所在目录」（wpfgfx_cor3.so 绝对路径）⇒ MilFontFace_RegisterFromFile 可探测 ⇒ 字体面令牌跨运行时可达；修前 registerExport=未找到 ⇒ 渲染器全 run 回落 DejaVu Sans ⇒ CJK 整段不画；修后 status=NativeAotExport、按句柄命中 11/11、License+主窗口中文全出。本件为 build-port 纯 IL（无 crossgen），R2R 启动收益待在本修法上重跑 crossgen 后恢复**"
+    freeze_dir: "/home/links-dev/deploy-artifacts/pm-build/freeze/fontbridge-bade64e1/linux-il"
     rollback:
-      path: "/home/links-dev/deploy-artifacts/pm-build/freeze/r2r-035f467d/rollback-pre/linux/PresentationCore.dll"
-      sha256: "0b60ae9c2b3c97a3b86d61e5accc1915801cea7515186dae7cdea993a8a21bbd"
-      bytes: 3612160
-    frozen_at: "2026-11-26T10:21:53+0800"
-    installed_at: "2026-11-26T13:30:00+0800"
-    evidence: "B15-S4-AB：deploy-artifacts/pm0281/b15s4ab/（A/B 4 次、strace openat A=1335/B=424、截图 B-trace-window/B-diff-panel2、回滚件 backup/PresentationCore.dll.orig-99d0a070）；现行基线冻件见 freeze_dir（r2r-035f467d/linux-r2r，f8084002…），历史冻件保留在 deploy-artifacts/pm-build/freeze/pc-0b60ae9c 与 pc-99d0a070（未删）；B15-S4-AO 冻件批次证据 deploy-artifacts/pm0281/b15s4an/（ilcmp REAL_DIFF=0）"
-    previous_baseline: "0b60ae9c2b3c97a3b86d61e5accc1915801cea7515186dae7cdea993a8a21bbd / 3,612,160 B（B15-S4-AB 纯 IL 现役件，即 rollback.path；冻件 deploy-artifacts/pm-build/freeze/pc-0b60ae9c）；更早 ca0a2e6e0b685746acb6763f6dcd09435c3cb4842810b23324d122e01f11c5a2 / 3,609,088 B（旧冻件目录 /home/links-dev/deploy-freeze/pm0132-pc-ca0a2e6e0b6857；回滚件 deploy-artifacts/pm-build/rollback/PresentationCore.dll.ca0a2e6e.dll）；直接前版 99d0a070… / 3,610,112 B（回滚件 deploy-artifacts/pm0281/b15s4ab/backup/PresentationCore.dll.orig-99d0a070）"
+      path: "/home/links-dev/deploy-artifacts/pm-build/freeze/fontbridge-bade64e1/rollback-f8084002.dll"
+      sha256: "f8084002c23edd27d073c594540d1b81d86db12c0fc0c9b52d7a7683db3eb51f"
+      bytes: 4999168
+    frozen_at: "2026-11-26T15:09:00+0800"
+    installed_at: "2026-11-26T15:04:30+0800"
+    evidence: "B15-S4-AU：deploy-artifacts/pm0281/cl-a-cjk-20261126.md + cl-a-cjk-20261126/（run-10.before/after 日志、shots/ 前后截图、backup/PresentationCore.dll.orig-f8084002、fontbridge.diff）；修前 [FACE_HANDOFF] status=ProcessLocalOnly registerExport=未找到、[glyph-census] 有句柄但解析失败=11/DejaVu Sans runs=11（glyph id maxId=40218 来自 CJK 面）；修后 status=NativeAotExport、按句柄命中=11、Noto Sans CJK JP runs=9（覆盖U+4E2D=是）；License 662x292 与主窗口 1584x960 中文全出（after-license-root 5de61b7e…、after-main-client 34bd69f2…）。前史：B15-S4-AB：deploy-artifacts/pm0281/b15s4ab/；B15-S4-AO 冻件批次 deploy-artifacts/pm0281/b15s4an/（ilcmp REAL_DIFF=0）"
+    previous_baseline: "f8084002c23edd27d073c594540d1b81d86db12c0fc0c9b52d7a7683db3eb51f / 4,999,168 B（B15-S4-AO Linux R2R 现役件，即 rollback.path；冻件 deploy-artifacts/pm-build/freeze/r2r-035f467d/linux-r2r）；0b60ae9c2b3c97a3b86d61e5accc1915801cea7515186dae7cdea993a8a21bbd / 3,612,160 B（B15-S4-AB 纯 IL，冻件 deploy-artifacts/pm-build/freeze/pc-0b60ae9c）；更早 99d0a070… / 3,610,112 B（回滚件 deploy-artifacts/pm0281/b15s4ab/backup/PresentationCore.dll.orig-99d0a070）"
     rebuild:
-      reproducible: false
+      reproducible: true
       kind: repo-commit
       repo: "/home/links-dev/netTest/GitProj/linux-desktop-perfect"
-      commit: "357a541"
-      commit_note: "B15-S4-A 新基线：实际 HEAD（任务书写 b9b2376，b9b2376 是 HEAD 祖先）；40-build/wpf-port 子树 b9b2376..HEAD 无改动 ⇒ 构建输入等同 b9b2376。B15-S4-AB（357a541）在 99d0a070 基础上加了 HbFontCandidates 共享索引快路径；旧冻件目录仍只对应 99d0a070"
+      commit: "4993e18"
+      commit_note: "B15-S4-AU（2026-11-26）在 HEAD 281b7a5 的工作区上改 2 个源文件（shims/PresentationCore.FontBridge.cs 新增 24 行；PresentationCore/FamilyCollection.Linux.cs 保留 B15-S4-AT 的 CONSOLAS 别名 10 行）后重编；commit 字段为本次本地提交（见 git log 最新 B15-S4-AU 条）"
       build_script: "40-build/wpf-port/build-port.mjs"
       build_cmd: "/home/links-dev/node/bin/node 40-build/wpf-port/build-port.mjs --only PresentationCore --upstream 40-build/build/wpf"
       toolchain: "node v24.22.3（/home/links-dev/node/bin/node）；非交互 shell 的 PATH 里没有 node，命令必须写绝对路径（实测 bare node 报 rc=127）"
       output: "40-build/wpf-port/src/Microsoft.DotNet.Wpf.Linux/src/PresentationCore/bin/Release/PresentationCore.dll"
-      measured: "2026-11-25 12:32 重建 29,641 ms，产物 99d0a070… 3,610,112 B；2026-11-26 10:08（357a541）重建 37,717 ms，产物 0b60ae9c… 3,612,160 B（+2,048 B，索引读入器）"
+      measured: "2026-11-26 15:04 重建 rc=0 / 39,710 ms / bade64e1… 3,612,672 B；前史 2026-11-26 10:08（357a541）37,717 ms / 0b60ae9c… 3,612,160 B"
       baseline: "9a9504f8c85597502378a580f9863b2bd2dbfca270824c92fb97602a43b284e2"
-      note: "fix-only build, no LdpTiming DRAW instrumentation；renderclock 插桩脚本 bcc8acb 不是本件生产者。B15-S4-A 2026-11-25：本件已换入现役（冒烟三证过，见 deploy-artifacts/pm-build/BUILD-BASELINE-20261125.txt）；旧基线回滚件见 previous_baseline。**B15-S4-AO：本 artifact 现为 crossgen 后的 Linux R2R 件 f8084002…/4,999,168 B，上述 build_cmd 产出的是纯 IL 前身 0b60ae9c…/3,612,160 B，不逐字节等于本件 ⇒ reproducible 由 true 改 false（R2R 件不承诺可重建）**"
+      note: "fix-only build, no LdpTiming DRAW instrumentation。**B15-S4-AU：本件为 build-port 纯 IL（无 crossgen2 工具，未重做 Linux R2R）；R2R 件 f8084002… 保留为 rollback.path，待在本修法上重跑 crossgen 后恢复 R2R 启动收益。** B15-S4-AO 的 R2R 冻件 r2r-035f467d/linux-r2r 仍是 f8084002… 原样保留（未删）"
 
   - id: windowsbase
     path: "/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/WindowsBase.dll"
@@ -735,9 +735,27 @@ bypasses:
 # ---------------------------------------------------------------- snapshots
 # 回滚以版本集合为单位；current = 现役集合，shim 的回滚件按链列出
 snapshots:
-  - id: current-2026-11-26-r2r
+  - id: current-2026-11-26-cl-a-fontbridge
     status: current
-    note: "B15-S4-AO 全链路 R2R 落地后的现役集合（批次 035f467d）：29 件 Windows R2R 剥离件 + 3 件自建 Linux R2R。`r2r.strip-batch` 成员是冻件 MANIFEST.tsv 的 sha256（29 条逐件 sha 在该文件内）。旧集合 current-2026-11-19T1945 已 superseded，其成员原样保留在 historical_members（不参与校验，仅供回滚取证）"
+    note: "B15-S4-AU 字体面令牌桥修后现役集合（2026-11-26 15:04）：presentationcore 换为 bade64e1…（3,612,672 B，纯 IL；FontBridge.CandidateMilLibraryPaths 增加 PresentationCore 所在目录 ⇒ MilFontFace_RegisterFromFile 可达）；其余成员与 current-2026-11-26-r2r 相同。`r2r.strip-batch` 仍指 035f467d 冻件（29 strip 件未变）；PC 已不在该 R2R 批次部署位，待本修法重跑 crossgen 后另立 R2R 批次"
+    members:
+      shim.native: "11d3fd930e2788c56def0430762d1cebe03840d422bfb29238583fc236d8f24d"
+      wpfgfx.timer: "0ddfc118e48ba94a919e864e9151ea0aa497e8a622f290734ee56b073f83d9b6"
+      wpfgfx.timer.dll: "0ddfc118e48ba94a919e864e9151ea0aa497e8a622f290734ee56b073f83d9b6"
+      presentationcore: "bade64e18c332c6b2c6d6029316f08c89f1e231eee4153c638289171cc194eeb"
+      presentationframework: "8d153c8018a58c91a0db6a965d618587801097cd491955b75ad826be0c81a53e"
+      windowsbase: "d57ebc37f6006e56b47d6878ebd63a3c5e546c6c3ff1affbebfc6f00ad94e9cf"
+      appdll.uia: "a64538e7c3edadf41d4a892a3dcf77165ae00dddbddfaaec699ddcea9042107c"
+      helper.gitselfheal: "753ae5f3bb3df5bd8e4b3ecbfa1f7db1e35c9fe0d28575caf5cb1b09ba610521"
+      helper.uiabridge: "8a4d31e0c611f00b402e713f60a746e9b2fc68546c23e04a53ac5156c2c10224"
+      applib.gong: "c595b8cc1f71f36327a89fe97a312a7d102420d0fc8781c27485767bb070d654"
+      applib.split-pm0138: "52cf60923140e8e639901e74ebeb64be9d8118c558dc75ff4c46593a08de6b89"
+      helper.pm0138: "4920114d59d5030267c05cafcd35a452f926ae874dea98fb8f006ab09a68ea7e"
+      hook.pnsguard: "e9092eda6c4e5e37393783977f09c12ab0df026eabf24ea2d073d2dae0cb24da"
+      r2r.strip-batch: "035f467dac03b4ccb95fdf311db32a85c2f5dde6a641ea15e3cb34974104e11e"
+  - id: current-2026-11-26-r2r
+    status: superseded
+    note: "B15-S4-AO 全链路 R2R 落地后的现役集合（批次 035f467d）：29 件 Windows R2R 剥离件 + 3 件自建 Linux R2R。`r2r.strip-batch` 成员是冻件 MANIFEST.tsv 的 sha256（29 条逐件 sha 在该文件内）。旧集合 current-2026-11-19T1945 已 superseded，其成员原样保留在 historical_members（不参与校验，仅供回滚取证）。**2026-11-26 15:04 起 superseded：B15-S4-AU 把 presentationcore 换为 bade64e1… 纯 IL 修件（R2R 待重跑）；members 原样保留仅供取证，不再参与 current 成员校验**"
     members:
       shim.native: "11d3fd930e2788c56def0430762d1cebe03840d422bfb29238583fc236d8f24d"
       wpfgfx.timer: "0ddfc118e48ba94a919e864e9151ea0aa497e8a622f290734ee56b073f83d9b6"

@@ -303,6 +303,30 @@ namespace WpfLinux.Shims.PresentationCore
         private static string[] CandidateMilLibraryPaths()
         {
             var candidates = new System.Collections.Generic.List<string>();
+
+            // ★ B15-S4-AU（cl-a 中文不显示）：**先查 PresentationCore 自己所在的目录**
+            //   （= …/Microsoft.WindowsDesktop.App/<ver>，wpfgfx_cor3.so 与 PC 同目录）。
+            //   实测：原有候选全部未命中 ⇒ `registerExport=未找到` ⇒ 令牌只落进程内表 ⇒
+            //   MIL 反查不到 ⇒ 每个 glyph run 回落 SPI 默认族（DejaVu Sans）⇒
+            //   **用 CJK 面整形出的 glyph id 拿拉丁面光栅化 ⇒ 中文整段不画（ASCII 正常）**。
+            //   为什么裸名也会失败：该 .so **没有 SONAME**（`readelf -d` 无 SONAME 项），
+            //   应用命令行也没设 LD_LIBRARY_PATH ⇒ `dlopen("wpfgfx_cor3.so")` 找不到；
+            //   给**绝对路径**才会与运行时已加载的那一份是同一个实例（/proc/<pid>/maps 同路径）。
+            try
+            {
+                string pcPath = typeof(FontFaceBridge).Assembly.Location;
+                if (!string.IsNullOrEmpty(pcPath))
+                {
+                    string pcDir = Path.GetDirectoryName(pcPath);
+                    if (!string.IsNullOrEmpty(pcDir))
+                        candidates.Add(Path.Combine(pcDir, MilCoreSharedObjectName));
+                }
+            }
+            catch (Exception)
+            {
+                // Assembly.Location 在单文件/AOT 宿主里可能为空 —— 跳过这一档，不影响其余候选。
+            }
+
             string baseDirectory = AppContext.BaseDirectory;
             candidates.Add(Path.Combine(baseDirectory, MilCoreSharedObjectName));
 

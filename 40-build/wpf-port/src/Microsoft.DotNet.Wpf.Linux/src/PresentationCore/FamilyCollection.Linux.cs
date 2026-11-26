@@ -1712,12 +1712,22 @@ namespace MS.Internal.FontCache
             if (!OperatingSystem.IsWindows())
             {
                 string _aliasFrom = familyName;
+                // 两类分开：**UI 字体**（正文/菜单，比例）与**等宽字体**（日志/代码/数据表）——
+                // 别把 UI 字体映射成等宽。等宽目标优先 CJK 等宽（中文+英文都覆盖）：拉丁-only
+                // 的替代会把中文全压给回退层，面选不中时就是空白。
                 switch (familyName.ToUpperInvariant())
                 {
+                    // ── UI 字体（比例）──
                     case "MARLETT": familyName = "DejaVu Sans"; break;          // 树控件展开/折叠箭头
                     case "SEGOE UI SEMIBOLD": familyName = "Noto Sans CJK SC"; break;  // 菜单粗体
                     case "GLOBAL USER INTERFACE": familyName = "Noto Sans CJK SC"; break; // 系统 UI 别名
                     case "ARIAL": familyName = "Liberation Sans"; break;        // 空字体族的规范名
+                    // ── 等宽字体 ──
+                    case "CONSOLAS":
+                        familyName = (_fontCollection != null && _fontCollection["Noto Sans Mono CJK SC"] != null)
+                            ? "Noto Sans Mono CJK SC"     // 首选：CJK 等宽（fc-match 命中 NotoSansCJK-Regular.ttc）
+                            : "DejaVu Sans Mono";         // 次选：fc-match Consolas 的落点（仅拉丁）
+                        break;
                 }
                 if (_aliasFrom != familyName)
                     Console.Error.WriteLine("[FONT_ALIAS] from=" + _aliasFrom + " to=" + familyName);
