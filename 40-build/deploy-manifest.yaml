@@ -30,11 +30,11 @@ paths:
 artifacts:
   - id: shim.native
     path: "/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/libwpfwin32.so"
-    sha256: "11d3fd930e2788c56def0430762d1cebe03840d422bfb29238583fc236d8f24d"
-    bytes: 844432
+    sha256: "f214da8864ab69703b011a601249b041d00a50e37e8d908d83529b92a41d92b8"
+    bytes: 848768
     ticket: "PM-0109（B15-S4-G：兜底点击件常驻 + PM-0279 回测）"
     role: "WPF Win32/GDI/AT-SPI 原生垫片；PM-0109 B2 兜底：语义未命中且 WPF_LINUX_ATSPI_ACTION_XY 非空 ⇒ 保留控件 target、落回 bounds 坐标 XTest（零宽 bounds 用左缘中点）；语义命中/未设 env 时行为不变"
-    installed_at: "2026-11-25T14:34:07+0800"
+    installed_at: "2026-11-26T17:25:00+0800"
     evidence: "换件备份 deploy-artifacts/pm0109/rollback/libwpfwin32.f92850fe.so（f92850fe…/844,384 B）；常驻记录 deploy-artifacts/pm0109/PM-0109-RESIDENT-20261125.txt；候选构建日志 deploy-artifacts/pm0109/fallback-build2.log（源 40-build/native-shim/src/win32_atspi.c + 补丁 deploy-artifacts/pm0109/fallback-patch.diff）"
     rebuild:
       reproducible: false
@@ -736,7 +736,7 @@ snapshots:
     status: current
     note: "B15-S4-AV 现役集合（2026-11-26 15:16 换件）：presentationcore = 1a4099eb…（5,000,192 B，Linux R2R；输入为 AU 的 bade64e1 纯 IL，crossgen2 10.0.12 --targetos linux -O；FontBridge 修复随 IL 保留 ⇒ 中文 + R2R 双满足）；其余成员与 current-2026-11-26-cl-a-fontbridge 相同。WB/PF 仍为 AO 批次 035f467d 的 d57ebc37/8d153c80；`r2r.strip-batch` 仍指 035f467d 冻件 MANIFEST.tsv（其 linux-r2r 行的 PC 记录为 AO 时代 f8084002，历史留档；现役 PC 以本快照 presentationcore 成员为准）"
     members:
-      shim.native: "11d3fd930e2788c56def0430762d1cebe03840d422bfb29238583fc236d8f24d"
+      shim.native: "f214da8864ab69703b011a601249b041d00a50e37e8d908d83529b92a41d92b8"
       wpfgfx.timer: "0ddfc118e48ba94a919e864e9151ea0aa497e8a622f290734ee56b073f83d9b6"
       wpfgfx.timer.dll: "0ddfc118e48ba94a919e864e9151ea0aa497e8a622f290734ee56b073f83d9b6"
       presentationcore: "1a4099eb13fc58f768dc45b4edca189dbf3f91fb9e631b92eb5b8e1f841a6574"

@@ -99,6 +99,50 @@ static void atspi_warn(const char *fmt, ...)
     fputc('\n', stderr); fflush(stderr);
 }
 
+/* 【PM-0281 a11y-1】AT-SPI 应用名：不再硬编码。A) $WPF_LINUX_ATSPI_APP_NAME；B) 入口程序集名
+   （/proc/self/cmdline 首个 .dll/.exe basename）。过滤 [A-Za-z0-9_.-]，atspi_ensure() 里一次算好。 */
+static char g_app_name[64], g_app_wellknown[128];
+static void atspi_name_filter(const char *in, char *out, size_t outsz)
+{
+    size_t j = 0, k = 0;
+    for (const char *p = in; p && *p && j + 2 < outsz; ++p) {
+        unsigned char c = (unsigned char)*p;
+        if ((c>='A'&&c<='Z')||(c>='a'&&c<='z')||(c>='0'&&c<='9')||c=='_'||c=='.'||c=='-') out[j++] = (char)c;
+        else if (j && out[j-1] != '-') out[j++] = '-';
+    }
+    out[j] = '\0';
+    while (j && (out[j-1] == '-' || out[j-1] == '.')) out[--j] = '\0';
+    while (out[k] == '-' || out[k] == '.') ++k;
+    if (k) memmove(out, out + k, strlen(out + k) + 1);
+    if (out[0] >= '0' && out[0] <= '9' && strlen(out) + 5 < outsz) {   /* D-Bus 名段不得以数字开头 */
+        memmove(out + 4, out, strlen(out) + 1); memcpy(out, "app-", 4);
+    }
+}
+static void atspi_app_name_init(void)
+{
+    const char *env = getenv("WPF_LINUX_ATSPI_APP_NAME"); char raw[256] = "";
+    if (g_app_name[0]) return;
+    if (env && *env) atspi_name_filter(env, g_app_name, sizeof(g_app_name));
+    if (!g_app_name[0]) {
+        FILE *f = fopen("/proc/self/cmdline", "rb");
+        size_t n = f ? fread(raw, 1, sizeof(raw) - 1, f) : 0;
+        if (f) fclose(f); raw[n] = '\0';
+        for (size_t off = 0; off < n; ) {          /* `dotnet <entry>.dll`；argv0 的 .exe 也命中 */
+            const char *tok = raw + off; size_t tl = strlen(tok); off += tl + 1;
+            if (tl > 4 && (strcasecmp(tok + tl - 4, ".dll") == 0 || strcasecmp(tok + tl - 4, ".exe") == 0)) {
+                const char *b = strrchr(tok, '/');
+                snprintf(raw, sizeof(raw), "%s", b ? b + 1 : tok); raw[strlen(raw) - 4] = '\0';
+                break;
+            }
+        }
+        if (strcasecmp(raw, "dotnet") == 0) raw[0] = '\0';   /* 派生名不得是 dotnet */
+        atspi_name_filter(raw, g_app_name, sizeof(g_app_name));
+    }
+    if (!g_app_name[0]) snprintf(g_app_name, sizeof(g_app_name), "%s", "wpf-app");
+    snprintf(g_app_wellknown, sizeof(g_app_wellknown), "org.a11y.atspi.%s", g_app_name);
+    atspi_diag("[ATSPI] 应用名=%s（well-known=%s）", g_app_name, g_app_wellknown);
+}
+
 /* 【PM-0154】1 = atspi_address() 最终退到了 $DBUS_SESSION_BUS_ADDRESS（不是真的 a11y 总线） */
 static int g_atspi_fell_back = 0;
 
@@ -234,6 +278,7 @@ static int atspi_ensure(void)
         return r;
     }
     atspi_diag("[ATSPI] ensure 第 %d 次调用 -> 首次初始化", my_call);
+    atspi_app_name_init();                             /* 【PM-0281 a11y-1】应用名一次算好 */
     g_bus_state = -1;                                  /* 先悲观：任何一步失败都保持放弃 */
 
     char addr[1024];
@@ -284,17 +329,19 @@ static int atspi_ensure(void)
      *   （`RegisterApplication` 是 AT-SPI1 API，AT-SPI2 已废弃 —— 那条路本仓一直在报错。） */
     {
         DBusError nerr; dbus_error_init(&nerr);
-        int rc = dbus_bus_request_name(g_bus, "org.a11y.atspi.SourceTree",
+        int rc = dbus_bus_request_name(g_bus, g_app_wellknown,
                                        DBUS_NAME_FLAG_REPLACE_EXISTING, &nerr);
         /* 【K-616b】打印原始 rc（0=PRIMARY_OWNER 1=IN_QUEUE 2=EXISTS 3=ALREADY_OWNER） */
         atspi_diag("[ATSPI] request_name rc=%d (0=PRIMARY 1=IN_QUEUE 2=EXISTS 3=ALREADY) err=%s",
                    rc, nerr.message ? nerr.message : "(none)");
         dbus_connection_flush(g_bus);
         if (rc == DBUS_REQUEST_NAME_REPLY_PRIMARY_OWNER || rc == DBUS_REQUEST_NAME_REPLY_ALREADY_OWNER) {
-            snprintf(g_bus_name, sizeof(g_bus_name), "%s", "org.a11y.atspi.SourceTree");
-            atspi_diag("[ATSPI] well-known 名字注册成功：org.a11y.atspi.SourceTree");
+            snprintf(g_bus_name, sizeof(g_bus_name), "%s", g_app_wellknown);
+            atspi_diag("[ATSPI] well-known 名字注册成功：%s", g_app_wellknown);
         } else {
-            atspi_diag("[ATSPI] 名字注册失败 rc=%d：%s", rc, nerr.message ? nerr.message : "?");
+            /* 【PM-0281 a11y-1】抢不到名 ⇒ 保持连接唯一名（:1.x），不回落任何硬编码名。 */
+            atspi_diag("[ATSPI] 名字注册失败 rc=%d：%s（保留唯一名 %s）", rc,
+                       nerr.message ? nerr.message : "?", g_bus_name);
         }
         dbus_error_free(&nerr);
     }
@@ -356,7 +403,7 @@ static int atspi_ensure(void)
                关联连接 owner，进程退出后旧条目不被回收，每启动一次积一条 stale app
                （实测 86 个别名全指向同一个 /wpf/root：全量枚举 10,312 节点 /
                17.62 s，而单棵树只有 122 节点 / 0.22 s）。 */
-            const char *bus = g_bus_unique[0] ? g_bus_unique : "org.a11y.atspi.SourceTree";
+            const char *bus = g_bus_unique[0] ? g_bus_unique : g_app_wellknown;
             const char *path = "/org/a11y/atspi/accessible/wpf/root";
             dbus_message_iter_append_basic(&st, DBUS_TYPE_STRING, &bus);
             dbus_message_iter_append_basic(&st, DBUS_TYPE_OBJECT_PATH, &path);
@@ -2038,7 +2085,7 @@ void wpf_atspi_register_window(uint64_t hwnd, const char *title)
     if (!atspi_ensure()) return;
     static int root_done = 0;
     if (!root_done) {
-        atspi_register_node(WPF_ATSPI_PATH_ROOT, "SourceTree", "application", 0);
+        atspi_register_node(WPF_ATSPI_PATH_ROOT, g_app_name, "application", 0);
         /* PM-0109：Cache 接口的对象路径（规范路径，见 at-spi2-core xml/Cache.xml） */
         if (!dbus_connection_register_object_path(g_bus, WPF_ATSPI_PATH_CACHE,
                                                   &g_atspi_vtbl, NULL))
@@ -2050,8 +2097,8 @@ void wpf_atspi_register_window(uint64_t hwnd, const char *title)
     char path[128];
     snprintf(path, sizeof(path), "/org/a11y/atspi/accessible/wpf/win_%llx", (unsigned long long)hwnd);
     /* 【K-1069】WPF 从不调 `SetWindowTextW`（K-1068 实测 `[SETTEXT]` 0 次）⇒ title 永远空
-     *   ⇒ frame 的 name 是空串。兜底：空 title 时用 "SourceTree"。 */
-    atspi_register_node(path, (title && *title) ? title : "SourceTree", "frame", hwnd);
+     *   ⇒ frame 的 name 是空串。兜底：空 title 时用**本应用的派生名**（不再写死产品名）。 */
+    atspi_register_node(path, (title && *title) ? title : g_app_name, "frame", hwnd);
 }
 
 /* ══ 【PM-0109 档 1】控件层注册（托管侧调用）══════════════════════════════════
