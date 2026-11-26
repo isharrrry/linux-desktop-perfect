@@ -1746,10 +1746,15 @@ static DBusHandlerResult atspi_msg_handler(DBusConnection *conn, DBusMessage *ms
                下面「bounds 中心取点 → XTest → WM_LBUTTONDOWN/UP 回退」**整段跳过**。 */
             if (g_action_invoker2 && !atspi_semantic_dispatch_enabled())
                 atspi_diag("[ATSPI] DoAction：语义派发被 WPF_ATSPI_SEMANTIC_DISPATCH=0 关闭，走 XTest/回退路径");
+            int sem_fb = 0;   /* 【PM-0109 B2】1 = 语义未命中、本次走坐标兜底 */
             if (g_action_invoker2 && atspi_semantic_dispatch_enabled()) {
                 int ctl = (a_parent >= 0) ? a_ctl : -1;
                 /* 只有**控件节点**（ctl_id >= 0）才走语义派发；窗口/root 没有控件语义，
                    落回原来的「点击窗口」路径，避免把 frame 级 DoAction 变成空操作。 */
+                /* 【PM-0109 B2 兜底】语义未命中且设了 WPF_LINUX_ATSPI_ACTION_XY 时，
+                   保留原 target、不 goto，落回下面**既有的** bounds 中心 XTest 路径。 */
+                int sem_ok = 0;
+                uint64_t sem_target = target;
                 if (ctl >= 0) {
                 pthread_mutex_lock(&g_sem_mx);
                 g_sem_done = 0;
@@ -1784,6 +1789,7 @@ static DBusHandlerResult atspi_msg_handler(DBusConnection *conn, DBusMessage *ms
                     }
                     int ok = g_sem_done ? g_sem_result : 0;
                     pthread_mutex_unlock(&g_sem_mx);
+                    sem_ok = ok;
                     atspi_diag("[ATSPI-INVOKE] result ctl=%d ok=%d timeout=%d", ctl, ok, timedout);
                     target = ok ? target : 0;
                     /* 【PM-0109 B1】失败/超时就把语义队列清干净：旧代码超时后仍留着
@@ -1793,7 +1799,15 @@ static DBusHandlerResult atspi_msg_handler(DBusConnection *conn, DBusMessage *ms
                         g_atspi_pending_semantic_ctl = -1;
                     }
                 }
-                goto atspi_action_done;
+                {
+                    const char *fbenv = getenv("WPF_LINUX_ATSPI_ACTION_XY");
+                    if (sem_ok || !fbenv || !*fbenv)
+                        goto atspi_action_done;
+                    target = sem_target;
+                    sem_fb = 1;
+                    atspi_diag("[ATSPI-INVOKE] fallback ctl=%d via=xy hwnd=0x%llx",
+                               ctl, (unsigned long long)target);
+                }
                 }
             }
             g_atspi_pending_action_x = g_atspi_pending_action_y = -1;
@@ -1802,6 +1816,15 @@ static DBusHandlerResult atspi_msg_handler(DBusConnection *conn, DBusMessage *ms
                 g_atspi_pending_action_x = a_bx + a_bw / 2;
                 g_atspi_pending_action_y = a_by + a_bh / 2;
                 atspi_diag("[ATSPI] DoAction：控件 bounds=[%d,%d %dx%d] ⇒ 注入点 %d,%d",
+                           a_bx, a_by, a_bw, a_bh,
+                           g_atspi_pending_action_x, g_atspi_pending_action_y);
+            } else if (a_parent >= 0 && sem_fb && a_bh > 0) {
+                /* 【PM-0109 B2】语义失败兜底的退化 bounds：Dragablz 仓库 tab 的
+                   TextBlock 实测 bounds=11,33,0x24（宽 0）⇒ 用控件自身左上点，
+                   不是写死坐标；只在「语义未命中 + 设了 ACTION_XY」时走到本支。 */
+                g_atspi_pending_action_x = a_bx;
+                g_atspi_pending_action_y = a_by + a_bh / 2;
+                atspi_diag("[ATSPI] DoAction：兜底退化 bounds=[%d,%d %dx%d] ⇒ 注入点 %d,%d",
                            a_bx, a_by, a_bw, a_bh,
                            g_atspi_pending_action_x, g_atspi_pending_action_y);
             } else if (a_parent >= 0) {
