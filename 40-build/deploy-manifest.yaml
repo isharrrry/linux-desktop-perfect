@@ -145,7 +145,7 @@ artifacts:
       reproducible: true
       kind: repo-commit
       repo: "/home/links-dev/netTest/GitProj/linux-desktop-perfect"
-      commit: "4993e18"
+      commit: "aa05615"
       commit_note: "B15-S4-AU（2026-11-26）在 HEAD 281b7a5 的工作区上改 2 个源文件（shims/PresentationCore.FontBridge.cs 新增 24 行；PresentationCore/FamilyCollection.Linux.cs 保留 B15-S4-AT 的 CONSOLAS 别名 10 行）后重编；commit 字段为本次本地提交（见 git log 最新 B15-S4-AU 条）"
       build_script: "40-build/wpf-port/build-port.mjs"
       build_cmd: "/home/links-dev/node/bin/node 40-build/wpf-port/build-port.mjs --only PresentationCore --upstream 40-build/build/wpf"
@@ -756,7 +756,7 @@ snapshots:
   - id: current-2026-11-26-r2r
     status: superseded
     note: "B15-S4-AO 全链路 R2R 落地后的现役集合（批次 035f467d）：29 件 Windows R2R 剥离件 + 3 件自建 Linux R2R。`r2r.strip-batch` 成员是冻件 MANIFEST.tsv 的 sha256（29 条逐件 sha 在该文件内）。旧集合 current-2026-11-19T1945 已 superseded，其成员原样保留在 historical_members（不参与校验，仅供回滚取证）。**2026-11-26 15:04 起 superseded：B15-S4-AU 把 presentationcore 换为 bade64e1… 纯 IL 修件（R2R 待重跑）；members 原样保留仅供取证，不再参与 current 成员校验**"
-    members:
+    historical_members:
       shim.native: "11d3fd930e2788c56def0430762d1cebe03840d422bfb29238583fc236d8f24d"
       wpfgfx.timer: "0ddfc118e48ba94a919e864e9151ea0aa497e8a622f290734ee56b073f83d9b6"
       wpfgfx.timer.dll: "0ddfc118e48ba94a919e864e9151ea0aa497e8a622f290734ee56b073f83d9b6"
