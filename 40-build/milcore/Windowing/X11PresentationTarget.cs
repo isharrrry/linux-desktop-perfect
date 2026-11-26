@@ -56,6 +56,12 @@ namespace WpfGfx.Linux.Windowing
         internal static X11PresentationTarget WrapExisting(X11Display display, ulong windowId)
             => new X11PresentationTarget(X11Window.Wrap(display, windowId));
 
+        /// <summary>
+        /// 【PM-0117 第十四批】帧差分状态（**每窗一份**：缓冲按窗口分配，不共用）。
+        /// env `WPF_LINUX_DIFF_DAMAGE` 关时从不被访问。
+        /// </summary>
+        internal WpfGfx.Linux.Interop.DiffDamageState DiffState { get; } = new WpfGfx.Linux.Interop.DiffDamageState();
+
         /// <summary>本目标是否拥有窗口生命周期（WrapExisting 建的为 false）。</summary>
         internal bool OwnsWindow => _window.OwnsWindow;
 

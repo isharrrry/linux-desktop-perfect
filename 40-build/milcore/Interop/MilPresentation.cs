@@ -1205,6 +1205,8 @@ namespace WpfGfx.Linux.Interop
                 {
                     PendingPresentDamage = null;
                     PendingPresentForceFullFrame = false;
+                    // 【PM-0117 第十四批】帧差分：env 关时 __diffSkip 恒 false，下面整段行为逐字不变。
+                    bool __diffSkip = false;
                     {
                         const double CoverageLimit = 0.6;
                         long winArea = (long)width * height;
@@ -1232,8 +1234,20 @@ namespace WpfGfx.Linux.Interop
                         if (__r > width) __r = width;
                         if (__b > height) __b = height;
                         MilRectI __dev = new MilRectI(__l, __t, __r, __b);
+                        // 【PM-0117 第十四批】本端口没有 WM_PAINT ⇒ 上游 damage 恒不存在。env 打开时
+                        // 用「本帧 vs 上一帧」的差分包围盒补这一块；面积超 60% 回退整帧；完全没变化
+                        // 就整帧不上屏（DiffDamageState 里判定）。
+                        bool __hasDamage = target.PendingHasDamage;
+                        long __diffT = 0;
+                        if (DiffDamage.Enabled && !__hasDamage)
+                        {
+                            __diffT = System.Diagnostics.Stopwatch.GetTimestamp();
+                            int __dr = presentation.DiffState.Compute(frame, width, height, out MilRectI __bb);
+                            if (__dr == 1) { __dev = __bb; __hasDamage = true; }
+                            else if (__dr == 0) { __diffSkip = true; }
+                        }
                         long dmgArea = (long)__dev.Width * __dev.Height;
-                        bool forceFull = !target.PendingHasDamage
+                        bool forceFull = !__hasDamage
                                          || target.PendingClips > 8
                                          || winArea <= 0
                                          || __dev.Width <= 0 || __dev.Height <= 0
@@ -1247,8 +1261,19 @@ namespace WpfGfx.Linux.Interop
                                 $"raw=({__raw.Left},{__raw.Top})-({__raw.Right},{__raw.Bottom}) " +
                                 $"sx={__sx:F4} sy={__sy:F4} dev=({__dev.Left},{__dev.Top})-({__dev.Right},{__dev.Bottom}) " +
                                 $"cov={(winArea > 0 ? (double)dmgArea / winArea : 1):F3} forceFull={(PendingPresentForceFullFrame ? 1 : 0)} " +
-                                $"n={PendingPresentDamage?.Count ?? 0}");
+                                $"n={PendingPresentDamage?.Count ?? 0}" +
+                                (__diffT != 0
+                                    ? $" diff_ms={((System.Diagnostics.Stopwatch.GetTimestamp() - __diffT) * 1000.0 / System.Diagnostics.Stopwatch.Frequency):F3} skip={(__diffSkip ? 1 : 0)}"
+                                    : ""));
                     }
+                    if (__diffSkip)
+                    {
+                        // 本帧与屏上内容逐像素相同 ⇒ 不上屏、不 flush：X 侧零请求。
+                        target.PendingHasDamage = false;
+                        target.PendingClips = 0;
+                    }
+                    else
+                    {
                     presentation.Present(frame, PendingPresentDamage, PendingPresentForceFullFrame);
                     long __p3s = PresentPhaseTimers.On ? System.Diagnostics.Stopwatch.GetTimestamp() : 0;
                     presentation.Sync();     // xwd 截屏要的是"server 上真的有这一帧"
@@ -1259,6 +1284,7 @@ namespace WpfGfx.Linux.Interop
                     }
                     target.PendingHasDamage = false;
                     target.PendingClips = 0;
+                    }
                 }
                 catch (Exception ex)
                 {
