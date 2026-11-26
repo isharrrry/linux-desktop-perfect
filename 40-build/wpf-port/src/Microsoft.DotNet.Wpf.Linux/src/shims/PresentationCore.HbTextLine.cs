@@ -1135,6 +1135,116 @@ namespace WpfLinux.Shims.PresentationCore
         internal static string LastScanInfo = "-";
         internal static int Count { get { EnsureScan(); return s_all.Count; } }
 
+        // ============ PM-0281（B15-S4-AB）：共享字体索引（与 DirectWrite.Provider 同文件同格式）============
+        // 【为什么】EnsureScan 原来对每个文件 2 次 open（FaceCountOf / OpenFileBlob）+ 全量元数据解析。
+        //   索引命中时这些信息（面数、family、weight/width/slant）直接从磁盘索引取，
+        //   整段扫描 **0 次字体 open**。索引缺失/损坏/覆盖不全/文件 size+mtime 变化 ⇒ 返回 null 回退全量扫描。
+        private const string FontIndexMagic = "LDPFONTIDX\t1";
+
+        private sealed class DiskFace
+        {
+            public int Index, Weight, Width, Slant;
+            public string Family;
+        }
+
+        private sealed class DiskFile
+        {
+            public long Size, MTimeTicks;
+            public readonly List<DiskFace> Faces = new List<DiskFace>();
+        }
+
+        /// <summary>索引路径与 DirectWrite.Provider.FaceCache 逐字一致：$LDP_FONTINDEX_CACHE → $XDG_CACHE_HOME/ldp/fontindex-v1.tsv → ~/.cache/ldp/fontindex-v1.tsv。</summary>
+        private static string FontIndexPath()
+        {
+            string p = System.Environment.GetEnvironmentVariable("LDP_FONTINDEX_CACHE");
+            if (!string.IsNullOrEmpty(p)) return p;
+            string cache = System.Environment.GetEnvironmentVariable("XDG_CACHE_HOME");
+            if (string.IsNullOrEmpty(cache))
+            {
+                string home = System.Environment.GetEnvironmentVariable("HOME");
+                if (string.IsNullOrEmpty(home)) return null;
+                cache = System.IO.Path.Combine(home, ".cache");
+            }
+            return System.IO.Path.Combine(cache, "ldp", "fontindex-v1.tsv");
+        }
+
+        private static string UnB64(string s)
+            => string.IsNullOrEmpty(s) ? string.Empty
+               : System.Text.Encoding.UTF8.GetString(System.Convert.FromBase64String(s));
+
+        /// <summary>
+        /// 用磁盘索引构造候选面清单。返回 null = 不可用（缺失/版本不符/损坏/未覆盖全部文件/任一文件
+        /// size 或 mtime 变化）⇒ 调用方逐字回退原来的全量扫描（不崩、不降级功能）。
+        /// </summary>
+        private static List<Cand> TryScanFromDiskIndex(List<string> files, out string info)
+        {
+            info = null;
+            try
+            {
+                string idxPath = FontIndexPath();
+                if (idxPath == null || !System.IO.File.Exists(idxPath)) { info = "索引缺失"; return null; }
+                string[] lines = System.IO.File.ReadAllLines(idxPath, System.Text.Encoding.UTF8);
+                if (lines.Length == 0 || lines[0] != FontIndexMagic) { info = "索引版本不符"; return null; }
+
+                var map = new Dictionary<string, DiskFile>(StringComparer.Ordinal);
+                DiskFile cur = null;
+                for (int i = 1; i < lines.Length; i++)
+                {
+                    string[] c = lines[i].Split('\t');
+                    if (c.Length >= 4 && c[0] == "F")
+                    {
+                        string file = UnB64(c[1]);
+                        cur = new DiskFile
+                        {
+                            Size = long.Parse(c[2], System.Globalization.CultureInfo.InvariantCulture),
+                            MTimeTicks = long.Parse(c[3], System.Globalization.CultureInfo.InvariantCulture),
+                        };
+                        map[file] = cur;
+                    }
+                    else if (c.Length >= 9 && c[0] == "A" && cur != null)
+                    {
+                        cur.Faces.Add(new DiskFace
+                        {
+                            Index = int.Parse(c[1], System.Globalization.CultureInfo.InvariantCulture),
+                            Weight = int.Parse(c[2], System.Globalization.CultureInfo.InvariantCulture),
+                            Width = int.Parse(c[3], System.Globalization.CultureInfo.InvariantCulture),
+                            Slant = int.Parse(c[4], System.Globalization.CultureInfo.InvariantCulture),
+                            Family = UnB64(c[5]),
+                        });
+                    }
+                    else return null;   // 结构不符 = 损坏
+                }
+
+                var list = new List<Cand>(map.Count * 2);
+                int capped = 0;
+                foreach (string f in files)
+                {
+                    if (!map.TryGetValue(f, out DiskFile rec)) { info = "索引未覆盖:" + System.IO.Path.GetFileName(f); return null; }
+                    var fi = new System.IO.FileInfo(f);
+                    if (!fi.Exists || fi.Length != rec.Size || fi.LastWriteTimeUtc.Ticks != rec.MTimeTicks)
+                    { info = "索引过期:" + System.IO.Path.GetFileName(f); return null; }
+                    for (int i = 0; i < rec.Faces.Count; i++)
+                    {
+                        DiskFace df = rec.Faces[i];
+                        list.Add(new Cand
+                        {
+                            Path = f, FaceIndex = df.Index, Family = df.Family,
+                            Weight = df.Weight, Width = df.Width, Slant = df.Slant,
+                        });
+                        if (list.Count >= MaxScanFaces) { capped++; break; }
+                    }
+                    if (list.Count >= MaxScanFaces) { if (capped > 0) HbFallbackDiag.NoteScanCapped(); break; }
+                }
+                info = "索引命中:" + idxPath + " 文件=" + files.Count + " 面=" + list.Count;
+                return list;
+            }
+            catch (Exception ex)
+            {
+                info = "索引异常:" + ex.GetType().Name;
+                return null;
+            }
+        }
+
         /// <summary>系统字体目录（**逐字对齐** `src/Microsoft.DotNet.Wpf.Linux/src/shims/PresentationCore.Factory.Linux.cs:ResolveSystemFontDirectories`）。</summary>
         internal static string[] ResolveDirs()
         {
@@ -1184,6 +1294,15 @@ namespace WpfLinux.Shims.PresentationCore
                     }
                 }
                 files.Sort(StringComparer.Ordinal);
+
+                // PM-0281（B15-S4-AB）：优先查共享字体索引 —— 命中时整段扫描 0 次字体 open。
+                List<Cand> indexed = TryScanFromDiskIndex(files, out string indexInfo);
+                if (indexed != null)
+                {
+                    s_all = indexed;
+                    LastScanInfo = "目录=[" + string.Join(",", dirs) + "] " + indexInfo;
+                    return;
+                }
 
                 var list = new List<Cand>();
                 int failed = 0;

@@ -291,8 +291,22 @@ namespace MS.Internal.Text.TextInterface.Linux
         /// 本类型**不**释放它 —— 与 M1 FontSet.TryResolve 的所有权口径一致
         /// （见 src/Microsoft.DotNet.Wpf.Linux/src/WpfGfx/Text/FontSet.cs:99 的注释）。
         /// public 是刻意的：接线方（以及 MIL 侧的句柄表校验）需要拿到它做身份比对。
+        /// PM-0281：缓存命中时启动期不绑定；首次访问按 (path, faceIndex) 经集合按需构造并缓存。
         /// </summary>
-        public SkiaSharp.SKTypeface Typeface { get; set; }
+        public SkiaSharp.SKTypeface Typeface
+        {
+            get
+            {
+                if (_typeface != null) return _typeface;
+                lock (_sync)
+                {
+                    return _typeface ??= Family?.FontsCollection?.GetLazyTypeface(FaceEntry);
+                }
+            }
+            set => _typeface = value;
+        }
+
+        private SkiaSharp.SKTypeface _typeface;
 
         public override string ToString() => $"LinuxFont({FaceEntry})";
     }

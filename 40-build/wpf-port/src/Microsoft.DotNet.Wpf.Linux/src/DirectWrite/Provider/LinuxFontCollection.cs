@@ -43,6 +43,15 @@ namespace MS.Internal.Text.TextInterface.Linux
         private readonly List<string> PendingFiles = new List<string>();
         private readonly Dictionary<(string Path, int Index), int> _entryLookup = new Dictionary<(string, int), int>();
 
+        /// <summary>PM-0281（B15-S4-T）：磁盘索引缓存带来的族名（nameId=1）。</summary>
+        private readonly Dictionary<(string Path, int Index), Dictionary<CultureInfo, string>> _cachedFamilyNames =
+            new Dictionary<(string, int), Dictionary<CultureInfo, string>>();
+
+        /// <summary>PM-0281：缓存命中时按需构造的 SKTypeface（所有权在本集合）。</summary>
+        private readonly Dictionary<(string Path, int Index), SKTypeface> _lazyTypefaces =
+            new Dictionary<(string, int), SKTypeface>();
+        private readonly object _typefaceLock = new object();
+
         private bool _disposed;
 
         private LinuxFontCollection(string directory)
@@ -232,8 +241,28 @@ namespace MS.Internal.Text.TextInterface.Linux
 
         private void LoadFiles(List<string> files, bool? stripLayout = null)
         {
+            // PM-0281（B15-S4-T）：先读磁盘索引缓存。size+mtime 未变的文件**整文件跳过**
+            // open/读取/Skia 面构造，元数据直接取缓存；只有新增/变化的文件走下面的全量路径。
+            Dictionary<string, CachedFile> diskIndex = FontIndexCache.Load();
+            var refreshed = new Dictionary<string, CachedFile>(StringComparer.Ordinal);
+            bool cacheDirty = diskIndex == null;
+            int fastCount = 0, coldCount = 0;
+
             foreach (string path in files)
             {
+                if (diskIndex != null && diskIndex.TryGetValue(path, out CachedFile cached)
+                    && FontIndexCache.UpToDate(cached, path))
+                {
+                    refreshed[path] = cached;
+                    _fileNames.Add(Path.GetFileName(path));
+                    foreach (CachedFace cf in cached.Faces) AdoptCachedFace(path, cf);
+                    ++fastCount;
+                    continue;
+                }
+
+                cacheDirty = true;
+                ++coldCount;
+                var collected = new List<CachedFace>();
                 var loaded = new List<(SKTypeface Face, int Index)>();
 
                 // 剥离**每个文件只做一次**（面下标探测会对同一文件试多次，不能每次重读重剥）。
@@ -280,8 +309,27 @@ namespace MS.Internal.Text.TextInterface.Linux
 
                 _fileNames.Add(Path.GetFileName(path));
                 foreach ((SKTypeface face, int index) in loaded)
-                    AdoptFace(face, path, index);
+                    AdoptFace(face, path, index, collected);
+
+                var stamp = new CachedFile { Faces = collected };
+                try { FontIndexCache.FillStamp(path, stamp); refreshed[path] = stamp; }
+                catch (Exception ex) { _warnings.Add($"{Path.GetFileName(path)}: 缓存时间戳失败 {ex.GetType().Name}"); }
             }
+
+            if (cacheDirty) FontIndexCache.Save(refreshed);
+            if (Environment.GetEnvironmentVariable("WPF_LINUX_FONTCACHE_DIAG") == "1")
+                Console.Error.WriteLine($"[FONTCACHE] files={files.Count} fast={fastCount} cold={coldCount} dirty={cacheDirty}");
+        }
+
+        /// <summary>PM-0281：缓存命中的字面——不建 SKTypeface、不读文件，元数据全部来自磁盘索引。</summary>
+        private void AdoptCachedFace(string path, CachedFace f)
+        {
+            var entry = new FontFaceEntry(path, f.FaceIndex, f.Family, f.SubFamily, f.PostScript,
+                                          f.Weight, f.Width, f.Slant);
+            _entryLookup[(path, f.FaceIndex)] = _entries.Count;
+            _entries.Add(entry);
+            if (f.FamilyNames != null && f.FamilyNames.Count > 0)
+                _cachedFamilyNames[(path, f.FaceIndex)] = f.FamilyNames;
         }
 
         /// <summary>本次加载是否要走"读字节 → 剥"这条路。</summary>
@@ -295,7 +343,7 @@ namespace MS.Internal.Text.TextInterface.Linux
             return SKTypeface.FromData(data, faceIndex);
         }
 
-        private void AdoptFace(SKTypeface face, string path, int faceIndex)
+        private void AdoptFace(SKTypeface face, string path, int faceIndex, List<CachedFace> collect = null)
         {
             _typefaces.Add(face);
 
@@ -324,6 +372,22 @@ namespace MS.Internal.Text.TextInterface.Linux
 
             _entryLookup[(path ?? string.Empty, faceIndex)] = _entries.Count;
             _entries.Add(entry);
+
+            // 冷路径顺手把索引元数据收进本轮要写的缓存（path 为 null 的字节流集合不写）。
+            if (collect != null && path != null)
+            {
+                collect.Add(new CachedFace
+                {
+                    FaceIndex = faceIndex,
+                    Family = entry.FamilyName,
+                    SubFamily = entry.SubFamilyName,
+                    PostScript = entry.PostScriptName,
+                    Weight = entry.Weight,
+                    Width = entry.Width,
+                    Slant = entry.Slant,
+                    FamilyNames = ot?.GetNameStrings(1),
+                });
+            }
         }
 
         private static int SlantOf(SKFontStyleSlant slant)
@@ -375,26 +439,40 @@ namespace MS.Internal.Text.TextInterface.Linux
                     return a.FaceIndex.CompareTo(b.FaceIndex);
                 });
 
-                // 族的本地化名：取第一个面的 name 表 nameId=1。
+                // 族的本地化名：取第一个面的 name 表 nameId=1（缓存命中时直接用缓存里的那一份）。
                 LocalizedStringsData familyNames = null;
-                OpenTypeFontData firstOpenType = FindOpenType(faces[0]);
-                if (firstOpenType != null)
+                if (_cachedFamilyNames.TryGetValue((faces[0].FilePath ?? string.Empty, faces[0].FaceIndex),
+                                                   out Dictionary<CultureInfo, string> cachedNames))
                 {
-                    Dictionary<CultureInfo, string> map = firstOpenType.GetNameStrings(1);
+                    var map = new Dictionary<CultureInfo, string>(cachedNames);
                     if (map.Count == 0) map[CultureInfo.InvariantCulture] = familyName;
                     familyNames = new LocalizedStringsData(map);
                 }
                 else
                 {
-                    familyNames = new LocalizedStringsData(
-                        new[] { CultureInfo.InvariantCulture }, new[] { familyName });
+                    OpenTypeFontData firstOpenType = FindOpenType(faces[0]);
+                    if (firstOpenType != null)
+                    {
+                        Dictionary<CultureInfo, string> map = firstOpenType.GetNameStrings(1);
+                        if (map.Count == 0) map[CultureInfo.InvariantCulture] = familyName;
+                        familyNames = new LocalizedStringsData(map);
+                    }
+                    else
+                    {
+                        familyNames = new LocalizedStringsData(
+                            new[] { CultureInfo.InvariantCulture }, new[] { familyName });
+                    }
                 }
 
                 var family = new LinuxFontFamily(this, familyName, faces, familyNames, OrdinalNameOf(familyName));
 
-                // 把 typeface 绑到每个字面上（所有权仍在集合）。
+                // 把 typeface 绑到每个字面上（所有权仍在集合）。缓存命中的字面保持 null，
+                // 首次真正需要时由 LinuxFont.Typeface → GetLazyTypeface 按需构造。
                 foreach (LinuxFont font in family.Items)
-                    font.Typeface = FindTypeface(font.FaceEntry);
+                {
+                    SKTypeface typeface = TryFindTypeface(font.FaceEntry);
+                    if (typeface != null) font.Typeface = typeface;
+                }
 
                 _familyIndex[familyName] = _families.Count;
                 _families.Add(family);
@@ -431,6 +509,64 @@ namespace MS.Internal.Text.TextInterface.Linux
             throw new InvalidOperationException("字面与 typeface 的对齐关系丢失：" + entry);
         }
 
+        /// <summary>不构造、不抛：缓存命中的字面没有 eager typeface。</summary>
+        private SKTypeface TryFindTypeface(FontFaceEntry entry)
+        {
+            if (_entryLookup.TryGetValue((entry.FilePath ?? string.Empty, entry.FaceIndex), out int index)
+                && index < _typefaces.Count)
+            {
+                return _typefaces[index];
+            }
+            return null;
+        }
+
+        /// <summary>
+        /// PM-0281：缓存命中时按需构造一个面的 SKTypeface。构造路径与冷路径一致（含运行期剥离），
+        /// 同一 (path, faceIndex) 只构造一次；只对"真正要用"的字体付 open/读取代价。
+        /// </summary>
+        internal SKTypeface GetLazyTypeface(FontFaceEntry entry)
+        {
+            string path = entry.FilePath;
+            if (string.IsNullOrEmpty(path)) return null;
+
+            var key = (path, entry.FaceIndex);
+            lock (_typefaceLock)
+            {
+                if (_lazyTypefaces.TryGetValue(key, out SKTypeface cached)) return cached;
+
+                SKTypeface typeface = null;
+                try
+                {
+                    byte[] stripped = null;
+                    if (WantsStripping(null))
+                    {
+                        byte[] bytes = File.ReadAllBytes(path);
+                        stripped = FontLayoutStripping.Apply(bytes, null, out bool didStrip, out _);
+                        if (!didStrip) stripped = null;
+                    }
+                    typeface = stripped != null ? FromStrippedBytes(stripped, entry.FaceIndex)
+                                                : SkiaFontDataCache.OpenFace(path, entry.FaceIndex);
+                }
+                catch (Exception ex)
+                {
+                    _warnings.Add($"{Path.GetFileName(path)}: 按需加载失败 {ex.GetType().Name}: {ex.Message}");
+                }
+
+                _lazyTypefaces[key] = typeface;
+                return typeface;
+            }
+        }
+
+        /// <summary>已构造过的 typeface（eager 或 lazy）——判等时绝不为了它去打开文件。</summary>
+        private SKTypeface LoadedTypefaceOrNull(FontFaceEntry entry)
+        {
+            SKTypeface typeface = TryFindTypeface(entry);
+            if (typeface != null) return typeface;
+            lock (_typefaceLock)
+                return _lazyTypefaces.TryGetValue((entry.FilePath ?? string.Empty, entry.FaceIndex),
+                                                 out SKTypeface lazy) ? lazy : null;
+        }
+
         /// <summary>
         /// 上游 FontFamily::OrdinalName：用于稳定排序的名字。
         /// Linux 侧用族名的不变文化形式（FamilyNames 里没有不变文化时就是 Skia 的族名）。
@@ -449,7 +585,9 @@ namespace MS.Internal.Text.TextInterface.Linux
             {
                 foreach (LinuxFont font in family.Items)
                 {
-                    if (ReferenceEquals(font.Typeface, fontFace.Typeface) && font.FaceEntry.FaceIndex == fontFace.FaceIndex)
+                    // 用"已构造过"的 typeface 判等（缓存命中时不会为了判等去打开整个字体目录）。
+                    if (ReferenceEquals(LoadedTypefaceOrNull(font.FaceEntry), fontFace.Typeface)
+                        && font.FaceEntry.FaceIndex == fontFace.FaceIndex)
                         return font;
                 }
             }
@@ -466,6 +604,9 @@ namespace MS.Internal.Text.TextInterface.Linux
             _disposed = true;
 
             foreach (SKTypeface typeface in _typefaces) typeface.Dispose();
+            foreach (SKTypeface typeface in _lazyTypefaces.Values) typeface?.Dispose();
+            _lazyTypefaces.Clear();
+            _cachedFamilyNames.Clear();
             _typefaces.Clear();
             _entries.Clear();
             _families.Clear();
