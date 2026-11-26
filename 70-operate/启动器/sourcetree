@@ -124,7 +124,7 @@ fi
 
 # 兜底：无论配置怎么写，这两个都必须有（K-1379 / R2R）
 export WPF_LINUX_ATSPI="${WPF_LINUX_ATSPI:-0}"
-export DOTNET_ReadyToRun="${DOTNET_ReadyToRun:-0}"
+export DOTNET_ReadyToRun="${DOTNET_ReadyToRun:-1}"
 
 cd "$APP" || exit 3
 

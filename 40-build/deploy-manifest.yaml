@@ -128,17 +128,21 @@ artifacts:
 
   - id: presentationcore
     path: "/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/PresentationCore.dll"
-    sha256: "0b60ae9c2b3c97a3b86d61e5accc1915801cea7515186dae7cdea993a8a21bbd"
-    bytes: 3612160
-    ticket: "PM-0132/PM-0133；B15-S4-A 新基线（2026-11-25）；B15-S4-AB 字体索引（2026-11-26）"
-    role: "WPF 托管核心；B15-S4-A 采用当前 HEAD 重编件为新基线（HEAD 已含 PM-0102 MediaContext.Linux.cs 替换，旧件 ca0a2e6e 无法与改件分离归因）；B15-S4-AB 增 HbFontCandidates.EnsureScan 共享字体索引快路径（命中 0 次字体 open，未命中/过期逐字回退全量扫描）"
-    freeze_dir: "/home/links-dev/deploy-artifacts/pm-build/freeze/pc-0b60ae9c"
+    sha256: "f8084002c23edd27d073c594540d1b81d86db12c0fc0c9b52d7a7683db3eb51f"
+    bytes: 4999168
+    ticket: "PM-0132/PM-0133；B15-S4-A 新基线（2026-11-25）；B15-S4-AB 字体索引（2026-11-26）；B15-S4-AO 自建 Linux R2R（批次 035f467d）"
+    role: "WPF 托管核心；B15-S4-A 采用当前 HEAD 重编件为新基线（HEAD 已含 PM-0102 MediaContext.Linux.cs 替换，旧件 ca0a2e6e 无法与改件分离归因）；B15-S4-AB 增 HbFontCandidates.EnsureScan 共享字体索引快路径（命中 0 次字体 open，未命中/过期逐字回退全量扫描）；B15-S4-AO 换为按自产闭包 crossgen 的 Linux R2R 件（R2R 开启后省 JIT）"
+    freeze_dir: "/home/links-dev/deploy-artifacts/pm-build/freeze/r2r-035f467d/linux-r2r"
+    rollback:
+      path: "/home/links-dev/deploy-artifacts/pm-build/freeze/r2r-035f467d/rollback-pre/linux/PresentationCore.dll"
+      sha256: "0b60ae9c2b3c97a3b86d61e5accc1915801cea7515186dae7cdea993a8a21bbd"
+      bytes: 3612160
     frozen_at: "2026-11-26T10:21:53+0800"
-    installed_at: "2026-11-26T10:09:00+0800"
-    evidence: "B15-S4-AB：deploy-artifacts/pm0281/b15s4ab/（A/B 4 次、strace openat A=1335/B=424、截图 B-trace-window/B-diff-panel2、回滚件 backup/PresentationCore.dll.orig-99d0a070）；现行基线冻件见 freeze_dir（pc-0b60ae9c），历史冻件保留在 deploy-artifacts/pm-build/freeze/pc-99d0a070（未删）"
-    previous_baseline: "ca0a2e6e0b685746acb6763f6dcd09435c3cb4842810b23324d122e01f11c5a2 / 3,609,088 B（旧冻件目录 /home/links-dev/deploy-freeze/pm0132-pc-ca0a2e6e0b6857；回滚件 deploy-artifacts/pm-build/rollback/PresentationCore.dll.ca0a2e6e.dll）；直接前版 99d0a070… / 3,610,112 B（回滚件 deploy-artifacts/pm0281/b15s4ab/backup/PresentationCore.dll.orig-99d0a070）"
+    installed_at: "2026-11-26T13:30:00+0800"
+    evidence: "B15-S4-AB：deploy-artifacts/pm0281/b15s4ab/（A/B 4 次、strace openat A=1335/B=424、截图 B-trace-window/B-diff-panel2、回滚件 backup/PresentationCore.dll.orig-99d0a070）；现行基线冻件见 freeze_dir（r2r-035f467d/linux-r2r，f8084002…），历史冻件保留在 deploy-artifacts/pm-build/freeze/pc-0b60ae9c 与 pc-99d0a070（未删）；B15-S4-AO 冻件批次证据 deploy-artifacts/pm0281/b15s4an/（ilcmp REAL_DIFF=0）"
+    previous_baseline: "0b60ae9c2b3c97a3b86d61e5accc1915801cea7515186dae7cdea993a8a21bbd / 3,612,160 B（B15-S4-AB 纯 IL 现役件，即 rollback.path；冻件 deploy-artifacts/pm-build/freeze/pc-0b60ae9c）；更早 ca0a2e6e0b685746acb6763f6dcd09435c3cb4842810b23324d122e01f11c5a2 / 3,609,088 B（旧冻件目录 /home/links-dev/deploy-freeze/pm0132-pc-ca0a2e6e0b6857；回滚件 deploy-artifacts/pm-build/rollback/PresentationCore.dll.ca0a2e6e.dll）；直接前版 99d0a070… / 3,610,112 B（回滚件 deploy-artifacts/pm0281/b15s4ab/backup/PresentationCore.dll.orig-99d0a070）"
     rebuild:
-      reproducible: true
+      reproducible: false
       kind: repo-commit
       repo: "/home/links-dev/netTest/GitProj/linux-desktop-perfect"
       commit: "357a541"
@@ -149,17 +153,22 @@ artifacts:
       output: "40-build/wpf-port/src/Microsoft.DotNet.Wpf.Linux/src/PresentationCore/bin/Release/PresentationCore.dll"
       measured: "2026-11-25 12:32 重建 29,641 ms，产物 99d0a070… 3,610,112 B；2026-11-26 10:08（357a541）重建 37,717 ms，产物 0b60ae9c… 3,612,160 B（+2,048 B，索引读入器）"
       baseline: "9a9504f8c85597502378a580f9863b2bd2dbfca270824c92fb97602a43b284e2"
-      note: "fix-only build, no LdpTiming DRAW instrumentation；renderclock 插桩脚本 bcc8acb 不是本件生产者。B15-S4-A 2026-11-25：本件已换入现役（冒烟三证过，见 deploy-artifacts/pm-build/BUILD-BASELINE-20261125.txt）；旧基线回滚件见 previous_baseline"
+      note: "fix-only build, no LdpTiming DRAW instrumentation；renderclock 插桩脚本 bcc8acb 不是本件生产者。B15-S4-A 2026-11-25：本件已换入现役（冒烟三证过，见 deploy-artifacts/pm-build/BUILD-BASELINE-20261125.txt）；旧基线回滚件见 previous_baseline。**B15-S4-AO：本 artifact 现为 crossgen 后的 Linux R2R 件 f8084002…/4,999,168 B，上述 build_cmd 产出的是纯 IL 前身 0b60ae9c…/3,612,160 B，不逐字节等于本件 ⇒ reproducible 由 true 改 false（R2R 件不承诺可重建）**"
 
   - id: windowsbase
     path: "/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/WindowsBase.dll"
-    sha256: "06c470e05dab76efa18c4b0460476a3963a7763440e66f38b79198570b1cdd9e"
-    bytes: 1108480
-    ticket: "PM-0133"
-    role: "WPF WindowsBase（NonPumpingSynchronizationContext 相关改动）"
+    sha256: "d57ebc37f6006e56b47d6878ebd63a3c5e546c6c3ff1affbebfc6f00ad94e9cf"
+    bytes: 2339840
+    ticket: "PM-0133；B15-S4-AO 自建 Linux R2R（批次 035f467d）"
+    role: "WPF WindowsBase（NonPumpingSynchronizationContext 相关改动）；B15-S4-AO 换为按自产闭包 crossgen 的 Linux R2R 件（R2R 开启后省 JIT）"
+    freeze_dir: "/home/links-dev/deploy-artifacts/pm-build/freeze/r2r-035f467d/linux-r2r"
+    rollback:
+      path: "/home/links-dev/deploy-artifacts/pm-build/freeze/r2r-035f467d/rollback-pre/linux/WindowsBase.dll"
+      sha256: "06c470e05dab76efa18c4b0460476a3963a7763440e66f38b79198570b1cdd9e"
+      bytes: 1108480
     rebuild:
-      reproducible: unknown
-      note: "冻件目录 deploy-freeze/wb-06c470e0 在，但没有构建命令；基线回滚件 wb-3643bcb3 在"
+      reproducible: false
+      note: "纯 IL 前身 06c470e0…/1,108,480 B 无构建命令（旧冻件 deploy-freeze/wb-06c470e0；即 rollback.path）；现役 d57ebc37…/2,339,840 B 为 crossgen 后的 Linux R2R 件，不承诺可重建"
 
   - id: appdll.uia
     path: "/home/links-dev/stpkg/SourceTree/app-3.4.15/SourceTree.Api.UI.Wpf.dll"
@@ -261,13 +270,356 @@ artifacts:
       reproducible: false
       note: "源码已在仓 40-build/appliers/pnsguard（StartupHook.cs f030016f… / PnsGuard.csproj f435ec41…，11e7c22 入仓；旧注「不在任何 git 仓库」过时）。2026-11-20 22:1x 六件回归 0/6（f54b39b8…）：重建 6,656 B rc=0 但与现役差 232 B（.text 内 223 B，非 PE 时间戳）⇒ 不可重建"
 
+  - id: presentationframework
+    path: "/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/PresentationFramework.dll"
+    sha256: "8d153c8018a58c91a0db6a965d618587801097cd491955b75ad826be0c81a53e"
+    bytes: 8777728
+    ticket: "B15-S4-AO 自建 Linux R2R（批次 035f467d）"
+    role: "WPF PresentationFramework；按自产闭包 crossgen 的 Linux R2R 件（R2R 开启后省 JIT）"
+    freeze_dir: "/home/links-dev/deploy-artifacts/pm-build/freeze/r2r-035f467d/linux-r2r"
+    installed_at: "2026-11-26T13:30:00+0800"
+    rollback:
+      path: "/home/links-dev/deploy-artifacts/pm-build/freeze/r2r-035f467d/rollback-pre/linux/PresentationFramework.dll"
+      sha256: "db2dd06b1a122427fbe570d6646bb3b740d997d4f768687ed149e514d2d7b50f"
+      bytes: 6188544
+    rebuild:
+      reproducible: false
+      note: "纯 IL 前身 db2dd06b…/6,188,544 B 为落地前现役件（即 rollback.path）；现役 8d153c80…/8,777,728 B 为 crossgen 后的 Linux R2R 件，不承诺可重建"
+
+  - id: "r2r.strip.Microsoft.VisualBasic.Forms"
+    path: "/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/Microsoft.VisualBasic.Forms.dll"
+    sha256: "a85b7e18372ba5de631fabc81d91c92e9d9049e497063a9dc8720f598e41fae2"
+    bytes: 103424
+    ticket: "PM-0281 B15-S4-AN（R2R 批次 035f467d）"
+    role: "Windows R2R 原生段已由 Cecil 0.11.6 剥离为 AnyCPU 纯 IL；IL 逐方法核验 0 真变（raw 16,330 / 元数据布局 53,555 / 真变 0）"
+    freeze_dir: "/home/links-dev/deploy-artifacts/pm-build/freeze/r2r-035f467d/il"
+    rollback:
+      path: "/home/links-dev/deploy-artifacts/pm-build/freeze/r2r-035f467d/rollback-pre/il/Microsoft.VisualBasic.Forms.dll"
+      sha256: "640f7fc1fcd098e04f3f8d03668039719cfe799d2a12eda7a9c6a2e9bc1e2acf"
+      bytes: 247592
+  - id: "r2r.strip.Microsoft.Win32.Registry.AccessControl"
+    path: "/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/Microsoft.Win32.Registry.AccessControl.dll"
+    sha256: "4a5040e706cec8df578a35b81efbd6d6472ebe40d2a44c87c7bbfe9114cb1756"
+    bytes: 11264
+    ticket: "PM-0281 B15-S4-AN（R2R 批次 035f467d）"
+    role: "Windows R2R 原生段已由 Cecil 0.11.6 剥离为 AnyCPU 纯 IL；IL 逐方法核验 0 真变（raw 16,330 / 元数据布局 53,555 / 真变 0）"
+    freeze_dir: "/home/links-dev/deploy-artifacts/pm-build/freeze/r2r-035f467d/il"
+    rollback:
+      path: "/home/links-dev/deploy-artifacts/pm-build/freeze/r2r-035f467d/rollback-pre/il/Microsoft.Win32.Registry.AccessControl.dll"
+      sha256: "21452fb52e66252603c5efb3f3f8e330af094435840f8807803e4ee458e4625b"
+      bytes: 34600
+  - id: "r2r.strip.Microsoft.Win32.SystemEvents"
+    path: "/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/Microsoft.Win32.SystemEvents.dll"
+    sha256: "5f75ecba14e0665b1abafc7da2dbf097800073bb801b5be902560cbda6a3431c"
+    bytes: 70144
+    ticket: "PM-0281 B15-S4-AN（R2R 批次 035f467d）"
+    role: "Windows R2R 原生段已由 Cecil 0.11.6 剥离为 AnyCPU 纯 IL；IL 逐方法核验 0 真变（raw 16,330 / 元数据布局 53,555 / 真变 0）"
+    freeze_dir: "/home/links-dev/deploy-artifacts/pm-build/freeze/r2r-035f467d/il"
+    rollback:
+      path: "/home/links-dev/deploy-artifacts/pm-build/freeze/r2r-035f467d/rollback-pre/il/Microsoft.Win32.SystemEvents.dll"
+      sha256: "4c2b3c4a44fa0ff1dd288d2fd0b2d4c8a5f713c149a4b2d37a26e03a7da261fa"
+      bytes: 116520
+  - id: "r2r.strip.PresentationFramework-SystemCore"
+    path: "/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/PresentationFramework-SystemCore.dll"
+    sha256: "bc6ed39b8122a4dcab532ba9a6ab5109b4d9d54fd006aba16376f613b8c1dd1d"
+    bytes: 9216
+    ticket: "PM-0281 B15-S4-AN（R2R 批次 035f467d）"
+    role: "Windows R2R 原生段已由 Cecil 0.11.6 剥离为 AnyCPU 纯 IL；IL 逐方法核验 0 真变（raw 16,330 / 元数据布局 53,555 / 真变 0）"
+    freeze_dir: "/home/links-dev/deploy-artifacts/pm-build/freeze/r2r-035f467d/il"
+    rollback:
+      path: "/home/links-dev/deploy-artifacts/pm-build/freeze/r2r-035f467d/rollback-pre/il/PresentationFramework-SystemCore.dll"
+      sha256: "4f259c2085ac4453e42f465d62673d6b932bbc5a26d053461b65d605b04c392f"
+      bytes: 38696
+  - id: "r2r.strip.PresentationFramework-SystemData"
+    path: "/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/PresentationFramework-SystemData.dll"
+    sha256: "f66de26c1af1aafdfcefc7ca6555483d45406f86bb8ac2dcb8e93f7233b3135b"
+    bytes: 8704
+    ticket: "PM-0281 B15-S4-AN（R2R 批次 035f467d）"
+    role: "Windows R2R 原生段已由 Cecil 0.11.6 剥离为 AnyCPU 纯 IL；IL 逐方法核验 0 真变（raw 16,330 / 元数据布局 53,555 / 真变 0）"
+    freeze_dir: "/home/links-dev/deploy-artifacts/pm-build/freeze/r2r-035f467d/il"
+    rollback:
+      path: "/home/links-dev/deploy-artifacts/pm-build/freeze/r2r-035f467d/rollback-pre/il/PresentationFramework-SystemData.dll"
+      sha256: "097cd5aab0816a52b8bf784afd6b587e66bdc68fd4c9089615026bdd706b2222"
+      bytes: 34640
+  - id: "r2r.strip.PresentationFramework-SystemDrawing"
+    path: "/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/PresentationFramework-SystemDrawing.dll"
+    sha256: "344fb78bf22a895382e5b99c69387902d9fca40b9e5f185e4062695d278d8830"
+    bytes: 8192
+    ticket: "PM-0281 B15-S4-AN（R2R 批次 035f467d）"
+    role: "Windows R2R 原生段已由 Cecil 0.11.6 剥离为 AnyCPU 纯 IL；IL 逐方法核验 0 真变（raw 16,330 / 元数据布局 53,555 / 真变 0）"
+    freeze_dir: "/home/links-dev/deploy-artifacts/pm-build/freeze/r2r-035f467d/il"
+    rollback:
+      path: "/home/links-dev/deploy-artifacts/pm-build/freeze/r2r-035f467d/rollback-pre/il/PresentationFramework-SystemDrawing.dll"
+      sha256: "de894badf00611f47c053bafbd45be4ccd73a945fb34b4bcd0fe8290740e69aa"
+      bytes: 34600
+  - id: "r2r.strip.PresentationFramework-SystemXml"
+    path: "/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/PresentationFramework-SystemXml.dll"
+    sha256: "3b3a1c395ffcc72f25d6e820ab1a4f5047ee95b351a9ccb50b65102eb496ea47"
+    bytes: 8704
+    ticket: "PM-0281 B15-S4-AN（R2R 批次 035f467d）"
+    role: "Windows R2R 原生段已由 Cecil 0.11.6 剥离为 AnyCPU 纯 IL；IL 逐方法核验 0 真变（raw 16,330 / 元数据布局 53,555 / 真变 0）"
+    freeze_dir: "/home/links-dev/deploy-artifacts/pm-build/freeze/r2r-035f467d/il"
+    rollback:
+      path: "/home/links-dev/deploy-artifacts/pm-build/freeze/r2r-035f467d/rollback-pre/il/PresentationFramework-SystemXml.dll"
+      sha256: "bf68aa126af58c0733846e1df00f705a18a2dda051ce120754eca5e27b585cf5"
+      bytes: 34600
+  - id: "r2r.strip.PresentationFramework-SystemXmlLinq"
+    path: "/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/PresentationFramework-SystemXmlLinq.dll"
+    sha256: "db83cd258ef97df56b15ede448c1ff749a9628bdbefd64a74f8c01605707c194"
+    bytes: 6656
+    ticket: "PM-0281 B15-S4-AN（R2R 批次 035f467d）"
+    role: "Windows R2R 原生段已由 Cecil 0.11.6 剥离为 AnyCPU 纯 IL；IL 逐方法核验 0 真变（raw 16,330 / 元数据布局 53,555 / 真变 0）"
+    freeze_dir: "/home/links-dev/deploy-artifacts/pm-build/freeze/r2r-035f467d/il"
+    rollback:
+      path: "/home/links-dev/deploy-artifacts/pm-build/freeze/r2r-035f467d/rollback-pre/il/PresentationFramework-SystemXmlLinq.dll"
+      sha256: "1531f60dfc898626522ce3b59efa25e7b50e0886055e6f18d4558f400a4ecb0f"
+      bytes: 30544
+  - id: "r2r.strip.PresentationFramework.Fluent"
+    path: "/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/PresentationFramework.Fluent.dll"
+    sha256: "3a50fe0ac393a174405ebe78b67421e0e9fd6b8b86e5886e0a01d02f208adc60"
+    bytes: 955392
+    ticket: "PM-0281 B15-S4-AN（R2R 批次 035f467d）"
+    role: "Windows R2R 原生段已由 Cecil 0.11.6 剥离为 AnyCPU 纯 IL；IL 逐方法核验 0 真变（raw 16,330 / 元数据布局 53,555 / 真变 0）"
+    freeze_dir: "/home/links-dev/deploy-artifacts/pm-build/freeze/r2r-035f467d/il"
+    rollback:
+      path: "/home/links-dev/deploy-artifacts/pm-build/freeze/r2r-035f467d/rollback-pre/il/PresentationFramework.Fluent.dll"
+      sha256: "4a9bf1a9b7002b626e57615768c802bace6b835ad2bf2bf34bcc51bdecf79289"
+      bytes: 980776
+  - id: "r2r.strip.System.CodeDom"
+    path: "/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/System.CodeDom.dll"
+    sha256: "32f9f911d502be8a4d5c10644ee8bcbce7beb9fe67454c43c89ac579e34adf48"
+    bytes: 172544
+    ticket: "PM-0281 B15-S4-AN（R2R 批次 035f467d）"
+    role: "Windows R2R 原生段已由 Cecil 0.11.6 剥离为 AnyCPU 纯 IL；IL 逐方法核验 0 真变（raw 16,330 / 元数据布局 53,555 / 真变 0）"
+    freeze_dir: "/home/links-dev/deploy-artifacts/pm-build/freeze/r2r-035f467d/il"
+    rollback:
+      path: "/home/links-dev/deploy-artifacts/pm-build/freeze/r2r-035f467d/rollback-pre/il/System.CodeDom.dll"
+      sha256: "97700d9efaae699829db24da93bb1343e426c1990d5805e9181b24ff11a4874d"
+      bytes: 476968
+  - id: "r2r.strip.System.Configuration.ConfigurationManager"
+    path: "/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/System.Configuration.ConfigurationManager.dll"
+    sha256: "e6fb4a89da5c160e946a2514439195770ce97e2fdcb284b522074d22859a16f1"
+    bytes: 432128
+    ticket: "PM-0281 B15-S4-AN（R2R 批次 035f467d）"
+    role: "Windows R2R 原生段已由 Cecil 0.11.6 剥离为 AnyCPU 纯 IL；IL 逐方法核验 0 真变（raw 16,330 / 元数据布局 53,555 / 真变 0）"
+    freeze_dir: "/home/links-dev/deploy-artifacts/pm-build/freeze/r2r-035f467d/il"
+    rollback:
+      path: "/home/links-dev/deploy-artifacts/pm-build/freeze/r2r-035f467d/rollback-pre/il/System.Configuration.ConfigurationManager.dll"
+      sha256: "bd36ea6b9d4cb140d6f2b88b30678d9e2559a4ecde7ac5956828a84ae1f7a6d3"
+      bytes: 1046352
+  - id: "r2r.strip.System.Diagnostics.EventLog"
+    path: "/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/System.Diagnostics.EventLog.dll"
+    sha256: "66fde343a2b7ce038ee029db30546ee2318b95eccc5b71a6d9819bc1678f629e"
+    bytes: 165376
+    ticket: "PM-0281 B15-S4-AN（R2R 批次 035f467d）"
+    role: "Windows R2R 原生段已由 Cecil 0.11.6 剥离为 AnyCPU 纯 IL；IL 逐方法核验 0 真变（raw 16,330 / 元数据布局 53,555 / 真变 0）"
+    freeze_dir: "/home/links-dev/deploy-artifacts/pm-build/freeze/r2r-035f467d/il"
+    rollback:
+      path: "/home/links-dev/deploy-artifacts/pm-build/freeze/r2r-035f467d/rollback-pre/il/System.Diagnostics.EventLog.dll"
+      sha256: "9d49f6a312b511677c6aa47fb50c5f8ca3f0041090dd76c3363dea99428b13e0"
+      bytes: 366416
+  - id: "r2r.strip.System.Diagnostics.PerformanceCounter"
+    path: "/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/System.Diagnostics.PerformanceCounter.dll"
+    sha256: "310a3208d3cb49957c079293c39dc3031d20a7872660619646271704d37109d4"
+    bytes: 128512
+    ticket: "PM-0281 B15-S4-AN（R2R 批次 035f467d）"
+    role: "Windows R2R 原生段已由 Cecil 0.11.6 剥离为 AnyCPU 纯 IL；IL 逐方法核验 0 真变（raw 16,330 / 元数据布局 53,555 / 真变 0）"
+    freeze_dir: "/home/links-dev/deploy-artifacts/pm-build/freeze/r2r-035f467d/il"
+    rollback:
+      path: "/home/links-dev/deploy-artifacts/pm-build/freeze/r2r-035f467d/rollback-pre/il/System.Diagnostics.PerformanceCounter.dll"
+      sha256: "3daab70f7ea0663258ca764b8273d67a9d41d1d6cb3d2a21440b8967a7b86593"
+      bytes: 300840
+  - id: "r2r.strip.System.DirectoryServices"
+    path: "/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/System.DirectoryServices.dll"
+    sha256: "098dcf543e2a943570ec11cdc4821d8fffa5287768b2605db9270f5312813611"
+    bytes: 413696
+    ticket: "PM-0281 B15-S4-AN（R2R 批次 035f467d）"
+    role: "Windows R2R 原生段已由 Cecil 0.11.6 剥离为 AnyCPU 纯 IL；IL 逐方法核验 0 真变（raw 16,330 / 元数据布局 53,555 / 真变 0）"
+    freeze_dir: "/home/links-dev/deploy-artifacts/pm-build/freeze/r2r-035f467d/il"
+    rollback:
+      path: "/home/links-dev/deploy-artifacts/pm-build/freeze/r2r-035f467d/rollback-pre/il/System.DirectoryServices.dll"
+      sha256: "a5f5d8a09f176174397a076a08f30d532e3035136e6b725a9c5b6b061429fe33"
+      bytes: 1021736
+  - id: "r2r.strip.System.Formats.Nrbf"
+    path: "/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/System.Formats.Nrbf.dll"
+    sha256: "be379ab6f2a541098e12b629e168eccff41bb40f0106883a0a1ec929af6a37fc"
+    bytes: 56320
+    ticket: "PM-0281 B15-S4-AN（R2R 批次 035f467d）"
+    role: "Windows R2R 原生段已由 Cecil 0.11.6 剥离为 AnyCPU 纯 IL；IL 逐方法核验 0 真变（raw 16,330 / 元数据布局 53,555 / 真变 0）"
+    freeze_dir: "/home/links-dev/deploy-artifacts/pm-build/freeze/r2r-035f467d/il"
+    rollback:
+      path: "/home/links-dev/deploy-artifacts/pm-build/freeze/r2r-035f467d/rollback-pre/il/System.Formats.Nrbf.dll"
+      sha256: "a8ae7b08354ae3f024c54ed6aeddb73ad9d4beab1f08fa1340a1c05feceaecd1"
+      bytes: 137000
+  - id: "r2r.strip.System.IO.Packaging"
+    path: "/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/System.IO.Packaging.dll"
+    sha256: "0525dac87c53dbe9d12ba1453a62bcb5c7fbe3a28a611f48933c8fe333c765df"
+    bytes: 148480
+    ticket: "PM-0281 B15-S4-AN（R2R 批次 035f467d）"
+    role: "Windows R2R 原生段已由 Cecil 0.11.6 剥离为 AnyCPU 纯 IL；IL 逐方法核验 0 真变（raw 16,330 / 元数据布局 53,555 / 真变 0）"
+    freeze_dir: "/home/links-dev/deploy-artifacts/pm-build/freeze/r2r-035f467d/il"
+    rollback:
+      path: "/home/links-dev/deploy-artifacts/pm-build/freeze/r2r-035f467d/rollback-pre/il/System.IO.Packaging.dll"
+      sha256: "81b79f1aa729fc08fb39d56682f82378589f2f2b5a0b9997a7a1cd10be5d3a11"
+      bytes: 321320
+  - id: "r2r.strip.System.Private.Windows.Core"
+    path: "/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/System.Private.Windows.Core.dll"
+    sha256: "50acf4a538374392f8a5cc0d0ffcf113a71ea5a983772a1703aef3b38d294e4e"
+    bytes: 1213952
+    ticket: "PM-0281 B15-S4-AN（R2R 批次 035f467d）"
+    role: "Windows R2R 原生段已由 Cecil 0.11.6 剥离为 AnyCPU 纯 IL；IL 逐方法核验 0 真变（raw 16,330 / 元数据布局 53,555 / 真变 0）"
+    freeze_dir: "/home/links-dev/deploy-artifacts/pm-build/freeze/r2r-035f467d/il"
+    rollback:
+      path: "/home/links-dev/deploy-artifacts/pm-build/freeze/r2r-035f467d/rollback-pre/il/System.Private.Windows.Core.dll"
+      sha256: "a36f0a0545a03b5f852dbcc1915865b22c9d0553a115585342c474357fd8b649"
+      bytes: 1906472
+  - id: "r2r.strip.System.Private.Windows.GdiPlus"
+    path: "/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/System.Private.Windows.GdiPlus.dll"
+    sha256: "652999c8f5c5b741465026c71fce0bfeb1a3eb82bc3c3de8037f8742cdb9baed"
+    bytes: 157696
+    ticket: "PM-0281 B15-S4-AN（R2R 批次 035f467d）"
+    role: "Windows R2R 原生段已由 Cecil 0.11.6 剥离为 AnyCPU 纯 IL；IL 逐方法核验 0 真变（raw 16,330 / 元数据布局 53,555 / 真变 0）"
+    freeze_dir: "/home/links-dev/deploy-artifacts/pm-build/freeze/r2r-035f467d/il"
+    rollback:
+      path: "/home/links-dev/deploy-artifacts/pm-build/freeze/r2r-035f467d/rollback-pre/il/System.Private.Windows.GdiPlus.dll"
+      sha256: "601d66965c00f6a5d26ba795f0b711d69976ddc1aa66119643f38fdd08904869"
+      bytes: 427816
+  - id: "r2r.strip.System.Resources.Extensions"
+    path: "/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/System.Resources.Extensions.dll"
+    sha256: "eb9a5a59603c4fe56b8b69c460ae49b85cfc7274b8aaef78dd16e0b66a09bd62"
+    bytes: 96768
+    ticket: "PM-0281 B15-S4-AN（R2R 批次 035f467d）"
+    role: "Windows R2R 原生段已由 Cecil 0.11.6 剥离为 AnyCPU 纯 IL；IL 逐方法核验 0 真变（raw 16,330 / 元数据布局 53,555 / 真变 0）"
+    freeze_dir: "/home/links-dev/deploy-artifacts/pm-build/freeze/r2r-035f467d/il"
+    rollback:
+      path: "/home/links-dev/deploy-artifacts/pm-build/freeze/r2r-035f467d/rollback-pre/il/System.Resources.Extensions.dll"
+      sha256: "bde0bbbe8210ce184e34f95995af65dbd42b0d526fe1ab27d9c40c825e07a83a"
+      bytes: 194344
+  - id: "r2r.strip.System.Security.Cryptography.Pkcs"
+    path: "/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/System.Security.Cryptography.Pkcs.dll"
+    sha256: "0b9188e00c6dbb568a6b3dc958856aac7079fe55cc8124b9fe9fc0ceb56485af"
+    bytes: 329728
+    ticket: "PM-0281 B15-S4-AN（R2R 批次 035f467d）"
+    role: "Windows R2R 原生段已由 Cecil 0.11.6 剥离为 AnyCPU 纯 IL；IL 逐方法核验 0 真变（raw 16,330 / 元数据布局 53,555 / 真变 0）"
+    freeze_dir: "/home/links-dev/deploy-artifacts/pm-build/freeze/r2r-035f467d/il"
+    rollback:
+      path: "/home/links-dev/deploy-artifacts/pm-build/freeze/r2r-035f467d/rollback-pre/il/System.Security.Cryptography.Pkcs.dll"
+      sha256: "f3e1cffab10cbbe7785026373277bb4bcc05bb90756a429c4d80f799336caabf"
+      bytes: 767824
+  - id: "r2r.strip.System.Security.Cryptography.ProtectedData"
+    path: "/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/System.Security.Cryptography.ProtectedData.dll"
+    sha256: "79067a1aa6198f5fc21b282baa5bcc8fa4c4fd1f8ddd44d15bd14805befec10b"
+    bytes: 29696
+    ticket: "PM-0281 B15-S4-AN（R2R 批次 035f467d）"
+    role: "Windows R2R 原生段已由 Cecil 0.11.6 剥离为 AnyCPU 纯 IL；IL 逐方法核验 0 真变（raw 16,330 / 元数据布局 53,555 / 真变 0）"
+    freeze_dir: "/home/links-dev/deploy-artifacts/pm-build/freeze/r2r-035f467d/il"
+    rollback:
+      path: "/home/links-dev/deploy-artifacts/pm-build/freeze/r2r-035f467d/rollback-pre/il/System.Security.Cryptography.ProtectedData.dll"
+      sha256: "0da76965a258fcf03cb1a605e1921a62c89600ef4e94d6baadf87af358e7e0cf"
+      bytes: 59216
+  - id: "r2r.strip.System.Security.Cryptography.Xml"
+    path: "/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/System.Security.Cryptography.Xml.dll"
+    sha256: "27b5a90014301782d4e8462bfbc6fbbb0d76c5efd887def80dfb969162279c87"
+    bytes: 196608
+    ticket: "PM-0281 B15-S4-AN（R2R 批次 035f467d）"
+    role: "Windows R2R 原生段已由 Cecil 0.11.6 剥离为 AnyCPU 纯 IL；IL 逐方法核验 0 真变（raw 16,330 / 元数据布局 53,555 / 真变 0）"
+    freeze_dir: "/home/links-dev/deploy-artifacts/pm-build/freeze/r2r-035f467d/il"
+    rollback:
+      path: "/home/links-dev/deploy-artifacts/pm-build/freeze/r2r-035f467d/rollback-pre/il/System.Security.Cryptography.Xml.dll"
+      sha256: "c65b99c9eef09ae827899902d86fdee21f2b82ed39b9475ab57484af489d382e"
+      bytes: 452392
+  - id: "r2r.strip.System.Security.Permissions"
+    path: "/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/System.Security.Permissions.dll"
+    sha256: "b0d7d4d40a862567235de35ab7dd7b5b5deed2f0187b240e8324343a2cbcec2d"
+    bytes: 103424
+    ticket: "PM-0281 B15-S4-AN（R2R 批次 035f467d）"
+    role: "Windows R2R 原生段已由 Cecil 0.11.6 剥离为 AnyCPU 纯 IL；IL 逐方法核验 0 真变（raw 16,330 / 元数据布局 53,555 / 真变 0）"
+    freeze_dir: "/home/links-dev/deploy-artifacts/pm-build/freeze/r2r-035f467d/il"
+    rollback:
+      path: "/home/links-dev/deploy-artifacts/pm-build/freeze/r2r-035f467d/rollback-pre/il/System.Security.Permissions.dll"
+      sha256: "61e00448fec3dabe10f133798aad38468cc67894e0600d6b1af119422fe83ec8"
+      bytes: 190248
+  - id: "r2r.strip.System.Windows.Forms.Design"
+    path: "/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/System.Windows.Forms.Design.dll"
+    sha256: "67bffe9906c526e9688d7e1287368414afff532edc1f103aae2a2fddb124cb3a"
+    bytes: 3772928
+    ticket: "PM-0281 B15-S4-AN（R2R 批次 035f467d）"
+    role: "Windows R2R 原生段已由 Cecil 0.11.6 剥离为 AnyCPU 纯 IL；IL 逐方法核验 0 真变（raw 16,330 / 元数据布局 53,555 / 真变 0）"
+    freeze_dir: "/home/links-dev/deploy-artifacts/pm-build/freeze/r2r-035f467d/il"
+    rollback:
+      path: "/home/links-dev/deploy-artifacts/pm-build/freeze/r2r-035f467d/rollback-pre/il/System.Windows.Forms.Design.dll"
+      sha256: "4b96cf16ea44e11627be57f7ebd5580e7553547d83eb5dc61121ff0d84eff4b3"
+      bytes: 6092584
+  - id: "r2r.strip.System.Windows.Forms.Primitives"
+    path: "/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/System.Windows.Forms.Primitives.dll"
+    sha256: "1cecbd548746b260f580d58d4d434d87f2acef645d39f9e815f18918559a8d8e"
+    bytes: 1739264
+    ticket: "PM-0281 B15-S4-AN（R2R 批次 035f467d）"
+    role: "Windows R2R 原生段已由 Cecil 0.11.6 剥离为 AnyCPU 纯 IL；IL 逐方法核验 0 真变（raw 16,330 / 元数据布局 53,555 / 真变 0）"
+    freeze_dir: "/home/links-dev/deploy-artifacts/pm-build/freeze/r2r-035f467d/il"
+    rollback:
+      path: "/home/links-dev/deploy-artifacts/pm-build/freeze/r2r-035f467d/rollback-pre/il/System.Windows.Forms.Primitives.dll"
+      sha256: "1ce7325bd95c3998fb34b158bd99c3b2105ec6627e4e878f2089c8b77e23cc96"
+      bytes: 3622696
+  - id: "r2r.strip.System.Windows.Forms"
+    path: "/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/System.Windows.Forms.dll"
+    sha256: "28de05fd8574c1afd62d411910338a30e4ea67d3c14a186b7ebc2bc5510796c4"
+    bytes: 7130624
+    ticket: "PM-0281 B15-S4-AN（R2R 批次 035f467d）"
+    role: "Windows R2R 原生段已由 Cecil 0.11.6 剥离为 AnyCPU 纯 IL；IL 逐方法核验 0 真变（raw 16,330 / 元数据布局 53,555 / 真变 0）"
+    freeze_dir: "/home/links-dev/deploy-artifacts/pm-build/freeze/r2r-035f467d/il"
+    rollback:
+      path: "/home/links-dev/deploy-artifacts/pm-build/freeze/r2r-035f467d/rollback-pre/il/System.Windows.Forms.dll"
+      sha256: "a178f2f0de086c30e743ce32b8bfbb150e802e1bab235ff14525b4a6e2227df9"
+      bytes: 13715240
+  - id: "r2r.strip.UIAutomationClient"
+    path: "/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/UIAutomationClient.dll"
+    sha256: "feb5b0735cf48beb5af96a567bdd31b04d7b0b999c6e164ba37b9d5674ccd9e3"
+    bytes: 161792
+    ticket: "PM-0281 B15-S4-AN（R2R 批次 035f467d）"
+    role: "Windows R2R 原生段已由 Cecil 0.11.6 剥离为 AnyCPU 纯 IL；IL 逐方法核验 0 真变（raw 16,330 / 元数据布局 53,555 / 真变 0）"
+    freeze_dir: "/home/links-dev/deploy-artifacts/pm-build/freeze/r2r-035f467d/il"
+    rollback:
+      path: "/home/links-dev/deploy-artifacts/pm-build/freeze/r2r-035f467d/rollback-pre/il/UIAutomationClient.dll"
+      sha256: "be8e03688f1c1158b6a1a9b091ca864d9e7f338390537d71a1080f8a454bb2e4"
+      bytes: 407336
+  - id: "r2r.strip.UIAutomationClientSideProviders"
+    path: "/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/UIAutomationClientSideProviders.dll"
+    sha256: "8ee651dc34298a0d71ecf92fa84d8d54610d4e5f98e69e43020b7eb6577980c4"
+    bytes: 339968
+    ticket: "PM-0281 B15-S4-AN（R2R 批次 035f467d）"
+    role: "Windows R2R 原生段已由 Cecil 0.11.6 剥离为 AnyCPU 纯 IL；IL 逐方法核验 0 真变（raw 16,330 / 元数据布局 53,555 / 真变 0）"
+    freeze_dir: "/home/links-dev/deploy-artifacts/pm-build/freeze/r2r-035f467d/il"
+    rollback:
+      path: "/home/links-dev/deploy-artifacts/pm-build/freeze/r2r-035f467d/rollback-pre/il/UIAutomationClientSideProviders.dll"
+      sha256: "c60be0bba0652ff58fb38db1b0535e4bb9f6bd8bf035e56d89b7d87690963f19"
+      bytes: 857896
+  - id: "r2r.strip.WindowsFormsIntegration"
+    path: "/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/WindowsFormsIntegration.dll"
+    sha256: "82aed917ce5ef361270cff37cf6486c6d02b835eb617c16b107c6673e52e4ccf"
+    bytes: 87552
+    ticket: "PM-0281 B15-S4-AN（R2R 批次 035f467d）"
+    role: "Windows R2R 原生段已由 Cecil 0.11.6 剥离为 AnyCPU 纯 IL；IL 逐方法核验 0 真变（raw 16,330 / 元数据布局 53,555 / 真变 0）"
+    freeze_dir: "/home/links-dev/deploy-artifacts/pm-build/freeze/r2r-035f467d/il"
+    rollback:
+      path: "/home/links-dev/deploy-artifacts/pm-build/freeze/r2r-035f467d/rollback-pre/il/WindowsFormsIntegration.dll"
+      sha256: "994cb84f5f46df57be5ea9ed3de1c6b703212b9985a28440806fc131c7d0119f"
+      bytes: 214824
+  - id: r2r.strip-batch
+    path: "/home/links-dev/deploy-artifacts/pm-build/freeze/r2r-035f467d/MANIFEST.tsv"
+    sha256: "035f467dac03b4ccb95fdf311db32a85c2f5dde6a641ea15e3cb34974104e11e"
+    bytes: 3542
+    ticket: "PM-0281 B15-S4-AO/AN（R2R 批次 035f467d）"
+    role: "R2R 冻件批次清单（32 行 = 29 剥离 IL + 3 自建 Linux R2R）；批次号 = 本文件 sha256；29 条逐件 sha 见表内"
+    note: "本条目让 verify-manifest 的 current 快照成员 r2r.strip-batch 有对应 artifact；实际逐件校验由 29 条 r2r.strip.* + 3 条自建 R2R 完成"
+
 # ---------------------------------------------------------------- launch
 launch:
   launcher: "/home/links-dev/deploy-scripts/launch-10-7env-atspi1.sh"
-  launcher_sha256: "3f6b7c4c7ea49be551b250f9a71e544a846cea77a90818eb67339d075c4a7a92"
+  launcher_sha256: "01da1a77215dae177e60999eeb64641978c3c66d450db4267f53f68da1bdee6f"
   launcher_lines: 54
   launcher_line27: "export WPF_LINUX_MIL_TRACE=1"
-  launcher_note: "PM-0155 写死 AT_SPI_BUS_ADDRESS（18:01）；19:03 起加启动前日志轮转检查（>500 MB，写 [ROTATE] 标记）；19:08 起加 WPF_LINUX_MIL_TRACE=1（PM-0147 A/F 取数用）；19:5x/20:1x 加 S1_SPLIT=1、HBLINE_TRACE=1（都只对下次启动生效）。11-19 20:09 恢复为现役 3f6b7c4c…/54 行（清掉 S1_DIAG 与 :25-26 注释），此后窗口记录的三项以此件为准。旧值 cc1c42ba… 是 .bak-20261119-2009 那份历史壳（3,426 B）——不许再装回"
+  launcher_note: "PM-0155 写死 AT_SPI_BUS_ADDRESS（18:01）；19:03 起加启动前日志轮转检查（>500 MB，写 [ROTATE] 标记）；19:08 起加 WPF_LINUX_MIL_TRACE=1（PM-0147 A/F 取数用）；19:5x/20:1x 加 S1_SPLIT=1、HBLINE_TRACE=1（都只对下次启动生效）。11-19 20:09 恢复为现役 3f6b7c4c…/54 行（清掉 S1_DIAG 与 :25-26 注释），此后窗口记录的三项以此件为准。2026-11-26 B15-S4-AO：:14 `DOTNET_ReadyToRun` 0→1（R2R 批次 035f467d 落地），现役 01da1a77…/54 行。旧值 cc1c42ba… 是 .bak-20261119-2009 那份历史壳（3,426 B）——不许再装回"
   pre_start_rotate:
     script: "/home/links-dev/deploy-scripts/rotate-x10-log.sh"
     script_sha256: "cd10b111cee4debc3f085ee60f2dede7054ccf0ec124c744b360421abf55218f"
@@ -299,8 +651,8 @@ env:
     purpose: "git 垫片优先（见 bypasses.git-sleep-shim）"
   - line: "export DOTNET_ROOT=/home/links-dev/.local/share/ldp/dotnet"
     purpose: "私有 dotnet 运行时"
-  - line: "export DOTNET_ReadyToRun=0"
-    purpose: "关 ReadyToRun（本移植层不准）"
+  - line: "export DOTNET_ReadyToRun=1"
+    purpose: "启用 ReadyToRun（29 件 Windows R2R 原生段已由 Cecil 剥为纯 IL + 3 件自建 Linux R2R；B15-S4-AO/AN 批次 035f467d）"
   - line: "export WPF_LINUX_ATSPI=1"
     purpose: "打开 AT-SPI 注册（UIA 桥的前提）"
   - line: "export WPF_LINUX_UI_FONT=\"Noto Sans CJK SC\""
@@ -383,10 +735,28 @@ bypasses:
 # ---------------------------------------------------------------- snapshots
 # 回滚以版本集合为单位；current = 现役集合，shim 的回滚件按链列出
 snapshots:
-  - id: current-2026-11-19T1945
+  - id: current-2026-11-26-r2r
     status: current
-    note: "现役集合，已换入 PM-0112 修后件 e453e714…（2026-11-20 12:2x）。known-good：签署记录 deploy-artifacts/pm0112/PM-0112-known-good-签署-20261120.md（64 行 / 5,394 B / d3bfc129…）已出但被撤回（原撤回理由「16 B = PDB GUID 对不上」已被质量独立复核证实，而「构建期生成、非源码常量」判据成立）⇒ **重签口径统一用这句，逐字不改**：「同宿主、同 dotnet 10.0.401、同 recipe 重建，`.text` 逐字节相同，构建期元数据不同，字节不等机制未观测」；差异集按对写（`e453e714`↔`99fe4626` 40 B 三簇、↔`e3888ba8` 56 B 四簇）；**禁止写「从仓库一键重建出 e453e714」**。另：字体面（实际面=Noto Sans CJK SC）在现役件上的读数仍未核；2026-11-20 20:2x 核账：shim 成员由 3a5a4a72… 改为现役 17538e0d…（11-19 19:45 换件）"
+    note: "B15-S4-AO 全链路 R2R 落地后的现役集合（批次 035f467d）：29 件 Windows R2R 剥离件 + 3 件自建 Linux R2R。`r2r.strip-batch` 成员是冻件 MANIFEST.tsv 的 sha256（29 条逐件 sha 在该文件内）。旧集合 current-2026-11-19T1945 已 superseded，其成员原样保留在 historical_members（不参与校验，仅供回滚取证）"
     members:
+      shim.native: "11d3fd930e2788c56def0430762d1cebe03840d422bfb29238583fc236d8f24d"
+      wpfgfx.timer: "0ddfc118e48ba94a919e864e9151ea0aa497e8a622f290734ee56b073f83d9b6"
+      wpfgfx.timer.dll: "0ddfc118e48ba94a919e864e9151ea0aa497e8a622f290734ee56b073f83d9b6"
+      presentationcore: "f8084002c23edd27d073c594540d1b81d86db12c0fc0c9b52d7a7683db3eb51f"
+      presentationframework: "8d153c8018a58c91a0db6a965d618587801097cd491955b75ad826be0c81a53e"
+      windowsbase: "d57ebc37f6006e56b47d6878ebd63a3c5e546c6c3ff1affbebfc6f00ad94e9cf"
+      appdll.uia: "a64538e7c3edadf41d4a892a3dcf77165ae00dddbddfaaec699ddcea9042107c"
+      helper.gitselfheal: "753ae5f3bb3df5bd8e4b3ecbfa1f7db1e35c9fe0d28575caf5cb1b09ba610521"
+      helper.uiabridge: "8a4d31e0c611f00b402e713f60a746e9b2fc68546c23e04a53ac5156c2c10224"
+      applib.gong: "c595b8cc1f71f36327a89fe97a312a7d102420d0fc8781c27485767bb070d654"
+      applib.split-pm0138: "52cf60923140e8e639901e74ebeb64be9d8118c558dc75ff4c46593a08de6b89"
+      helper.pm0138: "4920114d59d5030267c05cafcd35a452f926ae874dea98fb8f006ab09a68ea7e"
+      hook.pnsguard: "e9092eda6c4e5e37393783977f09c12ab0df026eabf24ea2d073d2dae0cb24da"
+      r2r.strip-batch: "035f467dac03b4ccb95fdf311db32a85c2f5dde6a641ea15e3cb34974104e11e"
+  - id: current-2026-11-19T1945
+    status: superseded
+    note: "2026-11-19 19:45 历史现役集合（R2R 落地前）。B15-S4-AO 起 superseded；members 原样保留在 historical_members，不再参与 verify-manifest 的 current 成员比对（旧 sha 与 R2R 新集合不同，留在 members 会必然判 DRIFT）"
+    historical_members:
       shim.native: "11d3fd930e2788c56def0430762d1cebe03840d422bfb29238583fc236d8f24d"
       wpfgfx.timer: "0ddfc118e48ba94a919e864e9151ea0aa497e8a622f290734ee56b073f83d9b6"
       wpfgfx.timer.dll: "0ddfc118e48ba94a919e864e9151ea0aa497e8a622f290734ee56b073f83d9b6"
@@ -460,3 +830,4 @@ corrections:
   - "2026-11-25 运维（PM-0109 常驻，B15-S4-G）：`shim.native` 由 f92850fe / 844,384 B 同步为 11d3fd93 / 844,432 B（B15-S4-B 候选兜底点击件：语义未命中且 `WPF_LINUX_ATSPI_ACTION_XY` 非空时落回 bounds 坐标 XTest；`current-2026-11-19T1945` 成员同步）；回滚件 `deploy-artifacts/pm0109/rollback/libwpfwin32.f92850fe.so`；常驻记录 `deploy-artifacts/pm0109/PM-0109-RESIDENT-20261125.txt`（PM-0279 两目标 DoAction ret=True/ok=1）。"
   - "2026-11-26 运维（B15-S4-AC，清单补齐）：B15-S4-AB 换入 presentationcore 0b60ae9c / 3,612,160 B 时只改了 artifact 条目，冻件与快照两处没跟上 ⇒ `verify-manifest.sh` 报 `fail_drift=2`。本轮新建冻件目录 `deploy-artifacts/pm-build/freeze/pc-0b60ae9c/`（`cp -p` 现役件，sha 与现役逐字节相同）并把 `freeze_dir` 指过去；旧冻件目录 `pc-99d0a070/`（99d0a070 / 3,610,112 B）保留不删。`current-2026-11-19T1945.members.presentationcore` 同步为 0b60ae9c…。改后 `verify-manifest.sh` 应为 `rc=0 / VERDICT=OK / fail_drift=0`。证据件 `deploy-artifacts/ledger/MANIFEST-AB-SYNC-20261126.txt`。"
   - "2026-11-26（B15-S4-AG，PM-0281）：app dll 由 8bda39d7 换为 a64538e7/2,132,480 B，新增 `RepoProcess::InternalLaunch` IL 补丁：`get_StartTime`→`DateTime::get_Now`（真抛点：B-strace 下全部 [999] 的 Elapsed=739945 天 ⇒ processStartTime 仍为 default，异常发生在 IL_048F 而非 AF 报告的 set_PriorityClass）+ `set_PriorityClass`→`pop;pop`；逐方法比对 changed=1/added=0/removed=0（total 7249）、EH/types/ldstr 不变；补丁器入库 `40-build/appliers/pm0281-prio/`。B-strace 复现（bin\\git.exe→/usr/bin/git 软链+strace）Cannot/[999]=0/0（原 35/23）；5 次冒烟全 INTERACTIVE_OK、0 白屏、0 异常、rev-parse HEAD 失败 0。随之把 `~/bin/which` 0.6→0.02、`~/bin/git` 0.30→0.02（原件备份 deploy-artifacts/pm0281/ag/wrapper-backup/）；A/B（各 2 次）A 中位 17.5445 s / B 中位 16.8612 s，REAL_IMPROVE_PCT=3.90%。冻件 `deploy-artifacts/pm-build/freeze/appdll-a64538e7/`；回滚件 `deploy-artifacts/pm0281/ag/backup/SourceTree.Api.UI.Wpf.orig-8bda39d7.dll`。"
+  - "2026-11-26（B15-S4-AO，PM-0281）：全链路 R2R 落地执行——29 件 Windows R2R 剥离件（批次 `035f467d`）+ 3 件自建 Linux R2R（PC `f8084002` / PF `8d153c80` / WB `d57ebc37`）换入部署位并登记为新快照 `current-2026-11-26-r2r`；旧快照 `current-2026-11-19T1945` 置 superseded，其成员原样保留在 `historical_members`（`verify-manifest.sh` 只对 status=current 做成员比对，旧 sha 留在 members 会必然判 DRIFT）。冻件目录 `deploy-artifacts/pm-build/freeze/r2r-035f467d/`（MANIFEST.tsv 32 行 + il/ 29 + linux-r2r/ 3 + rollback-pre 现役部署位原件 32 + rollback-r2r.sh）。IL 完整性（AN）：69,885 方法逐方法比对，raw 相同 16,330 / 元数据布局差 53,555（同长同 CodeSize、同 opcode/操作数/局部/EH）/ **IL 真变 0** / 缺失 0。**D-005（`DOTNET_ReadyToRun=0`）自此只在回滚链保留**；生产入口（A1–A6、A9、规范 launcher 与 4 个 profile、install-runtime）统一为 1；A7/A8（fx-guard 树）保持 0。AM 的 `REAL_IMPROVE_PCT=20.74%` 低于其预登记 25% 门槛，本次落地依据 AO 任务的显式批准，特此留痕以免与 AM 结论冲突。"

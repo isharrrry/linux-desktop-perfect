@@ -321,7 +321,7 @@ function buildRuntimePack() {
     fs.copyFileSync(self.impl, dst);
     replaced.push({ asm, from: rel(self.impl) });
   }
-
+  const r2r = applyR2rFreeze(libDir); // B15-S4-AO/AN §3.1：冻件覆盖（唯一正确插入点：自产替换之后、原生剔除之前；前置则上游原件静默回包）
   // 剔除 Windows 原生件（*_cor3.dll / vcruntime 等）：上游 Runtime pack 的 native 目录随 `runtimes/win-x64/**`
   // 一起被搬过来，它们在 Linux 上不可加载；若留在框架 native/ 里，DllImport 会「找到但格式不对」→
   // BadImageFormatException（实测：System.IO.Packaging 的 PackUriHelper 初始化即命中）。
@@ -358,7 +358,75 @@ function buildRuntimePack() {
   fixTimes(dir);
   const nupkg = path.join(OUT, `Microsoft.WindowsDesktop.App.Runtime.linux-x64.${VER}.nupkg`);
   zipDir(dir, nupkg);
-  return { path: nupkg, entries: walk(dir).length, replaced, natives, nativeMissing, depsAdded, nativeWinDlls };
+  return { path: nupkg, entries: walk(dir).length, replaced, natives, nativeMissing, depsAdded, nativeWinDlls, r2r };
+}
+
+// ---------------------------------------------------------------- R2R 冻件（B15-S4-AO，AN §3.1/§3.2）
+
+// B15-S4-AO（AN §3.1/§3.2）：全链路 R2R 冻件 —— 32 件（29 剥离 IL + 3 自建 Linux R2R）。
+// 默认开；纯 IL 包必须显式 --no-r2r。冻件目录可用 --r2r-freeze <dir> 或 LDP_R2R_FREEZE 覆盖。
+const argR2rFreeze = argv.indexOf('--r2r-freeze');
+const R2R_FREEZE =
+  (argR2rFreeze >= 0 && argv[argR2rFreeze + 1]) ||
+  process.env.LDP_R2R_FREEZE ||
+  path.join(os.homedir(), 'deploy-artifacts/pm-build/freeze/r2r-035f467d');
+const USE_R2R = !argv.includes('--no-r2r');
+
+// B15-S4-AO（AN §3.1）：把 R2R 冻件 32 件覆盖进 linux-x64 lib 目录。
+// 必须在自产替换之后调用，否则上游 win-x64 的 Windows R2R 原件会被静默打回包里（AJ 警告）。
+// 纪律：任一行缺件/不符/目标不存在即 fail，绝不 skip（否则「静默恢复原件」正是要防的事故）。
+function applyR2rFreeze(libDir) {
+  if (!USE_R2R) return { enabled: false, batch: null, dir: R2R_FREEZE, entries: [] };
+  if (!USE_SELF_BUILT) {
+    fail('LDP-E-PACK-208', 'R2R 冻件要求自产闭包（3 件 Linux R2R 按自产闭包 crossgen）；先跑 build-port 或显式 --no-r2r');
+  }
+  if (!fs.existsSync(R2R_FREEZE)) fail('LDP-E-PACK-208', `R2R 冻件目录不存在：${R2R_FREEZE}`);
+  const mf = path.join(R2R_FREEZE, 'MANIFEST.tsv');
+  if (!fs.existsSync(mf)) fail('LDP-E-PACK-208', `R2R 冻件缺 MANIFEST.tsv：${rel(mf)}`);
+  const rows = fs
+    .readFileSync(mf, 'utf8')
+    .split('\n')
+    .map((l) => l.trim())
+    .filter(Boolean)
+    .map((l) => {
+      const f = l.split('\t');
+      if (f.length !== 4) fail('LDP-E-PACK-208', `R2R MANIFEST 行列数≠4：${l}`);
+      return { group: f[0], name: f[1], sha256: f[2], bytes: Number(f[3]) };
+    });
+  if (rows.length !== 32) fail('LDP-E-PACK-208', `R2R MANIFEST 行数 ${rows.length} ≠ 32（冻件批次不完整）`);
+  // 组别约束：29 剥离件不得是自产替换件；3 件 Linux R2R 必须是自产替换件
+  const strip = rows.filter((r) => r.group === 'strip');
+  const linux = rows.filter((r) => r.group === 'linux-r2r');
+  if (strip.length !== 29 || linux.length !== 3) {
+    fail('LDP-E-PACK-208', `R2R 分组计数 strip=${strip.length}/29 linux-r2r=${linux.length}/3`);
+  }
+  for (const r of strip) {
+    if (selfAsms.has(r.name.replace(/\.dll$/, ''))) {
+      fail('LDP-E-PACK-208', `剥离件不得是自产替换件：${r.name}`);
+    }
+  }
+  for (const r of linux) {
+    if (!selfAsms.has(r.name.replace(/\.dll$/, ''))) {
+      fail('LDP-E-PACK-208', `Linux R2R 件必须是自产闭包件：${r.name}`);
+    }
+  }
+  const entries = [];
+  for (const r of rows) {
+    const sub = r.group === 'strip' ? 'il' : r.group === 'linux-r2r' ? 'linux-r2r' : null;
+    if (!sub) fail('LDP-E-PACK-208', `未知 R2R 分组：${r.group}`);
+    const src = path.join(R2R_FREEZE, sub, r.name);
+    const dst = path.join(libDir, r.name);
+    if (!fs.existsSync(src)) fail('LDP-E-PACK-208', `R2R 冻件缺件：${rel(src)}`);
+    if (!fs.existsSync(dst)) fail('LDP-E-PACK-208', `R2R 覆盖目标不存在（上游 pack 未含该件）：${rel(dst)}`);
+    const got = sha256(src);
+    const gotBytes = fs.statSync(src).size;
+    if (got !== r.sha256 || gotBytes !== r.bytes) {
+      fail('LDP-E-PACK-208', `R2R 冻件校验不符：${rel(src)} sha=${got.slice(0, 16)}/${gotBytes} 期望 ${r.sha256.slice(0, 16)}/${r.bytes}`);
+    }
+    fs.copyFileSync(src, dst);
+    entries.push({ group: r.group, name: r.name, sha256: r.sha256, bytes: r.bytes });
+  }
+  return { enabled: true, batch: sha256(mf), dir: R2R_FREEZE, entries };
 }
 
 // ---------------------------------------------------------------- 主流程
@@ -412,6 +480,7 @@ const report = {
     deps_inner_assets: rtPack.depsAdded,
     native_missing: rtPack.nativeMissing,
     windows_native_excluded: rtPack.nativeWinDlls,
+    r2r: rtPack.r2r,
     dlls: listPack(rtPack.path).filter((p) => p.endsWith('.dll')),
   },
   self_built_enabled: USE_SELF_BUILT,
@@ -431,3 +500,8 @@ console.log(
   `build-pack: Ref ${report.ref.dlls.length} 件 dll（自产替换 ${refPack.replaced.length}）· Runtime ${report.runtime.dlls.length} 件 dll + ${rtPack.natives.length} 个 .so（自产替换 ${rtPack.replaced.length}）→ ${rel(OUT)}`,
 );
 if (rtPack.nativeMissing.length) console.log(`build-pack: 原生件待补 ${rtPack.nativeMissing.join(', ')}（LDP-E-PACK-207 读数）`);
+if (rtPack.r2r.enabled) {
+  console.log(`build-pack: · R2R ${rtPack.r2r.entries.length} 件（批次 ${rtPack.r2r.batch.slice(0, 8)}，${rel(rtPack.r2r.dir)}）`);
+} else {
+  console.log('build-pack: · R2R 未启用（--no-r2r：保留上游 Windows R2R 原件，仅用于对照/纯 IL 例外）');
+}

@@ -68,7 +68,7 @@ if (has('check')) {
 if (has('smoke')) {
   // 冒烟：用安装好的根跑一个样本，抓「启动到哪一步」的可复算读数。
   // 会自起 Xvfb（无头会话基线：08 §3.1），并按 install-runtime 生成的启动环境注入
-  // DOTNET_ReadyToRun=0（D-005）与 WPF_LINUX_WIN32_SHIM。
+  // DOTNET_ReadyToRun=1（B15-S4-AO：29 件 Windows R2R 已剥 + 3 件 Linux R2R）与 WPF_LINUX_WIN32_SHIM。
   const sample = path.join(ROOT, '50-verify/samples/WpfFirstWindow/bin/Release/net10.0/WpfFirstWindow.dll');
   if (!fs.existsSync(sample)) fail('LDP-E-PACK-205', `样本未构建：${path.relative(ROOT, sample)}（先跑 node 50-verify/build/build-sample.mjs）`);
   const shim = path.join(FX, 'libwpfwin32.so');
@@ -84,7 +84,7 @@ if (has('smoke')) {
       env: {
         ...process.env,
         DOTNET_ROOT: DEST,
-        DOTNET_ReadyToRun: '0',
+        DOTNET_ReadyToRun: '1',
         DISPLAY: display,
         WPF_LINUX_WIN32_SHIM: fs.existsSync(shim) ? shim : '',
         LD_LIBRARY_PATH: `${FX}/native:${process.env.LD_LIBRARY_PATH || ''}`,
@@ -108,7 +108,7 @@ if (has('smoke')) {
     dotnet_root: DEST,
     framework: VER,
     display,
-    env: { DOTNET_ReadyToRun: '0', WPF_LINUX_WIN32_SHIM: shim, DISPLAY: display },
+    env: { DOTNET_ReadyToRun: '1', WPF_LINUX_WIN32_SHIM: shim, DISPLAY: display },
     sample: path.relative(ROOT, sample),
     exit_code: result.status,
     timed_out: result.status === null,
@@ -193,8 +193,8 @@ fs.writeFileSync(
     `export DOTNET_ROOT=${DEST}`,
     `export PATH=${DEST}:$PATH`,
     `export LD_LIBRARY_PATH=${FX}/native:\${LD_LIBRARY_PATH:-}`,
-    '# 上游 Runtime pack 的程序集是 ReadyToRun（win-x64 原生代码），Linux 上必须关闭 R2R 才能加载（D-005）',
-    'export DOTNET_ReadyToRun=0',
+    '# B15-S4-AO：29 件 Windows R2R 已由 Cecil 剥离为纯 IL + 3 件自建 Linux R2R（批次 035f467d）⇒ 默认开启 R2R',
+    'export DOTNET_ReadyToRun=1',
     '# P/Invoke 的 Win32 面映射到自产 shim（MOD-02/03）',
     `export WPF_LINUX_WIN32_SHIM=${FX}/libwpfwin32.so`,
     'unset DISPLAY 2>/dev/null || true',
