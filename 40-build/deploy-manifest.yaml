@@ -163,13 +163,22 @@ artifacts:
 
   - id: appdll.uia
     path: "/home/links-dev/stpkg/SourceTree/app-3.4.15/SourceTree.Api.UI.Wpf.dll"
-    sha256: "8bda39d73d70e30ee08ab851939f3a6be050937628387331cd300e7c3c8b3df2"
+    sha256: "a64538e7c3edadf41d4a892a3dcf77165ae00dddbddfaaec699ddcea9042107c"
     bytes: 2132480
-    ticket: "PM-0109, PM-0119, PM-0140"
-    role: "SourceTree 主 app dll（含 drag ret 降级、OpenBookmark 自愈、BookmarksPanel_Loaded 注入）；explorer-shim（PM-0119：两处 ldstr 改指 /home/links-dev/bin/wpf-explorer-shim，IL_001d/IL_0037）"
+    ticket: "PM-0109, PM-0119, PM-0140, PM-0281 B15-S4-AG"
+    role: "SourceTree 主 app dll（含 drag ret 降级、OpenBookmark 自愈、BookmarksPanel_Loaded 注入）；explorer-shim（PM-0119：两处 ldstr 改指 /home/links-dev/bin/wpf-explorer-shim，IL_001d/IL_0037）；B15-S4-AG（PM-0281）：`RepoProcess::InternalLaunch` 内 race 两处短路——`get_StartTime`→`DateTime::get_Now`（实测真抛点，IL_048F；999 行的 Elapsed=739945 天证明 processStartTime 未赋值）、`set_PriorityClass`→`pop;pop`（AF 报告点，Normal 为 Linux 默认语义空操作）"
+    freeze_dir: "/home/links-dev/deploy-artifacts/pm-build/freeze/appdll-a64538e7"
+    frozen_at: "2026-11-26T11:16:00+0800"
+    installed_at: "2026-11-26T11:12:30+0800"
+    evidence: "B15-S4-AG：deploy-artifacts/pm0281/ag/（补丁日志 patch-log2.txt：changed=1/added=0/removed=0、total=7249、EH/types/ldstr 不变；B-strace 复现 b-strace2：Cannot=0/[999]=0，原 35/23；5 次冒烟 smoke/run1-5 全 INTERACTIVE_OK 且 [999]=0；A/B ab/）"
     rebuild:
       reproducible: unknown
-      note: "冻件 SOURCES.sha256 记了三处补丁点与 BASE_APP_DLL=3b09162b，但补丁器本体未入库；2026-11-24 PM-0119 换入 explorer-shim 补丁件 197ae2f6/2132480（回滚件 deploy-artifacts/pm0119/rollback/SourceTree.Api.UI.Wpf.87a0fad8.dll，sha 87a0fad8/2131968）；2026-11-25 修法件：`RepoProcess::DetermineSuccess` 把 `pop; ldc.i4.0` 换回 `callvirt Process::get_ExitCode()`（PM-0140 根因，逐方法比对 changed=1/7249）"
+      note: "冻件 SOURCES.sha256 记了三处补丁点与 BASE_APP_DLL=3b09162b，但基础补丁器本体未入库；2026-11-24 PM-0119 换入 explorer-shim 补丁件 197ae2f6/2132480（回滚件 deploy-artifacts/pm0119/rollback/SourceTree.Api.UI.Wpf.87a0fad8.dll，sha 87a0fad8/2131968）；2026-11-25 修法件：`RepoProcess::DetermineSuccess` 把 `pop; ldc.i4.0` 换回 `callvirt Process::get_ExitCode()`（PM-0140 根因，逐方法比对 changed=1/7249）；2026-11-26 B15-S4-AG 在上述 8bda39d7 基础上再做 `InternalLaunch` 一处方法级补丁（applier 源码已入库 40-build/appliers/pm0281-prio/；逐方法比对 changed=1/added=0/removed=0，total 7249；无新方法/字符串/EH）"
+    rollback:
+      path: "/home/links-dev/deploy-artifacts/pm0281/ag/backup/SourceTree.Api.UI.Wpf.orig-8bda39d7.dll"
+      sha256: "8bda39d73d70e30ee08ab851939f3a6be050937628387331cd300e7c3c8b3df2"
+      bytes: 2132480
+      steps: "cp -p 回滚件到同目录临时名 → mv 原子覆盖 SourceTree.Api.UI.Wpf.dll → 回读 sha=8bda39d7 → kill :10 实例 → 用 deploy-scripts launcher 重启（禁 cp 覆盖活动件）"
 
   - id: helper.gitselfheal
     path: "/home/links-dev/stpkg/SourceTree/app-3.4.15/GitSelfHeal.dll"
@@ -345,12 +354,22 @@ bypasses:
   - id: git-sleep-shim
     kind: file
     path: "/home/links-dev/bin/git"
-    sha256: "d1d6c98ea147c5b80d01e6c1acf909d3b94a286531868fdd1ee002bcdd4923cd"
+    sha256: "68746d71cb65c5f8077445aeea40a7343b7bc454de750f267664aa548780fe21"
     bytes: 505
-    why: "PM-0131 白屏：0.05 时 a83bb224 起窗会撞 rev-parse HEAD 竞态；改 0.30 后私有根不白屏"
-    invalidate_when: "PM-0131 真修（改端口侧）或用户要求默认环境零白屏"
-    owner: "大肥鱼 2026-11-19 决定保留"
-    backup: "/home/links-dev/bin/git.bak-20261119-1130"
+    why: "RepoProcess 子进程 stdout/StartTime 竞态垫片。2026-11-26 B15-S4-AG 在 app dll IL 层修掉真抛点（InternalLaunch::get_StartTime + set_PriorityClass）后，sleep 由 0.30 降为 0.02（两处）。B-strace（无 shell 垫片、子进程立即退出）实测 Cannot/[999] 35/23 → 0/0，5 次冒烟 0 白屏 0 异常"
+    invalidate_when: "若回滚 app dll 到 8bda39d7 或更早，必须把 sleep 恢复 0.30/0.6（备份与原件在 deploy-artifacts/pm0281/ag/wrapper-backup/）"
+    owner: "大肥鱼 2026-11-19 决定保留；2026-11-26 B15-S4-AG 降值"
+    backup: "/home/links-dev/deploy-artifacts/pm0281/ag/wrapper-backup/git"
+
+  - id: which-sleep-shim
+    kind: file
+    path: "/home/links-dev/bin/which"
+    sha256: "810371e63b4fae383765c054b45845ec773baeacea17638ea282a2404720dd42"
+    bytes: 320
+    why: "同 git-sleep-shim：`which git` 探测的 sleep 0.6×2 用于挡 RepoProcess 启动期竞态；B15-S4-AG IL 修法落地后降为 0.02×2（A/B REAL_IMPROVE_PCT≈3.90%，B 中位 16.8612 s vs A 17.5445 s，n=2+2）"
+    invalidate_when: "同 git-sleep-shim：回滚 app dll 时必须恢复 0.6"
+    owner: "2026-11-26 B15-S4-AG"
+    backup: "/home/links-dev/deploy-artifacts/pm0281/ag/wrapper-backup/which"
   - id: skip-empty-commit-env
     kind: env
     line: "export WPF_LINUX_SKIP_EMPTY_COMMIT=1"
@@ -373,7 +392,7 @@ snapshots:
       wpfgfx.timer.dll: "0ddfc118e48ba94a919e864e9151ea0aa497e8a622f290734ee56b073f83d9b6"
       presentationcore: "0b60ae9c2b3c97a3b86d61e5accc1915801cea7515186dae7cdea993a8a21bbd"
       windowsbase: "06c470e05dab76efa18c4b0460476a3963a7763440e66f38b79198570b1cdd9e"
-      appdll.uia: "8bda39d73d70e30ee08ab851939f3a6be050937628387331cd300e7c3c8b3df2"
+      appdll.uia: "a64538e7c3edadf41d4a892a3dcf77165ae00dddbddfaaec699ddcea9042107c"
       helper.gitselfheal: "753ae5f3bb3df5bd8e4b3ecbfa1f7db1e35c9fe0d28575caf5cb1b09ba610521"
       helper.uiabridge: "8a4d31e0c611f00b402e713f60a746e9b2fc68546c23e04a53ac5156c2c10224"
       applib.gong: "c595b8cc1f71f36327a89fe97a312a7d102420d0fc8781c27485767bb070d654"
@@ -440,3 +459,4 @@ corrections:
   - "2026-11-24 运维（PM-0277 常驻）：`shim.native` 由 f42fae1d / 843,360 B 同步为 3e4599f9 / 844,280 B（语义队列消费修复件；`current-2026-11-19T1945` 成员同步）；回滚件在 `deploy-artifacts/pm-atspi-action/rollback/libwpfwin32.f42fae1d.so`。"
   - "2026-11-25 运维（PM-0109 常驻，B15-S4-G）：`shim.native` 由 f92850fe / 844,384 B 同步为 11d3fd93 / 844,432 B（B15-S4-B 候选兜底点击件：语义未命中且 `WPF_LINUX_ATSPI_ACTION_XY` 非空时落回 bounds 坐标 XTest；`current-2026-11-19T1945` 成员同步）；回滚件 `deploy-artifacts/pm0109/rollback/libwpfwin32.f92850fe.so`；常驻记录 `deploy-artifacts/pm0109/PM-0109-RESIDENT-20261125.txt`（PM-0279 两目标 DoAction ret=True/ok=1）。"
   - "2026-11-26 运维（B15-S4-AC，清单补齐）：B15-S4-AB 换入 presentationcore 0b60ae9c / 3,612,160 B 时只改了 artifact 条目，冻件与快照两处没跟上 ⇒ `verify-manifest.sh` 报 `fail_drift=2`。本轮新建冻件目录 `deploy-artifacts/pm-build/freeze/pc-0b60ae9c/`（`cp -p` 现役件，sha 与现役逐字节相同）并把 `freeze_dir` 指过去；旧冻件目录 `pc-99d0a070/`（99d0a070 / 3,610,112 B）保留不删。`current-2026-11-19T1945.members.presentationcore` 同步为 0b60ae9c…。改后 `verify-manifest.sh` 应为 `rc=0 / VERDICT=OK / fail_drift=0`。证据件 `deploy-artifacts/ledger/MANIFEST-AB-SYNC-20261126.txt`。"
+  - "2026-11-26（B15-S4-AG，PM-0281）：app dll 由 8bda39d7 换为 a64538e7/2,132,480 B，新增 `RepoProcess::InternalLaunch` IL 补丁：`get_StartTime`→`DateTime::get_Now`（真抛点：B-strace 下全部 [999] 的 Elapsed=739945 天 ⇒ processStartTime 仍为 default，异常发生在 IL_048F 而非 AF 报告的 set_PriorityClass）+ `set_PriorityClass`→`pop;pop`；逐方法比对 changed=1/added=0/removed=0（total 7249）、EH/types/ldstr 不变；补丁器入库 `40-build/appliers/pm0281-prio/`。B-strace 复现（bin\\git.exe→/usr/bin/git 软链+strace）Cannot/[999]=0/0（原 35/23）；5 次冒烟全 INTERACTIVE_OK、0 白屏、0 异常、rev-parse HEAD 失败 0。随之把 `~/bin/which` 0.6→0.02、`~/bin/git` 0.30→0.02（原件备份 deploy-artifacts/pm0281/ag/wrapper-backup/）；A/B（各 2 次）A 中位 17.5445 s / B 中位 16.8612 s，REAL_IMPROVE_PCT=3.90%。冻件 `deploy-artifacts/pm-build/freeze/appdll-a64538e7/`；回滚件 `deploy-artifacts/pm0281/ag/backup/SourceTree.Api.UI.Wpf.orig-8bda39d7.dll`。"
