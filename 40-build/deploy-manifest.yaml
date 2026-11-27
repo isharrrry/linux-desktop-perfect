@@ -269,19 +269,27 @@ artifacts:
 
   - id: presentationframework
     path: "/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/PresentationFramework.dll"
-    sha256: "8d153c8018a58c91a0db6a965d618587801097cd491955b75ad826be0c81a53e"
-    bytes: 8777728
-    ticket: "B15-S4-AO 自建 Linux R2R（批次 035f467d）"
-    role: "WPF PresentationFramework；按自产闭包 crossgen 的 Linux R2R 件（R2R 开启后省 JIT）"
-    freeze_dir: "/home/links-dev/deploy-artifacts/pm-build/freeze/r2r-035f467d/linux-r2r"
-    installed_at: "2026-11-26T13:30:00+0800"
+    sha256: "324a9b840450231f2c17d55029ef1d446533c816684b8f9481f112291662f24a"
+    bytes: 8778240
+    ticket: "B15-S4-AO 自建 Linux R2R（批次 035f467d）；PM-0281 cl-a 网格-2 Loaded 广播单元素异常隔离（2026-11-27）"
+    role: "WPF PresentationFramework；按自产闭包 crossgen 的 Linux R2R 件（R2R 开启后省 JIT）。cl-a 网格-2：BroadcastEventHelper.BroadcastEvent 对每个元素的 Loaded/Unloaded 处理器逐元素隔离异常并继续投递，异常以一行 [WPF_LINUX_LOADED] 记 stderr；修前 cl-a 主窗 Window.Loaded 处理器因缺 Microsoft.AspNetCore 6.0 抛 FileNotFoundException 而中断整条路由，AvalonDock.DockingManager 收不到 Loaded ⇒ 六个面板 DP 全 null、窗格内容不上屏"
+    freeze_dir: "/home/links-dev/deploy-artifacts/pm-build/freeze/cl-a-grid2-pf-324a9b84/linux-r2r"
+    installed_at: "2026-11-27T09:50:00+0800"
     rollback:
-      path: "/home/links-dev/deploy-artifacts/pm-build/freeze/r2r-035f467d/rollback-pre/linux/PresentationFramework.dll"
-      sha256: "db2dd06b1a122427fbe570d6646bb3b740d997d4f768687ed149e514d2d7b50f"
-      bytes: 6188544
+      path: "/home/links-dev/deploy-artifacts/pm-build/freeze/cl-a-grid2-pf-324a9b84/rollback-pre/PresentationFramework.dll"
+      sha256: "8d153c8018a58c91a0db6a965d618587801097cd491955b75ad826be0c81a53e"
+      bytes: 8777728
     rebuild:
-      reproducible: false
-      note: "纯 IL 前身 db2dd06b…/6,188,544 B 为落地前现役件（即 rollback.path）；现役 8d153c80…/8,777,728 B 为 crossgen 后的 Linux R2R 件，不承诺可重建"
+      reproducible: true
+      kind: crossgen2
+      repo: "/home/links-dev/netTest/GitProj/linux-desktop-perfect"
+      commit: "branch b15s4au-fontbridge + cl-a 网格-2 本地 commit（未 push）"
+      note: "输入 = build-port --only PresentationFramework 纯 IL 件 34d40209…（6,189,056 B；源 = 40-build/wpf-port 的 BroadcastEventHelper.Linux.cs 替换件，叠加在上游 BroadcastEventHelper.cs 上，净增 ~40 行）。crossgen2 10.0.12-servicing.26422.108+95017c71… 单次生成，rc=0 / 2.12 s；产物 8,778,240 B（比输入大 ~2.59 MB 原生代码；比旧件 8,777,728 B 多 512 B，与 IL +512 B 对齐）"
+      command: "node 40-build/wpf-port/build-port.mjs --only PresentationFramework && /home/links-dev/deploy-artifacts/pm0281/b15s4w/tools/extracted/tools/crossgen2 @/home/links-dev/deploy-artifacts/pm0281/b15s4w/tools/refs-fw.rsp 40-build/wpf-port/src/Microsoft.DotNet.Wpf.Linux/src/PresentationFramework/bin/Release/PresentationFramework.dll -o:<out>/PresentationFramework.dll -O --targetos linux"
+      tool_version: "10.0.12-servicing.26422.108+95017c711e6afc1085133d440e42b4bd78155701"
+      input_sha256: "34d402091adf6860801c7e15e584aaa570073566c774361f0ddf943575ec28d2"
+      measured: "2026-11-27 09:50 rc=0 / 2.12 s / 324a9b84… 8,778,240 B（MVID 8168247A-CEC4-4EEF-8ADE-C0E2151AD283；peinfo r2r=YES major=16 flags=0x49）"
+    evidence: "cl-a 网格-2：deploy-artifacts/pm0281/cl-a-grid2-20261127.md + cl-a-grid2-20261127/（logs/vdump-before.log、logs/vdump-after.log、logs/run-11-before.log、logs/run-11-after.log、shots/before-11.png、shots/after-11.png）；修前 DP[LayoutRootPanel]=null / 6×ContentPresenter kids=0，修后 DP[LayoutRootPanel]=LayoutPanelControl 3054x1763 vis=True / CP kids=1；正锚（排除主题抗锯齿混合色）before=0 → after=520,800 px；中文 [glyph-census] 按句柄命中=11 / 回落族名=0；冒烟 0 InvalidProgram/Unhandled/BadImageFormat"
 
   - id: "r2r.strip.Microsoft.VisualBasic.Forms"
     path: "/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/Microsoft.VisualBasic.Forms.dll"
@@ -734,13 +742,13 @@ bypasses:
 snapshots:
   - id: current-2026-11-26-cl-a-r2r
     status: current
-    note: "B15-S4-AV 现役集合（2026-11-26 15:16 换件；2026-11-26 17:34 cl-a 图标-3 换入 pack 字体族修件）：presentationcore = ff56c39a…（5,005,312 B，Linux R2R；输入为图标-3 build-port 纯 IL 43bca2bf…，源含 packfix 7251d31a；crossgen2 10.0.12 --targetos linux -O）；其余成员与 current-2026-11-26-cl-a-fontbridge 相同。WB/PF 仍为 AO 批次 035f467d 的 d57ebc37/8d153c80；`r2r.strip-batch` 仍指 035f467d 冻件 MANIFEST.tsv（其 linux-r2r 行的 PC 记录为 AO 时代 f8084002，历史留档；现役 PC 以本快照 presentationcore 成员为准）"
+    note: "B15-S4-AV 现役集合（2026-11-26 15:16 换件；2026-11-26 17:34 cl-a 图标-3 换入 pack 字体族修件）：presentationcore = ff56c39a…（5,005,312 B，Linux R2R；输入为图标-3 build-port 纯 IL 43bca2bf…，源含 packfix 7251d31a；crossgen2 10.0.12 --targetos linux -O）；其余成员与 current-2026-11-26-cl-a-fontbridge 相同。WB 仍为 AO 批次 035f467d 的 d57ebc37；PF 于 2026-11-27 09:50 由 cl-a 网格-2 换为 324a9b84（8,778,240 B，Linux R2R；输入 34d40209 6,189,056 B = 旧 IL db2dd06b + BroadcastEventHelper Loaded 广播单元素异常隔离 512 B）；`r2r.strip-batch` 仍指 035f467d 冻件 MANIFEST.tsv（其 linux-r2r 行的 PC 记录为 AO 时代 f8084002，历史留档；现役 PC 以本快照 presentationcore 成员为准）"
     members:
       shim.native: "f214da8864ab69703b011a601249b041d00a50e37e8d908d83529b92a41d92b8"
       wpfgfx.timer: "0ddfc118e48ba94a919e864e9151ea0aa497e8a622f290734ee56b073f83d9b6"
       wpfgfx.timer.dll: "0ddfc118e48ba94a919e864e9151ea0aa497e8a622f290734ee56b073f83d9b6"
       presentationcore: "ff56c39ad4227dd49d930e8ed2a742763be85d617538e5e60490f4b4c22464be"
-      presentationframework: "8d153c8018a58c91a0db6a965d618587801097cd491955b75ad826be0c81a53e"
+      presentationframework: "324a9b840450231f2c17d55029ef1d446533c816684b8f9481f112291662f24a"
       windowsbase: "d57ebc37f6006e56b47d6878ebd63a3c5e546c6c3ff1affbebfc6f00ad94e9cf"
       appdll.uia: "a64538e7c3edadf41d4a892a3dcf77165ae00dddbddfaaec699ddcea9042107c"
       helper.gitselfheal: "753ae5f3bb3df5bd8e4b3ecbfa1f7db1e35c9fe0d28575caf5cb1b09ba610521"

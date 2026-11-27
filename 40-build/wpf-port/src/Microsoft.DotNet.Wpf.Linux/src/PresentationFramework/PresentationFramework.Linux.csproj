@@ -1468,6 +1468,11 @@
     <Compile Include="$(WpfLinuxRoot)src/Microsoft.DotNet.Wpf.Linux/src/PresentationFramework/DeferredTextReference.Linux.cs" />
   </ItemGroup>
   <!-- ==== T1c 第 4 批 结束 ==== -->
+  <!-- ==== PM-0281 cl-a 网格-2：Loaded/Unloaded 广播对单元素处理器异常隔离 ==== -->
+  <ItemGroup>
+    <Compile Remove="$(UpstreamWpfRoot)src/Microsoft.DotNet.Wpf/src/PresentationFramework/System/Windows/BroadcastEventHelper.cs" />
+    <Compile Include="$(WpfLinuxRoot)src/Microsoft.DotNet.Wpf.Linux/src/PresentationFramework/BroadcastEventHelper.Linux.cs" />
+  </ItemGroup>
   <!-- ==== T1c RTL 镜像读数：实推变换 vs GetFlowDirectionTransform（patch-presentationframework-mirror-trace.py 注入）==== -->
   <ItemGroup>
     <Compile Remove="$(UpstreamWpfRoot)src/Microsoft.DotNet.Wpf/src/PresentationFramework/System/Windows/FrameworkElement.cs" />
