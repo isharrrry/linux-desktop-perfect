@@ -2164,14 +2164,12 @@ namespace WpfLinux.Shims.PresentationCore
             "GetTextLineBreak",
         };
 
-        // ⚠️ B2 已把 Collapse / GetTextCollapsedRanges / GetTextLineBreak 做成**真实现**，
-        //    这三个的欠账计数**从此恒为 0**（数组保留 9 项是为了汇总行格式不漂移 —— 那是
-        //    HelloWpf 绊线脚本 grep 的锚点）。仍真欠账的 **5** 个见 StillOwedMembers（`GetIndexedGlyphRuns` 已实现）。
+        // ⚠️ 数组保留 9 项是为了汇总行格式不漂移（HelloWpf 绊线脚本的 grep 锚点）；
+        //    仍真欠账的只剩 GetBackspaceCaretCharacterHit（cl-a 文本-1 已实现其余四个
+        //    命中/光标成员，见各自 override）。
         internal static readonly string[] StillOwedMembers =
         {
-            "GetBackspaceCaretCharacterHit", "GetCharacterHitFromDistance",
-            "GetDistanceFromCharacterHit",   // D-F1：`GetIndexedGlyphRuns` 已于 2026-09-15 真实现（移出仍欠账名单）
-            "GetNextCaretCharacterHit", "GetPreviousCaretCharacterHit",
+            "GetBackspaceCaretCharacterHit",
         };
 
         private static readonly long[] s_hits = new long[OwedMembers.Length];
@@ -4063,28 +4061,74 @@ namespace WpfLinux.Shims.PresentationCore
             return list;
         }
 
+        /// <summary>
+        /// 距离 → 字符命中（cl-a 文本-1）。`distance` 为行首 DIP（`TextBoxLine` 已扣
+        /// `CalculateXOffsetShift`）；坐标系与 `GetTextBounds` 同源 = `_startPenX` + `_charAdvances`。
+        /// 返回段落系绝对 cp；语义对齐 `SimpleRun.DcpFromDistance`（字内过半 ⇒ trailing=1）。
+        /// 修前是 Owed 桩恒 `CharacterHit(0,0)` ⇒ 任意点命中第 0 字（"一点就跳顶部"）。
+        /// </summary>
         public override CharacterHit GetCharacterHitFromDistance(double distance)
         {
-            Owed("GetCharacterHitFromDistance");
-            return new CharacterHit(0, 0);
+            int lineStart = _paragraphOrigin + _lineStart;
+            int n = _charAdvances != null ? _charAdvances.Length : 0;
+            if (n == 0) return new CharacterHit(lineStart, 0);
+            double d = distance - _startPenX;
+            if (d <= 0) return new CharacterHit(lineStart, 0);
+            double adv;
+            for (int cp = 0; cp < n; ++cp)
+            {
+                adv = _charAdvances[cp];
+                if (d < adv) return new CharacterHit(lineStart + cp, d > adv / 2 ? 1 : 0);
+                d -= adv;
+            }
+            return new CharacterHit(lineStart + n - 1, 1);
         }
 
+        /// <summary>字符命中 → 距离（`GetCharacterHitFromDistance` 的逆；同用 `_startPenX` 行坐标系）。</summary>
         public override double GetDistanceFromCharacterHit(CharacterHit characterHit)
         {
-            Owed("GetDistanceFromCharacterHit");
-            return 0;
+            int lineStart = _paragraphOrigin + _lineStart;
+            int n = _charAdvances != null ? _charAdvances.Length : 0;
+            int local = characterHit.FirstCharacterIndex - lineStart + (characterHit.TrailingLength != 0 ? 1 : 0);
+            if (local < 0) local = 0;
+            if (local > n) local = n;
+            double x = _startPenX;
+            for (int i = 0; i < local; ++i) x += _charAdvances[i];
+            return x;
         }
 
+        /// <summary>行内下标处的 UTF-16 码元（越界给 '\0'，折叠行也按 `_text` 的相对下标读）。</summary>
+        private char LineCharAt(int local)
+        {
+            int i = _lineStart + local;
+            return (_text != null && i >= 0 && i < _text.Length) ? _text[i] : '\0';
+        }
+
+        /// <summary>下一 caret 停靠点（cl-a 文本-1）：leading(cp,0)→(cp,1)；trailing→(cp+1,1)；
+        /// 行尾不变；跳过代理对。修前 Owed 桩恒返回入参 ⇒ `IsAtCaretCharacterHit` 永假
+        /// ⇒ `NormalizePosition` 逐位后移至文末（实测 caret=1990=文档末）。</summary>
         public override CharacterHit GetNextCaretCharacterHit(CharacterHit characterHit)
         {
-            Owed("GetNextCaretCharacterHit");
-            return characterHit;
+            int lineStart = _paragraphOrigin + _lineStart;
+            int n = _charAdvances != null ? _charAdvances.Length : 0;
+            int local = characterHit.FirstCharacterIndex + characterHit.TrailingLength - lineStart;
+            if (local < 0) local = 0;
+            if (local >= n) return characterHit;
+            ++local;
+            if (local < n && char.IsLowSurrogate(LineCharAt(local)) && char.IsHighSurrogate(LineCharAt(local - 1))) ++local;
+            return new CharacterHit(lineStart + local - 1, 1);
         }
 
         public override CharacterHit GetPreviousCaretCharacterHit(CharacterHit characterHit)
         {
-            Owed("GetPreviousCaretCharacterHit");
-            return characterHit;
+            int lineStart = _paragraphOrigin + _lineStart;
+            int n = _charAdvances != null ? _charAdvances.Length : 0;
+            int local = characterHit.FirstCharacterIndex + characterHit.TrailingLength - lineStart;
+            if (local > n) local = n;
+            if (local <= 0) return characterHit;
+            --local;
+            if (local > 0 && char.IsLowSurrogate(LineCharAt(local)) && char.IsHighSurrogate(LineCharAt(local - 1))) --local;
+            return new CharacterHit(lineStart + local, 0);
         }
 
         public override CharacterHit GetBackspaceCaretCharacterHit(CharacterHit characterHit)

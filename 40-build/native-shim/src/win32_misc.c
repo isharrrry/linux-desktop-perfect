@@ -22,6 +22,7 @@
 #include <string.h>
 #include <time.h>
 #include <unistd.h>
+#include <wctype.h>
 
 // ── GDI 面 ─────────────────────────────────────────────────────────────────
 // Windows 上 WPF 用 GDI 做三件事：拿 DC 画非客户区（我们不做）、
@@ -926,12 +927,61 @@ int GetLocaleInfoW(uint32_t locale, uint32_t type, uint16_t *data, int cch)
 { (void)locale; (void)type; (void)data; (void)cch; wpf_set_last_error(50); return 0; }
 int GetLocaleInfoA(uint32_t l, uint32_t t, char *d, int c) { (void)l; (void)t; (void)d; (void)c; return 0; }
 int GetLocaleInfo(uint32_t l, uint32_t t, char *d, int c) { return GetLocaleInfoA(l, t, d, c); }
+
+// [真实现] cl-a 文本-1：双击选词依赖 GetStringTypeEx(CT_CTYPE1/3)；原 [失败] 桩 ⇒ Win32Exception(50)。
+static uint16_t wpf_ctype1(uint32_t ch)
+{
+    uint16_t t = 0; if (ch < 0x80) {
+        if (ch >= '0' && ch <= '9') return 0x0004;                       // C1_DIGIT
+        if (ch >= 'A' && ch <= 'Z') return 0x0001 | 0x0100;              // C1_UPPER|ALPHA
+        if (ch >= 'a' && ch <= 'z') return 0x0002 | 0x0100;              // C1_LOWER|ALPHA
+        if (ch == ' ') return 0x0008 | 0x0040;                          // C1_SPACE|BLANK
+        if (ch == '\t' || (ch >= 0x09 && ch <= 0x0D)) return 0x0008;     // C1_SPACE
+        if (ch < 0x20 || ch == 0x7F) return 0x0020;                      // C1_CNTRL
+        return 0x0010;                                                   // C1_PUNCT
+    }
+    if (ch == 0x00A0 || ch == 0x1680 || (ch >= 0x2000 && ch <= 0x200A) || ch == 0x2028 ||
+        ch == 0x2029 || ch == 0x202F || ch == 0x205F || ch == 0x3000) t |= 0x0008;
+    if (ch == 0x00A0 || ch == 0x3000) t |= 0x0040;
+    if (iswpunct((wint_t)ch)) return t | 0x0010;
+    if (iswalpha((wint_t)ch)) return t | 0x0100;
+    if (iswdigit((wint_t)ch)) return t | 0x0004;
+    if (iswspace((wint_t)ch)) return t | 0x0008;
+    return t;
+}
+static uint16_t wpf_ctype3(uint32_t ch)
+{
+    if (ch >= 0x3041 && ch <= 0x3096) return 0x0020;                     // C3_HIRAGANA
+    if (ch >= 0x30A1 && ch <= 0x30FA) return 0x0010;                     // C3_KATAKANA
+    if ((ch >= 0x3400 && ch <= 0x4DBF) || (ch >= 0x4E00 && ch <= 0x9FFF) ||
+        (ch >= 0xF900 && ch <= 0xFAFF)) return 0x0100;                   // C3_IDEOGRAPH
+    if (ch >= 0xFF61 && ch <= 0xFF9F) return 0x0040;                     // C3_HALFWIDTH
+    if (ch >= 0xFF01 && ch <= 0xFF60) return 0x0080;                     // C3_FULLWIDTH
+    if (ch >= 0x0300 && ch <= 0x036F) return 0x0002;                     // C3_DIACRITIC
+    return 0;
+}
+static BOOL wpf_get_string_type(uint32_t type, uint32_t ch, uint16_t *out)
+{
+    if (type == 1) { *out = wpf_ctype1(ch); return 1; }
+    if (type == 2) { *out = 0; return 1; }
+    if (type == 4) { *out = wpf_ctype3(ch); return 1; }
+    wpf_set_last_error(87); return 0;                                    // ERROR_INVALID_PARAMETER
+}
 BOOL GetStringTypeExW(uint32_t locale, uint32_t type, const uint16_t *src, int n, uint16_t *out)
-{ (void)locale; (void)type; (void)src; (void)n; (void)out; wpf_set_last_error(50); return 0; }
-BOOL GetStringTypeExA(uint32_t l, uint32_t t, const char *s, int n, uint16_t *o)
-{ (void)l; (void)t; (void)s; (void)n; (void)o; wpf_set_last_error(50); return 0; }
+{
+    (void)locale; if (n < 0 || out == NULL || (src == NULL && n > 0)) { wpf_set_last_error(87); return 0; }
+    for (int i = 0; i < n; ++i) if (!wpf_get_string_type(type, src[i], &out[i])) return 0;
+    return 1;
+}
 BOOL GetStringTypeEx(uint32_t l, uint32_t t, const char *s, int n, uint16_t *o)
-{ return GetStringTypeExA(l, t, s, n, o); }
+{ return GetStringTypeExW(l, t, (const uint16_t *)(const void *)s, n, o); }
+BOOL GetStringTypeExA(uint32_t l, uint32_t t, const char *s, int n, uint16_t *o)
+{
+    (void)l;
+    if (n < 0 || o == NULL || (s == NULL && n > 0)) { wpf_set_last_error(87); return 0; }
+    for (int i = 0; i < n; ++i) if (!wpf_get_string_type(t, (unsigned char)s[i], &o[i])) return 0;
+    return 1;
+}
 int FindNLSStringW(uint32_t locale, DWORD flags, const uint16_t *src, int srcLen,
                    const uint16_t *find, int findLen, int *found)
 { (void)locale; (void)flags; (void)src; (void)srcLen; (void)find; (void)findLen;
