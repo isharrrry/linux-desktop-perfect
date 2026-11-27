@@ -77,6 +77,21 @@ namespace WpfGfx.Linux.Rendering
         /// <summary>本轮渲染的诊断计数。每帧开头清零。</summary>
         public RenderDiagnostics Diagnostics { get; } = new RenderDiagnostics();
 
+        /// <summary>已用可见日志报过的 MilDrawImage 图源种类（有界去重）。</summary>
+        private static readonly HashSet<MilDrawCommand> s_reportedImageMiss = new HashSet<MilDrawCommand>();
+        private static int s_reportedDrawingImage;
+
+        /// <summary>图源认不出时留一行可见日志（原来纯静默）。每类最多一次。</summary>
+        private static void ReportImageMissOnce(MilDrawCommand command, MilResourceHandle handle)
+        {
+            lock (s_reportedImageMiss)
+            {
+                if (s_reportedImageMiss.Count >= 8 || !s_reportedImageMiss.Add(command)) return;
+            }
+            Console.Error.WriteLine("[MIL-IMG] 未画：MilDrawImage 图源不是位图也不是可解析的 DrawingImage（"
+                + command + " handle=0x" + handle.Value.ToString("x8") + "）");
+        }
+
         /// <summary>Invalidate 之后累计的重绘次数。</summary>
         public long Version => _version;
 
@@ -446,9 +461,18 @@ namespace WpfGfx.Linux.Rendering
                     SKRect rect = animate ? ReadRect(raw, 0) : instr.Rect;
                     MilResourceHandle image = animate ? H(raw, 32) : instr.Geometry;
 
+                    // DrawingImage 也是合法图源（上游 drawingcontext.cpp:1347-1361 TYPE_DRAWINGIMAGE 分支）；
+                    //   此前只走 LookupBitmap ⇒ 返回 null ⇒ 静默不画。
+                    if (_provider.Lookup(image) is MilDrawingImage drawingImage)
+                    {
+                        DrawDrawingImage(drawingImage, rect, canvas, ctx, deviceBase);
+                        break;
+                    }
+
                     SKBitmap bitmap = _provider.LookupBitmap(image);
                     if (bitmap == null)
                     {
+                        ReportImageMissOnce(instr.Command, image);   // 不再静默
                         Diagnostics.RecordNotDrawn(instr.Command);
                         break;
                     }
@@ -665,6 +689,32 @@ namespace WpfGfx.Linux.Rendering
         // ==================================================================
         //  Drawing 资源（MilDrawDrawing 的递归展开）
         // ==================================================================
+
+        /// <summary>DrawingImage → 目标矩形（上游 CDrawingContext::DrawImage/DrawDrawing 语义）。</summary>
+        private void DrawDrawingImage(
+            MilDrawingImage image, SKRect dest, SKCanvas canvas, RenderContext ctx, SKMatrix deviceBase)
+        {
+            var drawingHandle = new MilResourceHandle((uint)image.Drawing);
+            if (_provider.Lookup(drawingHandle) is not MilDrawing drawing)
+            {
+                ReportImageMissOnce(MilDrawCommand.MilDrawImage, drawingHandle);
+                Diagnostics.RecordNotDrawn(MilDrawCommand.MilDrawImage);
+                return;
+            }
+
+            SKRect src = SkiaBrush.DrawingBoundsOf(_provider, drawingHandle);
+            if (!(src.Width > 0 && src.Height > 0 && dest.Width > 0 && dest.Height > 0)) return;
+            if (System.Threading.Interlocked.Exchange(ref s_reportedDrawingImage, 1) == 0)
+                Console.Error.WriteLine("[MIL-IMG] DrawingImage 绘制路径启用 source=" + src + " dest=" + dest);
+
+            int entry = canvas.SaveCount;
+            canvas.Save();
+            canvas.Translate(dest.Left, dest.Top);
+            canvas.Scale(dest.Width / src.Width, dest.Height / src.Height);
+            canvas.Translate(-src.Left, -src.Top);
+            DrawDrawing(drawing, canvas, ctx, deviceBase, 0);
+            canvas.RestoreToCount(entry);
+        }
 
         private void DrawDrawing(
             MilDrawing drawing, SKCanvas canvas, RenderContext ctx, SKMatrix deviceBase, int depth)

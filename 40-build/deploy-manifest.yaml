@@ -51,42 +51,42 @@ artifacts:
 
   - id: wpfgfx.timer
     path: "/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/wpfgfx_cor3.so"
-    sha256: "2ee63a19522b9861dbf343b0cbc8df6b3b64e35b7fad0c006c63327671913961"
-    bytes: 5164512
-    ticket: "PM-0112（层 alpha 本地化；2026-11-20 上机）；PM-0281 cl-a 网格-5 DrawingBrush tile 接缝（2026-11-27）"
-    role: "wpfgfx 渲染层；源 1c1bc80b + 11 行 PM-0112 修法，另有 cl-a 网格-5 的 DrawingBrush 两处修法：①TileBrushMapping 的 MilStretch.None 分支补 AlignmentX/Y 偏移（上游 TileBrushUtils.cpp CalculateViewboxToViewportMapping 同语义，旧注释「对齐忽略」是错的）；②CreateDrawingFill 在 Stretch=None+平铺时按 Viewport 大小现场栅格化基格（上游 CreateTileBrushIntermediate 语义）再平铺——SKShader.CreateImage+Repeat 按位图自身矩形平铺，会把 DrawingBounds 半笔宽外扩出的 11×11 位图那圈 50% alpha 首行/首列按位图 period 反复铺出（客户看到的亮接缝）"
-    freeze_dir: "/home/links-dev/deploy-artifacts/pm-build/freeze/cl-a-grid5-wpfgfx-2ee63a19"
-    installed_at: "2026-11-27T11:46:00+0800（换件后 launcher 重启 :11；回滚件见 rollback）"
-    evidence: "deploy-artifacts/pm0281/cl-a-grid5-20261127.md：页签带 y=120..145/x=600..3000 的相邻亮度梯度 mean_abs_h 17.8204→5.8446（−67.2%）、mean_abs_v 19.5639→5.8635（−70.0%）、stddev 43.075→5.114（−88.1%）；#8E96A5 接缝色 17,447→0，唯一色 7→3"
+    sha256: "a33cb62135502c3e323a0dae99bdf95bb39c37987e567016f38f6eaa4f0fb189"
+    bytes: 5172816
+    ticket: "PM-0112（层 alpha 本地化；2026-11-20 上机）；PM-0281 cl-a 网格-5 DrawingBrush tile 接缝；PM-0281 cl-a 图标-5 DrawingImage（2026-11-27）"
+    role: "wpfgfx 渲染层；源 1c1bc80b + 11 行 PM-0112 修法 + cl-a 网格-5 DrawingBrush 两处修法 + cl-a 图标-5：MilDrawImage 增加 TYPE_DRAWINGIMAGE 分支（上游 CDrawingContext::DrawImage drawingcontext.cpp:1347-1361：取 Drawing 内容包围盒，InferAffineMatrix(目标矩形,包围盒) 后 DrawDrawing）。此前该分支缺失 ⇒ 托管侧 Image.Source 为 DrawingImage 时渲染层 LookupBitmap 返回 null ⇒ 静默不画（客户「其他」页 7 个图标、树节点/工具栏/状态栏矢量图标全空）"
+    freeze_dir: "/home/links-dev/deploy-artifacts/pm-build/freeze/cl-a-icons5-wpfgfx-a33cb621"
+    installed_at: "2026-11-27T12:00:00+0800（换件后 launcher 重启 :11；回滚件见 rollback）"
+    evidence: "deploy-artifacts/pm0281/cl-a-icons5-20261127.md：「其他」页图标槽 (18,88)-(62,112) 正锚像素 0→见 §2 修后计数；运行期读数为 Source=DrawingImage（16×16 DrawingGroup 9 子项）"
     notes:
-      - "字体面：本件由 build-bridge 从当前工作区重建；PM-0147 字体面与 FontBridge 修法是否全含未逐项复测（本任务只动 SkiaBrush.cs）"
-      - "回滚件 = 换件前现役 0ddfc118…/5,164,496 B（双份），在 freeze_dir/rollback-pre/"
+      - "字体面：本件由 build-bridge 从当前工作区重建；PM-0147 字体面与 FontBridge 修法是否全含未逐项复测（本任务只动 SkiaRenderBackend.cs）"
+      - "回滚件 = 换件前现役 2ee63a19…/5,164,512 B（双份），在 freeze_dir/rollback-pre/"
     rollback:
-      path: "/home/links-dev/deploy-artifacts/pm-build/freeze/cl-a-grid5-wpfgfx-2ee63a19/rollback-pre/wpfgfx_cor3.so.0ddfc118"
-      sha256: "0ddfc118e48ba94a919e864e9151ea0aa497e8a622f290734ee56b073f83d9b6"
-      bytes: 5164496
+      path: "/home/links-dev/deploy-artifacts/pm-build/freeze/cl-a-icons5-wpfgfx-a33cb621/rollback-pre/wpfgfx_cor3.so.2ee63a19"
+      sha256: "2ee63a19522b9861dbf343b0cbc8df6b3b64e35b7fad0c006c63327671913961"
+      bytes: 5164512
       steps: "cp -p 回滚件到同目录临时名 → mv 原子覆盖 /home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/wpfgfx_cor3.so 与同名 .dll（禁 cp 覆盖活动件，禁 git checkout --）→ 回读 sha → kill 实例 → bash /home/links-dev/deploy-scripts/launch-cl-a-11.sh <log> 重启 → 核 xwininfo 见窗与日志零 InvalidProgram/Unhandled/BadImageFormat/FailFast"
     rebuild:
       reproducible: false
       kind: nativeaot
       repo: "/home/links-dev/netTest/GitProj/linux-desktop-perfect"
-      commit: "branch b15s4au-fontbridge + PM-0281 cl-a 网格-5 本地 commit（未 push）"
+      commit: "branch b15s4au-fontbridge + PM-0281 cl-a 图标-5 本地 commit（未 push）"
       command: "node 40-build/milcore-bridge/build-bridge.mjs"
-      note: "NativeAOT（ilc 10.0.12）单次构建 rc=0 / 37,137 ms / Mil* 导出 70 个；产物 5,164,512 B（比旧件 0ddfc118 多 16 B）。与 2026-11-20 的 patch-chain 件不同源，故不再沿用其 partial 差异集；未做双跑复现，保守记 reproducible=false"
+      note: "NativeAOT（ilc 10.0.12）单次构建 rc=0 / 16,836 ms / Mil* 导出 70 个；产物 5,172,848 B（比旧件 2ee63a19 多 8,304 B）。与 2026-11-20 的 patch-chain 件不同源，故不再沿用其 partial 差异集；未做双跑复现，保守记 reproducible=false"
   - id: wpfgfx.timer.dll
     path: "/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/wpfgfx_cor3.dll"
-    sha256: "2ee63a19522b9861dbf343b0cbc8df6b3b64e35b7fad0c006c63327671913961"
-    bytes: 5164512
-    ticket: "PM-0112；PM-0281 cl-a 网格-5（2026-11-27）"
+    sha256: "a33cb62135502c3e323a0dae99bdf95bb39c37987e567016f38f6eaa4f0fb189"
+    bytes: 5172816
+    ticket: "PM-0112；PM-0281 cl-a 网格-5；PM-0281 cl-a 图标-5（2026-11-27）"
     role: "wpfgfx 同件 .dll 副本（同字节，两份都要换）；运行时只映射 .so，.dll 不映射（check-mmap-fresh 报 NOT_MAPPED 属正常）"
-    installed_at: "2026-11-27T11:46:00+0800"
+    installed_at: "2026-11-27T12:00:00+0800"
     rebuild:
       reproducible: false
       note: "同 wpfgfx.timer：同一 AOT 产物复制成 .dll（同 sha 同 bytes 是硬要求，换件时逐份核）"
     rollback:
-      path: "/home/links-dev/deploy-artifacts/pm-build/freeze/cl-a-grid5-wpfgfx-2ee63a19/rollback-pre/wpfgfx_cor3.dll.0ddfc118"
-      sha256: "0ddfc118e48ba94a919e864e9151ea0aa497e8a622f290734ee56b073f83d9b6"
-      bytes: 5164496
+      path: "/home/links-dev/deploy-artifacts/pm-build/freeze/cl-a-icons5-wpfgfx-a33cb621/rollback-pre/wpfgfx_cor3.dll.2ee63a19"
+      sha256: "2ee63a19522b9861dbf343b0cbc8df6b3b64e35b7fad0c006c63327671913961"
+      bytes: 5164512
       steps: "同 wpfgfx.timer：临时名 + mv 原子覆盖 .dll 后逐份核 sha；.dll 不被运行时映射但仍须与 .so 同 sha 同 bytes"
   - id: directwrite.provider
     path: "/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/DirectWrite.Linux.Provider.dll"
@@ -725,11 +725,11 @@ bypasses:
 snapshots:
   - id: current-2026-11-26-cl-a-r2r
     status: current
-    note: "B15-S4-AV 现役集合（2026-11-26 15:16 换件；2026-11-26 17:34 cl-a 图标-3 换入 pack 字体族修件）：presentationcore = ff56c39a…（5,005,312 B，Linux R2R；输入为图标-3 build-port 纯 IL 43bca2bf…，源含 packfix 7251d31a；crossgen2 10.0.12 --targetos linux -O）；其余成员与 current-2026-11-26-cl-a-fontbridge 相同。WB 仍为 AO 批次 035f467d 的 d57ebc37；PF 于 2026-11-27 09:50 由 cl-a 网格-2 换为 324a9b84（8,778,240 B，Linux R2R；输入 34d40209 6,189,056 B = 旧 IL db2dd06b + BroadcastEventHelper Loaded 广播单元素异常隔离 512 B）；`r2r.strip-batch` 仍指 035f467d 冻件 MANIFEST.tsv（其 linux-r2r 行的 PC 记录为 AO 时代 f8084002，历史留档；现役 PC 以本快照 presentationcore 成员为准）；**2026-11-27 11:46 cl-a 网格-5 把 wpfgfx.timer/.dll 换为 2ee63a19…（5,164,512 B，DrawingBrush Stretch=None 基格按 Viewport 裁 + Alignment 修法），回滚 0ddfc118…**"
+    note: "B15-S4-AV 现役集合（2026-11-26 15:16 换件；2026-11-26 17:34 cl-a 图标-3 换入 pack 字体族修件）：presentationcore = ff56c39a…（5,005,312 B，Linux R2R；输入为图标-3 build-port 纯 IL 43bca2bf…，源含 packfix 7251d31a；crossgen2 10.0.12 --targetos linux -O）；其余成员与 current-2026-11-26-cl-a-fontbridge 相同。WB 仍为 AO 批次 035f467d 的 d57ebc37；PF 于 2026-11-27 09:50 由 cl-a 网格-2 换为 324a9b84（8,778,240 B，Linux R2R；输入 34d40209 6,189,056 B = 旧 IL db2dd06b + BroadcastEventHelper Loaded 广播单元素异常隔离 512 B）；`r2r.strip-batch` 仍指 035f467d 冻件 MANIFEST.tsv（其 linux-r2r 行的 PC 记录为 AO 时代 f8084002，历史留档；现役 PC 以本快照 presentationcore 成员为准）；2026-11-27 11:46 cl-a 网格-5 把 wpfgfx.timer/.dll 换为 2ee63a19…（5,164,512 B，DrawingBrush Stretch=None 基格按 Viewport 裁 + Alignment 修法）；**2026-11-27 12:00 cl-a 图标-5 把 wpfgfx.timer/.dll 换为 a33cb621…（5,172,848 B，MilDrawImage 增加 TYPE_DRAWINGIMAGE 分支），回滚 2ee63a19…**"
     members:
       shim.native: "f214da8864ab69703b011a601249b041d00a50e37e8d908d83529b92a41d92b8"
-      wpfgfx.timer: "2ee63a19522b9861dbf343b0cbc8df6b3b64e35b7fad0c006c63327671913961"
-      wpfgfx.timer.dll: "2ee63a19522b9861dbf343b0cbc8df6b3b64e35b7fad0c006c63327671913961"
+      wpfgfx.timer: "a33cb62135502c3e323a0dae99bdf95bb39c37987e567016f38f6eaa4f0fb189"
+      wpfgfx.timer.dll: "a33cb62135502c3e323a0dae99bdf95bb39c37987e567016f38f6eaa4f0fb189"
       presentationcore: "ff56c39ad4227dd49d930e8ed2a742763be85d617538e5e60490f4b4c22464be"
       presentationframework: "324a9b840450231f2c17d55029ef1d446533c816684b8f9481f112291662f24a"
       windowsbase: "d57ebc37f6006e56b47d6878ebd63a3c5e546c6c3ff1affbebfc6f00ad94e9cf"
