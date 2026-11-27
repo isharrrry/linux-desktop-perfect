@@ -132,9 +132,14 @@ namespace System.Windows
         IDataObject,
         ITypedDataObject
     {
-        public static readonly RoutedEvent CopyingEvent;
-        public static readonly RoutedEvent PastingEvent;
-        public static readonly RoutedEvent SettingDataEvent;
+        // 【2026-11-27 cl-a IP-1】事件三件套原为 null 占位、Add/Remove*Handler 一律抛 PNSE：
+        //   IpAddressControl 构造第 16 行 `DataObject.AddPastingHandler(part1, …)` 必炸，
+        //   整个「添加目标机」对话框建不出来（XamlParseException）。事件挂接是纯路由事件，
+        //   不依赖 OLE/X11：按上游 dataobject.cs 注册并委托 UIElement.AddHandler/RemoveHandler。
+        //   跨进程剪贴板/DnD 传输仍不在范围内（U13 另一半），此处只恢复事件契约。
+        public static readonly RoutedEvent CopyingEvent = EventManager.RegisterRoutedEvent("Copying", RoutingStrategy.Bubble, typeof(DataObjectCopyingEventHandler), typeof(DataObject));
+        public static readonly RoutedEvent PastingEvent = EventManager.RegisterRoutedEvent("Pasting", RoutingStrategy.Bubble, typeof(DataObjectPastingEventHandler), typeof(DataObject));
+        public static readonly RoutedEvent SettingDataEvent = EventManager.RegisterRoutedEvent("SettingData", RoutingStrategy.Bubble, typeof(DataObjectSettingDataEventHandler), typeof(DataObject));
 
         // 【2026-10-31 K-010-解9】原来这里**全部抛 OleNotSupported**，导致 P20（WM_DROPFILES → Drop 事件）
         //   在 `new DataObject(DataFormats.FileDrop, paths)` 处抛 PlatformNotSupportedException ——
@@ -205,13 +210,27 @@ namespace System.Windows
         public void SetDataAsJson<T>(T data) => OleNotSupported.Throw(nameof(SetDataAsJson));
         public void SetDataAsJson<T>(string format, T data) => OleNotSupported.Throw(nameof(SetDataAsJson));
 
-        // ---- 事件挂接（上游公开面；依赖 RoutedEvent，占位实现直接抛）----
-        public static void AddCopyingHandler(DependencyObject element, DataObjectCopyingEventHandler handler) => OleNotSupported.Throw(nameof(AddCopyingHandler));
-        public static void AddPastingHandler(DependencyObject element, DataObjectPastingEventHandler handler) => OleNotSupported.Throw(nameof(AddPastingHandler));
-        public static void AddSettingDataHandler(DependencyObject element, DataObjectSettingDataEventHandler handler) => OleNotSupported.Throw(nameof(AddSettingDataHandler));
-        public static void RemoveCopyingHandler(DependencyObject element, DataObjectCopyingEventHandler handler) => OleNotSupported.Throw(nameof(RemoveCopyingHandler));
-        public static void RemovePastingHandler(DependencyObject element, DataObjectPastingEventHandler handler) => OleNotSupported.Throw(nameof(RemovePastingHandler));
-        public static void RemoveSettingDataHandler(DependencyObject element, DataObjectSettingDataEventHandler handler) => OleNotSupported.Throw(nameof(RemoveSettingDataHandler));
+        // ---- 事件挂接（上游 dataobject.cs 语义：路由事件 AddHandler/RemoveHandler）----
+        private static void AddHandlerCore(DependencyObject element, RoutedEvent routedEvent, Delegate handler)
+        {
+            ArgumentNullException.ThrowIfNull(element);
+            ArgumentNullException.ThrowIfNull(handler);
+            UIElement.AddHandler(element, routedEvent, handler);
+        }
+
+        private static void RemoveHandlerCore(DependencyObject element, RoutedEvent routedEvent, Delegate handler)
+        {
+            ArgumentNullException.ThrowIfNull(element);
+            ArgumentNullException.ThrowIfNull(handler);
+            UIElement.RemoveHandler(element, routedEvent, handler);
+        }
+
+        public static void AddCopyingHandler(DependencyObject element, DataObjectCopyingEventHandler handler) => AddHandlerCore(element, CopyingEvent, handler);
+        public static void AddPastingHandler(DependencyObject element, DataObjectPastingEventHandler handler) => AddHandlerCore(element, PastingEvent, handler);
+        public static void AddSettingDataHandler(DependencyObject element, DataObjectSettingDataEventHandler handler) => AddHandlerCore(element, SettingDataEvent, handler);
+        public static void RemoveCopyingHandler(DependencyObject element, DataObjectCopyingEventHandler handler) => RemoveHandlerCore(element, CopyingEvent, handler);
+        public static void RemovePastingHandler(DependencyObject element, DataObjectPastingEventHandler handler) => RemoveHandlerCore(element, PastingEvent, handler);
+        public static void RemoveSettingDataHandler(DependencyObject element, DataObjectSettingDataEventHandler handler) => RemoveHandlerCore(element, SettingDataEvent, handler);
 
         // ---- System.Runtime.InteropServices.ComTypes.IDataObject（Windows COM 互操作面）----
         // DragDrop.cs 会把 DataObject 转型成 IComDataObject 传给原生层，故必须实现该接口。
