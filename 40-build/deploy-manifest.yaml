@@ -30,23 +30,23 @@ paths:
 artifacts:
   - id: shim.native
     path: "/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/libwpfwin32.so"
-    sha256: "555cf9ca5db368e0f2a4c491b07721cee26f287fce895d604775157d88aab902"
-    bytes: 848768
-    ticket: "PM-0281 cl-a 性能-2（模态/弹窗 Z 序 + ToolTip Popup 不夺焦；2026-11-27）"
-    role: "WPF Win32/GDI/AT-SPI 原生垫片；cl-a perf-2 三处：①无显式 owner 的顶层非 popup 窗口在 map 前落隐式 WM_TRANSIENT_FOR；②顶层非 child/popup 窗口 map 后 XRaiseWindow；③WS_EX_NOACTIVATE（WPF Popup/ToolTip）不夺 X 焦点。保留 PM-0109 B2 兜底点击与既有全部行为"
-    installed_at: "2026-11-27T13:43:00+0800（:11 实例已重启加载本件）"
-    evidence: "deploy-artifacts/pm0281/cl-a-perf2-20261127.md；构建构建日志同目录 logs/build-shim.log；换件前备份 deploy-artifacts/pm0281/cl-a-perf2-20261127/rollback/libwpfwin32.f214da88.so（f214da88…/848,768 B）"
+    sha256: "6bcc8ef80a6961d8c0a4ed37adfd20016329b3860f90c6616531983339c83647"
+    bytes: 849008
+    ticket: "PM-0281 cl-a 性能-2（模态/弹窗 Z 序 + ToolTip Popup 不夺焦；2026-11-27）；PM-0281 cl-a a11y-4（AT-SPI 注册日志限流；2026-11-27）"
+    role: "WPF Win32/GDI/AT-SPI 原生垫片；cl-a perf-2 三处：①无显式 owner 的顶层非 popup 窗口在 map 前落隐式 WM_TRANSIENT_FOR；②顶层非 child/popup 窗口 map 后 XRaiseWindow；③WS_EX_NOACTIVATE（WPF Popup/ToolTip）不夺 X 焦点。cl-a a11y-4：wpf_atspi_register_control/clear_controls 热路径日志限流 —— 逐控件 `[ATSPI] 注册控件` 明细默认关（WPF_LINUX_ATSPI_LOG_DETAIL=1 才开），默认只在 clear 收尾按「控件数变化或 ≥10 s」打一条汇总；静置零输出。保留 PM-0109 B2 兜底点击与既有全部行为"
+    installed_at: "2026-11-27T14:41:00+0800（:10 诊断实例 FINAL 已重启加载本件；:11 实例仍为 555cf9ca 在内存，未重启）"
+    evidence: "deploy-artifacts/pm0281/cl-a-a11y4-20261127.md；构建日志同目录 logs/build-shim.log；换件前备份 deploy-artifacts/pm0281/cl-a-a11y4-20261127/rollback/libwpfwin32.555cf9ca.so（555cf9ca…/848,768 B）"
     rebuild:
       reproducible: true
       kind: repo-build
       repo: "/home/links-dev/netTest/GitProj/linux-desktop-perfect"
       subdir: "40-build/native-shim"
-      commit: "31361a4"
+      commit: "f1210ec"
       command: "bash /home/links-dev/netTest/GitProj/linux-desktop-perfect/40-build/native-shim/build-shim.sh --all"
-      note: "cl-a perf-2 源码改动仅 40-build/native-shim/src/win32_x11.c（+54/−3）；同一工作区已有 PM-0109 B2 的 win32_atspi.c 未提交补丁（沿用），构建含该补丁。"
+      note: "cl-a a11y-4 源码改动仅 40-build/native-shim/src/win32_atspi.c（+47/−2 净增 = 49 insert / 2 delete；日志限流三处，不动节点表/注册行为）。同一工作区其余 shim 源文件与 commit f1210ec 的父 6fa4046 一致。"
     rollback:
-      path: "/home/links-dev/deploy-artifacts/pm0281/cl-a-perf2-20261127/rollback/libwpfwin32.f214da88.so"
-      sha256: "f214da8864ab69703b011a601249b041d00a50e37e8d908d83529b92a41d92b8"
+      path: "/home/links-dev/deploy-artifacts/pm0281/cl-a-a11y4-20261127/rollback/libwpfwin32.555cf9ca.so"
+      sha256: "555cf9ca5db368e0f2a4c491b07721cee26f287fce895d604775157d88aab902"
       bytes: 848768
 
   - id: wpfgfx.timer
@@ -249,6 +249,22 @@ artifacts:
     rebuild:
       reproducible: false
       note: "源码已在仓 40-build/appliers/pnsguard（StartupHook.cs f030016f… / PnsGuard.csproj f435ec41…，11e7c22 入仓；旧注「不在任何 git 仓库」过时）。2026-11-20 22:1x 六件回归 0/6（f54b39b8…）：重建 6,656 B rc=0 但与现役差 232 B（.text 内 223 B，非 PE 时间戳）⇒ 不可重建"
+
+  - id: hook.a11y
+    path: "/home/links-dev/.local/share/ldp/a11y/A11yHook.dll"
+    sha256: "d82aea71d014af22a4525892476c9b4f6c7743769dac3e6730b9b78ce737b2da"
+    bytes: 16384
+    ticket: "PM-0281 cl-a a11y-3（控件桥产品化；2026-11-26）；PM-0281 cl-a a11y-4（增量注册 + 日志限流；2026-11-27）"
+    role: "DOTNET_STARTUP_HOOKS 启动钩子（AT-SPI 控件桥，非客户包）：每秒在 App Dispatcher 上收集 Application.Current.Windows 的可自动化元素（UIElementAutomationPeer → name/role/bounds），签名比对后仅在控件集合/属性变化时 clear + 重注册；未变化不调 native。a11y-3 版为每拍清空+全量重注册；a11y-4 增量 + 自身日志只记变化/60 拍心跳（LDP_A11Y_DETAIL=1 才逐拍）。R2R=YES（COR20 ManagedNativeHeader 160 B）"
+    installed_at: "2026-11-27T14:41:00+0800（平台目录，非客户包；:10 诊断实例 FINAL 已加载）"
+    evidence: "deploy-artifacts/pm0281/cl-a-a11y4-20261127.md；源码 probe/StartupHook.cs（sha 见证据 §0）；构建日志 logs/build-hook-r2r.log；回滚件 rollback/A11yHook.0523c2ad.dll（10,752 B）"
+    rebuild:
+      reproducible: false
+      note: "源码不在仓库（沿用 a11y-3 口径，证据目录 deploy-artifacts/pm0281/cl-a-a11y4-20261127/probe/StartupHook.cs）；构建命令 dotnet publish -c Release -r linux-x64 --self-contained false -p:PublishReadyToRun=true（SDK 10.0.401），产物 16,384 B / R2R=YES。未入仓 ⇒ 不可按 commit 重建"
+    rollback:
+      path: "/home/links-dev/deploy-artifacts/pm0281/cl-a-a11y4-20261127/rollback/A11yHook.0523c2ad.dll"
+      sha256: "0523c2ad570a2833c359b84e9f146e5960b37493e929b63857d9797f42878d7c"
+      bytes: 10752
 
   - id: presentationframework
     path: "/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/PresentationFramework.dll"
@@ -725,9 +741,9 @@ bypasses:
 snapshots:
   - id: current-2026-11-26-cl-a-r2r
     status: current
-    note: "B15-S4-AV 现役集合（2026-11-26 15:16 换件；2026-11-26 17:34 cl-a 图标-3 换入 pack 字体族修件）：presentationcore = ff56c39a…（5,005,312 B，Linux R2R；输入为图标-3 build-port 纯 IL 43bca2bf…，源含 packfix 7251d31a；crossgen2 10.0.12 --targetos linux -O）；其余成员与 current-2026-11-26-cl-a-fontbridge 相同。WB 仍为 AO 批次 035f467d 的 d57ebc37；PF 于 2026-11-27 09:50 由 cl-a 网格-2 换为 324a9b84（8,778,240 B，Linux R2R；输入 34d40209 6,189,056 B = 旧 IL db2dd06b + BroadcastEventHelper Loaded 广播单元素异常隔离 512 B）；`r2r.strip-batch` 仍指 035f467d 冻件 MANIFEST.tsv（其 linux-r2r 行的 PC 记录为 AO 时代 f8084002，历史留档；现役 PC 以本快照 presentationcore 成员为准）；2026-11-27 11:46 cl-a 网格-5 把 wpfgfx.timer/.dll 换为 2ee63a19…（5,164,512 B，DrawingBrush Stretch=None 基格按 Viewport 裁 + Alignment 修法）；**2026-11-27 12:00 cl-a 图标-5 把 wpfgfx.timer/.dll 换为 a33cb621…（5,172,848 B，MilDrawImage 增加 TYPE_DRAWINGIMAGE 分支），回滚 2ee63a19…**；**2026-11-27 13:43 cl-a 性能-2 把 shim.native 换为 555cf9ca…（848,768 B，弹窗隐式 WM_TRANSIENT_FOR + map 后 XRaiseWindow + Popup WS_EX_NOACTIVATE 不夺焦），回滚 f214da88…（848,768 B，deploy-artifacts/pm0281/cl-a-perf2-20261127/rollback/）**；**2026-11-27 14:10 cl-a 性能-3 把 presentationframework 换为 1974f539…（8,778,240 B，Linux R2R；输入 3e5594ff… 6,189,056 B = 324a9b84 的 IL 输入 + PopupControlService 输入回调延后/500 ms hover 替换件），回滚 324a9b84…（8,778,240 B，deploy-artifacts/pm-build/freeze/cl-a-perf3-pf-1974f539/rollback-pre/）**"
+    note: "B15-S4-AV 现役集合（2026-11-26 15:16 换件；2026-11-26 17:34 cl-a 图标-3 换入 pack 字体族修件）：presentationcore = ff56c39a…（5,005,312 B，Linux R2R；输入为图标-3 build-port 纯 IL 43bca2bf…，源含 packfix 7251d31a；crossgen2 10.0.12 --targetos linux -O）；其余成员与 current-2026-11-26-cl-a-fontbridge 相同。WB 仍为 AO 批次 035f467d 的 d57ebc37；PF 于 2026-11-27 09:50 由 cl-a 网格-2 换为 324a9b84（8,778,240 B，Linux R2R；输入 34d40209 6,189,056 B = 旧 IL db2dd06b + BroadcastEventHelper Loaded 广播单元素异常隔离 512 B）；`r2r.strip-batch` 仍指 035f467d 冻件 MANIFEST.tsv（其 linux-r2r 行的 PC 记录为 AO 时代 f8084002，历史留档；现役 PC 以本快照 presentationcore 成员为准）；2026-11-27 11:46 cl-a 网格-5 把 wpfgfx.timer/.dll 换为 2ee63a19…（5,164,512 B，DrawingBrush Stretch=None 基格按 Viewport 裁 + Alignment 修法）；**2026-11-27 12:00 cl-a 图标-5 把 wpfgfx.timer/.dll 换为 a33cb621…（5,172,848 B，MilDrawImage 增加 TYPE_DRAWINGIMAGE 分支），回滚 2ee63a19…**；**2026-11-27 13:43 cl-a 性能-2 把 shim.native 换为 555cf9ca…（848,768 B，弹窗隐式 WM_TRANSIENT_FOR + map 后 XRaiseWindow + Popup WS_EX_NOACTIVATE 不夺焦），回滚 f214da88…（848,768 B，deploy-artifacts/pm0281/cl-a-perf2-20261127/rollback/）**；**2026-11-27 14:10 cl-a 性能-3 把 presentationframework 换为 1974f539…（8,778,240 B，Linux R2R；输入 3e5594ff… 6,189,056 B = 324a9b84 的 IL 输入 + PopupControlService 输入回调延后/500 ms hover 替换件），回滚 324a9b84…（8,778,240 B，deploy-artifacts/pm-build/freeze/cl-a-perf3-pf-1974f539/rollback-pre/）**；**2026-11-27 14:41 cl-a a11y-4 把 shim.native 换为 6bcc8ef8…（849,008 B，AT-SPI 注册热路径日志限流），回滚 555cf9ca…（848,768 B，deploy-artifacts/pm0281/cl-a-a11y4-20261127/rollback/）；同轮新增 hook.a11y = d82aea71…（16,384 B，增量注册启动钩子，回滚 0523c2ad…/10,752 B）**"
     members:
-      shim.native: "555cf9ca5db368e0f2a4c491b07721cee26f287fce895d604775157d88aab902"
+      shim.native: "6bcc8ef80a6961d8c0a4ed37adfd20016329b3860f90c6616531983339c83647"
       wpfgfx.timer: "a33cb62135502c3e323a0dae99bdf95bb39c37987e567016f38f6eaa4f0fb189"
       wpfgfx.timer.dll: "a33cb62135502c3e323a0dae99bdf95bb39c37987e567016f38f6eaa4f0fb189"
       presentationcore: "ff56c39ad4227dd49d930e8ed2a742763be85d617538e5e60490f4b4c22464be"
