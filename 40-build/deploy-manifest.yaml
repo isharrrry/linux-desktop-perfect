@@ -49,6 +49,28 @@ artifacts:
       sha256: "6bcc8ef80a6961d8c0a4ed37adfd20016329b3860f90c6616531983339c83647"
       bytes: 849008
 
+  - id: wic.native
+    path: "/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/libwpfwic.so"
+    sha256: "ff2d76e2654fda11caf7ba315a6be82e71a187c32f855fa277bfad9438b54e1c"
+    bytes: 86192
+    ticket: "PM-0281 cl-a splash-1（JPEG IDCT：zigzag 去交织 + 基表转置；2026-11-27）"
+    role: "WindowsCodecs/mscms 原生垫片（自研五格式解码）。cl-a splash-1：修基线 JPEG 解码的 jpeg_idct —— ①熵解码/DQT 的 64 系数是 zigzag 顺序，IDCT 按自然顺序取用（未去交织）；②基表 C[k][n] 是「频率 k、位置 n」，两趟变换写成 C[x][u]/C[y][vv]（转置）。两处叠加使每个 8×8 块重建出余弦纹：平坦白 255→255,255,255,228,197,163（8 px 周期），黑 0→0,0,0,0,0,28,59,93；客户 splash 的 welcome.png 因此整图被灰网格覆盖。修后与 PIL/libjpeg 的 mean abs diff：整图 0.996、testdata/rgb-16x12.jpg 1.201、Asset/welcome.png 0.293。其它格式（PNG/GIF/BMP/TIFF/ICO）路径未改。"
+    freeze_dir: "/home/links-dev/deploy-artifacts/pm-build/freeze/cl-a-splash1-wic-ff2d76e2"
+    installed_at: "2026-11-27T18:18:00+0800（cl-a splash-1 换件；:13 诊断实例加载）"
+    evidence: "deploy-artifacts/pm0281/cl-a-splash1-20261127.md + 同名目录（shots/before-splash-root.png、shots/after-splash-root.png、logs/run-13-after.log、tools/whitegrid.py）"
+    rebuild:
+      reproducible: true
+      kind: repo-build
+      repo: "/home/links-dev/netTest/GitProj/linux-desktop-perfect"
+      subdir: "40-build/wic-dwrite"
+      commit: "cl-a splash-1 本地 commit（未 push，叠加在 文本-1 dc00662 源链上）"
+      command: "cd /home/links-dev/netTest/GitProj/linux-desktop-perfect/40-build/wic-dwrite && make"
+      note: "源码改动仅 src/jpeg_decode.c（+13/−3 = 净增 10 行：zigzag[64] 映射 + IDCT 两趟基表下标转置）。产物 bin/libwpfwic.so = ff2d76e2…/86,192 B，与部署位逐字节相同。"
+    rollback:
+      path: "/home/links-dev/deploy-artifacts/pm-build/freeze/cl-a-splash1-wic-ff2d76e2/rollback-pre/libwpfwic.so.d5c693a3"
+      sha256: "d5c693a3df759c10bca4c670ff3b5101113e122507782553d6c6f48da9fdb830"
+      bytes: 86160
+
   - id: wpfgfx.timer
     path: "/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/wpfgfx_cor3.so"
     sha256: "a33cb62135502c3e323a0dae99bdf95bb39c37987e567016f38f6eaa4f0fb189"
