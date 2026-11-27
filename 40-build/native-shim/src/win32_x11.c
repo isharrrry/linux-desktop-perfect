@@ -852,6 +852,35 @@ uint64_t wpf_x11_create_window(wpf_window *w, const char *title)
             else owner_xid = (Window)pw->hwnd;
         }
     }
+    /* 【cl-a perf-2 / Z 序】没有显式 owner 的顶层窗口（WPF `Window.ShowDialog` 默认
+       Owner 为空）在 X11 上就是一个独立顶层窗口：主窗（最大化、且被反复激活）会把它
+       压在下面，用户看到「点了没反应」。Win32 的语义是「新显示的窗口在活动窗口之上」，
+       这里把**最近创建且当前 IsViewable 的顶层非 popup 窗口**当作隐式 owner，
+       在 map 之前落 `WM_TRANSIENT_FOR`，WM 才会在 manage 那一刻就保持它在属主之上；
+       显式 owner（真对话框）优先，不受影响。 */
+    Window dyn_owner_xid = 0;
+    if (!owner_xid && !w->is_message_only &&
+        ((w->style & (int64_t)(int32_t)WS_CHILD) == 0) &&
+        ((w->style & (int64_t)(int32_t)WS_POPUP) == 0)) {
+        HWND cand[16]; int nc = 0;
+        wpf_lock();
+        /* 表是头插 ⇒ 从表头往后即「新→旧」；取第一个仍 Viewable 的即为最近显示的顶层窗。 */
+        for (wpf_window *p = g_wpf.windows; p && nc < 16; p = p->next) {
+            if (p == w || !p->hwnd || p->is_message_only || p->parent) continue;
+            if ((p->style & (int64_t)(int32_t)WS_CHILD) != 0) continue;
+            if ((p->style & (int64_t)(int32_t)WS_POPUP) != 0) continue;
+            cand[nc++] = p->hwnd;
+        }
+        pthread_mutex_unlock(&g_wpf.lock);
+        for (int i = 0; i < nc; i++) {
+            XWindowAttributes pa;
+            if (XGetWindowAttributes(d, (Window)(uintptr_t)cand[i], &pa) &&
+                pa.map_state == IsViewable && !pa.override_redirect) {
+                dyn_owner_xid = (Window)(uintptr_t)cand[i];
+                break;
+            }
+        }
+    }
     XLOCK();
     Window xid = XCreateSimpleWindow(d, parent_xid,
                                      w->x, w->y,
@@ -873,8 +902,10 @@ uint64_t wpf_x11_create_window(wpf_window *w, const char *title)
     }
     wpf_create_diag("CREATE", w, (uint64_t)xid);
     if (!xid) return 0;
-    /* 【K-1513】顶层窗口若有 owner，声明 transient 关系（WM 据此置顶/跟随；不裁切客户区） */
-    if (owner_xid) XSetTransientForHint(d, xid, owner_xid);
+    /* 【K-1513】顶层窗口若有 owner，声明 transient 关系（WM 据此置顶/跟随；不裁切客户区）
+       【cl-a perf-2】无显式 owner 的弹窗用上面推断的隐式 owner 落同一条提示。 */
+    if (owner_xid || dyn_owner_xid)
+        XSetTransientForHint(d, xid, owner_xid ? owner_xid : dyn_owner_xid);
 
     // XStoreName 写的是 WM_NAME/STRING（latin-1），xwininfo/xdotool 读的就是它；
     // _NET_WM_NAME/UTF8_STRING 是给现代工具链读非 ASCII 标题用的。两个都写。
@@ -953,6 +984,18 @@ void wpf_x11_map(HWND hwnd, int map)
 {
     if (!g_wpf.dpy || !hwnd) return;
     wpf_create_diag(map ? "MAP" : "UNMAP", wpf_window_find(hwnd), (uint64_t)(uintptr_t)hwnd);
+    /* 【cl-a perf-2 / Z 序】顶层/弹窗 map 之后抬到同层栈顶（X11 等价物 XRaiseWindow）。
+       修前新弹窗只在"创建顺序"上占优，主窗任何一次激活/重绘都会重新压到它上面；
+       用户看到的就是"点了没反应"（模态窗 IsViewable 却在屏幕外看不见）。 */
+    int raise_after_map = 0;
+    if (map) {
+        wpf_lock();
+        wpf_window *rw = wpf_window_find(hwnd);
+        raise_after_map = rw && !rw->is_message_only &&
+                          ((rw->style & (int64_t)(int32_t)WS_CHILD) == 0) &&
+                          ((rw->style & (int64_t)(int32_t)WS_POPUP) == 0);
+        pthread_mutex_unlock(&g_wpf.lock);
+    }
     // ── 【波 59 · C】"自绘 chrome"的窗口在**第一次 map 之前**声明"不要装饰" ─────────
     //   为什么必须在 map 之前：装饰是 WM 在 map 那一刻决定并"接管"的；虽然实测 xfwm4
     //   也能在 map 之后按 PropertyNotify 改（见 `wpf_x11_set_decorations` 的注释），
@@ -978,6 +1021,7 @@ void wpf_x11_map(HWND hwnd, int map)
     g_wpf.x_error[0] = 0;
     if (map) XMapWindow(g_wpf.dpy, (Window)(uintptr_t)hwnd);
     else     XUnmapWindow(g_wpf.dpy, (Window)(uintptr_t)hwnd);
+    if (map && raise_after_map) XRaiseWindow(g_wpf.dpy, (Window)(uintptr_t)hwnd);  /* 【cl-a perf-2】 */
     XFlush(g_wpf.dpy);
     if (getenv("WPF_LINUX_CREATE_DIAG") && map) {
         XSync(g_wpf.dpy, False);
@@ -1015,8 +1059,15 @@ void wpf_x11_map(HWND hwnd, int map)
         int topmost = (w != NULL) && !(w->is_message_only);
         /* 【PM-0111】WS_EX_TRANSPARENT（tooltip 等点透 popup）不夺焦、且要设空输入区。 */
         int transparent = (w != NULL) && (((uint32_t)w->exstyle & 0x00000020u) != 0);
+        /* 【cl-a perf-2】WS_EX_NOACTIVATE（WPF 的 Popup/ToolTip 全部带，见上游
+           PresentationFramework `Popup.cs:3313`）在真 Win32 的 ShowWindow 下**不激活**。
+           修前每个 tooltip popup 的 map 都调 `wpf_x11_set_input_focus` ⇒ 主窗收到
+           WM_ACTIVATE(WA_INACTIVE)、popup 收到 WA_ACTIVE ⇒ 主窗失活 ⇒ tooltip 立即关闭
+           ⇒ 下一次鼠标移动再建窗 —— 输入回调里的 Popup.CreateWindow/ShowWindow/DoPaint
+           风暴（perf-1 栈）就是这条。这里按 Win32 语义跳过激活。 */
+        int noactivate = (w != NULL) && (((uint32_t)w->exstyle & 0x08000000u) != 0);
         pthread_mutex_unlock(&g_wpf.lock);
-        if (topmost && !transparent) wpf_x11_set_input_focus(hwnd);
+        if (topmost && !transparent && !noactivate) wpf_x11_set_input_focus(hwnd);
         if (transparent) wpf_x11_set_input_transparent(hwnd, 1);
     }
 }
