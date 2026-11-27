@@ -34,10 +34,14 @@ int ldp_tiff_decode(const uint8_t *data, size_t len, ldp_png_image *out, char *e
 int ldp_is_tiff(const uint8_t *data, size_t len);
 int32_t ldp_jpeg_decode(const uint8_t *data, size_t len, ldp_png_image *out, char *error, size_t cap);
 int ldp_is_jpeg(const uint8_t *data, size_t len);
+// 【cl-a 错误-1】ICO 容器（客户 pack 图标链）；见 ico_decode.c 顶部注释。
+int32_t ldp_ico_decode(const uint8_t *data, size_t len, ldp_png_image *out, char *error, size_t cap);
+int ldp_is_ico(const uint8_t *data, size_t len);
 #define COLOR_TRANSFORM_MAGIC_ 0x4c445433u   /* LDT3，与 mscms.c 一致 */
 
 static int32_t wic_decode_any(const uint8_t *buf, size_t len, ldp_png_image *img, char *err, size_t cap)
 {
+    if (ldp_is_ico(buf, len)) return ldp_ico_decode(buf, len, img, err, cap);
     if (ldp_is_bmp(buf, len)) return ldp_bmp_decode(buf, len, img, err, cap);
     if (ldp_is_gif(buf, len) || ldp_is_gif89(buf, len)) return ldp_gif_decode(buf, len, img, err, cap);
     if (ldp_is_tiff(buf, len)) return ldp_tiff_decode(buf, len, img, err, cap);
