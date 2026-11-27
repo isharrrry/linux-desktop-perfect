@@ -2116,6 +2116,34 @@ void wpf_atspi_register_window(uint64_t hwnd, const char *title)
  *   - has_action：1 = 该控件可 Invoke（tier 1 只要求枚举，可为 0）。
  *   返回 1 成功；0 = AT-SPI 未就绪 / 父窗口未注册 / 超上限。
  */
+/* 【PM-0281 a11y-4】控件注册热路径日志限流。
+   背景（2026-11-27）：启动钩子每秒「清空 + 全量重注册」，原实现每控件一行 `[ATSPI] 注册控件`
+   ⇒ 静置 3 s 日志 +28,269 B（10.28 MB 存量），且 fflush(stderr) 每行一次。
+   口径：① 明细默认关闭，仅 `WPF_LINUX_ATSPI_LOG_DETAIL=1` 时逐条打印；
+        ② 不开关时每轮（clear 收尾）最多一条汇总，且仅「本轮控件数变化」或「距上条 ≥10 s」才打；
+        ③ 静置（托管侧不调 clear/register）⇒ 0 行、0 字节增长。 */
+static int atspi_reg_detail_enabled = -1;   /* -1=未读环境变量 */
+static unsigned long atspi_reg_cycle_count; /* 本轮 clear 之后注册的控件数 */
+static unsigned long atspi_reg_total_count; /* 进程累计 */
+static unsigned long atspi_reg_last_cycle_count;
+static int64_t atspi_reg_last_summary_ms;
+
+static int64_t atspi_monotonic_ms(void)
+{
+    struct timespec ts;
+    clock_gettime(CLOCK_MONOTONIC, &ts);
+    return (int64_t)ts.tv_sec * 1000 + ts.tv_nsec / 1000000;
+}
+
+static int atspi_reg_detail(void)
+{
+    if (atspi_reg_detail_enabled < 0) {
+        const char *e = getenv("WPF_LINUX_ATSPI_LOG_DETAIL");
+        atspi_reg_detail_enabled = (e && *e && *e != '0') ? 1 : 0;
+    }
+    return atspi_reg_detail_enabled;
+}
+
 int wpf_atspi_register_control(uint64_t hwnd, int id, const char *name, const char *role,
                                uint32_t role_id, int32_t x, int32_t y, int32_t w, int32_t h,
                                int has_action)
@@ -2203,7 +2231,12 @@ int wpf_atspi_register_control(uint64_t hwnd, int id, const char *name, const ch
         snprintf(n->action_name, sizeof(n->action_name), "%s", "点击");
         snprintf(n->action_desc, sizeof(n->action_desc), "%s", n->name);
     }
-    atspi_diag("[ATSPI] 注册控件 path=%s name=%s role=%s id=%d", n->path, n->name, n->role, id);
+    /* 【PM-0281 a11y-4】热路径不再无条件逐控件打印；明细见开关，汇总在 clear 收尾。 */
+    atspi_reg_cycle_count++;
+    atspi_reg_total_count++;
+    if (atspi_reg_detail())
+        atspi_diag("[ATSPI] 注册控件 path=%s name=%s role=%s id=%d cycle=%lu",
+                   n->path, n->name, n->role, id, atspi_reg_cycle_count);
     pthread_mutex_unlock(&g_nodes_lock);
     return 1;
 }
@@ -2226,7 +2259,21 @@ void wpf_atspi_clear_controls(uint64_t hwnd)
        去重键仍是「path + 接口集合快照」，重建后集合没变就不发。 */
     g_emit_epoch++;
     pthread_mutex_unlock(&g_nodes_lock);
-    atspi_diag("[ATSPI] 清空控件子树 hwnd=0x%llx", (unsigned long long)hwnd);
+    /* 【PM-0281 a11y-4】上一轮注册的收尾汇总：控件数变化或距上条 ≥10 s 才打一行；
+       静置时托管侧本函数都不调 ⇒ 完全无输出。明细开关打开时逐条已在 register 里打过。 */
+    if (atspi_reg_cycle_count > 0) {
+        int64_t now = atspi_monotonic_ms();
+        if (atspi_reg_cycle_count != atspi_reg_last_cycle_count ||
+            now - atspi_reg_last_summary_ms >= 10000) {
+            atspi_diag("[ATSPI] 控件注册汇总 hwnd=0x%llx 本轮 %lu 个（累计 %lu）",
+                       (unsigned long long)hwnd, atspi_reg_cycle_count, atspi_reg_total_count);
+            atspi_reg_last_summary_ms = now;
+        }
+        atspi_reg_last_cycle_count = atspi_reg_cycle_count;
+        atspi_reg_cycle_count = 0;
+    }
+    if (atspi_reg_detail())
+        atspi_diag("[ATSPI] 清空控件子树 hwnd=0x%llx", (unsigned long long)hwnd);
 }
 
 // 【对外】【K-655】窗口标题变化时更新 AT-SPI node 的 name
