@@ -30,24 +30,24 @@ paths:
 artifacts:
   - id: shim.native
     path: "/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/libwpfwin32.so"
-    sha256: "f214da8864ab69703b011a601249b041d00a50e37e8d908d83529b92a41d92b8"
+    sha256: "555cf9ca5db368e0f2a4c491b07721cee26f287fce895d604775157d88aab902"
     bytes: 848768
-    ticket: "PM-0109（B15-S4-G：兜底点击件常驻 + PM-0279 回测）"
-    role: "WPF Win32/GDI/AT-SPI 原生垫片；PM-0109 B2 兜底：语义未命中且 WPF_LINUX_ATSPI_ACTION_XY 非空 ⇒ 保留控件 target、落回 bounds 坐标 XTest（零宽 bounds 用左缘中点）；语义命中/未设 env 时行为不变"
-    installed_at: "2026-11-26T17:25:00+0800"
-    evidence: "换件备份 deploy-artifacts/pm0109/rollback/libwpfwin32.f92850fe.so（f92850fe…/844,384 B）；常驻记录 deploy-artifacts/pm0109/PM-0109-RESIDENT-20261125.txt；候选构建日志 deploy-artifacts/pm0109/fallback-build2.log（源 40-build/native-shim/src/win32_atspi.c + 补丁 deploy-artifacts/pm0109/fallback-patch.diff）"
+    ticket: "PM-0281 cl-a 性能-2（模态/弹窗 Z 序 + ToolTip Popup 不夺焦；2026-11-27）"
+    role: "WPF Win32/GDI/AT-SPI 原生垫片；cl-a perf-2 三处：①无显式 owner 的顶层非 popup 窗口在 map 前落隐式 WM_TRANSIENT_FOR；②顶层非 child/popup 窗口 map 后 XRaiseWindow；③WS_EX_NOACTIVATE（WPF Popup/ToolTip）不夺 X 焦点。保留 PM-0109 B2 兜底点击与既有全部行为"
+    installed_at: "2026-11-27T13:43:00+0800（:11 实例已重启加载本件）"
+    evidence: "deploy-artifacts/pm0281/cl-a-perf2-20261127.md；构建构建日志同目录 logs/build-shim.log；换件前备份 deploy-artifacts/pm0281/cl-a-perf2-20261127/rollback/libwpfwin32.f214da88.so（f214da88…/848,768 B）"
     rebuild:
-      reproducible: false
+      reproducible: true
       kind: repo-build
       repo: "/home/links-dev/netTest/GitProj/linux-desktop-perfect"
       subdir: "40-build/native-shim"
-      commit: "4995a9e"
+      commit: "31361a4"
       command: "bash /home/links-dev/netTest/GitProj/linux-desktop-perfect/40-build/native-shim/build-shim.sh --all"
-      note: "本件为 2026-11-25 B15-S4-B 候选：由 HEAD 4995a9e 的工作区叠加 PM-0109 B2 兜底补丁（win32_atspi.c，未提交；补丁见 deploy-artifacts/pm0109/fallback-patch.diff）构建，日志 fallback-build2.log；不是 commit 2c34648 的产物（后者=旧件 f92850fe）。"
+      note: "cl-a perf-2 源码改动仅 40-build/native-shim/src/win32_x11.c（+54/−3）；同一工作区已有 PM-0109 B2 的 win32_atspi.c 未提交补丁（沿用），构建含该补丁。"
     rollback:
-      path: "/home/links-dev/deploy-artifacts/pm0109/rollback/libwpfwin32.f92850fe.so"
-      sha256: "f92850fe058d96dd8e853a41c48596e986a5c05a7b408927047dbdaf3ded775d"
-      bytes: 844384
+      path: "/home/links-dev/deploy-artifacts/pm0281/cl-a-perf2-20261127/rollback/libwpfwin32.f214da88.so"
+      sha256: "f214da8864ab69703b011a601249b041d00a50e37e8d908d83529b92a41d92b8"
+      bytes: 848768
 
   - id: wpfgfx.timer
     path: "/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/wpfgfx_cor3.so"
@@ -725,9 +725,9 @@ bypasses:
 snapshots:
   - id: current-2026-11-26-cl-a-r2r
     status: current
-    note: "B15-S4-AV 现役集合（2026-11-26 15:16 换件；2026-11-26 17:34 cl-a 图标-3 换入 pack 字体族修件）：presentationcore = ff56c39a…（5,005,312 B，Linux R2R；输入为图标-3 build-port 纯 IL 43bca2bf…，源含 packfix 7251d31a；crossgen2 10.0.12 --targetos linux -O）；其余成员与 current-2026-11-26-cl-a-fontbridge 相同。WB 仍为 AO 批次 035f467d 的 d57ebc37；PF 于 2026-11-27 09:50 由 cl-a 网格-2 换为 324a9b84（8,778,240 B，Linux R2R；输入 34d40209 6,189,056 B = 旧 IL db2dd06b + BroadcastEventHelper Loaded 广播单元素异常隔离 512 B）；`r2r.strip-batch` 仍指 035f467d 冻件 MANIFEST.tsv（其 linux-r2r 行的 PC 记录为 AO 时代 f8084002，历史留档；现役 PC 以本快照 presentationcore 成员为准）；2026-11-27 11:46 cl-a 网格-5 把 wpfgfx.timer/.dll 换为 2ee63a19…（5,164,512 B，DrawingBrush Stretch=None 基格按 Viewport 裁 + Alignment 修法）；**2026-11-27 12:00 cl-a 图标-5 把 wpfgfx.timer/.dll 换为 a33cb621…（5,172,848 B，MilDrawImage 增加 TYPE_DRAWINGIMAGE 分支），回滚 2ee63a19…**"
+    note: "B15-S4-AV 现役集合（2026-11-26 15:16 换件；2026-11-26 17:34 cl-a 图标-3 换入 pack 字体族修件）：presentationcore = ff56c39a…（5,005,312 B，Linux R2R；输入为图标-3 build-port 纯 IL 43bca2bf…，源含 packfix 7251d31a；crossgen2 10.0.12 --targetos linux -O）；其余成员与 current-2026-11-26-cl-a-fontbridge 相同。WB 仍为 AO 批次 035f467d 的 d57ebc37；PF 于 2026-11-27 09:50 由 cl-a 网格-2 换为 324a9b84（8,778,240 B，Linux R2R；输入 34d40209 6,189,056 B = 旧 IL db2dd06b + BroadcastEventHelper Loaded 广播单元素异常隔离 512 B）；`r2r.strip-batch` 仍指 035f467d 冻件 MANIFEST.tsv（其 linux-r2r 行的 PC 记录为 AO 时代 f8084002，历史留档；现役 PC 以本快照 presentationcore 成员为准）；2026-11-27 11:46 cl-a 网格-5 把 wpfgfx.timer/.dll 换为 2ee63a19…（5,164,512 B，DrawingBrush Stretch=None 基格按 Viewport 裁 + Alignment 修法）；**2026-11-27 12:00 cl-a 图标-5 把 wpfgfx.timer/.dll 换为 a33cb621…（5,172,848 B，MilDrawImage 增加 TYPE_DRAWINGIMAGE 分支），回滚 2ee63a19…**；**2026-11-27 13:43 cl-a 性能-2 把 shim.native 换为 555cf9ca…（848,768 B，弹窗隐式 WM_TRANSIENT_FOR + map 后 XRaiseWindow + Popup WS_EX_NOACTIVATE 不夺焦），回滚 f214da88…（848,768 B，deploy-artifacts/pm0281/cl-a-perf2-20261127/rollback/）**"
     members:
-      shim.native: "f214da8864ab69703b011a601249b041d00a50e37e8d908d83529b92a41d92b8"
+      shim.native: "555cf9ca5db368e0f2a4c491b07721cee26f287fce895d604775157d88aab902"
       wpfgfx.timer: "a33cb62135502c3e323a0dae99bdf95bb39c37987e567016f38f6eaa4f0fb189"
       wpfgfx.timer.dll: "a33cb62135502c3e323a0dae99bdf95bb39c37987e567016f38f6eaa4f0fb189"
       presentationcore: "ff56c39ad4227dd49d930e8ed2a742763be85d617538e5e60490f4b4c22464be"
