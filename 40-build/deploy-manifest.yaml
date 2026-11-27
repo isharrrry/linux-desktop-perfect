@@ -51,60 +51,43 @@ artifacts:
 
   - id: wpfgfx.timer
     path: "/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/wpfgfx_cor3.so"
-    sha256: "0ddfc118e48ba94a919e864e9151ea0aa497e8a622f290734ee56b073f83d9b6"
-    bytes: 5164496
-    ticket: "PM-0112（层 alpha 本地化；2026-11-20 上机）"
-    role: "wpfgfx 渲染层；源 1c1bc80b + 11 行修法 patch（SkiaRenderBackend.cs:275 建层 alpha 改用本层 v.Opacity，不再用祖先累计值）"
-    installed_at: "2026-11-20T12:2x+0800（换件后重启；launcher 3f6b7c4c…/54 行/:27 有）"
-    evidence: "P1 工具栏文字 core 237→148、lt200 1886→1382、P4 取消后回 51/1886、空闲带 MIN=51/1977、单实例 1337839；证据 deploy-artifacts/pm0112/PM-0112-修后取数-20261120.md"
+    sha256: "2ee63a19522b9861dbf343b0cbc8df6b3b64e35b7fad0c006c63327671913961"
+    bytes: 5164512
+    ticket: "PM-0112（层 alpha 本地化；2026-11-20 上机）；PM-0281 cl-a 网格-5 DrawingBrush tile 接缝（2026-11-27）"
+    role: "wpfgfx 渲染层；源 1c1bc80b + 11 行 PM-0112 修法，另有 cl-a 网格-5 的 DrawingBrush 两处修法：①TileBrushMapping 的 MilStretch.None 分支补 AlignmentX/Y 偏移（上游 TileBrushUtils.cpp CalculateViewboxToViewportMapping 同语义，旧注释「对齐忽略」是错的）；②CreateDrawingFill 在 Stretch=None+平铺时按 Viewport 大小现场栅格化基格（上游 CreateTileBrushIntermediate 语义）再平铺——SKShader.CreateImage+Repeat 按位图自身矩形平铺，会把 DrawingBounds 半笔宽外扩出的 11×11 位图那圈 50% alpha 首行/首列按位图 period 反复铺出（客户看到的亮接缝）"
+    freeze_dir: "/home/links-dev/deploy-artifacts/pm-build/freeze/cl-a-grid5-wpfgfx-2ee63a19"
+    installed_at: "2026-11-27T11:46:00+0800（换件后 launcher 重启 :11；回滚件见 rollback）"
+    evidence: "deploy-artifacts/pm0281/cl-a-grid5-20261127.md：页签带 y=120..145/x=600..3000 的相邻亮度梯度 mean_abs_h 17.8204→5.8446（−67.2%）、mean_abs_v 19.5639→5.8635（−70.0%）、stddev 43.075→5.114（−88.1%）；#8E96A5 接缝色 17,447→0，唯一色 7→3"
     notes:
-      - "字体面待核：旧件为 PM-0147 字体件 f60d88bf…（5,152,192 B），本件 5,156,304 B 已替换它；本件是否同样含「实际面=Noto Sans CJK SC」未核——读现役 MIL 行即可判定；核前不得写「字体面未变」"
-      - "冻结目录前缀 /home/links-dev/deploy-freeze/pm0112-layeralpha-e453e714…；全名与 freeze_dir 字段由运维回填"
+      - "字体面：本件由 build-bridge 从当前工作区重建；PM-0147 字体面与 FontBridge 修法是否全含未逐项复测（本任务只动 SkiaBrush.cs）"
+      - "回滚件 = 换件前现役 0ddfc118…/5,164,496 B（双份），在 freeze_dir/rollback-pre/"
     rollback:
-      path: "/home/links-dev/deploy-backup/wpfgfx-fixswap-20261120-1220/wpfgfx_cor3.so.orig-c022b239"
-      sha256: "c022b2395a297fa93dbbd465a71d71f6b03968f8ea90547d0d115c3166adf9c5"
-      bytes: 5156304
-      steps: "cp -p 回滚件到同目录临时名 → mv 原子覆盖 /home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/wpfgfx_cor3.so（禁 cp 覆盖活动件，禁 git checkout --）→ 回读 sha → kill 实例 → 用 deploy-scripts 下 3f6b7c4c…/54 行/:27 有 的 launcher 重启 → 核 FRESH 与 实际面=Noto Sans CJK SC"
+      path: "/home/links-dev/deploy-artifacts/pm-build/freeze/cl-a-grid5-wpfgfx-2ee63a19/rollback-pre/wpfgfx_cor3.so.0ddfc118"
+      sha256: "0ddfc118e48ba94a919e864e9151ea0aa497e8a622f290734ee56b073f83d9b6"
+      bytes: 5164496
+      steps: "cp -p 回滚件到同目录临时名 → mv 原子覆盖 /home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/wpfgfx_cor3.so 与同名 .dll（禁 cp 覆盖活动件，禁 git checkout --）→ 回读 sha → kill 实例 → bash /home/links-dev/deploy-scripts/launch-cl-a-11.sh <log> 重启 → 核 xwininfo 见窗与日志零 InvalidProgram/Unhandled/BadImageFormat/FailFast"
     rebuild:
-      reproducible: partial
-      kind: patch-chain
+      reproducible: false
+      kind: nativeaot
       repo: "/home/links-dev/netTest/GitProj/linux-desktop-perfect"
-      commit: "5a28e5ba076e2cbfdfb7f3b0ee10587d5f2451e6"
-      patch: "40-build/milcore/patches/PM-0112-local-layer-alpha.patch"
-      patch_sha256: "4f626b12cf7be020100591b26c313dd3588a1f95dc63a884d2d1cca903097762"
-      base_source_sha_prefix: "1c1bc80b"
-      base_source_note: "全 64 hex 见 40-build/milcore/patches/README.md；配方硬校验基线必须 1c1bc80b…、822 行"
-      base_artifact_sha256: "c022b2395a297fa93dbbd465a71d71f6b03968f8ea90547d0d115c3166adf9c5"
-      command: "bash 40-build/milcore/patches/apply-and-build.sh"
-      partial_evidence:
-        equiv_tool: "40-build/milcore/patches/artifact-equiv.py"
-        equiv_tool_sha_prefix: "77dd6952"
-        equiv_tool_selftest: "3/3 PASS（197 行）；commit a900ad4 入库并已 push"
-        reason: "同宿主、同 dotnet 10.0.401、同 recipe 重建，`.text` 逐字节相同，构建期元数据不同，字节不等机制未观测"
-        diff_sets:
-          - "e453e714↔99fe4626 = 40 B 三簇 {0x280..0x293 (20B .note.gnu.build-id desc), 0x20b681..0x20b690 (16B .rodata 模块标识), 0x4ea3c0..0x4ea3c3 (4B .gnu_debuglink CRC32)}"
-          - "e453e714↔ffdad802 = 40 B 三簇（同区间）"
-          - "e453e714↔e3888ba8 = 56 B 四簇（多 0x20b65c..0x20b66b 16B｜中间 0x20b66c..0x20b680 共 21 B 两件全同）"
-        equal_sections: ".text / .plt / .init 逐字节相同；.text sha256 = 65316f1b7b6ba9ce5e6b048eacd378c894e739aed39330060e2895d7426ace6a（四件同）"
-        samples: "四件：冻件 e453e714；deploy-artifacts/pm0112/recipe/rebuild-current.so 99fe4626；rebuild-norev.so ffdad802；rebuild-pinned.so e3888ba8。.text 四件同、0x20b681 的 16 B 四值互异（7bb87960… / 104aadfa… / 362cd673… / 2f79512f…）⇒ 构建期生成、非源码常量"
-        open: "① 哪一项构建期输入决定这 20+16+4 字节（未观测）；② 冻件包内 11:38 记的 REPRODUCIBLE=YES（两次同 sha）与今天三个不同重建值不自洽（可能只是同一冻件复制两次，未核实）"
-      note: "patch+README / 配方 v2 `bf338ba9…` / `artifact-equiv.py` **均已入库并 push**（`5a28e5b`、`a900ad4`）。**重建结论**：宿主机重建稳定得 `99fe4626014df6453bb7f20194ea1d23b5f207b7d22b4ddd532aeec6df2d7366`（两路、清空前后一致），≠ 现役 `e453e714…`；两件同尺寸 5,156,304 B。差异集**按特征逐对写，不写成对所有重建件恒成立**：`e453e714`↔`99fe4626` = 三簇共 40 B —— `0x280..0x293`（20 B，`.note.gnu.build-id` desc）、`0x20b681..0x20b690`（16 B，`.rodata` GUID）、`0x4ea3c0..0x4ea3c3`（4 B，`.gnu_debuglink` CRC32，readelf 实测段 `0x4ea3ac..0x4ea3c4`）；`e453e714`↔`e3888ba8`（钉版本那版）= 四簇共 56 B（`.rodata` 两个 GUID：`0x20b65c..0x20b66b` 与 `0x20b681..0x20b690`，中间 `0x20b66c..0x20b680` 共 21 B 两件全同）。四件（冻件 / `99fe4626` / `ffdad802` / `e3888ba8`）`.text` **逐字节相同**、`0x20b681` 的 16 B **四值互异**（`7bb8… / 104a… / 362c… / 2f79…`）⇒ 该 16 B 为构建期生成、非源码常量。**已排除的两条捷径**：① 「关掉 `IncludeSourceRevisionInInformationalVersion` 即得 `e453e714`」——实测得 `ffdad802`；② 「把内嵌版本钉回 `1.0.0+11e7c22…`」——实测得 `e3888ba8`。docker 归因已作废（`SOURCES:15` 是冻件脚本模板 `pm0112-freeze-fix.sh:53` 的错词，实际全程宿主机），作废记录见 `corrections`。**仍未定**：哪一项构建期输入决定这 20+16+4 字节。**已按大肥鱼 12:5x 的两个前提转 `partial`**（工具 `40-build/milcore/patches/artifact-equiv.py` 197 行 / `77dd6952…` / selftest 3/3，commit `a900ad4` 入库并已 push；16 B 与 4 B 的归属均已独立复核）。要 `true` 需先找到能复现 `e453e714` 的构建参数组合（目前未找到；docker 与钉版本两条已排除）。重建前置：PATH 须含 `/home/links-dev/node/bin`；构建前清 `milcore{,-bridge}` 的 `bin/obj`"
-
+      commit: "branch b15s4au-fontbridge + PM-0281 cl-a 网格-5 本地 commit（未 push）"
+      command: "node 40-build/milcore-bridge/build-bridge.mjs"
+      note: "NativeAOT（ilc 10.0.12）单次构建 rc=0 / 37,137 ms / Mil* 导出 70 个；产物 5,164,512 B（比旧件 0ddfc118 多 16 B）。与 2026-11-20 的 patch-chain 件不同源，故不再沿用其 partial 差异集；未做双跑复现，保守记 reproducible=false"
   - id: wpfgfx.timer.dll
     path: "/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/wpfgfx_cor3.dll"
-    sha256: "0ddfc118e48ba94a919e864e9151ea0aa497e8a622f290734ee56b073f83d9b6"
-    bytes: 5164496
-    ticket: "PM-0112"
+    sha256: "2ee63a19522b9861dbf343b0cbc8df6b3b64e35b7fad0c006c63327671913961"
+    bytes: 5164512
+    ticket: "PM-0112；PM-0281 cl-a 网格-5（2026-11-27）"
     role: "wpfgfx 同件 .dll 副本（同字节，两份都要换）；运行时只映射 .so，.dll 不映射（check-mmap-fresh 报 NOT_MAPPED 属正常）"
+    installed_at: "2026-11-27T11:46:00+0800"
     rebuild:
-      reproducible: partial
-      note: "同 wpfgfx.timer：commit 5a28e5b 的 patch-chain 产物，判据与差异集见该件的 partial_evidence（工具 artifact-equiv.py / a900ad4）。两件同 sha 同 bytes 是硬要求，换件时须逐份核"
+      reproducible: false
+      note: "同 wpfgfx.timer：同一 AOT 产物复制成 .dll（同 sha 同 bytes 是硬要求，换件时逐份核）"
     rollback:
-      path: "/home/links-dev/deploy-backup/wpfgfx-fixswap-20261120-1220/wpfgfx_cor3.dll.orig-c022b239"
-      sha256: "c022b2395a297fa93dbbd465a71d71f6b03968f8ea90547d0d115c3166adf9c5"
-      bytes: 5156304
+      path: "/home/links-dev/deploy-artifacts/pm-build/freeze/cl-a-grid5-wpfgfx-2ee63a19/rollback-pre/wpfgfx_cor3.dll.0ddfc118"
+      sha256: "0ddfc118e48ba94a919e864e9151ea0aa497e8a622f290734ee56b073f83d9b6"
+      bytes: 5164496
       steps: "同 wpfgfx.timer：临时名 + mv 原子覆盖 .dll 后逐份核 sha；.dll 不被运行时映射但仍须与 .so 同 sha 同 bytes"
-
   - id: directwrite.provider
     path: "/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/DirectWrite.Linux.Provider.dll"
     sha256: "8c4cfacbb9e898c7478745dd6e220edbc8a0a8903b20e0ee0744a659d9640d7b"
@@ -742,11 +725,11 @@ bypasses:
 snapshots:
   - id: current-2026-11-26-cl-a-r2r
     status: current
-    note: "B15-S4-AV 现役集合（2026-11-26 15:16 换件；2026-11-26 17:34 cl-a 图标-3 换入 pack 字体族修件）：presentationcore = ff56c39a…（5,005,312 B，Linux R2R；输入为图标-3 build-port 纯 IL 43bca2bf…，源含 packfix 7251d31a；crossgen2 10.0.12 --targetos linux -O）；其余成员与 current-2026-11-26-cl-a-fontbridge 相同。WB 仍为 AO 批次 035f467d 的 d57ebc37；PF 于 2026-11-27 09:50 由 cl-a 网格-2 换为 324a9b84（8,778,240 B，Linux R2R；输入 34d40209 6,189,056 B = 旧 IL db2dd06b + BroadcastEventHelper Loaded 广播单元素异常隔离 512 B）；`r2r.strip-batch` 仍指 035f467d 冻件 MANIFEST.tsv（其 linux-r2r 行的 PC 记录为 AO 时代 f8084002，历史留档；现役 PC 以本快照 presentationcore 成员为准）"
+    note: "B15-S4-AV 现役集合（2026-11-26 15:16 换件；2026-11-26 17:34 cl-a 图标-3 换入 pack 字体族修件）：presentationcore = ff56c39a…（5,005,312 B，Linux R2R；输入为图标-3 build-port 纯 IL 43bca2bf…，源含 packfix 7251d31a；crossgen2 10.0.12 --targetos linux -O）；其余成员与 current-2026-11-26-cl-a-fontbridge 相同。WB 仍为 AO 批次 035f467d 的 d57ebc37；PF 于 2026-11-27 09:50 由 cl-a 网格-2 换为 324a9b84（8,778,240 B，Linux R2R；输入 34d40209 6,189,056 B = 旧 IL db2dd06b + BroadcastEventHelper Loaded 广播单元素异常隔离 512 B）；`r2r.strip-batch` 仍指 035f467d 冻件 MANIFEST.tsv（其 linux-r2r 行的 PC 记录为 AO 时代 f8084002，历史留档；现役 PC 以本快照 presentationcore 成员为准）；**2026-11-27 11:46 cl-a 网格-5 把 wpfgfx.timer/.dll 换为 2ee63a19…（5,164,512 B，DrawingBrush Stretch=None 基格按 Viewport 裁 + Alignment 修法），回滚 0ddfc118…**"
     members:
       shim.native: "f214da8864ab69703b011a601249b041d00a50e37e8d908d83529b92a41d92b8"
-      wpfgfx.timer: "0ddfc118e48ba94a919e864e9151ea0aa497e8a622f290734ee56b073f83d9b6"
-      wpfgfx.timer.dll: "0ddfc118e48ba94a919e864e9151ea0aa497e8a622f290734ee56b073f83d9b6"
+      wpfgfx.timer: "2ee63a19522b9861dbf343b0cbc8df6b3b64e35b7fad0c006c63327671913961"
+      wpfgfx.timer.dll: "2ee63a19522b9861dbf343b0cbc8df6b3b64e35b7fad0c006c63327671913961"
       presentationcore: "ff56c39ad4227dd49d930e8ed2a742763be85d617538e5e60490f4b4c22464be"
       presentationframework: "324a9b840450231f2c17d55029ef1d446533c816684b8f9481f112291662f24a"
       windowsbase: "d57ebc37f6006e56b47d6878ebd63a3c5e546c6c3ff1affbebfc6f00ad94e9cf"

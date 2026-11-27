@@ -413,8 +413,24 @@ namespace WpfGfx.Linux.Rendering
                 viewbox, viewport, brush.Stretch, brush.AlignmentX, brush.AlignmentY);
             SKMatrix brushMatrix = BrushMatrix(provider, brush);
 
-            (SKShaderTileMode tileX, SKShaderTileMode tileY) = ImageTileMode(brush.TileMode);
-            SKShader shader = SKShader.CreateImage(image, tileX, tileY, SKMatrix.Concat(brushMatrix, mapping));
+            // 【Stretch=None + 平铺：基格必须按 Viewport 裁】
+            //   真机把基格渲染成 **Viewport 大小的中间面**再平铺（TileBrushUtils.cpp
+            //   CreateTileBrushIntermediate 注释原文：“creates an intermediate render target …
+            //   sized to the TileBrush's Viewport”，tiling 分支按 viewport 方向 realize）；
+            //   而 SKShader.CreateImage+Repeat 平铺的是**位图自身矩形**（period=位图尺寸）。
+            //   Viewbox≠Viewport 时两者不同：DrawingBounds 按半笔宽外扩出的 11×11 位图边带
+            //   （50% alpha 首行/首列）会被每个 period 铺一次 —— 就是客户看到的亮接缝。
+            //   ⇒ 按 Viewport 现场栅格化基格（内容由 Alignment 定位，超出部分裁掉），再平铺。
+            SKShader shader = null;
+            if (brush.Stretch == MilStretch.None && brush.TileMode != MilTileMode.None)
+            {
+                shader = CreateViewportTileShader(image, viewbox, viewport, mapping, brushMatrix, brush.TileMode);
+            }
+            if (shader == null)
+            {
+                (SKShaderTileMode tileX, SKShaderTileMode tileY) = ImageTileMode(brush.TileMode);
+                shader = SKShader.CreateImage(image, tileX, tileY, SKMatrix.Concat(brushMatrix, mapping));
+            }
             image.Dispose();
             if (shader == null) return null;
 
@@ -425,6 +441,47 @@ namespace WpfGfx.Linux.Rendering
                 return filtered;
             }
             return shader;
+        }
+
+        /// <summary>
+        /// Stretch=None 的平铺基格：按 **Viewport 大小**开离屏面，把 Drawing 位图按
+        /// viewbox→viewport 映射（含 Alignment）1:1 画进去，超出 Viewport 的部分由面边界裁掉，
+        /// 再拿这块基格做 Repeat/Mirror 平铺（period = Viewport，与真机一致）。
+        ///
+        /// 为什么不能直接 `SKShader.CreateImage(image, Repeat, …)`：Skia 的 image shader 在
+        /// **位图自身坐标系**里平铺（period=位图宽高）。当 Viewbox（11×11）≠ Viewport（5×5）时，
+        /// 位图边缘那圈 50% alpha（DrawingBounds 半笔宽外扩 + RenderDrawing 的 +0.5 平移造成）
+        /// 会按位图 period 反复铺出 ⇒ 5 DIP 亮接缝。
+        /// 返回 null 表示基格过大/建面失败，调用方回退到旧路径（保持既有行为）。
+        /// </summary>
+        private static SKShader CreateViewportTileShader(
+            SKImage image, SKRect viewbox, SKRect viewport, SKMatrix mapping,
+            SKMatrix brushMatrix, MilTileMode tileMode)
+        {
+            int w = (int)Math.Ceiling(viewport.Width);
+            int h = (int)Math.Ceiling(viewport.Height);
+            if (w <= 0 || h <= 0 || (long)w * h > 4096L * 4096L) return null;
+
+            var info = new SKImageInfo(w, h, SKColorType.Rgba8888, SKAlphaType.Premul, SKColorSpace.CreateSrgb());
+            using SKSurface surface = SKSurface.Create(info);
+            if (surface == null) return null;
+            SKCanvas canvas = surface.Canvas;
+            canvas.Clear(SKColors.Transparent);
+
+            // 基格局部坐标 = Viewport 局部坐标；画刷变换不进基格（它作用在 viewport→world 侧）。
+            SKRect src = viewbox;
+            SKRect dest = MapRect(mapping, src);
+            dest.Offset(-viewport.Left, -viewport.Top);
+
+            using var paint = new SKPaint { FilterQuality = SKFilterQuality.None, IsAntialias = false };
+            canvas.DrawImage(image, src, dest, paint);
+            canvas.Flush();
+
+            using SKImage snapshot = surface.Snapshot();
+            (SKShaderTileMode tx, SKShaderTileMode ty) = ImageTileMode(tileMode);
+            return SKShader.CreateImage(
+                snapshot, tx, ty,
+                SKMatrix.Concat(brushMatrix, SKMatrix.CreateTranslation(viewport.Left, viewport.Top)));
         }
 
         // ============================ VisualBrush ============================
@@ -711,7 +768,7 @@ namespace WpfGfx.Linux.Rendering
 
         /// <summary>
         /// Viewbox → Viewport 的映射矩阵（列向量约定：先平移去源区原点，再缩放，后平移到目标）。
-        /// Stretch: None=1:1（对齐忽略）；Fill=两轴各自拉伸（对齐忽略）；
+        /// Stretch: None=1:1（按 AlignmentX/Y 定位，上游同）；Fill=两轴各自拉伸（对齐忽略）；
         /// Uniform=等比内接、UniformToFill=等比外接（按 AlignmentX/Y 定位）。
         /// </summary>
         private static SKMatrix TileBrushMapping(
@@ -725,7 +782,13 @@ namespace WpfGfx.Linux.Rendering
             switch (stretch)
             {
                 case MilStretch.None:
+                    // 上游 CalculateViewboxToViewportMapping（WpfGfx/core/resources/TileBrushUtils.cpp）
+                    // 对 Stretch=None 同样按 Alignment 定位：transX = alignX - (viewbox.X + viewbox.W/2)…
+                    // 旧实现注释写「对齐忽略」是错的 —— 那会让 11×11 基格从左上角起铺，
+                    // 把 DrawingBounds 半笔宽外扩留下的 50% alpha 首行/首列原样铺出来。
                     scaleX = scaleY = 1f;
+                    ox = AlignOffset(viewport.Width, viewbox.Width, alignX);
+                    oy = AlignOffset(viewport.Height, viewbox.Height, alignY);
                     break;
                 case MilStretch.Fill:
                     scaleX = (float)sx; scaleY = (float)sy;
