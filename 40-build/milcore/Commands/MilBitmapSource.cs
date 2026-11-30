@@ -204,6 +204,21 @@ namespace WpfGfx.Linux.Commands
             {
                 if (handle.IsNull) return null;
                 object resource = provider.Lookup(handle);
+
+                // cl-a plot-1：WriteableBitmap 的资源类型是 TYPE_DOUBLEBUFFEREDBITMAP，
+                //   0x3b 把 MilDoubleBufferedState 挂在资源 Tag 上（见 CopyForwardBridge.Bind）。
+                //   修前这里只认 MilBitmapSourceState ⇒ `dc.DrawImage(WriteableBitmap)` 的
+                //   MilDrawImage 解析不到位图、整条 DrawImage 被跳过（实测 [MIL-IMG] 未画），
+                //   合成里只剩父容器背景。渲染直接读 **Back**：它就是 WriteableBitmap.Lock
+                //   经 WIC 外来源借出的同一块像素（应用写入的缓冲区），而 CopyForward 只写
+                //   Front、本移植渲染从不读 Front（见 CopyForwardBridge.CopyDirty 的注释）。
+                if (resource is MilResource milResource &&
+                    milResource.Tag is MilDoubleBufferedState doubleBuffered &&
+                    doubleBuffered.Back != null)
+                {
+                    return doubleBuffered.Back;
+                }
+
                 return LookupBitmap(resource as MilResource);
             };
         }

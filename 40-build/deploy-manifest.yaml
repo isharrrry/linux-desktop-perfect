@@ -73,16 +73,17 @@ artifacts:
 
   - id: wpfgfx.timer
     path: "/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/wpfgfx_cor3.so"
-    sha256: "9ab70961ab6d6ee06843293f6fd97730aec45956e4f062a033862095a4e0eeb1"
+    sha256: "5a38fbbc7aaafc1f087cf9273513a1c751140d3e27ed7819909adfb12b922cb5"
     bytes: 5185200
-    ticket: "PM-0112（层 alpha 本地化；2026-11-20 上机）；PM-0281 cl-a 网格-5 DrawingBrush tile 接缝；PM-0281 cl-a 图标-5 DrawingImage（2026-11-27）；PM-0281 cl-a 性能-16（0x3b/0x3c 双缓冲绑定+CopyForward 真实现；2026-11-30）"
+    ticket: "PM-0112（层 alpha 本地化；2026-11-20 上机）；PM-0281 cl-a 网格-5 DrawingBrush tile 接缝；PM-0281 cl-a 图标-5 DrawingImage（2026-11-27）；PM-0281 cl-a 性能-16（0x3b/0x3c 双缓冲绑定+CopyForward 真实现；2026-11-30）；PM-0281 cl-a plot-1（WriteableBitmap 的 MilDrawImage 图源解析；2026-11-30）"
     role: "wpfgfx 渲染层；源 1c1bc80b + 11 行 PM-0112 修法 + cl-a 网格-5 DrawingBrush 两处修法 + cl-a 图标-5：MilDrawImage 增加 TYPE_DRAWINGIMAGE 分支（上游 CDrawingContext::DrawImage drawingcontext.cpp:1347-1361：取 Drawing 内容包围盒，InferAffineMatrix(目标矩形,包围盒) 后 DrawDrawing）。此前该分支缺失 ⇒ 托管侧 Image.Source 为 DrawingImage 时渲染层 LookupBitmap 返回 null ⇒ 静默不画（客户「其他」页 7 个图标、树节点/工具栏/状态栏矢量图标全空）"
-    freeze_dir: "/home/links-dev/deploy-artifacts/pm-build/freeze/cl-a-perf16-wpfgfx-9ab70961"
-    installed_at: "2026-11-30T12:55:00+0800（cl-a 性能-16 换件；:12 诊断实例验证）"
+    freeze_dir: "/home/links-dev/deploy-artifacts/pm-build/freeze/cl-a-plot1-wpfgfx-5a38fbbc"
+    installed_at: "2026-11-30T16:35:00+0800（cl-a plot-1 换件；:10 实例验证）"
     evidence: "cl-a 性能-16：deploy-artifacts/pm0281/cl-a-perf16-20261130.md + 同名目录（logs/run-gp2.log 内 [0x3b]/[0x3c] NOTE 三条、raw/click-tabs-gp2.txt、raw/burst-gp2.txt、shots/final-gp2.png）；历史 cl-a 图标-5：deploy-artifacts/pm0281/cl-a-icons5-20261127.md"
     notes:
       - "字体面：本件由 build-bridge 从当前工作区重建；PM-0147 字体面与 FontBridge 修法是否全含未逐项复测（本任务只动 Interop/CopyForwardBridge.cs / Commands / MilResources.cs）"
       - "cl-a 性能-16：0x3b 绑定 + 0x3c 拷贝脏区并经 libwpfwin32.so 真 SetEvent 置位完成事件；旧件 a33cb621 双份回滚在 freeze_dir/rollback-pre/ 与本任务 backup/"
+      - "cl-a plot-1（2026-11-30）：Commands/MilBitmapSource.cs 的 BitmapResolver 增加 TYPE_DOUBLEBUFFEREDBITMAP 分支——0x3b 挂在资源 Tag 上的 MilDoubleBufferedState.Back 直接作为 MilDrawImage 图源（渲染读后缓冲，与 WIC 外来源同一块）。修前只认 MilBitmapSourceState ⇒ WriteableBitmap 的 dc.DrawImage 整条被跳过（[MIL-IMG] 未画），合成里只剩父容器背景。产物 5a38fbbc…/5,185,200 B；立即回滚件 deploy-artifacts/pm0281/cl-a-plot1-20261130/backup/wpfgfx_cor3.so.9ab70961（同 .dll）"
     rollback:
       path: "/home/links-dev/deploy-artifacts/pm-build/freeze/cl-a-perf16-wpfgfx-9ab70961/rollback-pre/wpfgfx_cor3.so.a33cb621"
       sha256: "a33cb62135502c3e323a0dae99bdf95bb39c37987e567016f38f6eaa4f0fb189"
@@ -97,11 +98,11 @@ artifacts:
       note: "NativeAOT（ilc 10.0.12）单次构建 rc=0 / 18,167 ms / Mil* 导出 70 个；cl-a 性能-16 产物 5,185,200 B（源码 = milcore + Interop/CopyForwardBridge.cs + Commands/MilCommandStructs/Layout/Dispatcher 的 0x3b/0x3c 实现 + MilResources.cs 的 Tag 字段）。与 2026-11-20 的 patch-chain 件不同源，故不再沿用其 partial 差异集；未做双跑复现，保守记 reproducible=false"
   - id: wpfgfx.timer.dll
     path: "/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/wpfgfx_cor3.dll"
-    sha256: "9ab70961ab6d6ee06843293f6fd97730aec45956e4f062a033862095a4e0eeb1"
+    sha256: "5a38fbbc7aaafc1f087cf9273513a1c751140d3e27ed7819909adfb12b922cb5"
     bytes: 5185200
-    ticket: "PM-0112；PM-0281 cl-a 网格-5；PM-0281 cl-a 图标-5（2026-11-27）；PM-0281 cl-a 性能-16（2026-11-30）"
+    ticket: "PM-0112；PM-0281 cl-a 网格-5；PM-0281 cl-a 图标-5（2026-11-27）；PM-0281 cl-a 性能-16（2026-11-30）；PM-0281 cl-a plot-1（2026-11-30）"
     role: "wpfgfx 同件 .dll 副本（同字节，两份都要换）；运行时只映射 .so，.dll 不映射（check-mmap-fresh 报 NOT_MAPPED 属正常）"
-    installed_at: "2026-11-30T12:55:00+0800"
+    installed_at: "2026-11-30T16:35:00+0800"
     rebuild:
       reproducible: false
       note: "同 wpfgfx.timer：同一 AOT 产物复制成 .dll（同 sha 同 bytes 是硬要求，换件时逐份核）"
@@ -766,8 +767,8 @@ snapshots:
     note: "B15-S4-AV 现役集合（2026-11-26 15:16 换件；2026-11-26 17:34 cl-a 图标-3 换入 pack 字体族修件；**2026-11-27 16:15 cl-a IP-1 把 presentationcore 换为 b4da3d52…（5,005,824 B，Linux R2R；输入 f5466604… 3,614,208 B = 图标-3 源 + OleApi.Stubs.cs DataObject 事件三件套真实现），回滚 ff56c39a…（5,005,312 B，deploy-artifacts/pm-build/freeze/cl-a-ip1-pc-b4da3d52/rollback-pre/）**）：presentationcore = b4da3d52…（5,005,824 B，Linux R2R；crossgen2 10.0.12 --targetos linux -O）；其余成员与 current-2026-11-26-cl-a-fontbridge 相同。WB 仍为 AO 批次 035f467d 的 d57ebc37；PF 于 2026-11-27 09:50 由 cl-a 网格-2 换为 324a9b84（8,778,240 B，Linux R2R；输入 34d40209 6,189,056 B = 旧 IL db2dd06b + BroadcastEventHelper Loaded 广播单元素异常隔离 512 B）；`r2r.strip-batch` 仍指 035f467d 冻件 MANIFEST.tsv（其 linux-r2r 行的 PC 记录为 AO 时代 f8084002，历史留档；现役 PC 以本快照 presentationcore 成员为准）；2026-11-27 11:46 cl-a 网格-5 把 wpfgfx.timer/.dll 换为 2ee63a19…（5,164,512 B，DrawingBrush Stretch=None 基格按 Viewport 裁 + Alignment 修法）；**2026-11-27 12:00 cl-a 图标-5 把 wpfgfx.timer/.dll 换为 a33cb621…（5,172,848 B，MilDrawImage 增加 TYPE_DRAWINGIMAGE 分支），回滚 2ee63a19…**；**2026-11-27 13:43 cl-a 性能-2 把 shim.native 换为 555cf9ca…（848,768 B，弹窗隐式 WM_TRANSIENT_FOR + map 后 XRaiseWindow + Popup WS_EX_NOACTIVATE 不夺焦），回滚 f214da88…（848,768 B，deploy-artifacts/pm0281/cl-a-perf2-20261127/rollback/）**；**2026-11-27 14:10 cl-a 性能-3 把 presentationframework 换为 1974f539…（8,778,240 B，Linux R2R；输入 3e5594ff… 6,189,056 B = 324a9b84 的 IL 输入 + PopupControlService 输入回调延后/500 ms hover 替换件），回滚 324a9b84…（8,778,240 B，deploy-artifacts/pm-build/freeze/cl-a-perf3-pf-1974f539/rollback-pre/）**；**2026-11-27 14:41 cl-a a11y-4 把 shim.native 换为 6bcc8ef8…（849,008 B，AT-SPI 注册热路径日志限流），回滚 555cf9ca…（848,768 B，deploy-artifacts/pm0281/cl-a-a11y4-20261127/rollback/）；同轮新增 hook.a11y = d82aea71…（16,384 B，增量注册启动钩子，回滚 0523c2ad…/10,752 B）**；**2026-11-27 18:00 cl-a 文本-1：shim.native 换为 8da2af29…（849,296 B，GetStringTypeEx 真实现），回滚 6bcc8ef8…（849,008 B，deploy-artifacts/pm0281/cl-a-textbox1-20261127/rollback/）；presentationcore 换为 0fe427de…（5,006,336 B，Linux R2R，HbTextLine 四个命中/光标 override），回滚 b4da3d52…（5,005,824 B，同目录 rollback/）**；**2026-11-30 cl-a 性能-16：shim.native 换为 de7b54e5…（853,744 B，内核事件真实现 + 托管代理回调），wpfgfx.timer/.dll 换为 9ab70961…（5,185,200 B，0x3b/0x3c 双缓冲 CopyForward），presentationcore 换为 511e4afa…（5,010,432 B，Linux R2R，CopyForwardBridge 托管桥；回滚 0fe427de…）；各自 rollback 见对应 artifact**；**2026-11-30 cl-a 缺陷-1 B：shim.native 换为 24d07abe…（853,744 B，空 UpdatePreeditText 不再置组词态，回滚 de7b54e5…）**"
     members:
       shim.native: "24d07abede5d70aaa214c60664a16bbebea878c44a5f69128b9dfa837b0c19c8"
-      wpfgfx.timer: "9ab70961ab6d6ee06843293f6fd97730aec45956e4f062a033862095a4e0eeb1"
-      wpfgfx.timer.dll: "9ab70961ab6d6ee06843293f6fd97730aec45956e4f062a033862095a4e0eeb1"
+      wpfgfx.timer: "5a38fbbc7aaafc1f087cf9273513a1c751140d3e27ed7819909adfb12b922cb5"
+      wpfgfx.timer.dll: "5a38fbbc7aaafc1f087cf9273513a1c751140d3e27ed7819909adfb12b922cb5"
       presentationcore: "511e4afaa22f4b78797c1d33a032354f7b0f8933d11d00f2ceedef70498d8461"
       presentationframework: "1974f5397e7e67fda86c38818ba2f2ea4d81ef72671a9c4de80bcc357c57b3f2"
       windowsbase: "d57ebc37f6006e56b47d6878ebd63a3c5e546c6c3ff1affbebfc6f00ad94e9cf"
