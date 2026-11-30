@@ -8,8 +8,8 @@
 #   bash 60-deliver/make-deb.sh --only sample      # 只出示例包
 #
 # 产物（全部落在 60-deliver/dist/，60-deliver/dist/ 已 gitignore；脚本可重跑、幂等）：
-#   60-deliver/dist/ldp-windowsdesktop-framework_10.0.11-preview1_amd64.deb
-#   60-deliver/dist/ldp-sample-firstwindow_10.0.11-preview1_amd64.deb
+#   60-deliver/dist/ldp-windowsdesktop-framework_10.0.11-preview2_amd64.deb
+#   60-deliver/dist/ldp-sample-firstwindow_10.0.11-preview2_amd64.deb
 #   60-deliver/dist/SHA256SUMS
 #   60-deliver/dist/self-contained-attempt.log                   # self-contained 可行性尝试的原始输出（失败原文）
 #   60-deliver/dist/appimage/LdpSampleFirstWindow.AppDir/        # 仅在 appimagetool 不可得时给组树 + 说明
@@ -18,7 +18,7 @@
 # 不联网、不 push、不提交；不写私有绝对路径（日志与打包树在做完路径归一后落地）。
 set -euo pipefail
 
-LDP_VERSION='10.0.11-preview1'
+LDP_VERSION='10.0.11-preview2'
 LDP_UPSTREAM_VERSION='10.0.11'          # Runtime pack / shared 目录的版本（无 preview 后缀）
 LDP_ARCH='amd64'
 PKG_FW='ldp-windowsdesktop-framework'
@@ -29,8 +29,8 @@ SOURCE_DATE_EPOCH="${SOURCE_DATE_EPOCH:-1700000000}"
 export SOURCE_DATE_EPOCH
 
 SELF_DIR=$(cd "$(dirname "$0")" && pwd)
-REPO_ROOT=$(cd "$SELF_DIR/../.." && pwd)
-DIST="$REPO_ROOT/dist"
+REPO_ROOT=$(cd "$SELF_DIR/.." && pwd)
+DIST="$REPO_ROOT/60-deliver/dist"
 PKGROOT="$DIST/pkgroot"
 CACHE="$DIST/.publish"
 ASSETS="$DIST/.assets"
