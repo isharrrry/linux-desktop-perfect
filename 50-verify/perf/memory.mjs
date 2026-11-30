@@ -25,6 +25,7 @@ const USAGE = `TG-015 memory：稳定态常驻内存
 选项：
   --seconds N  静置采样时长（默认 30；小于默认值会判 DEGRADED）
   --interval N 采样间隔秒（默认 2）
+  --settle N   采样前静置预热秒（默认 10；JIT/装配的一次性增长不计入稳定态）
   --sample 名  样本工程（默认 WpfFirstWindow）
   --scr SCR-0x 界面编号（默认 SCR-01）
   --help       打印本用法
@@ -39,6 +40,7 @@ const sample = opts.sample || 'WpfFirstWindow';
 const scr = opts.scr || 'SCR-01';
 const seconds = Math.max(1, Number(opts.seconds || SCRIPT_CONSTANTS.memory.probe_seconds));
 const intervalS = Math.max(0.2, Number(opts.interval || SCRIPT_CONSTANTS.memory.sample_seconds));
+const settleS = Math.max(0, Number(opts.settle === undefined ? SCRIPT_CONSTANTS.memory.settle_seconds : opts.settle));
 const requiredSeconds = SCRIPT_CONSTANTS.memory.probe_seconds;
 const expectRef = 'TG-015：稳定态 RSS（08 §2.15「常驻内存 ≤ 300 MB」）';
 
@@ -80,6 +82,9 @@ try {
       const pid = app.proc.pid;
       const samples = [];
       let died = false;
+      // 预热：起窗口后先记一次，再静置 settleS —— 冷启动的装配/JIT 一次性增长不算"稳定态"
+      const warmupMb = readVmRssMb(pid);
+      await sleep(settleS * 1000);
       const t0 = Date.now();
       const totalMs = seconds * 1000;
       let nextAt = 0;
@@ -98,6 +103,7 @@ try {
       if (isAlive(app.proc)) app.proc.kill('SIGKILL');
 
       const values = samples.map((s) => s.rss_mb);
+      const warmupGrowth = warmupMb !== null && values.length ? Number((values[0] - warmupMb).toFixed(2)) : null;
       const med = median(values);
       const max = values.length ? Math.max(...values) : null;
       const min = values.length ? Math.min(...values) : null;
@@ -128,6 +134,9 @@ try {
           growth_mb: growth,
           min_mb: min,
           samples: samples.length,
+          warmup_mb: warmupMb,
+          warmup_growth_mb: warmupGrowth,
+          settle_s: settleS,
           probe_seconds: seconds,
           interval_s: intervalS,
           threshold_mb: th.memory.max_mb,
@@ -140,6 +149,7 @@ try {
           pinned_display: process.env.LDP_XVFB_DISPLAY || null,
           dotnet_root: '$LDP_DOTNET_ROOT', sample_dir: sampleRel(sample),
           rss_source: '/proc/<pid>/status VmRSS',
+          settle_s: settleS,
           threshold_source: { doc: th.source, section: th.section },
         },
         diff,

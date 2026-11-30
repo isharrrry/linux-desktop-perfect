@@ -7,10 +7,10 @@
 - tooltip 周期：2/10；弹窗尺寸=['65x24']；前 10 个时长 ms=[221.5, 1505.5]
 - 卡死/异常：无；结束存活：True
 - 周期最长：1505.5ms（>2000ms 记 slow_cycle_warning，需 diag/watchdog 区分冻结与停留）
-- tooltip 物证：/home/links-dev/netTest/GitProj/linux-desktop-perfect/50-verify/perf/readings/qa-engineering-1010/pm0106/tooltip-first.png（周期 2、override-redirect 2、距指针≤200px 2、需 ≥8 ⇒ False；截图空白=False）
+- tooltip 物证：<HOME>/netTest/GitProj/linux-desktop-perfect/50-verify/perf/readings/qa-engineering-1010/pm0106/tooltip-first.png（周期 2、override-redirect 2、距指针≤200px 2、需 ≥8 ⇒ False；截图空白=False）
 - watchdog：env=2000ms ok=True lines=0 max=0.0ms（只算基线之后）
 - diag：real_probes=0 cache_hits=0 age_max=— max=0.0ms unmatched=0 watchdog=0
 - app 关键字：0；告警(不判红)：0；空句柄影子表写入：0
-- 截图：`/home/links-dev/netTest/GitProj/linux-desktop-perfect/50-verify/perf/readings/qa-engineering-1010/pm0106/start-full.png`、`/home/links-dev/netTest/GitProj/linux-desktop-perfect/50-verify/perf/readings/qa-engineering-1010/pm0106/end-full.png`
+- 截图：`<HOME>/netTest/GitProj/linux-desktop-perfect/50-verify/perf/readings/qa-engineering-1010/pm0106/start-full.png`、`<HOME>/netTest/GitProj/linux-desktop-perfect/50-verify/perf/readings/qa-engineering-1010/pm0106/end-full.png`
 
 **RESULT FAIL**

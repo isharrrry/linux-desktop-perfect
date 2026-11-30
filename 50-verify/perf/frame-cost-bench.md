@@ -7,11 +7,11 @@
 ## 0. 命令
 
 ```bash
-PERF=/home/links-dev/netTest/GitProj/linux-desktop-perfect/50-verify/perf
+PERF=<HOME>/netTest/GitProj/linux-desktop-perfect/50-verify/perf
 
 # ① 附着采样（fps 只认 N1 探针或 wchar/表面积；:10 直接拒绝）
 python3 $PERF/frame-cost-bench.py sample --pid <PID> --display :303 \
-  --app-dir /tmp/stpkg/SourceTree/app-dn105 --seconds 10 --stack-samples 8 \
+  --app-dir /tmp/app-s-pkg/app-s/app-dn105 --seconds 10 --stack-samples 8 \
   --rendering-log /tmp/probe-frames.log          # 有探针就喂，优先
 #  - 无探针时自动用 wchar/(窗口面积×4) 估 fps；--set-window-size 600x518 做面积对照
 
@@ -49,7 +49,7 @@ python3 $PERF/frame-cost-bench.py compare --a <DIR_BEFORE> --b <DIR_AFTER>
 
 ## 4. N1/N2/N3 定稿读数（已观测，probe-log 复算）
 
-原始：`/home/links-dev/netTest/GitProj/linux-desktop-perfect/50-verify/perf/readings/probeanalysis-20261116-224822/summary.md`
+原始：`<HOME>/netTest/GitProj/linux-desktop-perfect/50-verify/perf/readings/probeanalysis-20261116-224822/summary.md`
 探针：`.../50-verify/pm0105/probe-fps-animoff-v5.log`；schedstat：`.../probe-fps-animoff-v5-schedstat.txt`
 
 | 段 | frames | fps | p50 ms | p95 ms | 主线程 CPU% | 每帧 ms |

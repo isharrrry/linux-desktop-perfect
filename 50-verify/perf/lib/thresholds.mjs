@@ -11,9 +11,9 @@
 //   8 h 无崩溃、句柄计数无单调增长。
 //
 // 08 未给、由本仓判据补齐的**短探针常量**（唯一改动位置：下面的 SCRIPT_CONSTANTS）：
-//   memory.probe_seconds / sample_seconds —— 稳定态采样时长与间隔（08 只给"常驻内存 ≤300 MB"）
+//   memory.probe_seconds / sample_seconds / settle_seconds —— 稳定态采样时长、间隔与静置预热（08 只给"常驻内存 ≤300 MB"）
 //   fps.default_seconds                  —— 交互驱动时长（08 只给"300 帧统计"的帧样本口径）
-//   soak.default_minutes                 —— 默认短探针时长（08 的 8 h 是全量口径，用 --hours 8 才覆盖）
+//   soak.default_minutes / settle_seconds —— 默认短探针时长、采样前静置预热（08 的 8 h 是全量口径，用 --hours 8 才覆盖）
 //   soak.rss_growth_max_mb_per_hour      —— 08 只约束"句柄计数无单调增长"，没给 RSS 增长阈值；
 //                                           这里登记本判据的临时口径，等 08 补齐后改读 08。
 import fs from 'node:fs';
@@ -23,9 +23,9 @@ export const DOC_REL = '30-design/设计文档包/08-判据先行与界面检测
 
 // 08 §2.15 未覆盖的口径（短探针常量，改这里、不改四个脚本）
 export const SCRIPT_CONSTANTS = {
-  memory: { probe_seconds: 30, sample_seconds: 2 },
+  memory: { probe_seconds: 30, sample_seconds: 2, settle_seconds: 10 },
   fps: { default_seconds: 10 },
-  soak: { default_minutes: 5, rss_growth_max_mb_per_hour: 32 },
+  soak: { default_minutes: 5, settle_seconds: 15, rss_growth_max_mb_per_hour: 32 },
   startup: { window_timeout_ms: 40000, render_timeout_ms: 40000 },
 };
 

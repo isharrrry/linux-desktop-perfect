@@ -1,7 +1,7 @@
 {
   "kind": "diff-burst",
-  "a": "/home/links-dev/netTest/GitProj/linux-desktop-perfect/50-verify/perf/readings/present-before-burst-20261116-225640/a",
-  "b": "/home/links-dev/netTest/GitProj/linux-desktop-perfect/50-verify/perf/readings/present-before-burst-20261116-225640/b",
+  "a": "<HOME>/netTest/GitProj/linux-desktop-perfect/50-verify/perf/readings/present-before-burst-20261116-225640/a",
+  "b": "<HOME>/netTest/GitProj/linux-desktop-perfect/50-verify/perf/readings/present-before-burst-20261116-225640/b",
   "mask_px": 30,
   "max_mask_px": 500,
   "best_pair": {

@@ -4,7 +4,7 @@
 - 执行：质量和测试专家
 - 会话：**自连 xrdp 会话（显示号 :10）**——功能项算数，**延迟/字节仅相对对比**
 - 部署面：shim `76dbd3c2`、app dll `87a0fad8`、`UiaBridge.dll` `a101c648`、helper `753ae5f3`、9 env（含 `WPF_LINUX_ATSPI=1`、`DOTNET_STARTUP_HOOKS`）
-- 判定器：`/home/links-dev/deploy-freeze/qa-pm0109/qa-pm0109-d0.sh`（sha `9755da5c82617386`）、`qa-pm0109-d2.sh`（sha `4261ba9daf061dd3`）
+- 判定器：`<HOME>/deploy-freeze/qa-pm0109/qa-pm0109-d0.sh`（sha `9755da5c82617386`）、`qa-pm0109-d2.sh`（sha `4261ba9daf061dd3`）
 - 枚举总线：**`unix:path=/run/user/1000/at-spi/bus`**（shim 日志原文；不是 `bus_10.0`）。`ctl_NN/win_NN` 只对本实例有效。
 
 ## 档 0 —— ATSPI=1 下窗口正常、不卡死、3 次一致：**PASS（3/3）**
@@ -45,8 +45,8 @@
 
 ## 证据
 
-- 档 0：`/home/links-dev/deploy-artifacts/pm0109/d0/`（三轮 JSON+截图）、`d0-sameinst/`、`d0-run3-ui/`
-- 档 1：`/home/links-dev/deploy-artifacts/pm0109-tier1/20261118-225833/`（`report.json`、`enum-fmt.txt`）
-- 档 2：`/home/links-dev/deploy-artifacts/pm0109/d2/`（判定器输出目录）
-- 日志：`/home/links-dev/app-x10.log`（155,081 起）
+- 档 0：`<HOME>/deploy-artifacts/pm0109/d0/`（三轮 JSON+截图）、`d0-sameinst/`、`d0-run3-ui/`
+- 档 1：`<HOME>/deploy-artifacts/pm0109-tier1/20261118-225833/`（`report.json`、`enum-fmt.txt`）
+- 档 2：`<HOME>/deploy-artifacts/pm0109/d2/`（判定器输出目录）
+- 日志：`<HOME>/app-x10.log`（155,081 起）
 - 源码链：`40-build/native-shim/src/win32_atspi.c:1150-1200`

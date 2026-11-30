@@ -75,7 +75,7 @@ WPF 源码 → 自产 Ref pack 编译 → 自产 Runtime pack 加载
 50-verify/       测试用例、执行记录、对照基准
 60-deliver/      打包、安装、部署、回滚；make-deb.sh 出包脚本，dist/ 为不入库的产物
 70-operate/      已知坑、故障模板、诊断开关
-80-derived/      SBOM、派生制品
+80-derived/      SBOM、派生制品；可行性/评估/挑战类报告
 30-design/ontology/            运行时本体（24 类/26 关系/40 规则/11 动作/18 术语）+ 校验器 + 交互模型页
 90-archive/      旧版本与归档
 ```

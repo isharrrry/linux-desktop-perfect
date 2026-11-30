@@ -5,11 +5,11 @@ C3（注入点 = 控件 bounds 中心）**成立**，我此前在群里判「C3 
 
 ## 1. 源数据（已观测）
 
-- 截图：`/home/links-dev/deploy-artifacts/pm0109-tier2/20261118-231148/before.png`
+- 截图：`<HOME>/deploy-artifacts/pm0109-tier2/20261118-231148/before.png`
   sha256 `f4161ecfa1299ef96e6332e9aa3d83ccfb8dbdc316f13d2cf33b96daf20a0240`，1600×1000，78,952 B
-- 截图：`/home/links-dev/deploy-artifacts/pm0109-tier2/20261118-231148/after.png`
+- 截图：`<HOME>/deploy-artifacts/pm0109-tier2/20261118-231148/after.png`
   sha256 `158f9a0af30454b136f4b62d1867417bb68db98c43caef3140944031a2bce96a`，1600×1000，79,732 B
-- 应用日志：`/home/links-dev/deploy-artifacts/pm0109-tier2/app2-231122.log`
+- 应用日志：`<HOME>/deploy-artifacts/pm0109-tier2/app2-231122.log`
 
 ## 2. 分区像素差分（pixdiff.py）
 
@@ -97,7 +97,7 @@ bash …/tier2-drive-view.sh --rejudge <copy> --app-log …/app2-231122.log --co
 == TIER2=FAIL reason=c2_content_ae_0_lt_5000,c1_doaction_not_true   (exit 1)
 ```
 
-回放产物：`/home/links-dev/deploy-artifacts/pm0109-tier2/20261118-231148-rejudge/verdict.json`
+回放产物：`<HOME>/deploy-artifacts/pm0109-tier2/20261118-231148-rejudge/verdict.json`
 （含两张截图 sha256、尺寸、字节数、AE 明细、拦截判定）。
 
 ## 8. 下一轮要改的两处（不在本轮判据内）

@@ -33,14 +33,14 @@ from pathlib import Path
 BUS_DEFAULT = "unix:path=/run/user/1000/at-spi/bus"
 REGISTRY = "org.a11y.atspi.Registry"
 REG_PATH = "/org/a11y/atspi/accessible/root"
-DEFAULT_APP = "org.a11y.atspi.SourceTree"
+DEFAULT_APP = "org.a11y.atspi.app-s"
 # 换 shim 只许在**私有 FX 副本**上做（大肥鱼 11-18 裁定）。
 # 用 A11Y_FX / A11Y_DOTNET 指向私有副本；不设则用部署根。
 FX = Path(os.environ.get("A11Y_FX",
-    "/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11"))
-DOTNET = Path(os.environ.get("A11Y_DOTNET", "/home/links-dev/.local/share/ldp/dotnet/dotnet"))
-APP_DIR = Path("/tmp/stpkg/SourceTree/app-3.4.15")
-REPO_SHIM = Path("/home/links-dev/netTest/GitProj/linux-desktop-perfect/40-build/native-shim/bin/libwpfwin32.so")
+    "<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11"))
+DOTNET = Path(os.environ.get("A11Y_DOTNET", "<HOME>/.local/share/ldp/dotnet/dotnet"))
+APP_DIR = Path("/tmp/stpkg/app-s/app-3.4.15")
+REPO_SHIM = Path("<HOME>/netTest/GitProj/linux-desktop-perfect/40-build/native-shim/bin/libwpfwin32.so")
 
 REPORT = {"env": {}, "stages": {}, "result": "UNKNOWN", "reason": ""}
 
@@ -181,7 +181,7 @@ def _launch_with(display, shim_path, bus, app_dir, logdir, repo=None,
                  fakeclick=None, atspi_xy=None, wait=60):
     env = {
         "DISPLAY": display,
-        "PATH": "/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "PATH": "<HOME>/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
         "DOTNET_ROOT": str(DOTNET.parent),
         "DOTNET_ReadyToRun": "0",
         "LD_LIBRARY_PATH": "%s/native:%s:" % (FX, FX),
@@ -189,7 +189,7 @@ def _launch_with(display, shim_path, bus, app_dir, logdir, repo=None,
         "WPF_LINUX_ATSPI": "1",
         "AT_SPI_BUS_ADDRESS": bus,
         "WPF_LINUX_UI_FONT": "Noto Sans CJK SC",
-        "HOME": os.environ.get("HOME", "/home/links-dev"),
+        "HOME": os.environ.get("HOME", "<HOME>"),
         "LANG": "zh_CN.UTF-8",
         "XDG_RUNTIME_DIR": "/run/user/1000",
         "DBUS_SESSION_BUS_ADDRESS": "unix:path=/run/user/1000/bus",
@@ -200,7 +200,7 @@ def _launch_with(display, shim_path, bus, app_dir, logdir, repo=None,
         env["WPF_LINUX_ATSPI_ACTION_XY"] = atspi_xy
     out = open(logdir / "app.out", "wb")
     err = open(logdir / "app.err", "wb")
-    args = [str(DOTNET), "SourceTree.exe"] + ([repo] if repo else [])
+    args = [str(DOTNET), "app-s.exe"] + ([repo] if repo else [])
     p = subprocess.Popen(args, cwd=str(app_dir), env=env, stdout=out, stderr=err,
                          start_new_session=True)
     t0 = time.time()
@@ -457,15 +457,15 @@ def main():
         if B.get("error"):
             log("[B] %s" % B["error"])
         else:
-            src = [r for r in B.get("apps", []) if r.get("name") and "SourceTree" in str(r.get("name"))]
+            src = [r for r in B.get("apps", []) if r.get("name") and "app-s" in str(r.get("name"))]
             empty_bad = [r for r in B.get("apps", [])
                          if not r.get("name") and r.get("childCount") == -1]
             B["sourcetree_seen"] = len(src)
             B["empty_childcount_minus1"] = len(empty_bad)
-            log("[B] apps=%d SourceTree可见=%d 空名childCount=-1=%d"
+            log("[B] apps=%d app-s可见=%d 空名childCount=-1=%d"
                 % (len(B.get("apps", [])), len(src), len(empty_bad)))
             if src:
-                log("[B] SourceTree kids=%s" % json.dumps(src[0].get("kids"), ensure_ascii=False)[:300])
+                log("[B] app-s kids=%s" % json.dumps(src[0].get("kids"), ensure_ascii=False)[:300])
 
         shots = []
         def snap(tag):

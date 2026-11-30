@@ -290,7 +290,7 @@ def main():
                 cmd = (name / "cmdline").read_bytes().replace(b"\0", b" ").decode("utf-8", "replace")
             except OSError:
                 continue
-            if "SourceTree.exe" in cmd:
+            if "app-s.exe" in cmd:
                 pid = int(name.name)
                 break
     if not pid or not alive(int(pid)):

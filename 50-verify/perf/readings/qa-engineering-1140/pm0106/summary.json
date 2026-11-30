@@ -5,7 +5,7 @@
   "display": ":10",
   "mode": "manual",
   "instance": {
-    "shim_path": "/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/libwpfwin32.so",
+    "shim_path": "<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/libwpfwin32.so",
     "shim_sha256": "23e430c0237509b30df713e8a537b6d5c67b4f713322f8d70402c3ade1ec1009",
     "shim_shas": [
       "23e430c0237509b30df713e8a537b6d5c67b4f713322f8d70402c3ade1ec1009"
@@ -15,7 +15,7 @@
       "copies": 1,
       "inodes": {
         "4757240": [
-          "/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/libwpfwin32.so"
+          "<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/libwpfwin32.so"
         ]
       },
       "copies_ok": true
@@ -44,7 +44,7 @@
       "WPF_LINUX_FORCE_REPROBE": null,
       "WPF_LINUX_ATSPI": "0",
       "DOTNET_STARTUP_HOOKS": null,
-      "WPF_LINUX_WIN32_SHIM": "/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/libwpfwin32.so"
+      "WPF_LINUX_WIN32_SHIM": "<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/libwpfwin32.so"
     }
   },
   "cycles_target": 10,
@@ -76,7 +76,7 @@
     "sizes": [
       "65x24"
     ],
-    "first_png": "/home/links-dev/netTest/GitProj/linux-desktop-perfect/50-verify/perf/readings/qa-engineering-1140/pm0106/tooltip-first.png",
+    "first_png": "<HOME>/netTest/GitProj/linux-desktop-perfect/50-verify/perf/readings/qa-engineering-1140/pm0106/tooltip-first.png",
     "first_png_blank": false,
     "evidence_ok": false
   },
@@ -115,8 +115,8 @@
     "null_hwnd_pattern": "hwnd=(nil) / hwnd=0x0 的 [SETWNDLONG-SHADOW] 或 [WNDPROC-SET]"
   },
   "shots": {
-    "start": "/home/links-dev/netTest/GitProj/linux-desktop-perfect/50-verify/perf/readings/qa-engineering-1140/pm0106/start-full.png",
-    "end": "/home/links-dev/netTest/GitProj/linux-desktop-perfect/50-verify/perf/readings/qa-engineering-1140/pm0106/end-full.png"
+    "start": "<HOME>/netTest/GitProj/linux-desktop-perfect/50-verify/perf/readings/qa-engineering-1140/pm0106/start-full.png",
+    "end": "<HOME>/netTest/GitProj/linux-desktop-perfect/50-verify/perf/readings/qa-engineering-1140/pm0106/end-full.png"
   },
   "verdict": "FAIL",
   "note": "block_lt_limit（大肥鱼 2026-11-17）：:10 不带 XSYNC_DIAG，以 WPF_LINUX_WATCHDOG_MS≤2000 且基线后 [WATCHDOG] 行=0 为直测判据；XSYNC dt 仅在日志里有探针行时作辅助。无日志文件时该项未观测，不能判 PASS。"

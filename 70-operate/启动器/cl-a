@@ -12,14 +12,14 @@
 #   1. $CL_A_ROOT/cl-a.conf.<profile>            （安装目录下，用户可自己放）
 #   2. <本脚本目录>/profiles/cl-a-<profile>.conf  （仓库自带：default / rdp）
 #
-# 优先级规则（与 70-operate/启动器/sourcetree 一致）：
+# 优先级规则（与 70-operate/启动器/app-s 一致）：
 #   - 默认：配置文件的值**覆盖**环境变量（便于固化配置）
 #   - 设 CL_A_ENV_WINS=1：**已有环境变量优先**，配置文件不覆盖
 #
-# 与 sourcetree 启动器的关键方向差异（务必看清）：
+# 与 app-s 启动器的关键方向差异（务必看清）：
 #   cl-a 的 a11y 成果（172 控件）**必须开 AT-SPI** ⇒ WPF_LINUX_ATSPI=1（缺省值）。
 #   缺了 AT-SPI，控件树为空、判据读不到结构。
-#   sourcetree 相反：WPF_LINUX_ATSPI=0 必需（否则白屏，K-1379）。
+#   app-s 相反：WPF_LINUX_ATSPI=0 必需（否则白屏，K-1379）。
 #   两个软件的 profile 不能互相复用。
 
 set -u
@@ -143,7 +143,7 @@ case "$SHIM" in
   ""|auto) SHIM="$FX/libwpfwin32.so" ;;
 esac
 # 必须**清空**旧 LD_LIBRARY_PATH：保留会加载到系统库覆盖 shim，
-# 导致中文丢失/渲染异常（sourcetree 启动器 K-1385 同一规则）。
+# 导致中文丢失/渲染异常（app-s 启动器 K-1385 同一规则）。
 if [ "${CL_A_KEEP_LD_LIBRARY_PATH:-0}" = "1" ]; then
   LD_LIBRARY_PATH="$FX/native:$FX:${LD_LIBRARY_PATH:-}"
 else
@@ -152,7 +152,7 @@ fi
 [ -n "$C_DISPLAY" ] && DISPLAY="$C_DISPLAY"
 
 # ---- 兜底：无论配置怎么写，这几项都必须有 ----
-# AT-SPI 必需（cl-a 与 sourcetree 方向相反）：172 控件树走 AT-SPI 桥。
+# AT-SPI 必需（cl-a 与 app-s 方向相反）：172 控件树走 AT-SPI 桥。
 export WPF_LINUX_ATSPI="${WPF_LINUX_ATSPI:-1}"
 # 全链路 R2R 已落地（29 件 Windows R2R 已剥离为纯 IL + 3 件自建 Linux R2R），
 # 关掉会退化到 JIT，首帧与启动明显变慢。

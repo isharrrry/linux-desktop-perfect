@@ -7,10 +7,10 @@
 #   4) 红测本体：把守卫拿掉的副本跑同一命令，stderr 必须【没有】missing_required_arg
 #      —— 即第 1 条一旦失去守卫就会变红，证明它不是恒真。
 set -u
-PROBE="${PROBE:-/home/links-dev/netTest/GitProj/linux-desktop-perfect/50-verify/pm0109/pyatspi_probe.py}"
+PROBE="${PROBE:-${HOME}/netTest/GitProj/linux-desktop-perfect/50-verify/pm0109/pyatspi_probe.py}"
 BUS="${BUS:-unix:path=/run/user/1000/at-spi/bus}"
 NAME="${NAME:-文件状态}"
-OUT="${OUT:-/home/links-dev/deploy-artifacts/pm0109-probe-guard/$(date +%Y%m%d-%H%M%S)}"
+OUT="${OUT:-${HOME}/deploy-artifacts/pm0109-probe-guard/$(date +%Y%m%d-%H%M%S)}"
 mkdir -p "$OUT" || exit 9
 FAIL=0
 ok(){ printf 'PASS  %s\n' "$*"; }

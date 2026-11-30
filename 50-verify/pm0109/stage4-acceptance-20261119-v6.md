@@ -4,7 +4,7 @@
 - 日期：2026-11-19（数据窗口 `11:09:08`–`12:25:44`）
 - 现场：`:10` 自连 xrdp 会话（显示号 10；功能项算数，延迟/字节数不并入真机口径）
 - 验收件：`a83bb224ed8d893ea5a13c367e21ca7bd3adbf12287060a6eff55001528f17b8`（820,944 B；源码 `705078a`；冻件 `deploy-freeze/shim-pm0143-a83bb224ed8d/`）
-- 环境变更（必记）：`/home/links-dev/bin/git` 由 `sleep 0.05` 改为 `sleep 0.30` 垫片。这是**垫片，不是修复**；备份 `git.bak-20261119-1130`，回滚 `cp -p /home/links-dev/bin/git.bak-20261119-1130 /home/links-dev/bin/git`。记录见 `deploy-artifacts/DEPLOY-FX-20261118.md:175-191` 与 `deploy-artifacts/LEDGER-whitescreen-shim-20261119.md`。
+- 环境变更（必记）：`<HOME>/bin/git` 由 `sleep 0.05` 改为 `sleep 0.30` 垫片。这是**垫片，不是修复**；备份 `git.bak-20261119-1130`，回滚 `cp -p <HOME>/bin/git.bak-20261119-1130 <HOME>/bin/git`。记录见 `deploy-artifacts/DEPLOY-FX-20261118.md:175-191` 与 `deploy-artifacts/LEDGER-whitescreen-shim-20261119.md`。
 - 本文件取代 `stage4-acceptance-20261118-v5.1.md`，作为阶段 4 结项报告；v5.1 保留为 11-18 失败轮历史。
 
 ## 0. 结论
@@ -100,7 +100,7 @@ A 态与 B 态的差**全部**在 V1（标题栏菜单行 `301x16+69+8`，2,447 
 
 ## 5. 档 1：PASS 7/7（只读枚举，零注入）
 
-读数：`deploy-artifacts/pm0109-table/t1-final-a1-778876/report.json`（app=`org.a11y.atspi.SourceTree`，nodes=134，depth_max=3）；判定：`qa-enum-format.py` → `HIT=7/7 missing=[] TIER1_VERDICT=PASS`。
+读数：`deploy-artifacts/pm0109-table/t1-final-a1-778876/report.json`（app=`org.a11y.atspi.app-s`，nodes=134，depth_max=3）；判定：`qa-enum-format.py` → `HIT=7/7 missing=[] TIER1_VERDICT=PASS`。
 
 | # | 控件 | role | AT-SPI 路径（节选） |
 |---|---|---|---|
@@ -152,7 +152,7 @@ verdict=PASS  reasons=ok
 - `:10` 为自连 xrdp 会话（显示号 10）；功能项算数，延迟/字节数不并入真机口径。
 - 每轮读数只归属当轮实例。已终止/替换：789693、790720、791765、792912、795529、798416、800282、801675、803599、812226、819865、830134；当前 `:10` = 839070。私有根 777016（`/tmp/stgit-pm0143`）全程未碰 `:10`。
 - 截图一律 `import -window root` 后按客户区 `600x518+X+Y` 裁剪；几何每轮当场回读。
-- 读数产物全部落 `/home/links-dev/deploy-artifacts/`，无 `/tmp` 交付物。
+- 读数产物全部落 `<HOME>/deploy-artifacts/`，无 `/tmp` 交付物。
 
 ## 9. 工具、sha 与复跑
 
@@ -172,14 +172,14 @@ verdict=PASS  reasons=ok
 复跑：
 
 ```bash
-export DISPLAY=:10 XAUTHORITY=/home/links-dev/.Xauthority
+export DISPLAY=:10 XAUTHORITY=<HOME>/.Xauthority
 # 档 0 一轮（B 态基准）
 bash 50-verify/pm0109/qa-stable-d0.sh --tag final-d0-<tag> \
-  --baseline /home/links-dev/deploy-artifacts/pm0109-table/final-d0-r1c-803599.win.png
+  --baseline <HOME>/deploy-artifacts/pm0109-table/final-d0-r1c-803599.win.png
 # 一致性（预登记排除区）
 bash 50-verify/pm0109/qa-d0-consistency.sh <a.png> <b.png>
 # 档 1
-python3 50-verify/pm0109/qa-enum-format.py /home/links-dev/deploy-artifacts/pm0109-table/t1-final-a1-778876/report.json
+python3 50-verify/pm0109/qa-enum-format.py <HOME>/deploy-artifacts/pm0109-table/t1-final-a1-778876/report.json
 ```
 
 ## 10. 签发

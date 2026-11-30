@@ -63,15 +63,15 @@ const { startXvfb, waitDisplay, startApp, findWindow, waitMapped, sleep, DOTNET_
           let lastGeoDiag = null;
           const attempts = [];   // 【K-011】每次重试的中间读数，失败时能看出是哪一环
           for (let attempt = 0; attempt < 8; attempt++) {
-            // 【2026-10-31 判据修复 v3 —— 真根因】树里的 bounds 是**窗口内坐标**，
-            //   而 xdotool mousemove 需要**屏幕坐标**。本判据的 Xvfb 是 1400x1000
-            //   （与手工验证时用的 1280x1024 不同），窗口不在 (0,0) ⇒ 直接把 bounds
-            //   当屏幕坐标点，会点到窗口外的空白上，state 永远不变。
-            //   改用 `mousemove --window <wid> X Y`（相对窗口坐标），与窗口位置无关。
+            // 【2026-11-30 判据修复 v4 —— 真根因（v3 的假设是错的）】树里的 bounds 来自
+            //   UIA `AutomationPeer.GetBoundingRectangle()`，**它本来就是屏幕坐标**，不是窗口内坐标。
+            //   v3 又加了一次 `xwininfo` 的绝对偏移 ⇒ 点在按钮下方 113 px（实测 8 轮 state 不变）；
+            //   同一次真跑里按 bounds 中心直接点击 ⇒ `state=PLAYING`
+            //   （证据：/tmp/ldp-media-hook.log 的 `click-play: 进入` / `Play() 返回 1ms`）。
+            //   ⇒ 直接用 bounds 中心；窗口绝对坐标只留在 diag 里做复核（不再参与点击坐标）。
             const wx = Math.round(x + w / 2), wy = Math.round(y + h / 2);
             const widForClick = win && win.id ? String(win.id) : '';
-            // 用窗口的**绝对**位置 + 客户区偏移。`mousemove --window` 是从外框算的，
-            //   会把标题栏高度算进去 ⇒ 点到按钮上方（这是 v3 之后仍失败的原因）。
+            // 下面两段（getwindowgeometry / xwininfo）只用于 diag：记录窗口绝对位置，不参与点击。
             const geo = widForClick ? spawnSync('sh', ['-c', `DISPLAY=${xvfb.display} xdotool getwindowgeometry --shell ${widForClick}`], { encoding: 'utf8' }) : null;
             const gx = geo && geo.stdout ? Number((geo.stdout.match(/^X=(-?\d+)/m) || [])[1]) : NaN;
             const gy = geo && geo.stdout ? Number((geo.stdout.match(/^Y=(-?\d+)/m) || [])[1]) : NaN;
@@ -88,11 +88,8 @@ const { startXvfb, waitDisplay, startApp, findWindow, waitMapped, sleep, DOTNET_
                             gx, gy, ax, ay,
                             g2_status: g2 && g2.status, g2_stdout: g2 && g2.stdout ? g2.stdout.replace(/\n/g,';').slice(0,120) : null,
                             g2_stderr: g2 && g2.stderr ? String(g2.stderr).slice(0,160) : null };
-            const cx = Number.isFinite(ax) ? ax : gx;
-            const cy = Number.isFinite(ay) ? ay : gy;
-            mouseCmd = Number.isFinite(cx) && Number.isFinite(cy)
-              ? `xdotool mousemove ${cx + wx} ${cy + wy} click 1`
-              : `xdotool mousemove ${wx} ${wy} click 1`;
+            // v4：bounds 已是屏幕坐标，直接点；绝对偏移若被再叠加一次会让点击落到按钮外。
+            mouseCmd = `xdotool mousemove ${wx} ${wy} click 1`;
             // 【2026-10-31 K-006 诊断】原来**不检查返回码** ⇒ 命令失败也看不出来。
             const clickRes = spawnSync('sh', ['-c', `DISPLAY=${xvfb.display} ${mouseCmd}`], { encoding: 'utf8', timeout: 20000 });
             lastClickDiag = { cmd: mouseCmd, status: clickRes.status, signal: clickRes.signal,

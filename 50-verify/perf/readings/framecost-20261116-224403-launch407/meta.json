@@ -37,8 +37,8 @@
   "launch": {
     "shim": ".",
     "repo": "/tmp/pm107node",
-    "app_dir": "/tmp/stpkg/SourceTree/app-3.4.15",
-    "fx": "/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11",
+    "app_dir": "/tmp/app-s-pkg/app-s/app-3.4.15",
+    "fx": "<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11",
     "idle_s": 10.0
   }
 }

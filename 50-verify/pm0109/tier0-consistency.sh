@@ -9,14 +9,14 @@
 #
 # 用法：
 #   bash tier0-consistency.sh                      # 默认私有 FX + :482 + 3 次
-#   bash tier0-consistency.sh --runs 3 --fx /home/links-dev/fx-private/dotnet --display :482
+#   bash tier0-consistency.sh --runs 3 --fx ${HOME}/fx-private/dotnet --display :482
 #   bash tier0-consistency.sh --shim /path/to/libwpfwin32.so
-# 输出：/home/links-dev/deploy-artifacts/pm0109-tier0/<ts>/{runN.log,summary.txt}
+# 输出：${HOME}/deploy-artifacts/pm0109-tier0/<ts>/{runN.log,summary.txt}
 
 set -uo pipefail
-FX=/home/links-dev/fx-private/dotnet
+FX=${HOME}/fx-private/dotnet
 DISP=:482
-APP=/home/links-dev/stpkg/SourceTree/app-3.4.15
+APP=${HOME}/app-s-pkg/app-s/app-3.4.15
 REPO=/tmp/stgit
 RUNS=3
 SHIM=""
@@ -37,7 +37,7 @@ done
 NAT="$FX/shared/Microsoft.WindowsDesktop.App/10.0.11"
 [ -n "$SHIM" ] || SHIM="$NAT/libwpfwin32.so"
 TS=$(date +%Y%m%d-%H%M%S)
-OUT=/home/links-dev/deploy-artifacts/pm0109-tier0/$TS
+OUT=${HOME}/deploy-artifacts/pm0109-tier0/$TS
 mkdir -p "$OUT"
 SUMMARY="$OUT/summary.txt"
 
@@ -45,7 +45,7 @@ say(){ printf '== %s\n' "$*" | tee -a "$SUMMARY"; }
 log(){ echo "$*" | tee -a "$SUMMARY"; }
 
 [ -f "$SHIM" ] || { echo "FATAL 缺 shim: $SHIM"; exit 2; }
-[ -f "$APP/SourceTree.exe" ] || { echo "FATAL 缺 app"; exit 2; }
+[ -f "$APP/app-s.exe" ] || { echo "FATAL 缺 app"; exit 2; }
 
 # 确保 X + WM
 if ! timeout 5 xdpyinfo -display "$DISP" >/dev/null 2>&1; then
@@ -62,18 +62,18 @@ for i in $(seq 1 "$RUNS"); do
   RLOG="$OUT/run$i.log"; : > "$RLOG"
   cd "$APP" || exit 2
   T0=$(date +%s.%N)
-  env DISPLAY=$DISP HOME=/home/links-dev PATH=/home/links-dev/bin:/usr/bin:/bin \
+  env DISPLAY=$DISP HOME=${HOME} PATH=${HOME}/bin:/usr/bin:/bin \
     DOTNET_ROOT=$FX DOTNET_ReadyToRun=0 LD_LIBRARY_PATH="$NAT/native:$NAT" \
     WPF_LINUX_WIN32_SHIM="$SHIM" WPF_LINUX_ATSPI=1 WPF_LINUX_PRESENT3=1 \
     WPF_LINUX_UI_FONT="Noto Sans CJK SC" \
-    "$FX/dotnet" SourceTree.exe "$REPO" >>"$RLOG" 2>&1 &
+    "$FX/dotnet" app-s.exe "$REPO" >>"$RLOG" 2>&1 &
   sleep 0
   APPPID=$!
   WIN=""; WIN_T=""
   for k in $(seq 1 45); do
     sleep 1
     kill -0 "$APPPID" 2>/dev/null || break
-    WIN=$(DISPLAY=$DISP wmctrl -lp 2>/dev/null | awk '$NF=="Sourcetree" && $3>0 {print $1; exit}')
+    WIN=$(DISPLAY=$DISP wmctrl -lp 2>/dev/null | awk '$NF=="app-s" && $3>0 {print $1; exit}')
     [ -n "$WIN" ] && { WIN_T=$(awk -v a=$T0 -v b=$(date +%s.%N) 'BEGIN{printf "%.1f", b-a}'); break; }
   done
   if [ -z "$WIN" ]; then
@@ -86,7 +86,7 @@ for i in $(seq 1 "$RUNS"); do
   # 截图成功检测
   if timeout 5 env DISPLAY=$DISP import -window root "$OUT/run$i-shot.png" 2>/dev/null; then SHOT=Y; else SHOT=N; fi
   # 枚举节点数（走 a11y_enum.py）
-  ENUM=$(python3 "$(dirname "$0")/a11y_enum.py" --depth 1 --only SourceTree 2>/dev/null | grep -a "TOTAL_NODES" | awk '{print $2}')
+  ENUM=$(python3 "$(dirname "$0")/a11y_enum.py" --depth 1 --only app-s 2>/dev/null | grep -a "TOTAL_NODES" | awk '{print $2}')
   [ -z "$ENUM" ] && ENUM=NA
   NODES+=("$ENUM")
   ALIVE=$(kill -0 "$APPPID" 2>/dev/null && echo Y || echo N)

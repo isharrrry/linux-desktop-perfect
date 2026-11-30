@@ -3,16 +3,16 @@
 - 日期：2026-11-18 23:12–23:19
 - 现场：`:10`（自连 xrdp 会话，显示号 10；延迟与字节数不并入真机口径，功能项算数）
 - 本报告覆盖 `stage4-acceptance-20261118.md`（v1）与 `-v2.md`。凡 v2 中「不沿用」的轮次，本报告不再引用。
-- 判据预登记：`/home/links-dev/deploy-artifacts/pm0109-tier2/criteria-preregistered-20261118.md`（sha256 `afedcaa36b83a7c222e4da3e5f5d5bfde7a2b9189864caf5d500be3a5c1ebb25`），在档 2 数据产生前写定。
+- 判据预登记：`<HOME>/deploy-artifacts/pm0109-tier2/criteria-preregistered-20261118.md`（sha256 `afedcaa36b83a7c222e4da3e5f5d5bfde7a2b9189864caf5d500be3a5c1ebb25`），在档 2 数据产生前写定。
 
 ## 0. 被测件与工具（每轮核对）
 
 | 项 | 值 |
 |---|---|
-| shim `libwpfwin32.so` | `d8d9920b6339df6e884fac0c9e2620492df82224745168afc9e7fe1cda4900ea`（`/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/libwpfwin32.so`，maps inode 4757407） |
+| shim `libwpfwin32.so` | `d8d9920b6339df6e884fac0c9e2620492df82224745168afc9e7fe1cda4900ea`（`<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/libwpfwin32.so`，maps inode 4757407） |
 | `UiaBridge.dll` | `a101c6480fdca1fa53908c84a61f19ade701c6166465691452e7a1a621440dd8` |
 | app dll | `87a0fad8` |
-| 档 0 判定脚本 | `/home/links-dev/deploy-freeze/qa-pm0109/qa-pm0109-d0.sh` sha256 `9755da5c82617386ea1cb0c6b57c2e0575f4d2df8931c96f6a9ad5247c46f82c` |
+| 档 0 判定脚本 | `<HOME>/deploy-freeze/qa-pm0109/qa-pm0109-d0.sh` sha256 `9755da5c82617386ea1cb0c6b57c2e0575f4d2df8931c96f6a9ad5247c46f82c` |
 | 运行环境 | `WPF_LINUX_ATSPI=1` + `DOTNET_STARTUP_HOOKS` |
 
 **不沿用的旧轮次（明确写死）**：`:10` 上旧 shim `76dbd3c2` 的 429566（`[LAUNCH]` 155,081）、434440（159,851）、436197（161,879）；`d8d9920b` 上的 439285（166,791）——按大肥鱼口径一并标「不沿用」，档 0 以本报告三轮为准。
@@ -54,9 +54,9 @@ r2 vs r3 : AE=884   bbox 34x26+410+1
 
 ## 2. 档 1：枚举到 8 步用到的控件 —— **PASS 7/7**
 
-- 实例 439285、`[LAUNCH]` 166,791（`d8d9920b`），枚举读数 `/home/links-dev/deploy-artifacts/pm0109-tier1/20261118-230819/report.json`（123 节点 / 113 唯一 `ctl` / depth 3）。
+- 实例 439285、`[LAUNCH]` 166,791（`d8d9920b`），枚举读数 `<HOME>/deploy-artifacts/pm0109-tier1/20261118-230819/report.json`（123 节点 / 113 唯一 `ctl` / depth 3）。
 - 我用修正版 `qa-enum-format.py` 独立重判：`HIT=7/7`、`TIER1_VERDICT=PASS`。
-  命中：`text 'stgit'(ctl_107)`、`text 'History'(ctl_35)`、`text '提交'(ctl_17)`、`text '暂存所有'(ctl_89)`、`list item 'a.txt_a.txt'(ctl_92)`、`push button '取消所有暂存'(ctl_83)`、`frame 'SourceTree'(win_3200003)`。
+  命中：`text 'stgit'(ctl_107)`、`text 'History'(ctl_35)`、`text '提交'(ctl_17)`、`text '暂存所有'(ctl_89)`、`list item 'a.txt_a.txt'(ctl_92)`、`push button '取消所有暂存'(ctl_83)`、`frame 'app-s'(win_3200003)`。
 - 首版匹配器把 `text 'second commit: modify a.txt'(ctl_67)`（提交信息）当文件行，属匹配器缺陷，已按角色优先级修正；旧输出保留为 `enum-fmt.before-matcher-fix.txt`，不作结论。
 - 稳定性前置：12 连采全 `ctl=113 err=0`、`BUS_ISOLATED=YES`、`CONTROL_STABILITY=PASS`（`deploy-artifacts/pm0109-stability/20261118-230806/samples.txt`）。
 
@@ -65,7 +65,7 @@ r2 vs r3 : AE=884   bbox 34x26+410+1
 ### 3.1 已观测
 
 - **C1** `DoAction(0)` 返回 `(true,)`。
-- **C3 已观测**：`/home/links-dev/deploy-artifacts/pm0109-tier2/app2-231122.log:1624`
+- **C3 已观测**：`<HOME>/deploy-artifacts/pm0109-tier2/app2-231122.log:1624`
   `[ATSPI] DoAction：控件 bounds=[57,191 41x13] ⇒ 注入点 77,197`，
   同轮 `:1876` `[ATSPI-ACTION] injected click hwnd=0x400006 at 77,197`（hwnd 对得上）。
   即：**控件 bounds 被正确用于注入坐标**，几何链路成立。
@@ -98,13 +98,13 @@ r2 vs r3 : AE=884   bbox 34x26+410+1
 
 ```bash
 # 档 0（每轮由运维重启实例后执行；WID 用 xdotool search 现查）
-export DISPLAY=:10 XAUTHORITY=/home/links-dev/.Xauthority
-WID=$(xdotool search --onlyvisible --name SourceTree | head -1)
+export DISPLAY=:10 XAUTHORITY=<HOME>/.Xauthority
+WID=$(xdotool search --onlyvisible --name app-s | head -1)
 xdotool getwindowpid $WID; xdotool getwindowgeometry --shell $WID
-bash /home/links-dev/deploy-freeze/qa-pm0109/qa-pm0109-d0.sh $WID d0-final-rN-<PID>
+bash <HOME>/deploy-freeze/qa-pm0109/qa-pm0109-d0.sh $WID d0-final-rN-<PID>
 
 # 像素一致性（窗口裁剪后两两比较；crop 结果同样落 deploy-artifacts，不落 /tmp）
-cd /home/links-dev/deploy-artifacts/pm0109/d0
+cd <HOME>/deploy-artifacts/pm0109/d0
 compare -metric AE d0-final-r1-451000.win.png d0-final-r2-454586.win.png null:
 convert d0-final-r2-454586.win.png -crop 600x490+0+28 +repage c-r2.png
 convert d0-final-r3-455457.win.png -crop 600x490+0+28 +repage c-r3.png
@@ -113,8 +113,8 @@ compare -metric AE c-r2.png c-r3.png null:
 
 ## 6. 产物清单
 
-- 档 0：`/home/links-dev/deploy-artifacts/pm0109/d0/` —
+- 档 0：`<HOME>/deploy-artifacts/pm0109/d0/` —
   `d0-final-r1-451000.{root,win}.png`、`d0-final-r2-454586.{root,win}.png`、`d0-final-r3-455457.{root,win}.png`、
   对应 `*.log.txt`、`badge-r2.png`、`badge-r3.png`、`badge-wide-r2.png`、`c-r1/c-r2/c-r3.png`、`now2.{root,win}.png`
-- 档 1：`/home/links-dev/deploy-artifacts/pm0109-tier1/20261118-230819/`、`/home/links-dev/deploy-artifacts/pm0109-stability/20261118-230806/`
-- 档 2：`/home/links-dev/deploy-artifacts/pm0109-tier2/`（含判据预登记、各轮读数与日志）
+- 档 1：`<HOME>/deploy-artifacts/pm0109-tier1/20261118-230819/`、`<HOME>/deploy-artifacts/pm0109-stability/20261118-230806/`
+- 档 2：`<HOME>/deploy-artifacts/pm0109-tier2/`（含判据预登记、各轮读数与日志）

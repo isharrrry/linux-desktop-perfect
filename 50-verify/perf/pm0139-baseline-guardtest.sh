@@ -4,8 +4,8 @@
 #       后台在 3 秒后把假日志截断成 5 行，模拟日志轮转。
 # 判据：输出里必须出现 ROTATED（且 baseline 没把这个当成「帧数够」）
 set -u
-P=/home/links-dev/netTest/GitProj/linux-desktop-perfect/50-verify/perf
-D=/home/links-dev/deploy-artifacts/pm0139/guardtest-$(date +%Y%m%d-%H%M%S)
+P=${HOME}/netTest/GitProj/linux-desktop-perfect/50-verify/perf
+D=${HOME}/deploy-artifacts/pm0139/guardtest-$(date +%Y%m%d-%H%M%S)
 mkdir -p "$D" || exit 9
 FAKE=$D/fake-app.log
 python3 - "$FAKE" <<'PY'

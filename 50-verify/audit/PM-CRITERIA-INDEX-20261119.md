@@ -22,10 +22,10 @@
 
 判据原件的指纹（127 上，sha256 全长）：
 
-- `/home/links-dev/deploy-artifacts/pm0109-tier2/criteria-tier0-addendum-20261119.md` — 29 行，`325541f7026969317e40b2396e31dfcaca82cbd921ab73779b2331f401eb3b05`
-- `/home/links-dev/netTest/GitProj/linux-desktop-perfect/50-verify/pm0109/stage4-acceptance-20261119-v6.md` — 189 行，`f4ee61ece97e1d1d61bcffe3ee797fc32da2a2c2ad4eadd01222347046b297ef`
-- `/home/links-dev/netTest/GitProj/linux-desktop-perfect/50-verify/pm0109/qa-d0-consistency.sh` — 51 行，`13a8ec8f020c8b209dc91f789b01d190830e266241ada7f21a43d97d295b98be`
-- `/home/links-dev/deploy-artifacts/LEDGER-pm0147-abstates-20261119.md` — 23 行，`fdfb358d1c36a106a6403c833bbf780752b527c8408cead29d97f195506f838a`
+- `<HOME>/deploy-artifacts/pm0109-tier2/criteria-tier0-addendum-20261119.md` — 29 行，`325541f7026969317e40b2396e31dfcaca82cbd921ab73779b2331f401eb3b05`
+- `<HOME>/netTest/GitProj/linux-desktop-perfect/50-verify/pm0109/stage4-acceptance-20261119-v6.md` — 189 行，`f4ee61ece97e1d1d61bcffe3ee797fc32da2a2c2ad4eadd01222347046b297ef`
+- `<HOME>/netTest/GitProj/linux-desktop-perfect/50-verify/pm0109/qa-d0-consistency.sh` — 51 行，`13a8ec8f020c8b209dc91f789b01d190830e266241ada7f21a43d97d295b98be`
+- `<HOME>/deploy-artifacts/LEDGER-pm0147-abstates-20261119.md` — 23 行，`fdfb358d1c36a106a6403c833bbf780752b527c8408cead29d97f195506f838a`
 
 本地判据源（14:0x 新增，PM-0145 冻结口径）：
 
@@ -51,7 +51,7 @@
   - `stage4-acceptance-20261119-v6.md:35`（阶段 4 报告）
   - `qa-d0-consistency.sh:20`（`V2=14x12+585+145`）、`:27`（`rectangle 585,145 598,156`）
   - `LEDGER-pm0147-abstates-20261119.md:5`
-- 取证（口径写清）：127 上对 `/home/links-dev/netTest/GitProj/linux-desktop-perfect` 与 `/home/links-dev/deploy-artifacts` 两棵树全文 `grep -rn "585+117\|585,117"`，**除本文件自身引述台账那两行外无任何命中** ⇒ `117` 除台账外无出处，属台账笔误。（本条第一次只搜了 deploy-artifacts + 50-verify 就写「零命中」，推上 127 后自查发现命中即本文件自身，已改为全库口径复搜。）
+- 取证（口径写清）：127 上对 `<HOME>/netTest/GitProj/linux-desktop-perfect` 与 `<HOME>/deploy-artifacts` 两棵树全文 `grep -rn "585+117\|585,117"`，**除本文件自身引述台账那两行外无任何命中** ⇒ `117` 除台账外无出处，属台账笔误。（本条第一次只搜了 deploy-artifacts + 50-verify 就写「零命中」，推上 127 后自查发现命中即本文件自身，已改为全库口径复搜。）
 - ⇒ 结项一律以 `+145` 为准；判据里出现 `+117` 的读数一律按坐标错处理，不得当判据失效。
 
 ### 2.3 PM-0145：范围已冻结（14:0x 架构裁定），但两处判据被改动、台账未同步

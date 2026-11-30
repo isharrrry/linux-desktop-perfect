@@ -22,7 +22,7 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-BASE = Path("/home/links-dev/netTest/GitProj/linux-desktop-perfect/50-verify/perf")
+BASE = Path("<HOME>/netTest/GitProj/linux-desktop-perfect/50-verify/perf")
 CRASH = ["RenderTransform.ScaleX", "KeyNotFoundException", "application is terminating"]
 
 

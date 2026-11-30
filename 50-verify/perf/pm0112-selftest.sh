@@ -4,7 +4,7 @@
 # 信号拆分：frame_bytes 设成极大值 → 无渲染证据，faded 与 no_repaint 应同时 true
 # 负例：悬停中性点 → 工具栏不变 → 期望 PASS（rc=0）
 set -u
-P=/home/links-dev/netTest/GitProj/linux-desktop-perfect/50-verify/perf
+P=${HOME}/netTest/GitProj/linux-desktop-perfect/50-verify/perf
 D=:407
 Xvfb $D -screen 0 1280x1024x24 -nolisten tcp >/tmp/pm0112-xvfb.log 2>&1 &
 XV=$!

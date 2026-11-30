@@ -2,7 +2,7 @@
 2026-11-16T21:38:12+08:00
 == proc 316351 ==
     PID     ELAPSED     TIME %CPU STAT WCHAN                    CMD
- 316351    01:25:20 02:29:27  175 Sl+  do_poll.constprop.0      /home/links-dev/.local/share/ldp/dotnet/dotnet SourceTree.exe
+ 316351    01:25:20 02:29:27  175 Sl+  do_poll.constprop.0      <HOME>/.local/share/ldp/dotnet/dotnet app-s.exe
 == threads ==
     TID STAT WCHAN                    %CPU COMMAND
  316351 Sl+  do_poll.constprop.0      53.4 dotnet
@@ -36,9 +36,9 @@ SCREEN=0
   Map State: IsViewable
   Override Redirect State: yes
 _NET_WM_WINDOW_TYPE(ATOM) = _NET_WM_WINDOW_TYPE_NORMAL
-WM_CLASS(STRING) = "HwndWrapper[Sourcetree;;fc1d9e5e-e420-4e78-b717-01d08cfae336]", "HwndWrapper[Sourcetree;;fc1d9e5e-e420-4e78-b717-01d08cfae336]"
+WM_CLASS(STRING) = "HwndWrapper[app-s;;fc1d9e5e-e420-4e78-b717-01d08cfae336]", "HwndWrapper[app-s;;fc1d9e5e-e420-4e78-b717-01d08cfae336]"
 == 6s capture: frames=119 changed_frames=2 first_change=(5953.8, 179324) ==
-== sourcetree.log tail ==
+== app-s.log tail ==
 2026-11-16T21:23:57: LogHost: Initializing to normal mode
 2026-11-16T21:24:51: LogHost: Initializing to normal mode
 2026-11-16T21:34:57: LogHost: Initializing to normal mode

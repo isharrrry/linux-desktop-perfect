@@ -1,7 +1,7 @@
 # N1/N2/N3 复算（probe-log）
 
-- 探针：`/home/links-dev/netTest/GitProj/linux-desktop-perfect/50-verify/pm0105/probe-fps-animoff-v5.log`
-- schedstat：`/home/links-dev/netTest/GitProj/linux-desktop-perfect/50-verify/pm0105/probe-fps-animoff-v5-schedstat.txt`
+- 探针：`<HOME>/netTest/GitProj/linux-desktop-perfect/50-verify/pm0105/probe-fps-animoff-v5.log`
+- schedstat：`<HOME>/netTest/GitProj/linux-desktop-perfect/50-verify/pm0105/probe-fps-animoff-v5-schedstat.txt`
 
 | 段 | frames | fps | p50 ms | p95 ms | 窗口 s | 主线程 CPU% | 每帧 ms |
 |---|---:|---:|---:|---:|---:|---:|---:|

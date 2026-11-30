@@ -8,8 +8,8 @@
 #   qa-stable-d0.sh --tag final-d0-r1b2-<pid> [--baseline <png>] [--deadline 90] [--min-age 60] [--frames 3]
 set -u
 export DISPLAY="${DISPLAY:-:10}"
-export XAUTHORITY="${XAUTHORITY:-/home/links-dev/.Xauthority}"
-TAG=""; BASE=/home/links-dev/deploy-artifacts/pm0109/d0/final-d0-r2-790720.win.png
+export XAUTHORITY="${XAUTHORITY:-<HOME>/.Xauthority}"
+TAG=""; BASE=<HOME>/deploy-artifacts/pm0109/d0/final-d0-r2-790720.win.png
 DEADLINE=90; MINAGE=60; FRAMES=3
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -23,10 +23,10 @@ while [ $# -gt 0 ]; do
   esac
 done
 [ -n "$TAG" ] || { echo "缺 --tag"; exit 2; }
-OUT=/home/links-dev/deploy-artifacts/pm0109-table
+OUT=<HOME>/deploy-artifacts/pm0109-table
 mkdir -p "$OUT"
 
-WID=$(xdotool search --onlyvisible --name SourceTree 2>/dev/null | head -1)
+WID=$(xdotool search --onlyvisible --name app-s 2>/dev/null | head -1)
 [ -n "${WID:-}" ] || { echo "STABLE=FAIL reason=no_window"; exit 3; }
 PID=$(xdotool getwindowpid "$WID" 2>/dev/null || echo 0)
 eval "$(xdotool getwindowgeometry --shell "$WID" 2>/dev/null)"
@@ -66,8 +66,8 @@ if [ -f "$BASE" ]; then
   BAE=$(compare -metric AE "$BASE" "$OUT/$TAG.win.png" null: 2>&1 | head -1 | tr -dc '0-9'); BAE=${BAE:-?}
   echo "VS_BASELINE_AE=$BAE baseline=$BASE"
 fi
-python3 /home/links-dev/deploy-artifacts/pm0109/qa-pointstate.py "$OUT/$TAG.win.png" 124 166 60 190
+python3 <HOME>/deploy-artifacts/pm0109/qa-pointstate.py "$OUT/$TAG.win.png" 124 166 60 190
 
-cd /home/links-dev/netTest/GitProj/linux-desktop-perfect/50-verify/pm0109 || exit 3
+cd <HOME>/netTest/GitProj/linux-desktop-perfect/50-verify/pm0109 || exit 3
 bash qa-stage4-table.sh --tier d0 --tag "$TAG" --run
 exit $?

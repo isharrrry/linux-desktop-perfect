@@ -10,8 +10,8 @@ ROOT=$2
 D=${3:-:408}
 SECS=${4:-55}
 OUT=${5:-/tmp/pm0111-matrix}
-V=/home/links-dev/netTest/GitProj/linux-desktop-perfect/50-verify/perf/pm0111-diagfix-verify.py
-APP=/tmp/stpkg/SourceTree/app-3.4.15
+V=${HOME}/netTest/GitProj/linux-desktop-perfect/50-verify/perf/pm0111-diagfix-verify.py
+APP=/tmp/app-s-pkg/app-s/app-3.4.15
 FX=$ROOT/shared/Microsoft.WindowsDesktop.App/10.0.11
 TAG=${D//:/}
 mkdir -p "$OUT"
@@ -48,7 +48,7 @@ run_combo() {
     LANG=zh_CN.UTF-8 \
     DOTNET_ReadyToRun=0 \
     WPF_LINUX_ATSPI=0 \
-    "$ROOT/dotnet" "$APP/SourceTree.exe" /tmp/stgit-arch > "$log" 2>&1 &
+    "$ROOT/dotnet" "$APP/app-s.exe" /tmp/stgit-arch > "$log" 2>&1 &
   P=$!
   echo "[$label] started pid=$P log=$log"
   python3 "$V" --pid "$P" --log "$log" --seconds "$SECS" --label "$label" \

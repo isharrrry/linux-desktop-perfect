@@ -3,10 +3,10 @@
 #
 # 回答一个问题：这一次跑档 2，测试结构是不是有效的？
 # 四条门（任一不过 ⇒ PREFLIGHT=INVALID，不该开跑）：
-#   1) 单实例：DISPLAY 上只有 1 个 SourceTree 主窗（按面积最大者认定，避开 800×600 辅助窗）
+#   1) 单实例：DISPLAY 上只有 1 个 app-s 主窗（按面积最大者认定，避开 800×600 辅助窗）
 #   2) 几何回读：与期望完全一致（默认 600x518+144,96）
 #   3) 起点像素：目标行=ROW_GREY、原视图行=SELECTED_BLUE（零点必须与协议一致）
-#   4) 总线在线：org.a11y.atspi.SourceTree 有 owner
+#   4) 总线在线：org.a11y.atspi.app-s 有 owner
 #
 # 用法：
 #   bash tier2-preflight.sh [--display :10] [--xauth PATH]
@@ -16,9 +16,9 @@
 # 退出码：0=PASS 2=INVALID
 set -uo pipefail
 
-QA=/home/links-dev/deploy-artifacts/pm0109/qa-pointstate.py
+QA=${HOME}/deploy-artifacts/pm0109/qa-pointstate.py
 DISP=:10
-XAUTH=/home/links-dev/.Xauthority
+XAUTH=${HOME}/.Xauthority
 EXPECT=600x518+144,96
 CPT=124,166
 BPT=60,190
@@ -40,7 +40,7 @@ while [ $# -gt 0 ]; do
 done
 
 TS=$(date +%Y%m%d-%H%M%S)
-OUT=/home/links-dev/deploy-artifacts/pm0109-preflight/$TS
+OUT=${HOME}/deploy-artifacts/pm0109-preflight/$TS
 mkdir -p "$OUT"
 LOG=$OUT/preflight.log
 say(){ printf '%s\n' "$*" | tee -a "$LOG" >/dev/null; }
@@ -48,7 +48,7 @@ say(){ printf '%s\n' "$*" | tee -a "$LOG" >/dev/null; }
 FAILS=()
 
 # 1) 单实例（主窗 = 面积最大）
-WIDS=$(env DISPLAY=$DISP XAUTHORITY=$XAUTH xdotool search --onlyvisible --name Sourcetree 2>/dev/null)
+WIDS=$(env DISPLAY=$DISP XAUTHORITY=$XAUTH xdotool search --onlyvisible --name app-s 2>/dev/null)
 N=$(printf '%s\n' "$WIDS" | grep -c .)
 BEST=""; BESTA=0; BW=0; BH=0; BX=0; BY=0
 for w in $WIDS; do
@@ -84,7 +84,7 @@ fi
 BUS=unix:path=/run/user/1000/at-spi/bus
 OWNER=$(timeout 8 gdbus call --address "$BUS" --dest org.freedesktop.DBus \
          --object-path /org/freedesktop/DBus --method org.freedesktop.DBus.NameHasOwner \
-         org.a11y.atspi.SourceTree 2>/dev/null | tr -d '(),' )
+         org.a11y.atspi.app-s 2>/dev/null | tr -d '(),' )
 [ "$OWNER" = "true" ] || FAILS+=("bus_owner_${OWNER:-unknown}")
 
 if [ ${#FAILS[@]} -eq 0 ]; then

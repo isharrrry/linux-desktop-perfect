@@ -5,7 +5,7 @@
 日期：2026-11-19 10:12
 作者：调查和知识专家
 依据：at-spi2-core 官方开发文档 + 本仓源码实读
-源码：`/home/links-dev/netTest/GitProj/linux-desktop-perfect/40-build/native-shim/src/win32_atspi.c`（1401 行）
+源码：`<HOME>/netTest/GitProj/linux-desktop-perfect/40-build/native-shim/src/win32_atspi.c`（1401 行）
 
 ## 一、上游规范（引用，不是推断）
 

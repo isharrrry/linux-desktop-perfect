@@ -12,15 +12,15 @@
 #   bash fixture-fixed-state.sh                         # 单窗口
 #   bash fixture-fixed-state.sh --windows 5             # 同一实例连跑 5 个窗口（方差实验）
 #   bash fixture-fixed-state.sh --dry-run
-#   bash fixture-fixed-state.sh --repo /home/links-dev/stgit-l2   # L2（需 UI 打开仓库，见注）
+#   bash fixture-fixed-state.sh --repo ${HOME}/stgit-l2   # L2（需 UI 打开仓库，见注）
 #
 # 纪律：只杀自己起的 PID（.pids）；resize 后硬校验几何；不用 pkill -f 宽匹配。
 
 set -uo pipefail
 
-FX_DEFAULT=/home/links-dev/fx-pm0117/dotnet
+FX_DEFAULT=${HOME}/fx-pm0117/dotnet
 DISP_DEFAULT=:527
-APP_DEFAULT=/home/links-dev/stpkg/SourceTree/app-3.4.15
+APP_DEFAULT=${HOME}/app-s-pkg/app-s/app-3.4.15
 REPO_DEFAULT=/tmp/stgit
 SIZE=600x518
 WINDOWS=1
@@ -50,7 +50,7 @@ done
 
 NAT="$FX/shared/Microsoft.WindowsDesktop.App/10.0.11"
 TS=$(date +%Y%m%d-%H%M%S)
-OUT=${OUT:-/home/links-dev/deploy-artifacts/pm0102-fixture/$TS}   # 持久盘：/tmp 每次开机被 systemd 清空
+OUT=${OUT:-${HOME}/deploy-artifacts/pm0102-fixture/$TS}   # 持久盘：/tmp 每次开机被 systemd 清空
 mkdir -p "$OUT"
 PIDFILE="$OUT/.pids"
 LOG="$OUT/app.log"
@@ -70,7 +70,7 @@ W=${SIZE%x*}; H=${SIZE#*x}
 WX=144; WY=96
 say "参数 fx=$FX disp=$DISP repo=$REPO size=$SIZE windows=$WINDOWS dry=$DRY"
 [ -f "$NAT/libwpfwin32.so" ] || die "缺 shim: $NAT/libwpfwin32.so"
-[ -f "$APP/SourceTree.exe" ] || die "缺 app"
+[ -f "$APP/app-s.exe" ] || die "缺 app"
 [ -d "$REPO/.git" ] || die "repo 非 git: $REPO"
 echo "shim_sha=$(sha256sum "$NAT/libwpfwin32.so" | cut -d' ' -f1)"
 echo "repo_head=$(git -C "$REPO" log --format=%H -1 2>/dev/null || echo NA)"
@@ -103,17 +103,17 @@ DISPLAY=$DISP timeout 3 wmctrl -m >/dev/null 2>&1 || die "openbox 未就绪"
 say "2/6 起实例"
 : > "$LOG"
 cd "$APP" || die "cd 失败"
-env DISPLAY=$DISP HOME=/home/links-dev PATH=/home/links-dev/bin:/usr/bin:/bin \
+env DISPLAY=$DISP HOME=${HOME} PATH=${HOME}/bin:/usr/bin:/bin \
   DOTNET_ROOT=$FX DOTNET_ReadyToRun=0 LD_LIBRARY_PATH="$NAT/native:$NAT" \
   WPF_LINUX_WIN32_SHIM="$NAT/libwpfwin32.so" WPF_LINUX_ATSPI=0 WPF_LINUX_PRESENT3=1 \
   WPF_LINUX_UI_FONT="Noto Sans CJK SC" \
-  setsid "$FX/dotnet" SourceTree.exe "$REPO" >>"$LOG" 2>&1 </dev/null &
+  setsid "$FX/dotnet" app-s.exe "$REPO" >>"$LOG" 2>&1 </dev/null &
 APPPID=$!; echo $APPPID >> "$PIDFILE"
 
 say "3/6 等窗口"
 WID=""
 for i in $(seq 1 45); do
-  WID=$(DISPLAY=$DISP wmctrl -lp 2>/dev/null | awk '$NF=="Sourcetree" && $3>0 {print $1; exit}')
+  WID=$(DISPLAY=$DISP wmctrl -lp 2>/dev/null | awk '$NF=="app-s" && $3>0 {print $1; exit}')
   [ -n "$WID" ] && break
   kill -0 "$APPPID" 2>/dev/null || die "实例提前退出，见 $LOG"
   sleep 1

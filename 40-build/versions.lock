@@ -346,7 +346,7 @@ entries:
   - name: wpfgfx_cor3.so
     kind: deployed-binary
     version: "pack 10.0.11 + patch-chain 重建件"
-    sha256: "5a38fbbc7aaafc1f087cf9273513a1c751140d3e27ed7819909adfb12b922cb5"
+    sha256: "98006f9abdbd06e486f882beccf76dd2eb3a6710d881b8191228b532e5e3f3b7"
     source_url: "file:${LDP_FX}/wpfgfx_cor3.so"
     license: MIT
     pinned_by: "—"
@@ -364,12 +364,12 @@ entries:
   - name: libwpfwic.so
     kind: deployed-binary
     version: "pack 10.0.11 + WIC 原生面自建件"
-    sha256: "fbd8b9bd47b2b53ae0705245f6ca269b47f0db158297997dd2c87e3cd3e2d6eb"
+    sha256: "ddd2c3f4d7796868875c39f14687a247b4d875bd61570cc2f3cd889cce89282e"
     source_url: "file:${LDP_FX}/libwpfwic.so"
     license: MIT
     pinned_by: "—"
     measured_at: "2026-11-30"
-    note: "86,608 B；deploy-manifest.yaml 快照成员未覆盖此件，属未纳管（重建入口未入库）"
+    note: "90,872 B；deploy-manifest.yaml 快照成员未覆盖此件，属未纳管（重建入口未入库）"
   - name: DirectWrite.Linux.Provider.dll
     kind: deployed-binary
     version: "pack 10.0.11 + 托管侧 provider"

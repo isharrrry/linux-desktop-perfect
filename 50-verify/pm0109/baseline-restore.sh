@@ -14,9 +14,9 @@
 # 退出码: 0=PASS(含修复后) 2=仍不满足
 set -uo pipefail
 
-TOOLS=/home/links-dev/netTest/GitProj/linux-desktop-perfect/50-verify/pm0109
+TOOLS=${HOME}/netTest/GitProj/linux-desktop-perfect/50-verify/pm0109
 DISP=:10
-XAUTH=/home/links-dev/.Xauthority
+XAUTH=${HOME}/.Xauthority
 EXPECT=600x518+144,96
 CPT=124,166
 BPT=60,190
@@ -52,7 +52,7 @@ case "$P1" in
   *) echo "BASELINE=INVALID 两个视图行都不是选中蓝，不是可自动修复的形态，交人工"; exit 2 ;;
 esac
 
-WIDS=$(env DISPLAY=$DISP XAUTHORITY=$XAUTH xdotool search --onlyvisible --name Sourcetree 2>/dev/null)
+WIDS=$(env DISPLAY=$DISP XAUTHORITY=$XAUTH xdotool search --onlyvisible --name app-s 2>/dev/null)
 BEST=""; BESTA=0
 for w in $WIDS; do
   eval "$(env DISPLAY=$DISP XAUTHORITY=$XAUTH xdotool getwindowgeometry --shell "$w" 2>/dev/null)"

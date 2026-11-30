@@ -15,7 +15,7 @@
 [FONT_ALIAS] from=GLOBAL USER INTERFACE to=Noto Sans CJK SC
 [FONT_FALLBACK] requested=Noto Sans CJK SC fallback=no resolved=Noto Sans CJK SC
 [UIA] tick=1 hwnd=0x400006 visited=678 peers=204 empty=124 role_skip=5 controls=75 maxdepth=45
-[UIA] sample=[frame:Sourcetree;menu item:文件(F);text:文件(_F);menu item:编辑(E);text:编辑(_E);menu item:查看(V);text:查看(_V);menu item:仓库(R);text:仓库(_R);menu item:操作(A);text:操作(_A);menu item:工具(T);text:工具(_T);menu item:帮助(H);text:帮助(_H);tool bar:MainToolbar;text:提交;text:0;text:拉取;text:0;text:推送;text:0;text:获取;text:分支;text:合并;text:贮藏;text:丢弃;text:标签;text:Git工作流;text:远端;text:命令行模式;text:资源管理器;text:设置;text:WORKSPACE;text:文件状态;text:History;text:Search;list item:Atlassian.FastTree.TreeNode;text:分支;list item:Atlassian.FastTree.TreeNode;]
+[UIA] sample=[frame:app-s;menu item:文件(F);text:文件(_F);menu item:编辑(E);text:编辑(_E);menu item:查看(V);text:查看(_V);menu item:仓库(R);text:仓库(_R);menu item:操作(A);text:操作(_A);menu item:工具(T);text:工具(_T);menu item:帮助(H);text:帮助(_H);tool bar:MainToolbar;text:提交;text:0;text:拉取;text:0;text:推送;text:0;text:获取;text:分支;text:合并;text:贮藏;text:丢弃;text:标签;text:Git工作流;text:远端;text:命令行模式;text:资源管理器;text:设置;text:WORKSPACE;text:文件状态;text:History;text:Search;list item:Atlassian.FastTree.TreeNode;text:分支;list item:Atlassian.FastTree.TreeNode;]
 [ATSPI-ACTION] injected click hwnd=0x400001 at 20,20
 [ATSPI-ACTION] injected click hwnd=0x400002 at 20,20
 [ATSPI-ACTION] injected click hwnd=0x400003 at 20,20

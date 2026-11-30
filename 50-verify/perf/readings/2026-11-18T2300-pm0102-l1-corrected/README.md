@@ -28,7 +28,7 @@
 | s7 取消所有暂存 | OK | 8 | 3.62 | 330.76 | 316.46 | 9.04 | 5.16 | [266.32, 429.86] |
 | s8 关窗口 | OK | 2 | 0.96 | 360.95 | 347.40 | 12.03 | 4.36 | [279.81, 360.95] |
 
-原始：`/home/links-dev/deploy-artifacts/pm0102-fixture/l1v4-a-225146/`（`l1-corrected.json`）
+原始：`<HOME>/deploy-artifacts/pm0102-fixture/l1v4-a-225146/`（`l1-corrected.json`）
 
 ## 二、L1-b 含 F5 绕过版（实例 423898，`[LAUNCH]` 141,942）
 
@@ -44,7 +44,7 @@
 | s7 取消所有暂存 | OK | 9 | 4.05 | 310.26 | 297.37 | 7.51 | 4.89 | [0.41, 404.86] |
 | s8 关窗口 | OK | 3 | 1.33 | 376.33 | 358.43 | 12.99 | 5.97 | [365.34, 445.13] |
 
-原始：`/home/links-dev/deploy-artifacts/pm0102-fixture/l1v4-b-225246/`（`l1-corrected.json`）
+原始：`<HOME>/deploy-artifacts/pm0102-fixture/l1v4-b-225246/`（`l1-corrected.json`）
 
 **F5 成本单列**：bypass 段总耗时 3,234ms（含脚本固定等待 3,000ms），段内 7 帧、total p50 **446.83ms**。整段标「含绕过动作，不等于用户路径」。
 
@@ -58,6 +58,6 @@
 ## 四、复跑
 
 ```bash
-bash /home/links-dev/deploy-freeze/qa-stage3/qa-stage3-l1-v4.sh 0x03200008 a
-bash /home/links-dev/deploy-freeze/qa-stage3/qa-l1-reanalyze.sh <run_dir>      # 更正版统计
+bash <HOME>/deploy-freeze/qa-stage3/qa-stage3-l1-v4.sh 0x03200008 a
+bash <HOME>/deploy-freeze/qa-stage3/qa-l1-reanalyze.sh <run_dir>      # 更正版统计
 ```

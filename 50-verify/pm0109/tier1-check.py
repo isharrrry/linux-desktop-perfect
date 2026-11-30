@@ -24,7 +24,7 @@ except Exception:
 
 # (序号, 步骤名, 期望角色集合, 名字别名小写)
 TARGETS = [
-    # 角色表按实测补：SourceTree 工具栏按钮的 AutomationPeer 角色是 text（不是 push button），
+    # 角色表按实测补：app-s 工具栏按钮的 AutomationPeer 角色是 text（不是 push button），
     # 见 [UIA] sample 里 `tool bar:MainToolbar;text:提交;text:History;text:Search`。
     (1, "项目 tab",     {"page tab", "tab", "page tab list", "text"}, ["stgit", "仓库", "repo"]),
     (2, "history 页签", {"page tab", "tab", "page tab list", "text"}, ["历史", "history", "log"]),

@@ -18,7 +18,7 @@ import sys
 
 from PIL import Image
 
-# Tuned on SourceTree on :482 (FX). Highlight row = saturated blue fill.
+# Tuned on app-s on :482 (FX). Highlight row = saturated blue fill.
 def is_highlight(px):
     r, g, b = px
     return b >= 150 and b - r >= 60 and g <= 190

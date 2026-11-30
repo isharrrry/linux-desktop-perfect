@@ -24,7 +24,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-FX = Path("/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11")
+FX = Path("<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11")
 
 FORBID = ["WPF_LINUX_XSYNC_DIAG", "WPF_LINUX_FORCE_REPROBE", "WPF_LINUX_UIA_DIAG",
           "WPF_LINUX_WNDPROC_DIAG", "WPF_LINUX_GLYPH_CENSUS", "WPF_LINUX_DRAW_CENSUS",
@@ -107,7 +107,7 @@ def find_pid(display):
             cmd = Path("/proc/%s/cmdline" % name).read_bytes().replace(b"\0", b" ").decode("utf-8", "replace")
         except OSError:
             continue
-        if "SourceTree.exe" not in cmd:
+        if "app-s.exe" not in cmd:
             continue
         try:
             raw = Path("/proc/%s/environ" % name).read_bytes()
@@ -201,7 +201,7 @@ def main():
     # 2/3/4. 实例
     pid = find_pid(args.display)
     if not pid:
-        print("FATAL: %s 上找不到 SourceTree 实例" % args.display)
+        print("FATAL: %s 上找不到 app-s 实例" % args.display)
         return 2
     env = proc_env(pid)
     wid, state = None, None

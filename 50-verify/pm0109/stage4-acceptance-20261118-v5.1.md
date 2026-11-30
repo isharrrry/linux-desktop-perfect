@@ -99,5 +99,5 @@ CONTENT y>=103 AE=275（分布 y=140–160 共 129、y=160–180 共 146，全�
 ## 8. 质量侧工具与复跑
 
 - 工具（均在 `deploy-artifacts/pm0109/`）：`qa-tier2-verify.py`、`qa-pointstate.py`、`qa-nodefind.py`、`qa-binsearch2.py`、`qa-actions-probe.py`。
-- 档 0 复跑：`export DISPLAY=:10 XAUTHORITY=/home/links-dev/.Xauthority; WID=$(xdotool search --onlyvisible --name SourceTree|head -1); bash deploy-freeze/qa-pm0109/qa-pm0109-d0.sh $WID <tag>`
-- 档 2 复跑（下一轮）：`bash 50-verify/pm0109/tier2-drive-view.sh --display :10 --app-log /home/links-dev/app-x10.log --target filestatus --content-frac 20 --min-content-ae 5000`，另加 §5 的 5 条判据。
+- 档 0 复跑：`export DISPLAY=:10 XAUTHORITY=<HOME>/.Xauthority; WID=$(xdotool search --onlyvisible --name app-s|head -1); bash deploy-freeze/qa-pm0109/qa-pm0109-d0.sh $WID <tag>`
+- 档 2 复跑（下一轮）：`bash 50-verify/pm0109/tier2-drive-view.sh --display :10 --app-log <HOME>/app-x10.log --target filestatus --content-frac 20 --min-content-ae 5000`，另加 §5 的 5 条判据。

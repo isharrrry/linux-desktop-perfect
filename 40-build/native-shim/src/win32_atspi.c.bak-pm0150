@@ -235,15 +235,15 @@ static int atspi_ensure(void)
      *   （`RegisterApplication` 是 AT-SPI1 API，AT-SPI2 已废弃 —— 那条路本仓一直在报错。） */
     {
         DBusError nerr; dbus_error_init(&nerr);
-        int rc = dbus_bus_request_name(g_bus, "org.a11y.atspi.SourceTree",
+        int rc = dbus_bus_request_name(g_bus, "org.a11y.atspi.app-s",
                                        DBUS_NAME_FLAG_REPLACE_EXISTING, &nerr);
         /* 【K-616b】打印原始 rc（0=PRIMARY_OWNER 1=IN_QUEUE 2=EXISTS 3=ALREADY_OWNER） */
         atspi_diag("[ATSPI] request_name rc=%d (0=PRIMARY 1=IN_QUEUE 2=EXISTS 3=ALREADY) err=%s",
                    rc, nerr.message ? nerr.message : "(none)");
         dbus_connection_flush(g_bus);
         if (rc == DBUS_REQUEST_NAME_REPLY_PRIMARY_OWNER || rc == DBUS_REQUEST_NAME_REPLY_ALREADY_OWNER) {
-            snprintf(g_bus_name, sizeof(g_bus_name), "%s", "org.a11y.atspi.SourceTree");
-            atspi_diag("[ATSPI] well-known 名字注册成功：org.a11y.atspi.SourceTree");
+            snprintf(g_bus_name, sizeof(g_bus_name), "%s", "org.a11y.atspi.app-s");
+            atspi_diag("[ATSPI] well-known 名字注册成功：org.a11y.atspi.app-s");
         } else {
             atspi_diag("[ATSPI] 名字注册失败 rc=%d：%s", rc, nerr.message ? nerr.message : "?");
         }
@@ -302,7 +302,7 @@ static int atspi_ensure(void)
             DBusMessageIter it, st;
             dbus_message_iter_init_append(m, &it);
             dbus_message_iter_open_container(&it, DBUS_TYPE_STRUCT, NULL, &st);
-            const char *bus = "org.a11y.atspi.SourceTree";
+            const char *bus = "org.a11y.atspi.app-s";
             const char *path = "/org/a11y/atspi/accessible/wpf/root";
             dbus_message_iter_append_basic(&st, DBUS_TYPE_STRING, &bus);
             dbus_message_iter_append_basic(&st, DBUS_TYPE_OBJECT_PATH, &path);
@@ -535,7 +535,7 @@ int32_t WindowPattern_WaitForInputIdle(void) { return E_NOTIMPL; }
 // ═══════════════════════════════════════════════════════════════════════════
 // 【K-611】最小 AT-SPI Accessible 对象树
 //
-// 目标：让 pyatspi 能枚举到本进程（SourceTree）的顶层窗口。
+// 目标：让 pyatspi 能枚举到本进程（app-s）的顶层窗口。
 // 实现：在 AT-SPI bus 上注册一个 D-Bus 对象路径，实现
 //       org.a11y.atspi.Accessible 的 6 个方法：
 //         GetChildAtIndex(i) -> (so)      返回 (bus_name, object_path)
@@ -684,7 +684,7 @@ static void atspi_reply_cache_items(DBusMessageIter *it)
                原实现对所有非 root 节点一律写 root ⇒ 122 个控件的 parent 全指向 root，
                而 root 的 child_count 只有 9 ⇒ 树结构与计数自相矛盾，
                libatspi 只按 child_count 读 9 个 ⇒ 控件全部丢失
-               （pyatspi 实测「122 个节点全是 frame|SourceTree」就是这个机制）。 */
+               （pyatspi 实测「122 个节点全是 frame|app-s」就是这个机制）。 */
             int pi = cn->parent_index;
             const char *ppath = (pi >= 0 && pi < g_node_count && g_nodes[pi].alive)
                                 ? g_nodes[pi].path : WPF_ATSPI_PATH_ROOT;
@@ -1253,7 +1253,7 @@ void wpf_atspi_register_window(uint64_t hwnd, const char *title)
     if (!atspi_ensure()) return;
     static int root_done = 0;
     if (!root_done) {
-        atspi_register_node(WPF_ATSPI_PATH_ROOT, "SourceTree", "application", 0);
+        atspi_register_node(WPF_ATSPI_PATH_ROOT, "app-s", "application", 0);
         /* PM-0109：Cache 接口的对象路径（规范路径，见 at-spi2-core xml/Cache.xml） */
         if (!dbus_connection_register_object_path(g_bus, WPF_ATSPI_PATH_CACHE,
                                                   &g_atspi_vtbl, NULL))
@@ -1265,8 +1265,8 @@ void wpf_atspi_register_window(uint64_t hwnd, const char *title)
     char path[128];
     snprintf(path, sizeof(path), "/org/a11y/atspi/accessible/wpf/win_%llx", (unsigned long long)hwnd);
     /* 【K-1069】WPF 从不调 `SetWindowTextW`（K-1068 实测 `[SETTEXT]` 0 次）⇒ title 永远空
-     *   ⇒ frame 的 name 是空串。兜底：空 title 时用 "SourceTree"。 */
-    atspi_register_node(path, (title && *title) ? title : "SourceTree", "frame", hwnd);
+     *   ⇒ frame 的 name 是空串。兜底：空 title 时用 "app-s"。 */
+    atspi_register_node(path, (title && *title) ? title : "app-s", "frame", hwnd);
 }
 
 /* ══ 【PM-0109 档 1】控件层注册（托管侧调用）══════════════════════════════════

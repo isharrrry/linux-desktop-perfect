@@ -4,7 +4,7 @@
 import pathlib
 import sys
 
-D = pathlib.Path("/home/links-dev/netTest/GitProj/linux-desktop-perfect/50-verify/pm0109")
+D = pathlib.Path("<HOME>/netTest/GitProj/linux-desktop-perfect/50-verify/pm0109")
 src = D / "a11y_drive.py"
 dst = D / "qa-enum-only.py"
 s = src.read_text(encoding="utf-8")

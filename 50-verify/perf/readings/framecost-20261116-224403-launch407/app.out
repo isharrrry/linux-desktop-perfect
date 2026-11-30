@@ -1,483 +1,483 @@
-[40m[37mdbug[39m[22m[49m: SourceTree.App[0]
+[40m[37mdbug[39m[22m[49m: app-s.App[0]
       Starting...
-[40m[37mdbug[39m[22m[49m: SourceTree.AppRoot[0]
+[40m[37mdbug[39m[22m[49m: app-s.AppRoot[0]
       Start AppRoot
-[40m[37mdbug[39m[22m[49m: SourceTree.AppRoot[0]
-      user.config stored in [/home/links-dev/.local/share/Atlassian/Sourcetree_Url_mpgoce0m4310actd2cyih2xuwde3vxob/3.4.15.0/user.config]
-[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
-      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/Atlassian.PathTrimmingTextBlock.dll
-[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
-      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/SourceTree.Ui.FileList.SingleColumn.Wpf.dll
-[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
-      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/SourceTree.Api.Framework.dll
-[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
-      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/Sourcetree.Composition.VSMef.Net48.dll
-[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
-      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/Sourcetree.Host.GitLab.dll
-[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
-      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/SourceTree.Api.CustomActions.dll
-[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
-      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/SourceTree.Api.UI.Wpf.dll
-[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
-      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/SourceTree.UI.CommitContainer.Wpf.dll
-[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
-      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/SourceTree.Host.Bitbucket.Server.dll
-[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
-      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/SourceTree.Analytics.dll
-[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
-      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/SourceTree.Dvcs.Hg.Ui.Wpf.dll
-[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
-      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/Sourcetree.Installer.Squirrel.UI.dll
-[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
-      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/SourceTree.UI.Window.Welcome.Wpf.dll
-[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
-      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/SourceTree.Api.Dvcs.dll
-[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
-      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/SourceTree.Api.Host.dll
-[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
-      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/Sourcetree.Api.Account.Pat.dll
-[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
-      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/SourceTree.Ui.FileList.MultiColumn.Wpf.dll
-[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
-      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/SourceTree.Ui.FileList.TreeView.Wpf.dll
-[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
-      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/SourceTree.Host.GitHub.dll
-[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
-      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/SourceTree.Api.Benchmark.dll
-[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
-      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/SourceTree.Api.Host.Scm.dll
-[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
-      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/Sourcetree.Installer.Squirrel.dll
-[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
-      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/SourceTree.Api.Account.OAuth.TwoZero.dll
-[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
-      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/SourceTree.Localisation.dll
-[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
-      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/Atlassian.FastTree.dll
-[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
-      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/SourceTree.UI.Theme.Wpf.dll
-[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
-      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/SourceTree.Dvcs.None.dll
-[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
-      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/SourceTree.Ui.FileListContainer.Split.Wpf.dll
-[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
-      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/SourceTree.Api.dll
-[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
-      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/SourceTree.Host.Bitbucket.dll
-[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
-      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/Atlassian.Utilities.dll
-[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
-      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/SourceTree.Host.AtlassianAccount.dll
-[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
-      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/SourceTree.Api.Account.dll
-[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
-      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/SourceTree.Dvcs.Git.dll
-[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
-      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/SourceTree.Dvcs.Hg.dll
-[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
-      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/SourceTree.UI.Diff.dll
-[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
-      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/Atlassian.AnalyticsService.Client.dll
-[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
-      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/SourceTree.Api.Host.Identity.dll
-[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
-      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/SourceTree.Dvcs.Git.UI.Wpf.dll
-[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
-      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/Atlassian.GutenbergTextView.dll
-[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
-      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/SourceTree.Api.Analytics.dll
-[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
-      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/Sourcetree.Host.Msft.TeamServices.dll
-[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
-      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/SourceTree.Accounts.Windows.dll
-[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
-      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/Sourcetree.Analytics.Emau.dll
-[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
-      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/SourceTree.UI.FileListContainer.NoStaging.Wpf.dll
-[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
-      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/SourceTree.Api.Account.Basic.dll
-[40m[37mdbug[39m[22m[49m: SourceTree.Dvcss.Mercurial[0]
+[40m[37mdbug[39m[22m[49m: app-s.AppRoot[0]
+      user.config stored in [<HOME>/.local/share/Atlassian/app-s_Url_mpgoce0m4310actd2cyih2xuwde3vxob/3.4.15.0/user.config]
+[40m[37mdbug[39m[22m[49m: app-s.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/app-s-pkg/app-s/app-3.4.15/Atlassian.PathTrimmingTextBlock.dll
+[40m[37mdbug[39m[22m[49m: app-s.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/app-s-pkg/app-s/app-3.4.15/app-s.Ui.FileList.SingleColumn.Wpf.dll
+[40m[37mdbug[39m[22m[49m: app-s.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/app-s-pkg/app-s/app-3.4.15/app-s.Api.Framework.dll
+[40m[37mdbug[39m[22m[49m: app-s.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/app-s-pkg/app-s/app-3.4.15/app-s.Composition.VSMef.Net48.dll
+[40m[37mdbug[39m[22m[49m: app-s.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/app-s-pkg/app-s/app-3.4.15/app-s.Host.GitLab.dll
+[40m[37mdbug[39m[22m[49m: app-s.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/app-s-pkg/app-s/app-3.4.15/app-s.Api.CustomActions.dll
+[40m[37mdbug[39m[22m[49m: app-s.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/app-s-pkg/app-s/app-3.4.15/app-s.Api.UI.Wpf.dll
+[40m[37mdbug[39m[22m[49m: app-s.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/app-s-pkg/app-s/app-3.4.15/app-s.UI.CommitContainer.Wpf.dll
+[40m[37mdbug[39m[22m[49m: app-s.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/app-s-pkg/app-s/app-3.4.15/app-s.Host.Bitbucket.Server.dll
+[40m[37mdbug[39m[22m[49m: app-s.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/app-s-pkg/app-s/app-3.4.15/app-s.Analytics.dll
+[40m[37mdbug[39m[22m[49m: app-s.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/app-s-pkg/app-s/app-3.4.15/app-s.Dvcs.Hg.Ui.Wpf.dll
+[40m[37mdbug[39m[22m[49m: app-s.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/app-s-pkg/app-s/app-3.4.15/app-s.Installer.Squirrel.UI.dll
+[40m[37mdbug[39m[22m[49m: app-s.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/app-s-pkg/app-s/app-3.4.15/app-s.UI.Window.Welcome.Wpf.dll
+[40m[37mdbug[39m[22m[49m: app-s.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/app-s-pkg/app-s/app-3.4.15/app-s.Api.Dvcs.dll
+[40m[37mdbug[39m[22m[49m: app-s.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/app-s-pkg/app-s/app-3.4.15/app-s.Api.Host.dll
+[40m[37mdbug[39m[22m[49m: app-s.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/app-s-pkg/app-s/app-3.4.15/app-s.Api.Account.Pat.dll
+[40m[37mdbug[39m[22m[49m: app-s.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/app-s-pkg/app-s/app-3.4.15/app-s.Ui.FileList.MultiColumn.Wpf.dll
+[40m[37mdbug[39m[22m[49m: app-s.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/app-s-pkg/app-s/app-3.4.15/app-s.Ui.FileList.TreeView.Wpf.dll
+[40m[37mdbug[39m[22m[49m: app-s.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/app-s-pkg/app-s/app-3.4.15/app-s.Host.GitHub.dll
+[40m[37mdbug[39m[22m[49m: app-s.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/app-s-pkg/app-s/app-3.4.15/app-s.Api.Benchmark.dll
+[40m[37mdbug[39m[22m[49m: app-s.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/app-s-pkg/app-s/app-3.4.15/app-s.Api.Host.Scm.dll
+[40m[37mdbug[39m[22m[49m: app-s.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/app-s-pkg/app-s/app-3.4.15/app-s.Installer.Squirrel.dll
+[40m[37mdbug[39m[22m[49m: app-s.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/app-s-pkg/app-s/app-3.4.15/app-s.Api.Account.OAuth.TwoZero.dll
+[40m[37mdbug[39m[22m[49m: app-s.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/app-s-pkg/app-s/app-3.4.15/app-s.Localisation.dll
+[40m[37mdbug[39m[22m[49m: app-s.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/app-s-pkg/app-s/app-3.4.15/Atlassian.FastTree.dll
+[40m[37mdbug[39m[22m[49m: app-s.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/app-s-pkg/app-s/app-3.4.15/app-s.UI.Theme.Wpf.dll
+[40m[37mdbug[39m[22m[49m: app-s.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/app-s-pkg/app-s/app-3.4.15/app-s.Dvcs.None.dll
+[40m[37mdbug[39m[22m[49m: app-s.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/app-s-pkg/app-s/app-3.4.15/app-s.Ui.FileListContainer.Split.Wpf.dll
+[40m[37mdbug[39m[22m[49m: app-s.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/app-s-pkg/app-s/app-3.4.15/app-s.Api.dll
+[40m[37mdbug[39m[22m[49m: app-s.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/app-s-pkg/app-s/app-3.4.15/app-s.Host.Bitbucket.dll
+[40m[37mdbug[39m[22m[49m: app-s.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/app-s-pkg/app-s/app-3.4.15/Atlassian.Utilities.dll
+[40m[37mdbug[39m[22m[49m: app-s.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/app-s-pkg/app-s/app-3.4.15/app-s.Host.AtlassianAccount.dll
+[40m[37mdbug[39m[22m[49m: app-s.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/app-s-pkg/app-s/app-3.4.15/app-s.Api.Account.dll
+[40m[37mdbug[39m[22m[49m: app-s.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/app-s-pkg/app-s/app-3.4.15/app-s.Dvcs.Git.dll
+[40m[37mdbug[39m[22m[49m: app-s.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/app-s-pkg/app-s/app-3.4.15/app-s.Dvcs.Hg.dll
+[40m[37mdbug[39m[22m[49m: app-s.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/app-s-pkg/app-s/app-3.4.15/app-s.UI.Diff.dll
+[40m[37mdbug[39m[22m[49m: app-s.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/app-s-pkg/app-s/app-3.4.15/Atlassian.AnalyticsService.Client.dll
+[40m[37mdbug[39m[22m[49m: app-s.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/app-s-pkg/app-s/app-3.4.15/app-s.Api.Host.Identity.dll
+[40m[37mdbug[39m[22m[49m: app-s.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/app-s-pkg/app-s/app-3.4.15/app-s.Dvcs.Git.UI.Wpf.dll
+[40m[37mdbug[39m[22m[49m: app-s.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/app-s-pkg/app-s/app-3.4.15/Atlassian.GutenbergTextView.dll
+[40m[37mdbug[39m[22m[49m: app-s.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/app-s-pkg/app-s/app-3.4.15/app-s.Api.Analytics.dll
+[40m[37mdbug[39m[22m[49m: app-s.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/app-s-pkg/app-s/app-3.4.15/app-s.Host.Msft.TeamServices.dll
+[40m[37mdbug[39m[22m[49m: app-s.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/app-s-pkg/app-s/app-3.4.15/app-s.Accounts.Windows.dll
+[40m[37mdbug[39m[22m[49m: app-s.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/app-s-pkg/app-s/app-3.4.15/app-s.Analytics.Emau.dll
+[40m[37mdbug[39m[22m[49m: app-s.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/app-s-pkg/app-s/app-3.4.15/app-s.UI.FileListContainer.NoStaging.Wpf.dll
+[40m[37mdbug[39m[22m[49m: app-s.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/app-s-pkg/app-s/app-3.4.15/app-s.Api.Account.Basic.dll
+[40m[37mdbug[39m[22m[49m: app-s.Dvcss.Mercurial[0]
       Git is supported to so use it for SubModules
-[40m[37mdbug[39m[22m[49m: SourceTree.Instances.DefaultInstanceManager[0]
+[40m[37mdbug[39m[22m[49m: app-s.Instances.DefaultInstanceManager[0]
       Start SingleInstance
-[40m[37mdbug[39m[22m[49m: SourceTree.Instances.SingleInstance[0]
-      Create Mutex for name [SourceTree_{34C68F3E-F159-462E-9B59-F9A23A0F405A}]
-[40m[37mdbug[39m[22m[49m: SourceTree.Instances.SingleInstance[0]
+[40m[37mdbug[39m[22m[49m: app-s.Instances.SingleInstance[0]
+      Create Mutex for name [app-s_{34C68F3E-F159-462E-9B59-F9A23A0F405A}]
+[40m[37mdbug[39m[22m[49m: app-s.Instances.SingleInstance[0]
       Created Mutex. Starting Server
-[41m[30mfail[39m[22m[49m: SourceTree.Instances.SingleInstance[0]
+[41m[30mfail[39m[22m[49m: app-s.Instances.SingleInstance[0]
       Error starting first instance pipe server
 System.PlatformNotSupportedException: Message transmission mode is not supported on this platform.
    at System.IO.Pipes.NamedPipeServerStream.Create(String pipeName, PipeDirection direction, Int32 maxNumberOfServerInstances, PipeTransmissionMode transmissionMode, PipeOptions options, Int32 inBufferSize, Int32 outBufferSize, HandleInheritability inheritability)
    at System.IO.Pipes.NamedPipeServerStream..ctor(String pipeName, PipeDirection direction, Int32 maxNumberOfServerInstances, PipeTransmissionMode transmissionMode, PipeOptions options, Int32 inBufferSize, Int32 outBufferSize, HandleInheritability inheritability)
    at System.IO.Pipes.NamedPipeServerStream..ctor(String pipeName, PipeDirection direction, Int32 maxNumberOfServerInstances, PipeTransmissionMode transmissionMode, PipeOptions options)
-   at SourceTree.Instances.SingleInstance.StartServer()
-[40m[37mdbug[39m[22m[49m: SourceTree.Bookmarks.BookmarkManager[0]
+   at app-s.Instances.SingleInstance.StartServer()
+[40m[37mdbug[39m[22m[49m: app-s.Bookmarks.BookmarkManager[0]
       RegisterAsRepositoryUpdatedEventHandler called with null repo
-[40m[37mdbug[39m[22m[49m: SourceTree.Dvcss.Git[0]
+[40m[37mdbug[39m[22m[49m: app-s.Dvcss.Git[0]
       Requested Handler but no configuration setup.
-[40m[37mdbug[39m[22m[49m: SourceTree.Dvcss.Mercurial[0]
+[40m[37mdbug[39m[22m[49m: app-s.Dvcss.Mercurial[0]
       Requested Handler but no configuration setup.
-[40m[37mdbug[39m[22m[49m: SourceTree.Dvcss.Git[0]
+[40m[37mdbug[39m[22m[49m: app-s.Dvcss.Git[0]
       Requested Handler but no configuration setup.
-[40m[37mdbug[39m[22m[49m: SourceTree.Dvcss.Mercurial[0]
+[40m[37mdbug[39m[22m[49m: app-s.Dvcss.Mercurial[0]
       Requested Handler but no configuration setup.
-[41m[30mfail[39m[22m[49m: SourceTree.Web.UrlMonHelper[0]
+[41m[30mfail[39m[22m[49m: app-s.Web.UrlMonHelper[0]
       Unable to read Host UserAgent
 System.DllNotFoundException: Unable to load shared library 'urlmon.dll' or one of its dependencies. In order to help diagnose loading problems, consider using a tool like strace. If you're using glibc, consider setting the LD_DEBUG environment variable: 
-/tmp/stpkg/SourceTree/app-3.4.15/urlmon.dll.so: cannot open shared object file: No such file or directory
-/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/urlmon.dll.so: cannot open shared object file: No such file or directory
-/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.NETCore.App/10.0.12/urlmon.dll.so: cannot open shared object file: No such file or directory
-/tmp/stpkg/SourceTree/app-3.4.15/liburlmon.dll.so: cannot open shared object file: No such file or directory
-/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/liburlmon.dll.so: cannot open shared object file: No such file or directory
-/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.NETCore.App/10.0.12/liburlmon.dll.so: cannot open shared object file: No such file or directory
-/tmp/stpkg/SourceTree/app-3.4.15/urlmon.dll: cannot open shared object file: No such file or directory
-/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/urlmon.dll: cannot open shared object file: No such file or directory
-/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.NETCore.App/10.0.12/urlmon.dll: cannot open shared object file: No such file or directory
-/tmp/stpkg/SourceTree/app-3.4.15/liburlmon.dll: cannot open shared object file: No such file or directory
-/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/liburlmon.dll: cannot open shared object file: No such file or directory
-/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.NETCore.App/10.0.12/liburlmon.dll: cannot open shared object file: No such file or directory
+/tmp/app-s-pkg/app-s/app-3.4.15/urlmon.dll.so: cannot open shared object file: No such file or directory
+<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/urlmon.dll.so: cannot open shared object file: No such file or directory
+<HOME>/.local/share/ldp/dotnet/shared/Microsoft.NETCore.App/10.0.12/urlmon.dll.so: cannot open shared object file: No such file or directory
+/tmp/app-s-pkg/app-s/app-3.4.15/liburlmon.dll.so: cannot open shared object file: No such file or directory
+<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/liburlmon.dll.so: cannot open shared object file: No such file or directory
+<HOME>/.local/share/ldp/dotnet/shared/Microsoft.NETCore.App/10.0.12/liburlmon.dll.so: cannot open shared object file: No such file or directory
+/tmp/app-s-pkg/app-s/app-3.4.15/urlmon.dll: cannot open shared object file: No such file or directory
+<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/urlmon.dll: cannot open shared object file: No such file or directory
+<HOME>/.local/share/ldp/dotnet/shared/Microsoft.NETCore.App/10.0.12/urlmon.dll: cannot open shared object file: No such file or directory
+/tmp/app-s-pkg/app-s/app-3.4.15/liburlmon.dll: cannot open shared object file: No such file or directory
+<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/liburlmon.dll: cannot open shared object file: No such file or directory
+<HOME>/.local/share/ldp/dotnet/shared/Microsoft.NETCore.App/10.0.12/liburlmon.dll: cannot open shared object file: No such file or directory
 
-   at SourceTree.Web.UrlMonHelper.UrlMkGetSessionOption(Int32 dwOption, StringBuilder pBuffer, Int32 dwBufferLength, Int32& pdwBufferLength, Int32 dwReserved)
-   at SourceTree.Web.UrlMonHelper.GetUserAgent()
-[40m[37mdbug[39m[22m[49m: Sourcetree.Installer.Squirrel.SquirrelApplicationUpdater[0]
+   at app-s.Web.UrlMonHelper.UrlMkGetSessionOption(Int32 dwOption, StringBuilder pBuffer, Int32 dwBufferLength, Int32& pdwBufferLength, Int32 dwReserved)
+   at app-s.Web.UrlMonHelper.GetUserAgent()
+[40m[37mdbug[39m[22m[49m: app-s.Installer.Squirrel.SquirrelApplicationUpdater[0]
       start EnsureSquirrelExecutionStubIsCopied
-[41m[30mfail[39m[22m[49m: Sourcetree.Installer.Squirrel.SquirrelApplicationUpdater[0]
+[41m[30mfail[39m[22m[49m: app-s.Installer.Squirrel.SquirrelApplicationUpdater[0]
       An error occurred while trying to copy the execution stub.
 System.Exception: Update.exe not found, not a Squirrel-installed app?
    at Squirrel.UpdateManager.getUpdateExe()
    at Squirrel.UpdateManager.getApplicationName()
    at Squirrel.UpdateManager..ctor(String urlOrPath, String applicationName, String rootDirectory, IFileDownloader urlDownloader)
-   at Sourcetree.Installer.Squirrel.SquirrelApplicationUpdater.EnsureSquirrelExecutionStubIsCopied()
-[40m[37mdbug[39m[22m[49m: Sourcetree.Installer.Squirrel.SquirrelApplicationUpdater[0]
-      Attempt to set user.config for assembly [Sourcetree.Installer.Squirrel, Version=3.4.15.0, Culture=neutral, PublicKeyToken=null] version [3.4.15.0]
-[40m[37mdbug[39m[22m[49m: Sourcetree.Installer.Squirrel.SquirrelApplicationUpdater[0]
-      Found user.config parent directory /home/links-dev/.local/share/Atlassian/Sourcetree_Url_mpgoce0m4310actd2cyih2xuwde3vxob
-[40m[37mdbug[39m[22m[49m: Sourcetree.Installer.Squirrel.SquirrelApplicationUpdater[0]
+   at app-s.Installer.Squirrel.SquirrelApplicationUpdater.EnsureSquirrelExecutionStubIsCopied()
+[40m[37mdbug[39m[22m[49m: app-s.Installer.Squirrel.SquirrelApplicationUpdater[0]
+      Attempt to set user.config for assembly [app-s.Installer.Squirrel, Version=3.4.15.0, Culture=neutral, PublicKeyToken=null] version [3.4.15.0]
+[40m[37mdbug[39m[22m[49m: app-s.Installer.Squirrel.SquirrelApplicationUpdater[0]
+      Found user.config parent directory <HOME>/.local/share/Atlassian/app-s_Url_mpgoce0m4310actd2cyih2xuwde3vxob
+[40m[37mdbug[39m[22m[49m: app-s.Installer.Squirrel.SquirrelApplicationUpdater[0]
       Found user.config directories 2
-[40m[37mdbug[39m[22m[49m: Sourcetree.Installer.Squirrel.SquirrelApplicationUpdater[0]
-      /home/links-dev/.local/share/Atlassian/Sourcetree_Url_c0lngnqlwilku3eafypdctfjdgs5yolb/3.4.15.0
-[40m[37mdbug[39m[22m[49m: Sourcetree.Installer.Squirrel.SquirrelApplicationUpdater[0]
-      /home/links-dev/.local/share/Atlassian/Sourcetree_Url_mpgoce0m4310actd2cyih2xuwde3vxob/3.4.15.0
-[40m[37mdbug[39m[22m[49m: Sourcetree.Installer.Squirrel.SquirrelApplicationUpdater[0]
+[40m[37mdbug[39m[22m[49m: app-s.Installer.Squirrel.SquirrelApplicationUpdater[0]
+      <HOME>/.local/share/Atlassian/app-s_Url_c0lngnqlwilku3eafypdctfjdgs5yolb/3.4.15.0
+[40m[37mdbug[39m[22m[49m: app-s.Installer.Squirrel.SquirrelApplicationUpdater[0]
+      <HOME>/.local/share/Atlassian/app-s_Url_mpgoce0m4310actd2cyih2xuwde3vxob/3.4.15.0
+[40m[37mdbug[39m[22m[49m: app-s.Installer.Squirrel.SquirrelApplicationUpdater[0]
       No previous user.config version found, nothing to do.
-[40m[37mdbug[39m[22m[49m: SourceTree.Dvcss.AbstractDvcs[0]
+[40m[37mdbug[39m[22m[49m: app-s.Dvcss.AbstractDvcs[0]
       Unable to enable embedded installation. System installation is selected.
-[40m[37mdbug[39m[22m[49m: SourceTree.Dvcss.AbstractDvcs[0]
+[40m[37mdbug[39m[22m[49m: app-s.Dvcss.AbstractDvcs[0]
       Can't find directory at path []
-[41m[30mfail[39m[22m[49m: SourceTree.Dvcss.AbstractDvcs[0]
+[41m[30mfail[39m[22m[49m: app-s.Dvcss.AbstractDvcs[0]
       Unable to enable installation at System/GitSystemPath configuration is null
-[40m[37mdbug[39m[22m[49m: SourceTree.Dvcss.AbstractDvcs[0]
+[40m[37mdbug[39m[22m[49m: app-s.Dvcss.AbstractDvcs[0]
       Existing System Settings GitWhichOne and GitSystemPath are invalid.
-[40m[37mdbug[39m[22m[49m: SourceTree.Configuration.DefaultConfigurationManager[0]
+[40m[37mdbug[39m[22m[49m: app-s.Configuration.DefaultConfigurationManager[0]
       Saved settings
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Initialize localprocess [56261663]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
-      Start localprocess [56261663] [/tmp/>which git] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.168.15.125 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=/home/links-dev,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.168.15.125 2182 192.168.15.127 22,MOTD_SHOWN=pam,HOME=/home/links-dev,PATH=/home/links-dev/.dotnet/tools:/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,DOTNET_ROOT=/home/links-dev/.local/share/ldp/dotnet,USER=links-dev,LOGNAME=links-dev,PLINK_PROTOCOL=ssh,]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
-      Completed localprocess [56261663] [0] [/home/links-dev/bin/git
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
+      Start localprocess [56261663] [/tmp/>which git] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.0.2.11 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=<HOME>,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.0.2.11 2182 192.0.2.10 22,MOTD_SHOWN=pam,HOME=<HOME>,PATH=<HOME>/.dotnet/tools:<HOME>/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/app-s-pkg/app-s/app-3.4.15/tools/putty,DOTNET_ROOT=<HOME>/.local/share/ldp/dotnet,USER=<user>,LOGNAME=<user>,PLINK_PROTOCOL=ssh,]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
+      Completed localprocess [56261663] [0] [<HOME>/bin/git
       ] []
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Elapsed time  localprocess [56261663] [00:00:00.6237343]
-[40m[37mdbug[39m[22m[49m: SourceTree.Dvcss.AbstractDvcs[0]
-      process output [/home/links-dev/bin/git
+[40m[37mdbug[39m[22m[49m: app-s.Dvcss.AbstractDvcs[0]
+      process output [<HOME>/bin/git
       ]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Initialize localprocess [37736068]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
-      Start localprocess [37736068] [/tmp/>/home/links-dev/bin/git --version] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.168.15.125 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=/home/links-dev,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.168.15.125 2182 192.168.15.127 22,MOTD_SHOWN=pam,HOME=/home/links-dev,PATH=/home/links-dev/.dotnet/tools:/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,DOTNET_ROOT=/home/links-dev/.local/share/ldp/dotnet,USER=links-dev,LOGNAME=links-dev,PLINK_PROTOCOL=ssh,]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
+      Start localprocess [37736068] [/tmp/><HOME>/bin/git --version] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.0.2.11 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=<HOME>,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.0.2.11 2182 192.0.2.10 22,MOTD_SHOWN=pam,HOME=<HOME>,PATH=<HOME>/.dotnet/tools:<HOME>/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/app-s-pkg/app-s/app-3.4.15/tools/putty,DOTNET_ROOT=<HOME>/.local/share/ldp/dotnet,USER=<user>,LOGNAME=<user>,PLINK_PROTOCOL=ssh,]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Completed localprocess [37736068] [0] [git version 2.34.1
       ] []
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Elapsed time  localprocess [37736068] [00:00:00.1506454]
-[40m[37mdbug[39m[22m[49m: SourceTree.Configuration.DefaultConfigurationManager[0]
+[40m[37mdbug[39m[22m[49m: app-s.Configuration.DefaultConfigurationManager[0]
       Saved settings
-[40m[37mdbug[39m[22m[49m: SourceTree.Dvcss.Extensions.CustomGcmExtension[0]
+[40m[37mdbug[39m[22m[49m: app-s.Dvcss.Extensions.CustomGcmExtension[0]
       Version check failed
-[40m[37mdbug[39m[22m[49m: SourceTree.Dvcss.Extensions.CustomGcmExtension[0]
+[40m[37mdbug[39m[22m[49m: app-s.Dvcss.Extensions.CustomGcmExtension[0]
       Git installation bundles GCMW v0.0.0.0, blacklist is 1.16.1,1.16.2,1.17.0. No need to install and override
-[40m[37mdbug[39m[22m[49m: SourceTree.Configuration.DefaultConfigurationManager[0]
+[40m[37mdbug[39m[22m[49m: app-s.Configuration.DefaultConfigurationManager[0]
       Saved settings
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Initialize localprocess [4798296]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
-      Start localprocess [4798296] [/tmp/>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false config --global difftool.sourcetree.cmd "'' "] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.168.15.125 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=/home/links-dev,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.168.15.125 2182 192.168.15.127 22,MOTD_SHOWN=pam,HOME=/home/links-dev,PATH=/home/links-dev/.dotnet/tools:/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,DOTNET_ROOT=/home/links-dev/.local/share/ldp/dotnet,USER=links-dev,LOGNAME=links-dev,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/tmp/stpkg/SourceTree/app-3.4.15/tools;/home/links-dev/.dotnet/tools:/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/stpkg/SourceTree/app-3.4.15/tools/putty/plink.exe,]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
+      Start localprocess [4798296] [/tmp/>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false config --global difftool.app-s.cmd "'' "] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.0.2.11 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=<HOME>,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.0.2.11 2182 192.0.2.10 22,MOTD_SHOWN=pam,HOME=<HOME>,PATH=<HOME>/.dotnet/tools:<HOME>/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/app-s-pkg/app-s/app-3.4.15/tools/putty,DOTNET_ROOT=<HOME>/.local/share/ldp/dotnet,USER=<user>,LOGNAME=<user>,PLINK_PROTOCOL=ssh,path=<HOME>/.local/share/Atlassian/app-s/git_extras;<HOME>/.local/share/Atlassian/app-s/gitflow_local/gitflow;bin;bin;;/tmp/app-s-pkg/app-s/app-3.4.15/tools;<HOME>/.dotnet/tools:<HOME>/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/app-s-pkg/app-s/app-3.4.15/tools/putty/plink.exe,]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Completed localprocess [4798296] [0] [] []
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Elapsed time  localprocess [4798296] [00:00:00.0046317]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Initialize localprocess [7566645]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
-      Start localprocess [7566645] [/tmp/>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false config --global mergetool.sourcetree.cmd "'' "] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.168.15.125 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=/home/links-dev,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.168.15.125 2182 192.168.15.127 22,MOTD_SHOWN=pam,HOME=/home/links-dev,PATH=/home/links-dev/.dotnet/tools:/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,DOTNET_ROOT=/home/links-dev/.local/share/ldp/dotnet,USER=links-dev,LOGNAME=links-dev,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/tmp/stpkg/SourceTree/app-3.4.15/tools;/home/links-dev/.dotnet/tools:/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/stpkg/SourceTree/app-3.4.15/tools/putty/plink.exe,]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
+      Start localprocess [7566645] [/tmp/>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false config --global mergetool.app-s.cmd "'' "] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.0.2.11 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=<HOME>,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.0.2.11 2182 192.0.2.10 22,MOTD_SHOWN=pam,HOME=<HOME>,PATH=<HOME>/.dotnet/tools:<HOME>/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/app-s-pkg/app-s/app-3.4.15/tools/putty,DOTNET_ROOT=<HOME>/.local/share/ldp/dotnet,USER=<user>,LOGNAME=<user>,PLINK_PROTOCOL=ssh,path=<HOME>/.local/share/Atlassian/app-s/git_extras;<HOME>/.local/share/Atlassian/app-s/gitflow_local/gitflow;bin;bin;;/tmp/app-s-pkg/app-s/app-3.4.15/tools;<HOME>/.dotnet/tools:<HOME>/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/app-s-pkg/app-s/app-3.4.15/tools/putty/plink.exe,]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Completed localprocess [7566645] [0] [] []
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Elapsed time  localprocess [7566645] [00:00:00.0111868]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Initialize localprocess [51313205]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
-      Start localprocess [51313205] [/tmp/>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false config --global mergetool.sourcetree.trustExitCode true] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.168.15.125 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=/home/links-dev,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.168.15.125 2182 192.168.15.127 22,MOTD_SHOWN=pam,HOME=/home/links-dev,PATH=/home/links-dev/.dotnet/tools:/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,DOTNET_ROOT=/home/links-dev/.local/share/ldp/dotnet,USER=links-dev,LOGNAME=links-dev,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/tmp/stpkg/SourceTree/app-3.4.15/tools;/home/links-dev/.dotnet/tools:/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/stpkg/SourceTree/app-3.4.15/tools/putty/plink.exe,]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
+      Start localprocess [51313205] [/tmp/>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false config --global mergetool.app-s.trustExitCode true] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.0.2.11 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=<HOME>,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.0.2.11 2182 192.0.2.10 22,MOTD_SHOWN=pam,HOME=<HOME>,PATH=<HOME>/.dotnet/tools:<HOME>/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/app-s-pkg/app-s/app-3.4.15/tools/putty,DOTNET_ROOT=<HOME>/.local/share/ldp/dotnet,USER=<user>,LOGNAME=<user>,PLINK_PROTOCOL=ssh,path=<HOME>/.local/share/Atlassian/app-s/git_extras;<HOME>/.local/share/Atlassian/app-s/gitflow_local/gitflow;bin;bin;;/tmp/app-s-pkg/app-s/app-3.4.15/tools;<HOME>/.dotnet/tools:<HOME>/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/app-s-pkg/app-s/app-3.4.15/tools/putty/plink.exe,]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Completed localprocess [51313205] [0] [] []
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Elapsed time  localprocess [51313205] [00:00:00.0083145]
-[40m[37mdbug[39m[22m[49m: SourceTree.Bookmarks.BookmarkManager[0]
+[40m[37mdbug[39m[22m[49m: app-s.Bookmarks.BookmarkManager[0]
       RegisterAsRepositoryUpdatedEventHandler called with null repo
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Initialize localprocess [53379839]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
-      Start localprocess [53379839] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false config --file /tmp/stgit/.git/config --get gitflow.branch.master] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.168.15.125 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=/home/links-dev,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.168.15.125 2182 192.168.15.127 22,MOTD_SHOWN=pam,HOME=/home/links-dev,PATH=/home/links-dev/.dotnet/tools:/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,DOTNET_ROOT=/home/links-dev/.local/share/ldp/dotnet,USER=links-dev,LOGNAME=links-dev,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/tmp/stpkg/SourceTree/app-3.4.15/tools;/home/links-dev/.dotnet/tools:/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/stpkg/SourceTree/app-3.4.15/tools/putty/plink.exe,]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
+      Start localprocess [53379839] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false config --file /tmp/stgit/.git/config --get gitflow.branch.master] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.0.2.11 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=<HOME>,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.0.2.11 2182 192.0.2.10 22,MOTD_SHOWN=pam,HOME=<HOME>,PATH=<HOME>/.dotnet/tools:<HOME>/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/app-s-pkg/app-s/app-3.4.15/tools/putty,DOTNET_ROOT=<HOME>/.local/share/ldp/dotnet,USER=<user>,LOGNAME=<user>,PLINK_PROTOCOL=ssh,path=<HOME>/.local/share/Atlassian/app-s/git_extras;<HOME>/.local/share/Atlassian/app-s/gitflow_local/gitflow;bin;bin;;/tmp/app-s-pkg/app-s/app-3.4.15/tools;<HOME>/.dotnet/tools:<HOME>/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/app-s-pkg/app-s/app-3.4.15/tools/putty/plink.exe,]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Completed localprocess [53379839] [0] [] []
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Elapsed time  localprocess [53379839] [00:00:00.0034314]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Initialize localprocess [51071544]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
-      Start localprocess [51071544] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false config --file /tmp/stgit/.git/config --get gitflow.branch.develop] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.168.15.125 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=/home/links-dev,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.168.15.125 2182 192.168.15.127 22,MOTD_SHOWN=pam,HOME=/home/links-dev,PATH=/home/links-dev/.dotnet/tools:/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,DOTNET_ROOT=/home/links-dev/.local/share/ldp/dotnet,USER=links-dev,LOGNAME=links-dev,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/tmp/stpkg/SourceTree/app-3.4.15/tools;/home/links-dev/.dotnet/tools:/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/stpkg/SourceTree/app-3.4.15/tools/putty/plink.exe,]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
+      Start localprocess [51071544] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false config --file /tmp/stgit/.git/config --get gitflow.branch.develop] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.0.2.11 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=<HOME>,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.0.2.11 2182 192.0.2.10 22,MOTD_SHOWN=pam,HOME=<HOME>,PATH=<HOME>/.dotnet/tools:<HOME>/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/app-s-pkg/app-s/app-3.4.15/tools/putty,DOTNET_ROOT=<HOME>/.local/share/ldp/dotnet,USER=<user>,LOGNAME=<user>,PLINK_PROTOCOL=ssh,path=<HOME>/.local/share/Atlassian/app-s/git_extras;<HOME>/.local/share/Atlassian/app-s/gitflow_local/gitflow;bin;bin;;/tmp/app-s-pkg/app-s/app-3.4.15/tools;<HOME>/.dotnet/tools:<HOME>/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/app-s-pkg/app-s/app-3.4.15/tools/putty/plink.exe,]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Completed localprocess [51071544] [0] [] []
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Elapsed time  localprocess [51071544] [00:00:00.0087483]
-[40m[37mdbug[39m[22m[49m: SourceTree.ViewModel.SidebarViewModel[0]
+[40m[37mdbug[39m[22m[49m: app-s.ViewModel.SidebarViewModel[0]
       Start Instantiate SidebarViewModel
-[40m[37mdbug[39m[22m[49m: SourceTree.ViewModel.SidebarViewModel[0]
+[40m[37mdbug[39m[22m[49m: app-s.ViewModel.SidebarViewModel[0]
       Start Instantiate SidebarViewModel
-[40m[37mdbug[39m[22m[49m: SourceTree.ViewModel.RepoTabViewModel[0]
+[40m[37mdbug[39m[22m[49m: app-s.ViewModel.RepoTabViewModel[0]
       Activate RepoTabViewModel for [/tmp/stgit] Start
-[40m[37mdbug[39m[22m[49m: SourceTree.ViewModel.ChangeSets.WorkingCopyChangeSetViewModel[0]
+[40m[37mdbug[39m[22m[49m: app-s.ViewModel.ChangeSets.WorkingCopyChangeSetViewModel[0]
       Activate WorkingCopyChangeSetViewModel for Start
-[40m[37mdbug[39m[22m[49m: SourceTree.ViewModel.ChangeSets.WorkingCopyChangeSetViewModel[0]
+[40m[37mdbug[39m[22m[49m: app-s.ViewModel.ChangeSets.WorkingCopyChangeSetViewModel[0]
       Activate WorkingCopyChangeSetViewModel for End
-[40m[37mdbug[39m[22m[49m: SourceTree.ViewModel.ChangeSets.WorkingCopyChangeSetViewModel[0]
+[40m[37mdbug[39m[22m[49m: app-s.ViewModel.ChangeSets.WorkingCopyChangeSetViewModel[0]
       Elapsed time for [00:00:00.0004604]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Initialize localprocess [20682694]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
-      Start localprocess [20682694] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false config user.name] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.168.15.125 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=/home/links-dev,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.168.15.125 2182 192.168.15.127 22,MOTD_SHOWN=pam,HOME=/home/links-dev,PATH=/home/links-dev/.dotnet/tools:/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,DOTNET_ROOT=/home/links-dev/.local/share/ldp/dotnet,USER=links-dev,LOGNAME=links-dev,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/tmp/stpkg/SourceTree/app-3.4.15/tools;/home/links-dev/.dotnet/tools:/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/stpkg/SourceTree/app-3.4.15/tools/putty/plink.exe,]
-[40m[37mdbug[39m[22m[49m: SourceTree.Repo.RepoHandlerGitOld[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
+      Start localprocess [20682694] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false config user.name] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.0.2.11 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=<HOME>,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.0.2.11 2182 192.0.2.10 22,MOTD_SHOWN=pam,HOME=<HOME>,PATH=<HOME>/.dotnet/tools:<HOME>/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/app-s-pkg/app-s/app-3.4.15/tools/putty,DOTNET_ROOT=<HOME>/.local/share/ldp/dotnet,USER=<user>,LOGNAME=<user>,PLINK_PROTOCOL=ssh,path=<HOME>/.local/share/Atlassian/app-s/git_extras;<HOME>/.local/share/Atlassian/app-s/gitflow_local/gitflow;bin;bin;;/tmp/app-s-pkg/app-s/app-3.4.15/tools;<HOME>/.dotnet/tools:<HOME>/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/app-s-pkg/app-s/app-3.4.15/tools/putty/plink.exe,]
+[40m[37mdbug[39m[22m[49m: app-s.Repo.RepoHandlerGitOld[0]
       Start for [/tmp/stgit]
-[40m[37mdbug[39m[22m[49m: SourceTree.Repo.RepoHandlerGitOld[0]
+[40m[37mdbug[39m[22m[49m: app-s.Repo.RepoHandlerGitOld[0]
       Start for [/tmp/stgit]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Completed localprocess [20682694] [0] [T
       ] []
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Elapsed time  localprocess [20682694] [00:00:00.0063816]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Initialize localprocess [5034184]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
-      Start localprocess [5034184] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false config user.email] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.168.15.125 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=/home/links-dev,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.168.15.125 2182 192.168.15.127 22,MOTD_SHOWN=pam,HOME=/home/links-dev,PATH=/home/links-dev/.dotnet/tools:/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,DOTNET_ROOT=/home/links-dev/.local/share/ldp/dotnet,USER=links-dev,LOGNAME=links-dev,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/tmp/stpkg/SourceTree/app-3.4.15/tools;/home/links-dev/.dotnet/tools:/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/stpkg/SourceTree/app-3.4.15/tools/putty/plink.exe,]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
+      Start localprocess [5034184] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false config user.email] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.0.2.11 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=<HOME>,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.0.2.11 2182 192.0.2.10 22,MOTD_SHOWN=pam,HOME=<HOME>,PATH=<HOME>/.dotnet/tools:<HOME>/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/app-s-pkg/app-s/app-3.4.15/tools/putty,DOTNET_ROOT=<HOME>/.local/share/ldp/dotnet,USER=<user>,LOGNAME=<user>,PLINK_PROTOCOL=ssh,path=<HOME>/.local/share/Atlassian/app-s/git_extras;<HOME>/.local/share/Atlassian/app-s/gitflow_local/gitflow;bin;bin;;/tmp/app-s-pkg/app-s/app-3.4.15/tools;<HOME>/.dotnet/tools:<HOME>/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/app-s-pkg/app-s/app-3.4.15/tools/putty/plink.exe,]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Completed localprocess [5034184] [0] [t@t
       ] []
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Elapsed time  localprocess [5034184] [00:00:00.0200611]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Initialize localprocess [38354393]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
-      Start localprocess [38354393] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false config --local --get core.gvfs] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.168.15.125 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=/home/links-dev,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.168.15.125 2182 192.168.15.127 22,MOTD_SHOWN=pam,HOME=/home/links-dev,PATH=/home/links-dev/.dotnet/tools:/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,DOTNET_ROOT=/home/links-dev/.local/share/ldp/dotnet,USER=links-dev,LOGNAME=links-dev,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/tmp/stpkg/SourceTree/app-3.4.15/tools;/home/links-dev/.dotnet/tools:/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/stpkg/SourceTree/app-3.4.15/tools/putty/plink.exe,]
-[40m[37mdbug[39m[22m[49m: SourceTree.ViewModel.CommitAndFileStatusViewModel[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
+      Start localprocess [38354393] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false config --local --get core.gvfs] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.0.2.11 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=<HOME>,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.0.2.11 2182 192.0.2.10 22,MOTD_SHOWN=pam,HOME=<HOME>,PATH=<HOME>/.dotnet/tools:<HOME>/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/app-s-pkg/app-s/app-3.4.15/tools/putty,DOTNET_ROOT=<HOME>/.local/share/ldp/dotnet,USER=<user>,LOGNAME=<user>,PLINK_PROTOCOL=ssh,path=<HOME>/.local/share/Atlassian/app-s/git_extras;<HOME>/.local/share/Atlassian/app-s/gitflow_local/gitflow;bin;bin;;/tmp/app-s-pkg/app-s/app-3.4.15/tools;<HOME>/.dotnet/tools:<HOME>/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/app-s-pkg/app-s/app-3.4.15/tools/putty/plink.exe,]
+[40m[37mdbug[39m[22m[49m: app-s.ViewModel.CommitAndFileStatusViewModel[0]
       Checkbox PushImmediatelyEnabled updating by RefreshCommit
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Completed localprocess [38354393] [0] [] []
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Elapsed time  localprocess [38354393] [00:00:00.0071170]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Initialize localprocess [42957302]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
-      Start localprocess [42957302] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false status --porcelain --ignore-submodules=dirty --untracked-files=all] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.168.15.125 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=/home/links-dev,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.168.15.125 2182 192.168.15.127 22,MOTD_SHOWN=pam,HOME=/home/links-dev,PATH=/home/links-dev/.dotnet/tools:/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,DOTNET_ROOT=/home/links-dev/.local/share/ldp/dotnet,USER=links-dev,LOGNAME=links-dev,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/tmp/stpkg/SourceTree/app-3.4.15/tools;/home/links-dev/.dotnet/tools:/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/stpkg/SourceTree/app-3.4.15/tools/putty/plink.exe,]
-[40m[37mdbug[39m[22m[49m: SourceTree.ViewModel.RepoTabViewModel[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
+      Start localprocess [42957302] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false status --porcelain --ignore-submodules=dirty --untracked-files=all] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.0.2.11 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=<HOME>,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.0.2.11 2182 192.0.2.10 22,MOTD_SHOWN=pam,HOME=<HOME>,PATH=<HOME>/.dotnet/tools:<HOME>/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/app-s-pkg/app-s/app-3.4.15/tools/putty,DOTNET_ROOT=<HOME>/.local/share/ldp/dotnet,USER=<user>,LOGNAME=<user>,PLINK_PROTOCOL=ssh,path=<HOME>/.local/share/Atlassian/app-s/git_extras;<HOME>/.local/share/Atlassian/app-s/gitflow_local/gitflow;bin;bin;;/tmp/app-s-pkg/app-s/app-3.4.15/tools;<HOME>/.dotnet/tools:<HOME>/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/app-s-pkg/app-s/app-3.4.15/tools/putty/plink.exe,]
+[40m[37mdbug[39m[22m[49m: app-s.ViewModel.RepoTabViewModel[0]
       CustomSettings. Saving config...
-[40m[37mdbug[39m[22m[49m: SourceTree.Repo.RepoHandlerGitOld[0]
+[40m[37mdbug[39m[22m[49m: app-s.Repo.RepoHandlerGitOld[0]
       Start for [/tmp/stgit]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Initialize localprocess [13737422]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
-      Start localprocess [13737422] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false remote -v] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.168.15.125 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=/home/links-dev,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.168.15.125 2182 192.168.15.127 22,MOTD_SHOWN=pam,HOME=/home/links-dev,PATH=/home/links-dev/.dotnet/tools:/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,DOTNET_ROOT=/home/links-dev/.local/share/ldp/dotnet,USER=links-dev,LOGNAME=links-dev,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/tmp/stpkg/SourceTree/app-3.4.15/tools;/home/links-dev/.dotnet/tools:/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/stpkg/SourceTree/app-3.4.15/tools/putty/plink.exe,]
-[40m[37mdbug[39m[22m[49m: SourceTree.ViewModel.ChangeSets.WorkingCopyChangeSetViewModel[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
+      Start localprocess [13737422] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false remote -v] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.0.2.11 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=<HOME>,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.0.2.11 2182 192.0.2.10 22,MOTD_SHOWN=pam,HOME=<HOME>,PATH=<HOME>/.dotnet/tools:<HOME>/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/app-s-pkg/app-s/app-3.4.15/tools/putty,DOTNET_ROOT=<HOME>/.local/share/ldp/dotnet,USER=<user>,LOGNAME=<user>,PLINK_PROTOCOL=ssh,path=<HOME>/.local/share/Atlassian/app-s/git_extras;<HOME>/.local/share/Atlassian/app-s/gitflow_local/gitflow;bin;bin;;/tmp/app-s-pkg/app-s/app-3.4.15/tools;<HOME>/.dotnet/tools:<HOME>/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/app-s-pkg/app-s/app-3.4.15/tools/putty/plink.exe,]
+[40m[37mdbug[39m[22m[49m: app-s.ViewModel.ChangeSets.WorkingCopyChangeSetViewModel[0]
       Activate WorkingCopyChangeSetViewModel for Start
-[40m[37mdbug[39m[22m[49m: SourceTree.ViewModel.ChangeSets.WorkingCopyChangeSetViewModel[0]
+[40m[37mdbug[39m[22m[49m: app-s.ViewModel.ChangeSets.WorkingCopyChangeSetViewModel[0]
       Activate WorkingCopyChangeSetViewModel for End
-[40m[37mdbug[39m[22m[49m: SourceTree.ViewModel.ChangeSets.WorkingCopyChangeSetViewModel[0]
+[40m[37mdbug[39m[22m[49m: app-s.ViewModel.ChangeSets.WorkingCopyChangeSetViewModel[0]
       Elapsed time for [00:00:00.0003185]
-[40m[37mdbug[39m[22m[49m: SourceTree.ViewModel.RepoTabViewModel[0]
+[40m[37mdbug[39m[22m[49m: app-s.ViewModel.RepoTabViewModel[0]
       Activate RepoTabViewModel for [/tmp/stgit] End
-[40m[37mdbug[39m[22m[49m: SourceTree.ViewModel.RepoTabViewModel[0]
+[40m[37mdbug[39m[22m[49m: app-s.ViewModel.RepoTabViewModel[0]
       Elapsed time for [/tmp/stgit] [00:00:00.1616560]
-[40m[37mdbug[39m[22m[49m: SourceTree.Repo.RepoHandlerGitOld[0]
+[40m[37mdbug[39m[22m[49m: app-s.Repo.RepoHandlerGitOld[0]
       Start for [/tmp/stgit]
-[40m[37mdbug[39m[22m[49m: SourceTree.Model.Repository[0]
+[40m[37mdbug[39m[22m[49m: app-s.Model.Repository[0]
       Called Checksummary for [/tmp/stgit]
-[40m[37mdbug[39m[22m[49m: SourceTree.Repo.RepoHandlerGitOld[0]
+[40m[37mdbug[39m[22m[49m: app-s.Repo.RepoHandlerGitOld[0]
       Start for [/tmp/stgit]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Initialize localprocess [38378011]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Completed localprocess [42957302] [0] [?? README.md
       ?? difftest.txt
       ] []
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Elapsed time  localprocess [42957302] [00:00:00.0184688]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
-      Start localprocess [38378011] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false remote -v] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.168.15.125 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=/home/links-dev,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.168.15.125 2182 192.168.15.127 22,MOTD_SHOWN=pam,HOME=/home/links-dev,PATH=/home/links-dev/.dotnet/tools:/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,DOTNET_ROOT=/home/links-dev/.local/share/ldp/dotnet,USER=links-dev,LOGNAME=links-dev,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/tmp/stpkg/SourceTree/app-3.4.15/tools;/home/links-dev/.dotnet/tools:/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/stpkg/SourceTree/app-3.4.15/tools/putty/plink.exe,]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
+      Start localprocess [38378011] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false remote -v] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.0.2.11 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=<HOME>,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.0.2.11 2182 192.0.2.10 22,MOTD_SHOWN=pam,HOME=<HOME>,PATH=<HOME>/.dotnet/tools:<HOME>/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/app-s-pkg/app-s/app-3.4.15/tools/putty,DOTNET_ROOT=<HOME>/.local/share/ldp/dotnet,USER=<user>,LOGNAME=<user>,PLINK_PROTOCOL=ssh,path=<HOME>/.local/share/Atlassian/app-s/git_extras;<HOME>/.local/share/Atlassian/app-s/gitflow_local/gitflow;bin;bin;;/tmp/app-s-pkg/app-s/app-3.4.15/tools;<HOME>/.dotnet/tools:<HOME>/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/app-s-pkg/app-s/app-3.4.15/tools/putty/plink.exe,]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Initialize localprocess [7893271]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
-      Start localprocess [7893271] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false rev-parse HEAD] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.168.15.125 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=/home/links-dev,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.168.15.125 2182 192.168.15.127 22,MOTD_SHOWN=pam,HOME=/home/links-dev,PATH=/home/links-dev/.dotnet/tools:/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,DOTNET_ROOT=/home/links-dev/.local/share/ldp/dotnet,USER=links-dev,LOGNAME=links-dev,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/tmp/stpkg/SourceTree/app-3.4.15/tools;/home/links-dev/.dotnet/tools:/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/stpkg/SourceTree/app-3.4.15/tools/putty/plink.exe,]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
+      Start localprocess [7893271] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false rev-parse HEAD] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.0.2.11 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=<HOME>,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.0.2.11 2182 192.0.2.10 22,MOTD_SHOWN=pam,HOME=<HOME>,PATH=<HOME>/.dotnet/tools:<HOME>/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/app-s-pkg/app-s/app-3.4.15/tools/putty,DOTNET_ROOT=<HOME>/.local/share/ldp/dotnet,USER=<user>,LOGNAME=<user>,PLINK_PROTOCOL=ssh,path=<HOME>/.local/share/Atlassian/app-s/git_extras;<HOME>/.local/share/Atlassian/app-s/gitflow_local/gitflow;bin;bin;;/tmp/app-s-pkg/app-s/app-3.4.15/tools;<HOME>/.dotnet/tools:<HOME>/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/app-s-pkg/app-s/app-3.4.15/tools/putty/plink.exe,]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Completed localprocess [13737422] [0] [] []
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Elapsed time  localprocess [13737422] [00:00:00.0127397]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Completed localprocess [38378011] [0] [] []
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Elapsed time  localprocess [38378011] [00:00:00.0134954]
-[40m[37mdbug[39m[22m[49m: SourceTree.Model.Repository[0]
+[40m[37mdbug[39m[22m[49m: app-s.Model.Repository[0]
       Called Checksummary for [/tmp/stgit]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Completed localprocess [7893271] [0] [83d4fa4fdf18a2062c8d6e5f02b563110af2f6e1
       ] []
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Elapsed time  localprocess [7893271] [00:00:00.0172696]
-[40m[37mdbug[39m[22m[49m: SourceTree.Repo.RepoHandlerGitOld[0]
+[40m[37mdbug[39m[22m[49m: app-s.Repo.RepoHandlerGitOld[0]
       Start for [/tmp/stgit]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Initialize localprocess [13542372]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
-      Start localprocess [13542372] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false rev-parse --abbrev-ref HEAD] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.168.15.125 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=/home/links-dev,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.168.15.125 2182 192.168.15.127 22,MOTD_SHOWN=pam,HOME=/home/links-dev,PATH=/home/links-dev/.dotnet/tools:/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,DOTNET_ROOT=/home/links-dev/.local/share/ldp/dotnet,USER=links-dev,LOGNAME=links-dev,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/tmp/stpkg/SourceTree/app-3.4.15/tools;/home/links-dev/.dotnet/tools:/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/stpkg/SourceTree/app-3.4.15/tools/putty/plink.exe,]
-[40m[37mdbug[39m[22m[49m: SourceTree.ViewModel.SidebarViewModel[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
+      Start localprocess [13542372] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false rev-parse --abbrev-ref HEAD] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.0.2.11 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=<HOME>,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.0.2.11 2182 192.0.2.10 22,MOTD_SHOWN=pam,HOME=<HOME>,PATH=<HOME>/.dotnet/tools:<HOME>/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/app-s-pkg/app-s/app-3.4.15/tools/putty,DOTNET_ROOT=<HOME>/.local/share/ldp/dotnet,USER=<user>,LOGNAME=<user>,PLINK_PROTOCOL=ssh,path=<HOME>/.local/share/Atlassian/app-s/git_extras;<HOME>/.local/share/Atlassian/app-s/gitflow_local/gitflow;bin;bin;;/tmp/app-s-pkg/app-s/app-3.4.15/tools;<HOME>/.dotnet/tools:<HOME>/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/app-s-pkg/app-s/app-3.4.15/tools/putty/plink.exe,]
+[40m[37mdbug[39m[22m[49m: app-s.ViewModel.SidebarViewModel[0]
       Start FetchBranchesTagsRemotes
-[40m[37mdbug[39m[22m[49m: SourceTree.Analytics.Services.AnalyticsService[0]
-      Launch MAU service [SourceTree.Analytics.Emau.EMauSubmissionService]
-[40m[37mdbug[39m[22m[49m: SourceTree.Repo.RepoHandlerGitOld[0]
+[40m[37mdbug[39m[22m[49m: app-s.Analytics.Services.AnalyticsService[0]
+      Launch MAU service [app-s.Analytics.Emau.EMauSubmissionService]
+[40m[37mdbug[39m[22m[49m: app-s.Repo.RepoHandlerGitOld[0]
       Start for [/tmp/stgit]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Initialize localprocess [37208987]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
-      Start localprocess [37208987] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false rev-parse --abbrev-ref HEAD] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.168.15.125 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=/home/links-dev,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.168.15.125 2182 192.168.15.127 22,MOTD_SHOWN=pam,HOME=/home/links-dev,PATH=/home/links-dev/.dotnet/tools:/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,DOTNET_ROOT=/home/links-dev/.local/share/ldp/dotnet,USER=links-dev,LOGNAME=links-dev,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/tmp/stpkg/SourceTree/app-3.4.15/tools;/home/links-dev/.dotnet/tools:/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/stpkg/SourceTree/app-3.4.15/tools/putty/plink.exe,]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
+      Start localprocess [37208987] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false rev-parse --abbrev-ref HEAD] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.0.2.11 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=<HOME>,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.0.2.11 2182 192.0.2.10 22,MOTD_SHOWN=pam,HOME=<HOME>,PATH=<HOME>/.dotnet/tools:<HOME>/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/app-s-pkg/app-s/app-3.4.15/tools/putty,DOTNET_ROOT=<HOME>/.local/share/ldp/dotnet,USER=<user>,LOGNAME=<user>,PLINK_PROTOCOL=ssh,path=<HOME>/.local/share/Atlassian/app-s/git_extras;<HOME>/.local/share/Atlassian/app-s/gitflow_local/gitflow;bin;bin;;/tmp/app-s-pkg/app-s/app-3.4.15/tools;<HOME>/.dotnet/tools:<HOME>/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/app-s-pkg/app-s/app-3.4.15/tools/putty/plink.exe,]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Completed localprocess [13542372] [0] [main
       ] []
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Elapsed time  localprocess [13542372] [00:00:00.0113796]
-[40m[37mdbug[39m[22m[49m: SourceTree.Model.Repository[0]
+[40m[37mdbug[39m[22m[49m: app-s.Model.Repository[0]
       Called Checksummary for [/tmp/stgit]
-[40m[37mdbug[39m[22m[49m: SourceTree.Repo.RepoHandlerGitOld[0]
+[40m[37mdbug[39m[22m[49m: app-s.Repo.RepoHandlerGitOld[0]
       Start for [/tmp/stgit]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Initialize localprocess [16518145]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
-      Start localprocess [16518145] [/tmp/stgit>bin\git.exe flow version] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.168.15.125 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=/home/links-dev,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.168.15.125 2182 192.168.15.127 22,MOTD_SHOWN=pam,HOME=/home/links-dev,PATH=/home/links-dev/.dotnet/tools:/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,DOTNET_ROOT=/home/links-dev/.local/share/ldp/dotnet,USER=links-dev,LOGNAME=links-dev,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/tmp/stpkg/SourceTree/app-3.4.15/tools;/home/links-dev/.dotnet/tools:/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/stpkg/SourceTree/app-3.4.15/tools/putty/plink.exe,]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
+      Start localprocess [16518145] [/tmp/stgit>bin\git.exe flow version] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.0.2.11 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=<HOME>,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.0.2.11 2182 192.0.2.10 22,MOTD_SHOWN=pam,HOME=<HOME>,PATH=<HOME>/.dotnet/tools:<HOME>/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/app-s-pkg/app-s/app-3.4.15/tools/putty,DOTNET_ROOT=<HOME>/.local/share/ldp/dotnet,USER=<user>,LOGNAME=<user>,PLINK_PROTOCOL=ssh,path=<HOME>/.local/share/Atlassian/app-s/git_extras;<HOME>/.local/share/Atlassian/app-s/gitflow_local/gitflow;bin;bin;;/tmp/app-s-pkg/app-s/app-3.4.15/tools;<HOME>/.dotnet/tools:<HOME>/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/app-s-pkg/app-s/app-3.4.15/tools/putty/plink.exe,]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Initialize localprocess [13427789]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
-      Start localprocess [13427789] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false rev-parse HEAD] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.168.15.125 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=/home/links-dev,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.168.15.125 2182 192.168.15.127 22,MOTD_SHOWN=pam,HOME=/home/links-dev,PATH=/home/links-dev/.dotnet/tools:/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,DOTNET_ROOT=/home/links-dev/.local/share/ldp/dotnet,USER=links-dev,LOGNAME=links-dev,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/tmp/stpkg/SourceTree/app-3.4.15/tools;/home/links-dev/.dotnet/tools:/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/stpkg/SourceTree/app-3.4.15/tools/putty/plink.exe,]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
+      Start localprocess [13427789] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false rev-parse HEAD] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.0.2.11 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=<HOME>,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.0.2.11 2182 192.0.2.10 22,MOTD_SHOWN=pam,HOME=<HOME>,PATH=<HOME>/.dotnet/tools:<HOME>/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/app-s-pkg/app-s/app-3.4.15/tools/putty,DOTNET_ROOT=<HOME>/.local/share/ldp/dotnet,USER=<user>,LOGNAME=<user>,PLINK_PROTOCOL=ssh,path=<HOME>/.local/share/Atlassian/app-s/git_extras;<HOME>/.local/share/Atlassian/app-s/gitflow_local/gitflow;bin;bin;;/tmp/app-s-pkg/app-s/app-3.4.15/tools;<HOME>/.dotnet/tools:<HOME>/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/app-s-pkg/app-s/app-3.4.15/tools/putty/plink.exe,]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Completed localprocess [13427789] [0] [83d4fa4fdf18a2062c8d6e5f02b563110af2f6e1
       ] []
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Elapsed time  localprocess [13427789] [00:00:00.0151182]
-[40m[37mdbug[39m[22m[49m: SourceTree.Repo.RepoHandlerGitOld[0]
+[40m[37mdbug[39m[22m[49m: app-s.Repo.RepoHandlerGitOld[0]
       Start for [/tmp/stgit]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Completed localprocess [37208987] [0] [main
       ] []
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Elapsed time  localprocess [37208987] [00:00:00.0157169]
-[40m[37mdbug[39m[22m[49m: SourceTree.Repo.RepoHandlerGitOld[0]
+[40m[37mdbug[39m[22m[49m: app-s.Repo.RepoHandlerGitOld[0]
       Start for [/tmp/stgit]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Initialize localprocess [35216945]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
-      Start localprocess [35216945] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false rev-parse --abbrev-ref HEAD] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.168.15.125 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=/home/links-dev,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.168.15.125 2182 192.168.15.127 22,MOTD_SHOWN=pam,HOME=/home/links-dev,PATH=/home/links-dev/.dotnet/tools:/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,DOTNET_ROOT=/home/links-dev/.local/share/ldp/dotnet,USER=links-dev,LOGNAME=links-dev,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/tmp/stpkg/SourceTree/app-3.4.15/tools;/home/links-dev/.dotnet/tools:/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/stpkg/SourceTree/app-3.4.15/tools/putty/plink.exe,]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
+      Start localprocess [35216945] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false rev-parse --abbrev-ref HEAD] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.0.2.11 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=<HOME>,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.0.2.11 2182 192.0.2.10 22,MOTD_SHOWN=pam,HOME=<HOME>,PATH=<HOME>/.dotnet/tools:<HOME>/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/app-s-pkg/app-s/app-3.4.15/tools/putty,DOTNET_ROOT=<HOME>/.local/share/ldp/dotnet,USER=<user>,LOGNAME=<user>,PLINK_PROTOCOL=ssh,path=<HOME>/.local/share/Atlassian/app-s/git_extras;<HOME>/.local/share/Atlassian/app-s/gitflow_local/gitflow;bin;bin;;/tmp/app-s-pkg/app-s/app-3.4.15/tools;<HOME>/.dotnet/tools:<HOME>/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/app-s-pkg/app-s/app-3.4.15/tools/putty/plink.exe,]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Initialize localprocess [31885546]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
-      Start localprocess [31885546] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false rev-parse HEAD] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.168.15.125 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=/home/links-dev,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.168.15.125 2182 192.168.15.127 22,MOTD_SHOWN=pam,HOME=/home/links-dev,PATH=/home/links-dev/.dotnet/tools:/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,DOTNET_ROOT=/home/links-dev/.local/share/ldp/dotnet,USER=links-dev,LOGNAME=links-dev,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/tmp/stpkg/SourceTree/app-3.4.15/tools;/home/links-dev/.dotnet/tools:/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/stpkg/SourceTree/app-3.4.15/tools/putty/plink.exe,]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
+      Start localprocess [31885546] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false rev-parse HEAD] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.0.2.11 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=<HOME>,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.0.2.11 2182 192.0.2.10 22,MOTD_SHOWN=pam,HOME=<HOME>,PATH=<HOME>/.dotnet/tools:<HOME>/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/app-s-pkg/app-s/app-3.4.15/tools/putty,DOTNET_ROOT=<HOME>/.local/share/ldp/dotnet,USER=<user>,LOGNAME=<user>,PLINK_PROTOCOL=ssh,path=<HOME>/.local/share/Atlassian/app-s/git_extras;<HOME>/.local/share/Atlassian/app-s/gitflow_local/gitflow;bin;bin;;/tmp/app-s-pkg/app-s/app-3.4.15/tools;<HOME>/.dotnet/tools:<HOME>/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/app-s-pkg/app-s/app-3.4.15/tools/putty/plink.exe,]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Completed localprocess [35216945] [0] [main
       ] []
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Elapsed time  localprocess [35216945] [00:00:00.0137305]
-[40m[37mdbug[39m[22m[49m: SourceTree.Model.Repository[0]
+[40m[37mdbug[39m[22m[49m: app-s.Model.Repository[0]
       Calling Summary for [/tmp/stgit]
-[40m[37mdbug[39m[22m[49m: SourceTree.Accounts.DefaultAccountPersistenceService[0]
-      Load Accounts from [/home/links-dev/.config/Atlassian/SourceTree/accounts.json]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Accounts.DefaultAccountPersistenceService[0]
+      Load Accounts from [<HOME>/.config/Atlassian/app-s/accounts.json]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Completed localprocess [31885546] [0] [83d4fa4fdf18a2062c8d6e5f02b563110af2f6e1
       ] []
-[40m[37mdbug[39m[22m[49m: SourceTree.Accounts.DefaultAccountPersistenceService[0]
-      File [/home/links-dev/.config/Atlassian/SourceTree/accounts.json] does not exist.
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Accounts.DefaultAccountPersistenceService[0]
+      File [<HOME>/.config/Atlassian/app-s/accounts.json] does not exist.
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Elapsed time  localprocess [31885546] [00:00:00.0149801]
-[40m[37mdbug[39m[22m[49m: SourceTree.Repo.RepoHandlerGitOld[0]
+[40m[37mdbug[39m[22m[49m: app-s.Repo.RepoHandlerGitOld[0]
       Start for [/tmp/stgit]
-[40m[37mdbug[39m[22m[49m: SourceTree.Repo.RepoHandlerGitOld[0]
+[40m[37mdbug[39m[22m[49m: app-s.Repo.RepoHandlerGitOld[0]
       Start for [/tmp/stgit]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Initialize localprocess [2287442]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
-      Start localprocess [2287442] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false remote -v] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.168.15.125 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=/home/links-dev,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.168.15.125 2182 192.168.15.127 22,MOTD_SHOWN=pam,HOME=/home/links-dev,PATH=/home/links-dev/.dotnet/tools:/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,DOTNET_ROOT=/home/links-dev/.local/share/ldp/dotnet,USER=links-dev,LOGNAME=links-dev,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/tmp/stpkg/SourceTree/app-3.4.15/tools;/home/links-dev/.dotnet/tools:/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/stpkg/SourceTree/app-3.4.15/tools/putty/plink.exe,]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
+      Start localprocess [2287442] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false remote -v] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.0.2.11 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=<HOME>,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.0.2.11 2182 192.0.2.10 22,MOTD_SHOWN=pam,HOME=<HOME>,PATH=<HOME>/.dotnet/tools:<HOME>/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/app-s-pkg/app-s/app-3.4.15/tools/putty,DOTNET_ROOT=<HOME>/.local/share/ldp/dotnet,USER=<user>,LOGNAME=<user>,PLINK_PROTOCOL=ssh,path=<HOME>/.local/share/Atlassian/app-s/git_extras;<HOME>/.local/share/Atlassian/app-s/gitflow_local/gitflow;bin;bin;;/tmp/app-s-pkg/app-s/app-3.4.15/tools;<HOME>/.dotnet/tools:<HOME>/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/app-s-pkg/app-s/app-3.4.15/tools/putty/plink.exe,]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Initialize localprocess [50671360]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
-      Start localprocess [50671360] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false config --local --get core.gvfs] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.168.15.125 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=/home/links-dev,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.168.15.125 2182 192.168.15.127 22,MOTD_SHOWN=pam,HOME=/home/links-dev,PATH=/home/links-dev/.dotnet/tools:/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,DOTNET_ROOT=/home/links-dev/.local/share/ldp/dotnet,USER=links-dev,LOGNAME=links-dev,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/tmp/stpkg/SourceTree/app-3.4.15/tools;/home/links-dev/.dotnet/tools:/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/stpkg/SourceTree/app-3.4.15/tools/putty/plink.exe,]
-[40m[37mdbug[39m[22m[49m: SourceTree.Accounts.AccountManager[0]
-      Loaded [0] accounts from [SourceTree.Accounts.DefaultAccountPersistenceService]
-[40m[37mdbug[39m[22m[49m: SourceTree.Accounts.LegacyAccountPersistenceService[0]
-      Load Accounts from [/home/links-dev/.local/share/Atlassian/SourceTree/hostedaccounts.xml]
-[40m[37mdbug[39m[22m[49m: SourceTree.Accounts.LegacyAccountPersistenceService[0]
-      File [/home/links-dev/.local/share/Atlassian/SourceTree/hostedaccounts.xml] does not exist.
-[40m[37mdbug[39m[22m[49m: SourceTree.Accounts.AccountManager[0]
-      Loaded [0] accounts from [SourceTree.Accounts.LegacyAccountPersistenceService]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
+      Start localprocess [50671360] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false config --local --get core.gvfs] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.0.2.11 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=<HOME>,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.0.2.11 2182 192.0.2.10 22,MOTD_SHOWN=pam,HOME=<HOME>,PATH=<HOME>/.dotnet/tools:<HOME>/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/app-s-pkg/app-s/app-3.4.15/tools/putty,DOTNET_ROOT=<HOME>/.local/share/ldp/dotnet,USER=<user>,LOGNAME=<user>,PLINK_PROTOCOL=ssh,path=<HOME>/.local/share/Atlassian/app-s/git_extras;<HOME>/.local/share/Atlassian/app-s/gitflow_local/gitflow;bin;bin;;/tmp/app-s-pkg/app-s/app-3.4.15/tools;<HOME>/.dotnet/tools:<HOME>/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/app-s-pkg/app-s/app-3.4.15/tools/putty/plink.exe,]
+[40m[37mdbug[39m[22m[49m: app-s.Accounts.AccountManager[0]
+      Loaded [0] accounts from [app-s.Accounts.DefaultAccountPersistenceService]
+[40m[37mdbug[39m[22m[49m: app-s.Accounts.LegacyAccountPersistenceService[0]
+      Load Accounts from [<HOME>/.local/share/Atlassian/app-s/hostedaccounts.xml]
+[40m[37mdbug[39m[22m[49m: app-s.Accounts.LegacyAccountPersistenceService[0]
+      File [<HOME>/.local/share/Atlassian/app-s/hostedaccounts.xml] does not exist.
+[40m[37mdbug[39m[22m[49m: app-s.Accounts.AccountManager[0]
+      Loaded [0] accounts from [app-s.Accounts.LegacyAccountPersistenceService]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Completed localprocess [50671360] [0] [] []
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Completed localprocess [2287442] [0] [] []
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Elapsed time  localprocess [50671360] [00:00:00.0121869]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Elapsed time  localprocess [2287442] [00:00:00.0122442]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Initialize localprocess [58316586]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
-      Start localprocess [58316586] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false config --local --get core.gvfs] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.168.15.125 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=/home/links-dev,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.168.15.125 2182 192.168.15.127 22,MOTD_SHOWN=pam,HOME=/home/links-dev,PATH=/home/links-dev/.dotnet/tools:/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,DOTNET_ROOT=/home/links-dev/.local/share/ldp/dotnet,USER=links-dev,LOGNAME=links-dev,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/tmp/stpkg/SourceTree/app-3.4.15/tools;/home/links-dev/.dotnet/tools:/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/stpkg/SourceTree/app-3.4.15/tools/putty/plink.exe,]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
+      Start localprocess [58316586] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false config --local --get core.gvfs] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.0.2.11 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=<HOME>,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.0.2.11 2182 192.0.2.10 22,MOTD_SHOWN=pam,HOME=<HOME>,PATH=<HOME>/.dotnet/tools:<HOME>/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/app-s-pkg/app-s/app-3.4.15/tools/putty,DOTNET_ROOT=<HOME>/.local/share/ldp/dotnet,USER=<user>,LOGNAME=<user>,PLINK_PROTOCOL=ssh,path=<HOME>/.local/share/Atlassian/app-s/git_extras;<HOME>/.local/share/Atlassian/app-s/gitflow_local/gitflow;bin;bin;;/tmp/app-s-pkg/app-s/app-3.4.15/tools;<HOME>/.dotnet/tools:<HOME>/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/app-s-pkg/app-s/app-3.4.15/tools/putty/plink.exe,]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Initialize localprocess [6987146]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
-      Start localprocess [6987146] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false branch -v --no-abbrev] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.168.15.125 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=/home/links-dev,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.168.15.125 2182 192.168.15.127 22,MOTD_SHOWN=pam,HOME=/home/links-dev,PATH=/home/links-dev/.dotnet/tools:/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,DOTNET_ROOT=/home/links-dev/.local/share/ldp/dotnet,USER=links-dev,LOGNAME=links-dev,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/tmp/stpkg/SourceTree/app-3.4.15/tools;/home/links-dev/.dotnet/tools:/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/stpkg/SourceTree/app-3.4.15/tools/putty/plink.exe,]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
+      Start localprocess [6987146] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false branch -v --no-abbrev] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.0.2.11 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=<HOME>,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.0.2.11 2182 192.0.2.10 22,MOTD_SHOWN=pam,HOME=<HOME>,PATH=<HOME>/.dotnet/tools:<HOME>/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/app-s-pkg/app-s/app-3.4.15/tools/putty,DOTNET_ROOT=<HOME>/.local/share/ldp/dotnet,USER=<user>,LOGNAME=<user>,PLINK_PROTOCOL=ssh,path=<HOME>/.local/share/Atlassian/app-s/git_extras;<HOME>/.local/share/Atlassian/app-s/gitflow_local/gitflow;bin;bin;;/tmp/app-s-pkg/app-s/app-3.4.15/tools;<HOME>/.dotnet/tools:<HOME>/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/app-s-pkg/app-s/app-3.4.15/tools/putty/plink.exe,]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Completed localprocess [58316586] [0] [] []
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Elapsed time  localprocess [58316586] [00:00:00.0106067]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Initialize localprocess [4663839]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
-      Start localprocess [4663839] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false status --porcelain --ignore-submodules=dirty --untracked-files=all] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.168.15.125 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=/home/links-dev,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.168.15.125 2182 192.168.15.127 22,MOTD_SHOWN=pam,HOME=/home/links-dev,PATH=/home/links-dev/.dotnet/tools:/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,DOTNET_ROOT=/home/links-dev/.local/share/ldp/dotnet,USER=links-dev,LOGNAME=links-dev,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/tmp/stpkg/SourceTree/app-3.4.15/tools;/home/links-dev/.dotnet/tools:/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/stpkg/SourceTree/app-3.4.15/tools/putty/plink.exe,]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
+      Start localprocess [4663839] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false status --porcelain --ignore-submodules=dirty --untracked-files=all] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.0.2.11 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=<HOME>,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.0.2.11 2182 192.0.2.10 22,MOTD_SHOWN=pam,HOME=<HOME>,PATH=<HOME>/.dotnet/tools:<HOME>/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/app-s-pkg/app-s/app-3.4.15/tools/putty,DOTNET_ROOT=<HOME>/.local/share/ldp/dotnet,USER=<user>,LOGNAME=<user>,PLINK_PROTOCOL=ssh,path=<HOME>/.local/share/Atlassian/app-s/git_extras;<HOME>/.local/share/Atlassian/app-s/gitflow_local/gitflow;bin;bin;;/tmp/app-s-pkg/app-s/app-3.4.15/tools;<HOME>/.dotnet/tools:<HOME>/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/app-s-pkg/app-s/app-3.4.15/tools/putty/plink.exe,]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Completed localprocess [6987146] [0] [  feature-x a7bbb0dc40abc3f61a45424d8c31de0d380e5d5b first
       * main      83d4fa4fdf18a2062c8d6e5f02b563110af2f6e1 probe-commit from ops-check
       ] []
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Elapsed time  localprocess [6987146] [00:00:00.0158286]
-[40m[37mdbug[39m[22m[49m: SourceTree.Repo.RepoHandlerGitOld[0]
+[40m[37mdbug[39m[22m[49m: app-s.Repo.RepoHandlerGitOld[0]
       Start for [/tmp/stgit]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Repo Process Error: git：'flow' 不是一个 git 命令。参见 'git --help'。
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Repo Process Error: 
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Repo Process Error: 最相似的命令是
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Repo Process Error: 	cola
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Repo Process Error: 	reflog
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Repo Process Error: 	show
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Completed localprocess [16518145] [0] [] [git：'flow' 不是一个 git 命令。参见 'git --help'。
       
       最相似的命令是
@@ -485,205 +485,205 @@ System.Exception: Update.exe not found, not a Squirrel-installed app?
       	reflog
       	show
       ]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Completed localprocess [4663839] [0] [?? README.md
       ?? difftest.txt
       ] []
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Elapsed time  localprocess [16518145] [00:00:00.0499133]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Elapsed time  localprocess [4663839] [00:00:00.0099588]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Initialize localprocess [31204867]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
-      Start localprocess [31204867] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false branch -vv] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.168.15.125 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=/home/links-dev,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.168.15.125 2182 192.168.15.127 22,MOTD_SHOWN=pam,HOME=/home/links-dev,PATH=/home/links-dev/.dotnet/tools:/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,DOTNET_ROOT=/home/links-dev/.local/share/ldp/dotnet,USER=links-dev,LOGNAME=links-dev,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/tmp/stpkg/SourceTree/app-3.4.15/tools;/home/links-dev/.dotnet/tools:/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/stpkg/SourceTree/app-3.4.15/tools/putty/plink.exe,]
-[40m[37mdbug[39m[22m[49m: SourceTree.Repo.RepoHandlerGitOld[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
+      Start localprocess [31204867] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false branch -vv] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.0.2.11 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=<HOME>,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.0.2.11 2182 192.0.2.10 22,MOTD_SHOWN=pam,HOME=<HOME>,PATH=<HOME>/.dotnet/tools:<HOME>/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/app-s-pkg/app-s/app-3.4.15/tools/putty,DOTNET_ROOT=<HOME>/.local/share/ldp/dotnet,USER=<user>,LOGNAME=<user>,PLINK_PROTOCOL=ssh,path=<HOME>/.local/share/Atlassian/app-s/git_extras;<HOME>/.local/share/Atlassian/app-s/gitflow_local/gitflow;bin;bin;;/tmp/app-s-pkg/app-s/app-3.4.15/tools;<HOME>/.dotnet/tools:<HOME>/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/app-s-pkg/app-s/app-3.4.15/tools/putty/plink.exe,]
+[40m[37mdbug[39m[22m[49m: app-s.Repo.RepoHandlerGitOld[0]
       Bad string of version: 
-[40m[37mdbug[39m[22m[49m: SourceTree.Repo.RepoHandlerGitOld[0]
+[40m[37mdbug[39m[22m[49m: app-s.Repo.RepoHandlerGitOld[0]
       Unable to parse Git-Flow version {output}
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Initialize localprocess [8142415]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
-      Start localprocess [8142415] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false rev-parse HEAD] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.168.15.125 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=/home/links-dev,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.168.15.125 2182 192.168.15.127 22,MOTD_SHOWN=pam,HOME=/home/links-dev,PATH=/home/links-dev/.dotnet/tools:/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,DOTNET_ROOT=/home/links-dev/.local/share/ldp/dotnet,USER=links-dev,LOGNAME=links-dev,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/tmp/stpkg/SourceTree/app-3.4.15/tools;/home/links-dev/.dotnet/tools:/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/stpkg/SourceTree/app-3.4.15/tools/putty/plink.exe,]
-[40m[37mdbug[39m[22m[49m: SourceTree.Model.Repository[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
+      Start localprocess [8142415] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false rev-parse HEAD] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.0.2.11 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=<HOME>,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.0.2.11 2182 192.0.2.10 22,MOTD_SHOWN=pam,HOME=<HOME>,PATH=<HOME>/.dotnet/tools:<HOME>/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/app-s-pkg/app-s/app-3.4.15/tools/putty,DOTNET_ROOT=<HOME>/.local/share/ldp/dotnet,USER=<user>,LOGNAME=<user>,PLINK_PROTOCOL=ssh,path=<HOME>/.local/share/Atlassian/app-s/git_extras;<HOME>/.local/share/Atlassian/app-s/gitflow_local/gitflow;bin;bin;;/tmp/app-s-pkg/app-s/app-3.4.15/tools;<HOME>/.dotnet/tools:<HOME>/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/app-s-pkg/app-s/app-3.4.15/tools/putty/plink.exe,]
+[40m[37mdbug[39m[22m[49m: app-s.Model.Repository[0]
       Called Checksummary for [/tmp/stgit]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Completed localprocess [31204867] [0] [  feature-x a7bbb0d first
       * main      83d4fa4 probe-commit from ops-check
       ] []
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Elapsed time  localprocess [31204867] [00:00:00.0074997]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Completed localprocess [8142415] [0] [83d4fa4fdf18a2062c8d6e5f02b563110af2f6e1
       ] []
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Elapsed time  localprocess [8142415] [00:00:00.0098190]
-[40m[37mdbug[39m[22m[49m: SourceTree.Repo.RepoHandlerGitOld[0]
+[40m[37mdbug[39m[22m[49m: app-s.Repo.RepoHandlerGitOld[0]
       Start for [/tmp/stgit]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Initialize localprocess [54222121]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
-      Start localprocess [54222121] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false rev-parse --abbrev-ref HEAD] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.168.15.125 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=/home/links-dev,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.168.15.125 2182 192.168.15.127 22,MOTD_SHOWN=pam,HOME=/home/links-dev,PATH=/home/links-dev/.dotnet/tools:/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,DOTNET_ROOT=/home/links-dev/.local/share/ldp/dotnet,USER=links-dev,LOGNAME=links-dev,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/tmp/stpkg/SourceTree/app-3.4.15/tools;/home/links-dev/.dotnet/tools:/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/stpkg/SourceTree/app-3.4.15/tools/putty/plink.exe,]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
+      Start localprocess [54222121] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false rev-parse --abbrev-ref HEAD] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.0.2.11 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=<HOME>,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.0.2.11 2182 192.0.2.10 22,MOTD_SHOWN=pam,HOME=<HOME>,PATH=<HOME>/.dotnet/tools:<HOME>/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/app-s-pkg/app-s/app-3.4.15/tools/putty,DOTNET_ROOT=<HOME>/.local/share/ldp/dotnet,USER=<user>,LOGNAME=<user>,PLINK_PROTOCOL=ssh,path=<HOME>/.local/share/Atlassian/app-s/git_extras;<HOME>/.local/share/Atlassian/app-s/gitflow_local/gitflow;bin;bin;;/tmp/app-s-pkg/app-s/app-3.4.15/tools;<HOME>/.dotnet/tools:<HOME>/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/app-s-pkg/app-s/app-3.4.15/tools/putty/plink.exe,]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Completed localprocess [54222121] [0] [main
       ] []
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Elapsed time  localprocess [54222121] [00:00:00.0061313]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Initialize localprocess [58258207]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
-      Start localprocess [58258207] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false config --file /tmp/stgit/.git/config --get gitflow.branch.master] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.168.15.125 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=/home/links-dev,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.168.15.125 2182 192.168.15.127 22,MOTD_SHOWN=pam,HOME=/home/links-dev,PATH=/home/links-dev/.dotnet/tools:/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,DOTNET_ROOT=/home/links-dev/.local/share/ldp/dotnet,USER=links-dev,LOGNAME=links-dev,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/tmp/stpkg/SourceTree/app-3.4.15/tools;/home/links-dev/.dotnet/tools:/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/stpkg/SourceTree/app-3.4.15/tools/putty/plink.exe,]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
+      Start localprocess [58258207] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false config --file /tmp/stgit/.git/config --get gitflow.branch.master] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.0.2.11 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=<HOME>,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.0.2.11 2182 192.0.2.10 22,MOTD_SHOWN=pam,HOME=<HOME>,PATH=<HOME>/.dotnet/tools:<HOME>/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/app-s-pkg/app-s/app-3.4.15/tools/putty,DOTNET_ROOT=<HOME>/.local/share/ldp/dotnet,USER=<user>,LOGNAME=<user>,PLINK_PROTOCOL=ssh,path=<HOME>/.local/share/Atlassian/app-s/git_extras;<HOME>/.local/share/Atlassian/app-s/gitflow_local/gitflow;bin;bin;;/tmp/app-s-pkg/app-s/app-3.4.15/tools;<HOME>/.dotnet/tools:<HOME>/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/app-s-pkg/app-s/app-3.4.15/tools/putty/plink.exe,]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Completed localprocess [58258207] [0] [] []
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Elapsed time  localprocess [58258207] [00:00:00.0136434]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Initialize localprocess [34963360]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
-      Start localprocess [34963360] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false config --file /tmp/stgit/.git/config --get gitflow.branch.develop] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.168.15.125 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=/home/links-dev,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.168.15.125 2182 192.168.15.127 22,MOTD_SHOWN=pam,HOME=/home/links-dev,PATH=/home/links-dev/.dotnet/tools:/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,DOTNET_ROOT=/home/links-dev/.local/share/ldp/dotnet,USER=links-dev,LOGNAME=links-dev,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/tmp/stpkg/SourceTree/app-3.4.15/tools;/home/links-dev/.dotnet/tools:/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/stpkg/SourceTree/app-3.4.15/tools/putty/plink.exe,]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
+      Start localprocess [34963360] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false config --file /tmp/stgit/.git/config --get gitflow.branch.develop] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.0.2.11 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=<HOME>,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.0.2.11 2182 192.0.2.10 22,MOTD_SHOWN=pam,HOME=<HOME>,PATH=<HOME>/.dotnet/tools:<HOME>/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/app-s-pkg/app-s/app-3.4.15/tools/putty,DOTNET_ROOT=<HOME>/.local/share/ldp/dotnet,USER=<user>,LOGNAME=<user>,PLINK_PROTOCOL=ssh,path=<HOME>/.local/share/Atlassian/app-s/git_extras;<HOME>/.local/share/Atlassian/app-s/gitflow_local/gitflow;bin;bin;;/tmp/app-s-pkg/app-s/app-3.4.15/tools;<HOME>/.dotnet/tools:<HOME>/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/app-s-pkg/app-s/app-3.4.15/tools/putty/plink.exe,]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Completed localprocess [34963360] [0] [] []
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Elapsed time  localprocess [34963360] [00:00:00.0098538]
-[40m[37mdbug[39m[22m[49m: SourceTree.Model.Repository[0]
+[40m[37mdbug[39m[22m[49m: app-s.Model.Repository[0]
       UncommittedChanges
       IsClean:True
       NumFilesUnknown:2
       NumFilesMissing:0
       IsNewBranch:False
       
-[40m[37mdbug[39m[22m[49m: SourceTree.Model.Repository[0]
+[40m[37mdbug[39m[22m[49m: app-s.Model.Repository[0]
       Called Checksummary for [/tmp/stgit]
-[40m[37mdbug[39m[22m[49m: SourceTree.Model.Repository[0]
+[40m[37mdbug[39m[22m[49m: app-s.Model.Repository[0]
       Called Checksummary for [/tmp/stgit]
-[40m[37mdbug[39m[22m[49m: SourceTree.Model.Repository[0]
+[40m[37mdbug[39m[22m[49m: app-s.Model.Repository[0]
       Called Checksummary for [/tmp/stgit]
-[40m[37mdbug[39m[22m[49m: SourceTree.Model.Repository[0]
+[40m[37mdbug[39m[22m[49m: app-s.Model.Repository[0]
       Called Checksummary for [/tmp/stgit]
-[40m[37mdbug[39m[22m[49m: SourceTree.Model.Repository[0]
+[40m[37mdbug[39m[22m[49m: app-s.Model.Repository[0]
       Called Checksummary for [/tmp/stgit]
-[40m[37mdbug[39m[22m[49m: SourceTree.Model.Repository[0]
+[40m[37mdbug[39m[22m[49m: app-s.Model.Repository[0]
       Called Checksummary for [/tmp/stgit]
-[40m[37mdbug[39m[22m[49m: SourceTree.ViewModel.CommitAndFileStatusViewModel[0]
+[40m[37mdbug[39m[22m[49m: app-s.ViewModel.CommitAndFileStatusViewModel[0]
       Checkbox PushImmediatelyEnabled updating by SummaryUpdated
-[40m[37mdbug[39m[22m[49m: SourceTree.Repo.RepoHandlerGitOld[0]
+[40m[37mdbug[39m[22m[49m: app-s.Repo.RepoHandlerGitOld[0]
       Start for [/tmp/stgit]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Initialize localprocess [32148304]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
-      Start localprocess [32148304] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false remote -v] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.168.15.125 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=/home/links-dev,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.168.15.125 2182 192.168.15.127 22,MOTD_SHOWN=pam,HOME=/home/links-dev,PATH=/home/links-dev/.dotnet/tools:/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,DOTNET_ROOT=/home/links-dev/.local/share/ldp/dotnet,USER=links-dev,LOGNAME=links-dev,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/tmp/stpkg/SourceTree/app-3.4.15/tools;/home/links-dev/.dotnet/tools:/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/stpkg/SourceTree/app-3.4.15/tools/putty/plink.exe,]
-[40m[37mdbug[39m[22m[49m: SourceTree.Repo.RepoHandlerGitOld[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
+      Start localprocess [32148304] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false remote -v] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.0.2.11 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=<HOME>,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.0.2.11 2182 192.0.2.10 22,MOTD_SHOWN=pam,HOME=<HOME>,PATH=<HOME>/.dotnet/tools:<HOME>/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/app-s-pkg/app-s/app-3.4.15/tools/putty,DOTNET_ROOT=<HOME>/.local/share/ldp/dotnet,USER=<user>,LOGNAME=<user>,PLINK_PROTOCOL=ssh,path=<HOME>/.local/share/Atlassian/app-s/git_extras;<HOME>/.local/share/Atlassian/app-s/gitflow_local/gitflow;bin;bin;;/tmp/app-s-pkg/app-s/app-3.4.15/tools;<HOME>/.dotnet/tools:<HOME>/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/app-s-pkg/app-s/app-3.4.15/tools/putty/plink.exe,]
+[40m[37mdbug[39m[22m[49m: app-s.Repo.RepoHandlerGitOld[0]
       Start for [/tmp/stgit]
-[40m[37mdbug[39m[22m[49m: SourceTree.Model.Repository[0]
+[40m[37mdbug[39m[22m[49m: app-s.Model.Repository[0]
       Called Checksummary for [/tmp/stgit]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Initialize localprocess [53046438]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
-      Start localprocess [53046438] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false branch -vv] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.168.15.125 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=/home/links-dev,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.168.15.125 2182 192.168.15.127 22,MOTD_SHOWN=pam,HOME=/home/links-dev,PATH=/home/links-dev/.dotnet/tools:/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,DOTNET_ROOT=/home/links-dev/.local/share/ldp/dotnet,USER=links-dev,LOGNAME=links-dev,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/tmp/stpkg/SourceTree/app-3.4.15/tools;/home/links-dev/.dotnet/tools:/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/stpkg/SourceTree/app-3.4.15/tools/putty/plink.exe,]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
+      Start localprocess [53046438] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false branch -vv] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.0.2.11 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=<HOME>,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.0.2.11 2182 192.0.2.10 22,MOTD_SHOWN=pam,HOME=<HOME>,PATH=<HOME>/.dotnet/tools:<HOME>/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/app-s-pkg/app-s/app-3.4.15/tools/putty,DOTNET_ROOT=<HOME>/.local/share/ldp/dotnet,USER=<user>,LOGNAME=<user>,PLINK_PROTOCOL=ssh,path=<HOME>/.local/share/Atlassian/app-s/git_extras;<HOME>/.local/share/Atlassian/app-s/gitflow_local/gitflow;bin;bin;;/tmp/app-s-pkg/app-s/app-3.4.15/tools;<HOME>/.dotnet/tools:<HOME>/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/app-s-pkg/app-s/app-3.4.15/tools/putty/plink.exe,]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Initialize localprocess [45118250]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Initialize localprocess [13226968]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Completed localprocess [32148304] [0] [] []
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Elapsed time  localprocess [32148304] [00:00:00.0154148]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
-      Start localprocess [13226968] [/tmp/>bin\git.exe lfs version] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.168.15.125 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=/home/links-dev,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.168.15.125 2182 192.168.15.127 22,MOTD_SHOWN=pam,HOME=/home/links-dev,PATH=/home/links-dev/.dotnet/tools:/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,DOTNET_ROOT=/home/links-dev/.local/share/ldp/dotnet,USER=links-dev,LOGNAME=links-dev,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/tmp/stpkg/SourceTree/app-3.4.15/tools;/home/links-dev/.dotnet/tools:/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/stpkg/SourceTree/app-3.4.15/tools/putty/plink.exe,]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
-      Start localprocess [45118250] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false branch -r] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.168.15.125 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=/home/links-dev,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.168.15.125 2182 192.168.15.127 22,MOTD_SHOWN=pam,HOME=/home/links-dev,PATH=/home/links-dev/.dotnet/tools:/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,DOTNET_ROOT=/home/links-dev/.local/share/ldp/dotnet,USER=links-dev,LOGNAME=links-dev,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/tmp/stpkg/SourceTree/app-3.4.15/tools;/home/links-dev/.dotnet/tools:/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/stpkg/SourceTree/app-3.4.15/tools/putty/plink.exe,]
-[40m[37mdbug[39m[22m[49m: SourceTree.Model.Repository[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
+      Start localprocess [13226968] [/tmp/>bin\git.exe lfs version] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.0.2.11 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=<HOME>,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.0.2.11 2182 192.0.2.10 22,MOTD_SHOWN=pam,HOME=<HOME>,PATH=<HOME>/.dotnet/tools:<HOME>/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/app-s-pkg/app-s/app-3.4.15/tools/putty,DOTNET_ROOT=<HOME>/.local/share/ldp/dotnet,USER=<user>,LOGNAME=<user>,PLINK_PROTOCOL=ssh,path=<HOME>/.local/share/Atlassian/app-s/git_extras;<HOME>/.local/share/Atlassian/app-s/gitflow_local/gitflow;bin;bin;;/tmp/app-s-pkg/app-s/app-3.4.15/tools;<HOME>/.dotnet/tools:<HOME>/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/app-s-pkg/app-s/app-3.4.15/tools/putty/plink.exe,]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
+      Start localprocess [45118250] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false branch -r] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.0.2.11 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=<HOME>,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.0.2.11 2182 192.0.2.10 22,MOTD_SHOWN=pam,HOME=<HOME>,PATH=<HOME>/.dotnet/tools:<HOME>/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/app-s-pkg/app-s/app-3.4.15/tools/putty,DOTNET_ROOT=<HOME>/.local/share/ldp/dotnet,USER=<user>,LOGNAME=<user>,PLINK_PROTOCOL=ssh,path=<HOME>/.local/share/Atlassian/app-s/git_extras;<HOME>/.local/share/Atlassian/app-s/gitflow_local/gitflow;bin;bin;;/tmp/app-s-pkg/app-s/app-3.4.15/tools;<HOME>/.dotnet/tools:<HOME>/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/app-s-pkg/app-s/app-3.4.15/tools/putty/plink.exe,]
+[40m[37mdbug[39m[22m[49m: app-s.Model.Repository[0]
       Called Checksummary for [/tmp/stgit]
-[40m[37mdbug[39m[22m[49m: SourceTree.Model.Repository[0]
+[40m[37mdbug[39m[22m[49m: app-s.Model.Repository[0]
       Called Checksummary for [/tmp/stgit]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Completed localprocess [53046438] [0] [  feature-x a7bbb0d first
       * main      83d4fa4 probe-commit from ops-check
       ] []
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Elapsed time  localprocess [53046438] [00:00:00.0215198]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Completed localprocess [45118250] [0] [] []
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Elapsed time  localprocess [45118250] [00:00:00.0119296]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Repo Process Error: git：'lfs' 不是一个 git 命令。参见 'git --help'。
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Repo Process Error: 
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Repo Process Error: 最相似的命令是
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Repo Process Error: 	log
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Completed localprocess [13226968] [0] [] [git：'lfs' 不是一个 git 命令。参见 'git --help'。
       
       最相似的命令是
       	log
       ]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Elapsed time  localprocess [13226968] [00:00:00.0149336]
-[40m[37mdbug[39m[22m[49m: SourceTree.Repo.RepoHandlerGitOld[0]
+[40m[37mdbug[39m[22m[49m: app-s.Repo.RepoHandlerGitOld[0]
       Unable to parse Git-Lfs version {output}
-[40m[37mdbug[39m[22m[49m: SourceTree.ViewModel.SidebarViewModel[0]
+[40m[37mdbug[39m[22m[49m: app-s.ViewModel.SidebarViewModel[0]
       Time elapsed [739935.22:44:08.5686405]
-[40m[37mdbug[39m[22m[49m: SourceTree.ViewModel.SidebarViewModel[0]
+[40m[37mdbug[39m[22m[49m: app-s.ViewModel.SidebarViewModel[0]
       Sidebar Refresh: Spinner stopped
-[40m[37mdbug[39m[22m[49m: SourceTree.ViewModel.SidebarViewModel[0]
+[40m[37mdbug[39m[22m[49m: app-s.ViewModel.SidebarViewModel[0]
       Sidebar Refresh: Recurse submodules start
-[40m[37mdbug[39m[22m[49m: SourceTree.Repo.RepoHandlerGitOld[0]
+[40m[37mdbug[39m[22m[49m: app-s.Repo.RepoHandlerGitOld[0]
       Start for [/tmp/stgit]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Initialize localprocess [15246445]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
-      Start localprocess [15246445] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false rev-parse --abbrev-ref HEAD] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.168.15.125 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=/home/links-dev,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.168.15.125 2182 192.168.15.127 22,MOTD_SHOWN=pam,HOME=/home/links-dev,PATH=/home/links-dev/.dotnet/tools:/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,DOTNET_ROOT=/home/links-dev/.local/share/ldp/dotnet,USER=links-dev,LOGNAME=links-dev,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/tmp/stpkg/SourceTree/app-3.4.15/tools;/home/links-dev/.dotnet/tools:/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/stpkg/SourceTree/app-3.4.15/tools/putty/plink.exe,]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
+      Start localprocess [15246445] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false rev-parse --abbrev-ref HEAD] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.0.2.11 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=<HOME>,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.0.2.11 2182 192.0.2.10 22,MOTD_SHOWN=pam,HOME=<HOME>,PATH=<HOME>/.dotnet/tools:<HOME>/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/app-s-pkg/app-s/app-3.4.15/tools/putty,DOTNET_ROOT=<HOME>/.local/share/ldp/dotnet,USER=<user>,LOGNAME=<user>,PLINK_PROTOCOL=ssh,path=<HOME>/.local/share/Atlassian/app-s/git_extras;<HOME>/.local/share/Atlassian/app-s/gitflow_local/gitflow;bin;bin;;/tmp/app-s-pkg/app-s/app-3.4.15/tools;<HOME>/.dotnet/tools:<HOME>/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/app-s-pkg/app-s/app-3.4.15/tools/putty/plink.exe,]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Completed localprocess [15246445] [0] [main
       ] []
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Elapsed time  localprocess [15246445] [00:00:00.0046300]
-[40m[37mdbug[39m[22m[49m: SourceTree.Analytics.Services.AnalyticsService[0]
-      POST Interaction submission: {"batch":[{"messageId":"df9705ae-11aa-48d3-bfdd-500c50e0d006","anonymousId":"d03e90dc-391b-44f6-a53e-0fd253280f43","userId":"00000000-0000-0000-0000-000000000000","timestamp":"2026-11-16T22:44:08.4742883+08:00","type":"track","event":"repository opened","properties":{"userIdType":"UUID","tenantIdType":"none","eventType":"track","env":"prod","product":"sourcetree","origin":"desktop","version":"3.4.15.0","source":"repositoryScreen","actionSubject":"repository","action":"opened","platform":"windows","attributes":{"scmProvider":"Others"}}}],"sentAt":"2026-11-16T22:44:08.5547566+08:00","context":{"library":{"name":"analytics-sourcetree-net","version":"3.4.15"},"userAgent":" SourcetreeForWindows/3.4.15","locale":"zh-CN","timezone":null}}
-[40m[37mdbug[39m[22m[49m: SourceTree.Analytics.Services.AnalyticsService[0]
+[40m[37mdbug[39m[22m[49m: app-s.Analytics.Services.AnalyticsService[0]
+      POST Interaction submission: {"batch":[{"messageId":"df9705ae-11aa-48d3-bfdd-500c50e0d006","anonymousId":"d03e90dc-391b-44f6-a53e-0fd253280f43","userId":"00000000-0000-0000-0000-000000000000","timestamp":"2026-11-16T22:44:08.4742883+08:00","type":"track","event":"repository opened","properties":{"userIdType":"UUID","tenantIdType":"none","eventType":"track","env":"prod","product":"app-s","origin":"desktop","version":"3.4.15.0","source":"repositoryScreen","actionSubject":"repository","action":"opened","platform":"windows","attributes":{"scmProvider":"Others"}}}],"sentAt":"2026-11-16T22:44:08.5547566+08:00","context":{"library":{"name":"analytics-app-s-net","version":"3.4.15"},"userAgent":" SourcetreeForWindows/3.4.15","locale":"zh-CN","timezone":null}}
+[40m[37mdbug[39m[22m[49m: app-s.Analytics.Services.AnalyticsService[0]
       POST Interaction submission success
-[40m[37mdbug[39m[22m[49m: SourceTree.View.CommitAndFileStatusView[0]
+[40m[37mdbug[39m[22m[49m: app-s.View.CommitAndFileStatusView[0]
       Attempt to load Custom Dictionary
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.SpellChecker[0]
-      Attempt to get [/home/links-dev/.local/share/Atlassian/SourceTree/dictionary.lex]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.SpellChecker[0]
-      Got [/home/links-dev/.local/share/Atlassian/SourceTree/dictionary.lex]
-[40m[37mdbug[39m[22m[49m: SourceTree.View.CommitAndFileStatusView[0]
-      Loaded Custom Dictionary [/home/links-dev/.local/share/Atlassian/SourceTree/dictionary.lex]
-[40m[37mdbug[39m[22m[49m: SourceTree.View.CommitAndFileStatusView[0]
-      Attempt to add Custom Dictionary [/home/links-dev/.local/share/Atlassian/SourceTree/dictionary.lex]
-[40m[37mdbug[39m[22m[49m: SourceTree.View.CommitAndFileStatusView[0]
-      Added Custom Dictionary [/home/links-dev/.local/share/Atlassian/SourceTree/dictionary.lex]
-[40m[37mdbug[39m[22m[49m: SourceTree.Analytics.Emau.EMauSubmissionService[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.SpellChecker[0]
+      Attempt to get [<HOME>/.local/share/Atlassian/app-s/dictionary.lex]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.SpellChecker[0]
+      Got [<HOME>/.local/share/Atlassian/app-s/dictionary.lex]
+[40m[37mdbug[39m[22m[49m: app-s.View.CommitAndFileStatusView[0]
+      Loaded Custom Dictionary [<HOME>/.local/share/Atlassian/app-s/dictionary.lex]
+[40m[37mdbug[39m[22m[49m: app-s.View.CommitAndFileStatusView[0]
+      Attempt to add Custom Dictionary [<HOME>/.local/share/Atlassian/app-s/dictionary.lex]
+[40m[37mdbug[39m[22m[49m: app-s.View.CommitAndFileStatusView[0]
+      Added Custom Dictionary [<HOME>/.local/share/Atlassian/app-s/dictionary.lex]
+[40m[37mdbug[39m[22m[49m: app-s.Analytics.Emau.EMauSubmissionService[0]
       Launch submission service?
-[40m[37mdbug[39m[22m[49m: SourceTree.Analytics.Emau.EMauSubmissionService[0]
+[40m[37mdbug[39m[22m[49m: app-s.Analytics.Emau.EMauSubmissionService[0]
       Launching submission service
-[40m[37mdbug[39m[22m[49m: SourceTree.Repo.RepoHandlerGitOld[0]
+[40m[37mdbug[39m[22m[49m: app-s.Repo.RepoHandlerGitOld[0]
       Start for [/tmp/stgit]
-[40m[37mdbug[39m[22m[49m: SourceTree.Repo.RepoHandlerGitOld[0]
+[40m[37mdbug[39m[22m[49m: app-s.Repo.RepoHandlerGitOld[0]
       Start for [/tmp/stgit]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Initialize localprocess [38091580]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
-      Start localprocess [38091580] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false config --local --get core.gvfs] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.168.15.125 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=/home/links-dev,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.168.15.125 2182 192.168.15.127 22,MOTD_SHOWN=pam,HOME=/home/links-dev,PATH=/home/links-dev/.dotnet/tools:/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,DOTNET_ROOT=/home/links-dev/.local/share/ldp/dotnet,USER=links-dev,LOGNAME=links-dev,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/tmp/stpkg/SourceTree/app-3.4.15/tools;/home/links-dev/.dotnet/tools:/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/stpkg/SourceTree/app-3.4.15/tools/putty/plink.exe,]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
+      Start localprocess [38091580] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false config --local --get core.gvfs] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.0.2.11 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=<HOME>,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.0.2.11 2182 192.0.2.10 22,MOTD_SHOWN=pam,HOME=<HOME>,PATH=<HOME>/.dotnet/tools:<HOME>/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/app-s-pkg/app-s/app-3.4.15/tools/putty,DOTNET_ROOT=<HOME>/.local/share/ldp/dotnet,USER=<user>,LOGNAME=<user>,PLINK_PROTOCOL=ssh,path=<HOME>/.local/share/Atlassian/app-s/git_extras;<HOME>/.local/share/Atlassian/app-s/gitflow_local/gitflow;bin;bin;;/tmp/app-s-pkg/app-s/app-3.4.15/tools;<HOME>/.dotnet/tools:<HOME>/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/app-s-pkg/app-s/app-3.4.15/tools/putty/plink.exe,]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Completed localprocess [38091580] [0] [] []
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Elapsed time  localprocess [38091580] [00:00:00.0107770]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Initialize localprocess [14976034]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
-      Start localprocess [14976034] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false status --porcelain --ignore-submodules=dirty --untracked-files=all] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.168.15.125 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=/home/links-dev,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.168.15.125 2182 192.168.15.127 22,MOTD_SHOWN=pam,HOME=/home/links-dev,PATH=/home/links-dev/.dotnet/tools:/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,DOTNET_ROOT=/home/links-dev/.local/share/ldp/dotnet,USER=links-dev,LOGNAME=links-dev,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/tmp/stpkg/SourceTree/app-3.4.15/tools;/home/links-dev/.dotnet/tools:/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/stpkg/SourceTree/app-3.4.15/tools/putty/plink.exe,]
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
+      Start localprocess [14976034] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false status --porcelain --ignore-submodules=dirty --untracked-files=all] env=[XDG_SESSION_TYPE=tty,XDG_SESSION_CLASS=user,WPF_LINUX_UI_FONT=Noto Sans CJK SC,SHELL=/bin/bash,LANGUAGE=zh_CN:zh,SSH_CLIENT=192.0.2.11 2182 22,WPF_LINUX_WIN32_SHIM=.,XDG_RUNTIME_DIR=/run/user/1000,LANG=zh_CN.UTF-8,WPF_LINUX_ATSPI=0,DISPLAY=:407,SHLVL=0,LD_LIBRARY_PATH=<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PWD=<HOME>,XDG_SESSION_ID=977,_=/usr/bin/timeout,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,DOTNET_ReadyToRun=0,SSH_CONNECTION=192.0.2.11 2182 192.0.2.10 22,MOTD_SHOWN=pam,HOME=<HOME>,PATH=<HOME>/.dotnet/tools:<HOME>/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/app-s-pkg/app-s/app-3.4.15/tools/putty,DOTNET_ROOT=<HOME>/.local/share/ldp/dotnet,USER=<user>,LOGNAME=<user>,PLINK_PROTOCOL=ssh,path=<HOME>/.local/share/Atlassian/app-s/git_extras;<HOME>/.local/share/Atlassian/app-s/gitflow_local/gitflow;bin;bin;;/tmp/app-s-pkg/app-s/app-3.4.15/tools;<HOME>/.dotnet/tools:<HOME>/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/app-s-pkg/app-s/app-3.4.15/tools/putty/plink.exe,]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Completed localprocess [14976034] [0] [?? README.md
       ?? difftest.txt
       ] []
-[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+[40m[37mdbug[39m[22m[49m: app-s.Utils.RepoProcess[0]
       Elapsed time  localprocess [14976034] [00:00:00.0057210]
-[41m[30mfail[39m[22m[49m: SourceTree.App[0]
+[41m[30mfail[39m[22m[49m: app-s.App[0]
       Cannot resolve all property references in the property path 'RenderTransform.ScaleX'. Verify that applicable objects support the properties.
 System.InvalidOperationException: Cannot resolve all property references in the property path 'RenderTransform.ScaleX'. Verify that applicable objects support the properties.
    at System.Windows.Media.Animation.Storyboard.VerifyPathIsAnimatable(PropertyPath path)
@@ -712,7 +712,7 @@ System.InvalidOperationException: Cannot resolve all property references in the 
    at System.Windows.Media.MediaContext.RenderMessageHandler(Object resizedCompositionTarget)
    at System.Windows.Threading.ExceptionWrapper.InternalRealCall(Delegate callback, Object args, Int32 numArgs)
    at System.Windows.Threading.ExceptionWrapper.TryCatchWhen(Object source, Delegate callback, Object args, Int32 numArgs, Delegate catchHandler)
-[41m[30mfail[39m[22m[49m: SourceTree.App[0]
+[41m[30mfail[39m[22m[49m: app-s.App[0]
       Cannot resolve all property references in the property path 'RenderTransform.ScaleX'. Verify that applicable objects support the properties.
 System.InvalidOperationException: Cannot resolve all property references in the property path 'RenderTransform.ScaleX'. Verify that applicable objects support the properties.
    at System.Windows.Media.Animation.Storyboard.VerifyPathIsAnimatable(PropertyPath path)
@@ -741,7 +741,7 @@ System.InvalidOperationException: Cannot resolve all property references in the 
    at System.Windows.Media.MediaContext.RenderMessageHandler(Object resizedCompositionTarget)
    at System.Windows.Threading.ExceptionWrapper.InternalRealCall(Delegate callback, Object args, Int32 numArgs)
    at System.Windows.Threading.ExceptionWrapper.TryCatchWhen(Object source, Delegate callback, Object args, Int32 numArgs, Delegate catchHandler)
-[41m[30mfail[39m[22m[49m: SourceTree.App[0]
+[41m[30mfail[39m[22m[49m: app-s.App[0]
       Cannot resolve all property references in the property path 'RenderTransform.ScaleX'. Verify that applicable objects support the properties. The application is terminating.
 System.InvalidOperationException: Cannot resolve all property references in the property path 'RenderTransform.ScaleX'. Verify that applicable objects support the properties.
    at System.Windows.Media.Animation.Storyboard.VerifyPathIsAnimatable(PropertyPath path)

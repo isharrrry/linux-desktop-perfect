@@ -32,7 +32,7 @@
 
 ## 3. 工具
 
-`/home/links-dev/deploy-artifacts/pm0109/qa-pm0139-independent.py`
+`<HOME>/deploy-artifacts/pm0109/qa-pm0139-independent.py`
 - 用法：`python3 qa-pm0139-independent.py --log <raw.log> --header <header.md> --out <dir>`
 - 退出码：`0=PASS`、`2=FAIL`、`3=输入缺失`
 - 输出：`summary.txt`（人读）、`verdict.json`（机读，含 C1–C5 计数与分桶）
@@ -100,7 +100,7 @@ SMALL  env=86575bd8 n=3 s1=1.11..4.13ms small=3/3 representative=no     → INSU
 5. 保留 §2/§7 全部判据（配对、`ts_us` 相等、`content_state`、`env_hash` 单一、warmup 2 帧、代表性、小帧单桶）。
 6. `view=unknown` 按 A 方案接受（本批不重跑）；下一轮补 `WPF_LINUX_S1_VIEW` 后 `env_hash` 会变，**新旧两批不混比**。
 
-工具：`/home/links-dev/deploy-artifacts/pm0109/qa-pm0139-bucket-stats.py`（sha `105a54b4…`），用法
+工具：`<HOME>/deploy-artifacts/pm0109/qa-pm0139-bucket-stats.py`（sha `105a54b4…`），用法
 `python3 qa-pm0139-bucket-stats.py --log <round.log> --pulses <stim-pulses.log> --out <dir>`
 退出码：`0=PASS`、`4=RANGE_STOP`、`5=INSUFFICIENT`、`3=输入缺失`。
 

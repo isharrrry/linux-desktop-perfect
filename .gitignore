@@ -112,7 +112,7 @@ node_modules/
 /60-deliver/dist/
 
 # 历史判读记录与内部读数（不含实名/私有路径，不随公开仓）；由 2026-11-30 清理移出索引
-30-design/JUDGE-*.txt
+30-design/过程记录/JUDGE-*.txt
 50-verify/pm0109/读数/
 50-verify/pm0102/读数/
 50-verify/pm0111/读数/

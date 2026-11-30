@@ -3,8 +3,8 @@
 # 用假日志持续喂 [PRESENT]+[S1_SPLIT] 配对行，用替身 xdotool（只 sleep）走完激励计时与配对核对
 # 判据：header.md 有激励窗口段与配对核对段；stim-pulses.log 有真实脉冲行；BASELINE=PASS
 set -u
-P=/home/links-dev/netTest/GitProj/linux-desktop-perfect/50-verify/perf
-D=/home/links-dev/deploy-artifacts/pm0139/offline-$(date +%Y%m%d-%H%M%S)
+P=${HOME}/netTest/GitProj/linux-desktop-perfect/50-verify/perf
+D=${HOME}/deploy-artifacts/pm0139/offline-$(date +%Y%m%d-%H%M%S)
 mkdir -p "$D/bin" || exit 9
 cat > "$D/bin/xdotool" <<'X'
 #!/bin/bash

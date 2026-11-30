@@ -26,14 +26,14 @@ bash 50-verify/pm0109/qa-stage4-table.sh --tier t2 --tag final-t2-778876 \
   --launch '5113539:[LAUNCH] 2026-11-19_11:09:08 launch-10-7env-atspi1.sh pid=778876' \
   --geom 600x518+144,96 \
   --shim-sha a83bb224ed8d893ea5a13c36 --shim-bytes 820944 --shim-inode 4757443 \
-  --verdict /home/links-dev/deploy-artifacts/pm0109-tier2/20261119-111159/qa-judge.json \
+  --verdict <HOME>/deploy-artifacts/pm0109-tier2/20261119-111159/qa-judge.json \
   --note 'content_ae=78210 c3_client=124,166 action_xy_fallback=0 driver=own-harness XTEST-inject non-semantic-Invoke'
 ```
 
 生成行：
 
 ```
-| t2 | final-t2-778876 | 2026-11-19_12:29:12 | a83bb224ed8d893ea5a13c36 | 820944 | 4757443 | 778876 | 600x518+144,96 | PASS |  verdict_json=/home/links-dev/deploy-artifacts/pm0109-tier2/20261119-111159/qa-judge.json note=content_ae=78210 c3_client=124,166 action_xy_fallback=0 driver=own-harness XTEST-inject non-semantic-Invoke |
+| t2 | final-t2-778876 | 2026-11-19_12:29:12 | a83bb224ed8d893ea5a13c36 | 820944 | 4757443 | 778876 | 600x518+144,96 | PASS |  verdict_json=<HOME>/deploy-artifacts/pm0109-tier2/20261119-111159/qa-judge.json note=content_ae=78210 c3_client=124,166 action_xy_fallback=0 driver=own-harness XTEST-inject non-semantic-Invoke |
 ```
 
 行 JSON：`deploy-artifacts/pm0109-table/row-20261119-122912.json`，`meta_override` = `pid=778876(live=839070);geom=600x518+144,96;shim=override;launch=explicit;`

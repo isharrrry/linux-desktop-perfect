@@ -51,14 +51,14 @@ Undefined command: "infothreads".  Try "help".
 Thread 43 (Thread 0x7fe2c1bff640 (LWP 424571) ".NET File Watch"):
 #0  __GI___libc_read (nbytes=32768, buf=0x7ff1a636f440, fd=438) at ../sysdeps/unix/sysv/linux/read.c:26
 #1  __GI___libc_read (fd=438, buf=0x7ff1a636f440, nbytes=32768) at ../sysdeps/unix/sysv/linux/read.c:24
-#2  0x00007ffff7a8c97e in SystemNative_Read () from /home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.NETCore.App/10.0.12/libSystem.Native.so
+#2  0x00007ffff7a8c97e in SystemNative_Read () from <HOME>/.local/share/ldp/dotnet/shared/Microsoft.NETCore.App/10.0.12/libSystem.Native.so
 #3  0x00007fff7c1e43ab in ?? ()
 #4  0x0000000000000000 in ?? ()
 
 Thread 42 (Thread 0x7fe2e4bff640 (LWP 424504) ".NET System Eve"):
 #0  0x00007ffff7918d1f in __GI___poll (fds=0x7fe2e4bfe6f0, nfds=2, timeout=-1) at ../sysdeps/unix/sysv/linux/poll.c:29
-#1  0x00007ff176715de2 in wait_for_input.isra () from /home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/shcore.dll
-#2  0x00007ff176718740 in GetMessageW () from /home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/shcore.dll
+#1  0x00007ff176715de2 in wait_for_input.isra () from <HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/shcore.dll
+#2  0x00007ff176718740 in GetMessageW () from <HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/shcore.dll
 #3  0x00007fff81c79e53 in ?? ()
 #4  0x00007fe2e4bfea10 in ?? ()
 #5  0x00007fe2e4bfea10 in ?? ()
@@ -404,7 +404,7 @@ Thread 27 (Thread 0x7ff13c9ff640 (LWP 424153) "PrioritySchedul"):
 
 Thread 26 (Thread 0x7ff175dff640 (LWP 424134) ".NET Sockets"):
 #0  0x00007ffff7925ebe in epoll_wait (epfd=386, events=0x7ff150014450, maxevents=1024, timeout=-1) at ../sysdeps/unix/sysv/linux/epoll_wait.c:30
-#1  0x00007ffff7a90032 in SystemNative_WaitForSocketEvents () from /home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.NETCore.App/10.0.12/libSystem.Native.so
+#1  0x00007ffff7a90032 in SystemNative_WaitForSocketEvents () from <HOME>/.local/share/ldp/dotnet/shared/Microsoft.NETCore.App/10.0.12/libSystem.Native.so
 #2  0x00007fff8008a9ca in ?? ()
 #3  0x0000000000000001 in ?? ()
 #4  0x00007ff175dfed40 in ?? ()
@@ -424,7 +424,7 @@ Thread 24 (Thread 0x7ff13dbfe640 (LWP 424130) ".NET Finalizer"):
 #2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x555556173608, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
 #3  0x00007ffff7893a01 in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0x555556173610, cond=0x5555561735e0) at ./nptl/pthread_cond_wait.c:503
 #4  ___pthread_cond_wait (cond=0x5555561735e0, mutex=0x555556173610) at ./nptl/pthread_cond_wait.c:627
-#5  0x00007ff17e85da92 in ?? () from /home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/wpfgfx_cor3.so
+#5  0x00007ff17e85da92 in ?? () from <HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/wpfgfx_cor3.so
 #6  0x00007fe368c00028 in ?? ()
 #7  0x00007fe36b004468 in ?? ()
 #8  0x00007ff13dbfdd70 in ?? ()
@@ -566,7 +566,7 @@ Thread 15 (Thread 0x7fff7cfc4640 (LWP 424071) ".NET TP Gate"):
 Thread 13 (Thread 0x7ff15f9ff640 (LWP 424069) ".NET File Watch"):
 #0  __GI___libc_read (nbytes=8192, buf=0x7ff1a37f1388, fd=190) at ../sysdeps/unix/sysv/linux/read.c:26
 #1  __GI___libc_read (fd=190, buf=0x7ff1a37f1388, nbytes=8192) at ../sysdeps/unix/sysv/linux/read.c:24
-#2  0x00007ffff7a8c97e in SystemNative_Read () from /home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.NETCore.App/10.0.12/libSystem.Native.so
+#2  0x00007ffff7a8c97e in SystemNative_Read () from <HOME>/.local/share/ldp/dotnet/shared/Microsoft.NETCore.App/10.0.12/libSystem.Native.so
 #3  0x00007fff7c1e43ab in ?? ()
 #4  0x0000000000000000 in ?? ()
 
@@ -629,7 +629,7 @@ Thread 11 (Thread 0x7ff1755fe640 (LWP 424022) ".NET Timer"):
 Thread 9 (Thread 0x7ff176ffe640 (LWP 424018) ".NET SigHandler"):
 #0  __GI___libc_read (nbytes=1, buf=0x7ff176ffde1f, fd=103) at ../sysdeps/unix/sysv/linux/read.c:26
 #1  __GI___libc_read (fd=103, buf=0x7ff176ffde1f, nbytes=1) at ../sysdeps/unix/sysv/linux/read.c:24
-#2  0x00007ffff7a92b1f in ?? () from /home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.NETCore.App/10.0.12/libSystem.Native.so
+#2  0x00007ffff7a92b1f in ?? () from <HOME>/.local/share/ldp/dotnet/shared/Microsoft.NETCore.App/10.0.12/libSystem.Native.so
 #3  0x00007ffff7894a83 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:442
 #4  0x00007ffff79268e0 in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:81
 
@@ -744,32 +744,32 @@ Thread 2 (Thread 0x7fff7800f640 (LWP 424011) ".NET SynchManag"):
 #4  0x00007ffff79268e0 in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:81
 
 Thread 1 (Thread 0x7ffff7e92740 (LWP 423991) "dotnet"):
-#0  0x00007fe318ccfcfb in ?? () from /home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/libSkiaSharp.so
-#1  0x00007fe318cd0a85 in ?? () from /home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/libSkiaSharp.so
-#2  0x00007fe31906225d in ?? () from /home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/libSkiaSharp.so
-#3  0x00007fe31904091b in ?? () from /home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/libSkiaSharp.so
-#4  0x00007fe319030ad5 in ?? () from /home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/libSkiaSharp.so
-#5  0x00007fe318c8b5aa in ?? () from /home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/libSkiaSharp.so
-#6  0x00007fe318c89a96 in ?? () from /home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/libSkiaSharp.so
-#7  0x00007ff17e87da7a in ?? () from /home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/wpfgfx_cor3.so
-#8  0x00007ff17e94f681 in ?? () from /home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/wpfgfx_cor3.so
-#9  0x00007ff17e94f64c in ?? () from /home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/wpfgfx_cor3.so
-#10 0x00007ff17e94f64c in ?? () from /home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/wpfgfx_cor3.so
-#11 0x00007ff17e94f64c in ?? () from /home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/wpfgfx_cor3.so
-#12 0x00007ff17e94f64c in ?? () from /home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/wpfgfx_cor3.so
-#13 0x00007ff17e94f64c in ?? () from /home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/wpfgfx_cor3.so
-#14 0x00007ff17e94f64c in ?? () from /home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/wpfgfx_cor3.so
-#15 0x00007ff17e94f64c in ?? () from /home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/wpfgfx_cor3.so
-#16 0x00007ff17e94f64c in ?? () from /home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/wpfgfx_cor3.so
-#17 0x00007ff17e94f64c in ?? () from /home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/wpfgfx_cor3.so
-#18 0x00007ff17e94ef90 in ?? () from /home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/wpfgfx_cor3.so
-#19 0x00007ff17e973868 in ?? () from /home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/wpfgfx_cor3.so
-#20 0x00007ff17e972a75 in ?? () from /home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/wpfgfx_cor3.so
-#21 0x00007ff17e97100b in ?? () from /home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/wpfgfx_cor3.so
-#22 0x00007ff17e96fc77 in ?? () from /home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/wpfgfx_cor3.so
-#23 0x00007ff17e970dfa in ?? () from /home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/wpfgfx_cor3.so
-#24 0x00007ff17e95cb39 in ?? () from /home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/wpfgfx_cor3.so
-#25 0x00007ff17e988749 in MilChannel_CommitChannel () from /home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/wpfgfx_cor3.so
+#0  0x00007fe318ccfcfb in ?? () from <HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/libSkiaSharp.so
+#1  0x00007fe318cd0a85 in ?? () from <HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/libSkiaSharp.so
+#2  0x00007fe31906225d in ?? () from <HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/libSkiaSharp.so
+#3  0x00007fe31904091b in ?? () from <HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/libSkiaSharp.so
+#4  0x00007fe319030ad5 in ?? () from <HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/libSkiaSharp.so
+#5  0x00007fe318c8b5aa in ?? () from <HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/libSkiaSharp.so
+#6  0x00007fe318c89a96 in ?? () from <HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/libSkiaSharp.so
+#7  0x00007ff17e87da7a in ?? () from <HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/wpfgfx_cor3.so
+#8  0x00007ff17e94f681 in ?? () from <HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/wpfgfx_cor3.so
+#9  0x00007ff17e94f64c in ?? () from <HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/wpfgfx_cor3.so
+#10 0x00007ff17e94f64c in ?? () from <HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/wpfgfx_cor3.so
+#11 0x00007ff17e94f64c in ?? () from <HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/wpfgfx_cor3.so
+#12 0x00007ff17e94f64c in ?? () from <HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/wpfgfx_cor3.so
+#13 0x00007ff17e94f64c in ?? () from <HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/wpfgfx_cor3.so
+#14 0x00007ff17e94f64c in ?? () from <HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/wpfgfx_cor3.so
+#15 0x00007ff17e94f64c in ?? () from <HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/wpfgfx_cor3.so
+#16 0x00007ff17e94f64c in ?? () from <HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/wpfgfx_cor3.so
+#17 0x00007ff17e94f64c in ?? () from <HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/wpfgfx_cor3.so
+#18 0x00007ff17e94ef90 in ?? () from <HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/wpfgfx_cor3.so
+#19 0x00007ff17e973868 in ?? () from <HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/wpfgfx_cor3.so
+#20 0x00007ff17e972a75 in ?? () from <HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/wpfgfx_cor3.so
+#21 0x00007ff17e97100b in ?? () from <HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/wpfgfx_cor3.so
+#22 0x00007ff17e96fc77 in ?? () from <HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/wpfgfx_cor3.so
+#23 0x00007ff17e970dfa in ?? () from <HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/wpfgfx_cor3.so
+#24 0x00007ff17e95cb39 in ?? () from <HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/wpfgfx_cor3.so
+#25 0x00007ff17e988749 in MilChannel_CommitChannel () from <HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/wpfgfx_cor3.so
 #26 0x00007fff837b5aba in ?? ()
 #27 0x00005555555a2850 in ?? ()
 #28 0x000000007f511feb in ?? ()

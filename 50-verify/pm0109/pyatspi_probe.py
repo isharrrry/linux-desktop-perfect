@@ -4,7 +4,7 @@
 只读：不 DoAction、不点任何东西。
 
 它回答：
-  1) 桌面枚举到几个 app、其中 SourceTree 别名几个（PM-0153 的 sourcetree_entries）；
+  1) 桌面枚举到几个 app、其中 app-s 别名几个（PM-0153 的 app-s_entries）；
   2) 能不能按名字走到真实控件、控制数、角色、有没有遍历错误；
   3) 该控件 queryComponent().getExtents() 能不能取到；
   4) 一行机器判据 PROBE_VERDICT（大肥鱼定：found=1 且 role=text 且 extents 非空 ⇒ pass=1）。
@@ -115,7 +115,7 @@ def app_path(a):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--bus", default=os.environ.get("AT_SPI_BUS_ADDRESS", ""))
-    ap.add_argument("--app", default="SourceTree")
+    ap.add_argument("--app", default="app-s")
     ap.add_argument("--timeout", type=int, default=90)
     ap.add_argument("--find", default=None)
     ap.add_argument("--extents", default=None)
@@ -268,7 +268,7 @@ def main():
     # Cache.GetItems 直接走 gdbus 再验一次（不经 pyatspi）
     try:
         out = subprocess.run(
-            ["gdbus", "call", "--address", args.bus, "--dest", "org.a11y.atspi.SourceTree",
+            ["gdbus", "call", "--address", args.bus, "--dest", "org.a11y.atspi.app-s",
              "--object-path", "/org/a11y/atspi/cache",
              "--method", "org.a11y.atspi.Cache.GetItems"],
             capture_output=True, text=True, timeout=10)

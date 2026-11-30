@@ -4,11 +4,11 @@
 - 执行：质量和测试专家
 - 实例：PID 417566、窗口 `0x03200008`、`[LAUNCH]` 第 127,733 行（22:41:17）、600×518
 - 件：shim `76dbd3c2`、WB `06c470e0`、PC `ca0a2e6e`、wpfgfx 计时件 `fa11e67f`；WPF env 9 条（含 `PRESENT3=1`、`NCHIT_GUARD=1`）
-- 仓库：`/home/links-dev/stgit-l2`（HEAD `427a512`、`M src.txt / A staged.txt / ?? note.txt`）
+- 仓库：`<HOME>/stgit-l2`（HEAD `427a512`、`M src.txt / A staged.txt / ?? note.txt`）
 
 ## 0. 必须先读的两条边界
 
-1. **切换仓库走的是改配置文件，不是用户路径。** `~/.local/share/Atlassian/SourceTree/opentabs.xml`（备份 `deploy-backup/opentabs-20261118-2242.xml`）——因为「添加仓库」的两个 UI 入口都会崩（粘贴 → 剪贴板 API 未实现；「…」浏览 → COM 未实现）。**报告里不得据此认为「打开仓库」链已通。**
+1. **切换仓库走的是改配置文件，不是用户路径。** `~/.local/share/Atlassian/app-s/opentabs.xml`（备份 `deploy-backup/opentabs-20261118-2242.xml`）——因为「添加仓库」的两个 UI 入口都会崩（粘贴 → 剪贴板 API 未实现；「…」浏览 → COM 未实现）。**报告里不得据此认为「打开仓库」链已通。**
 2. **自连 xrdp 会话（显示号 :10）**：功能项算数；延迟与字节数**仅作相对对比**，不并入真机口径。
 
 ## 1. 前置门（diff 文本必须出现）
@@ -53,7 +53,7 @@
 ## 6. 复跑
 
 ```bash
-bash /home/links-dev/deploy-freeze/qa-stage3/qa-stage3-l2-run.sh 0x03200008
+bash <HOME>/deploy-freeze/qa-stage3/qa-stage3-l2-run.sh 0x03200008
 ```
 
-原始数据：`/home/links-dev/deploy-artifacts/pm0102-fixture/l2-run-224512/`（`frames.csv`、`summary.json`、`present.txt`、`fw.err`、`load.log`）。
+原始数据：`<HOME>/deploy-artifacts/pm0102-fixture/l2-run-224512/`（`frames.csv`、`summary.json`、`present.txt`、`fw.err`、`load.log`）。

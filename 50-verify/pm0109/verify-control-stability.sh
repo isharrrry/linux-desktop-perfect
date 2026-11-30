@@ -13,12 +13,12 @@
 # 用法：
 #   bash verify-control-stability.sh                       # 私有 FX + :482 + 12 次
 #   bash verify-control-stability.sh --shim /path/x.so --samples 12
-# 输出：/home/links-dev/deploy-artifacts/pm0109-stability/<ts>/{samples.txt,app.err,report.json}
+# 输出：${HOME}/deploy-artifacts/pm0109-stability/<ts>/{samples.txt,app.err,report.json}
 
 set -uo pipefail
-FX=/home/links-dev/fx-private/dotnet
+FX=${HOME}/fx-private/dotnet
 DISP=:482
-APP=/home/links-dev/stpkg/SourceTree/app-3.4.15
+APP=${HOME}/app-s-pkg/app-s/app-3.4.15
 REPO=/tmp/stgit
 SHIM=""
 SAMPLES=12
@@ -45,7 +45,7 @@ done
 NAT="$FX/shared/Microsoft.WindowsDesktop.App/10.0.11"
 [ -n "$SHIM" ] || SHIM="$NAT/libwpfwin32.so"
 TS=$(date +%Y%m%d-%H%M%S)
-OUT=/home/links-dev/deploy-artifacts/pm0109-stability/$TS
+OUT=${HOME}/deploy-artifacts/pm0109-stability/$TS
 mkdir -p "$OUT"
 LOG="$OUT/steps.log"
 say(){ printf '== %s\n' "$*" | tee -a "$LOG"; }
@@ -54,22 +54,22 @@ cleanup(){ [ "$ATTACH" = "1" ] && return 0; [ -f "$OUT/.pids" ] && while read -r
 trap cleanup EXIT INT TERM
 
 # ── 前置检查：a11y 总线隔离 ────────────────────────────────────────
-# 为什么必须检：所有实例共用同一个 well-known 名 org.a11y.atspi.SourceTree，
+# 为什么必须检：所有实例共用同一个 well-known 名 org.a11y.atspi.app-s，
 # 多实例时后起的只能 IN_QUEUE，客户端问到的可能是别人的树 ⇒ 会得到假的 FAIL/假数据。
-# 判据：机器上只能有一个 SourceTree 实例，且它在总线上确实持有该名字。
+# 判据：机器上只能有一个 app-s 实例，且它在总线上确实持有该名字。
 check_bus_isolation(){
   local pids n
-  pids=$(pgrep -f "dotnet SourceTree.exe" 2>/dev/null | grep -v $$ | tr '\n' ' ')
+  pids=$(pgrep -f "dotnet app-s.exe" 2>/dev/null | grep -v $$ | tr '\n' ' ')
   n=$(echo "$pids" | wc -w)
   if [ "$n" -eq 0 ]; then
     if [ "$ATTACH" = "1" ]; then
-      say "BUS_ISOLATED=NO 停机：--attach 模式但机器上没有 SourceTree 实例"
+      say "BUS_ISOLATED=NO 停机：--attach 模式但机器上没有 app-s 实例"
       return 1
     fi
-    say "BUS_CHECK 没有运行中的 SourceTree 实例（本脚本会自己起一个）"
+    say "BUS_CHECK 没有运行中的 app-s 实例（本脚本会自己起一个）"
     return 0
   fi
-  say "BUS_CHECK 现存 SourceTree 实例数=$n"
+  say "BUS_CHECK 现存 app-s 实例数=$n"
   local d
   for d in $pids; do
     local disp
@@ -78,16 +78,16 @@ check_bus_isolation(){
   done
   if [ "$n" -gt 1 ]; then
     say "BUS_ISOLATED=NO 停机：$n 个实例共用同一个 well-known 名，采样会串树"
-    say "  处理：先停掉待测实例以外的所有 SourceTree（含私有根 :527），确认只剩一个再跑"
+    say "  处理：先停掉待测实例以外的所有 app-s（含私有根 :527），确认只剩一个再跑"
     return 1
   fi
   # 只有一个进程：仍要确认它确实在总线上是 owner（否则可能是在排队）
   local own
   own=$(timeout 5 gdbus call --address "$BUS" --dest org.freedesktop.DBus \
         --object-path /org/freedesktop/DBus --method org.freedesktop.DBus.NameHasOwner \
-        org.a11y.atspi.SourceTree 2>/dev/null)
+        org.a11y.atspi.app-s 2>/dev/null)
   if ! echo "$own" | grep -q true; then
-    say "BUS_ISOLATED=UNKNOWN 单一实例但总线上没有 org.a11y.atspi.SourceTree（可能 IN_QUEUE）"
+    say "BUS_ISOLATED=UNKNOWN 单一实例但总线上没有 org.a11y.atspi.app-s（可能 IN_QUEUE）"
     return 1
   fi
   say "BUS_ISOLATED=YES 单一实例且持有 well-known 名"
@@ -97,7 +97,7 @@ check_bus_isolation || die "总线未隔离，拒绝采样（避免假 FAIL）"
 
 [ -f "$NAT/libwpfwin32.so" ] || die "缺私有 FX shim: $NAT/libwpfwin32.so"
 [ -f "$SHIM" ] || die "缺 shim: $SHIM"
-[ -f "$APP/SourceTree.exe" ] || die "缺 app"
+[ -f "$APP/app-s.exe" ] || die "缺 app"
 
 say "stability ts=$TS samples=$SAMPLES shim=$(sha256sum "$SHIM" | cut -c1-16) bus=$BUS"
 
@@ -112,19 +112,19 @@ DISPLAY=$DISP timeout 3 wmctrl -m >/dev/null 2>&1 || { DISPLAY=$DISP openbox >"$
 echo "$(sha256sum "$SHIM" | cut -d' ' -f1)" > "$OUT/shim.sha"
 
 if [ "$ATTACH" = "1" ]; then
-  APPPID=$(pgrep -f "dotnet SourceTree.exe" | head -1)
-  [ -n "$APPPID" ] || die "--attach 但找不到 SourceTree 进程"
+  APPPID=$(pgrep -f "dotnet app-s.exe" | head -1)
+  [ -n "$APPPID" ] || die "--attach 但找不到 app-s 进程"
   say "attached 已有实例 pid=$APPPID（不启动、不杀）"
-  [ -n "$EXTRACT_LOG" ] || EXTRACT_LOG=/home/links-dev/app-x10.log
+  [ -n "$EXTRACT_LOG" ] || EXTRACT_LOG=${HOME}/app-x10.log
   [ -f "$EXTRACT_LOG" ] || die "缺日志: $EXTRACT_LOG（用 --log 指定）"
   ERRF="$EXTRACT_LOG"
 else
   cd "$APP" || die "cd 失败"
-  env DISPLAY=$DISP HOME=/home/links-dev PATH=/home/links-dev/bin:/usr/bin:/bin \
+  env DISPLAY=$DISP HOME=${HOME} PATH=${HOME}/bin:/usr/bin:/bin \
     DOTNET_ROOT=$FX DOTNET_ReadyToRun=0 LD_LIBRARY_PATH="$NAT/native:$NAT" \
     WPF_LINUX_WIN32_SHIM="$SHIM" WPF_LINUX_ATSPI=1 \
     AT_SPI_BUS_ADDRESS="$BUS" WPF_LINUX_UI_FONT="Noto Sans CJK SC" \
-    "$FX/dotnet" SourceTree.exe "$REPO" >"$OUT/app.log" 2> "$OUT/app.err" &
+    "$FX/dotnet" app-s.exe "$REPO" >"$OUT/app.log" 2> "$OUT/app.err" &
   APPPID=$!; echo $APPPID >> "$OUT/.pids"
   say "起实例 pid=$APPPID"
   ERRF="$OUT/app.err"
@@ -147,7 +147,7 @@ sleep 2
 say "连续采样 $SAMPLES 次（间隔 0.4s）"
 : > "$OUT/samples.txt"
 for k in $(seq 1 "$SAMPLES"); do
-  RESP=$(timeout 8 gdbus call --address "$BUS" --dest org.a11y.atspi.SourceTree \
+  RESP=$(timeout 8 gdbus call --address "$BUS" --dest org.a11y.atspi.app-s \
            --object-path "$PATHOBJ" --method org.a11y.atspi.Accessible.GetChildren 2>&1)
   N=$(echo "$RESP" | grep -o "ctl_" | wc -l)
   ERR=$(echo "$RESP" | grep -c "GDBus.Error" || true)

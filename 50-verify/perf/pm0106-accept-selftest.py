@@ -13,7 +13,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-P = Path("/home/links-dev/netTest/GitProj/linux-desktop-perfect/50-verify/perf/pm0106-accept.py")
+P = Path("<HOME>/netTest/GitProj/linux-desktop-perfect/50-verify/perf/pm0106-accept.py")
 spec = importlib.util.spec_from_file_location("acc", P)
 acc = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(acc)
@@ -139,7 +139,7 @@ chk("13_invalidoperation", hits.get("operation is not valid due to the current s
 
 # 16) K-1505 的 RepoProcess 老竞态：不能判红，只告警
 _txt = ("System.InvalidOperationException: Cannot process request because the process "
-        "(430600) has exited.\n   at SourceTree.Utils.RepoProcess.DetermineSuccess()\n")
+        "(430600) has exited.\n   at app-s.Utils.RepoProcess.DetermineSuccess()\n")
 chk("16_k1505_warn_only", acc.scan_keywords(_txt) == {}
     and acc.scan_warnings(_txt).get("invalidoperationexception") == 1,
     json.dumps(acc.scan_warnings(_txt), ensure_ascii=False))

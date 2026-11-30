@@ -17,7 +17,7 @@
 
 ## 2. 验通证据（三样，原文）
 
-来源 `/home/links-dev/deploy-artifacts/pm0109-pyatspi/final-1529.log`（2,582 B，我实读）：
+来源 `<HOME>/deploy-artifacts/pm0109-pyatspi/final-1529.log`（2,582 B，我实读）：
 
 ```
 LIVE_APP_FOUND i=15 matched=["text|'文件状态'", "combo box|'待定的文件, 已依照文件状态排序'", "text|'待定的文件, 已依照文件状态排序'"]
@@ -26,7 +26,7 @@ PROBE_VERDICT found=1 role=text extents=199,254,138,17 pass=1
 cache_getitems_rc=0
 ```
 
-1. **找得到真控件**：`matched_n=3`，首条是 `text|'文件状态'`，不再是重复的 `frame|SourceTree`。
+1. **找得到真控件**：`matched_n=3`，首条是 `text|'文件状态'`，不再是重复的 `frame|app-s`。
 2. **角色是 `text`**：`PROBE_VERDICT … role=text`。
 3. **`GetExtents` 可取值**：pyatspi 侧 `extents=199,254,138,17`；D-Bus 直查侧（平台与脚本在**同一实例 911996**上给出，本文件未重算）`ctl_34 (199,254,138,17)`、`ctl_35 (199,279,40,17)`、`ctl_36 (199,304,38,17)`，与 pyatspi 值逐位一致。
 
@@ -38,7 +38,7 @@ cache_getitems_rc=0
 
 ## 4. 已知限制（照写，不用于凑判据）
 
-- `matching_apps`/别名：探针日志 `apps=102`，其中 `SourceTree` 条目 **86**（**85 个 stale 别名 + 1 个活实例**），属 **PM-0153**（`Embed` 用 well-known name 积别名）未修，只影响遍历速度，排序放 PM-0139 之后。日志里 `matching_apps=1` 是探针**命中即停**的结果，不代表别名已清。
+- `matching_apps`/别名：探针日志 `apps=102`，其中 `app-s` 条目 **86**（**85 个 stale 别名 + 1 个活实例**），属 **PM-0153**（`Embed` 用 well-known name 积别名）未修，只影响遍历速度，排序放 PM-0139 之后。日志里 `matching_apps=1` 是探针**命中即停**的结果，不代表别名已清。
 - `Ready` / `Add-RemoveAccessible` 事件通知未实现——**不为凑判据去实现用不到的三个信号**。
 
 ## 5. 口径边界（防止回写成「当时就通了」）
@@ -49,7 +49,7 @@ cache_getitems_rc=0
 
 ## 6. 证据路径
 
-- 探针日志：`/home/links-dev/deploy-artifacts/pm0109-pyatspi/final-1529.log`
-- 同件私有根五条与 `:10` 走查：`/home/links-dev/deploy-artifacts/pm0150-merge/`（`fivechecks-*.log`、`x10-walk-*.log`、`privwalk-*.log`、`post-doaction-new-*.png`）
-- 冻件：`/home/links-dev/deploy-freeze/shim-pm0150-48bf452983a4/`
-- 回滚件：`/home/links-dev/deploy-freeze/rollback-0b3c3b5d/`
+- 探针日志：`<HOME>/deploy-artifacts/pm0109-pyatspi/final-1529.log`
+- 同件私有根五条与 `:10` 走查：`<HOME>/deploy-artifacts/pm0150-merge/`（`fivechecks-*.log`、`x10-walk-*.log`、`privwalk-*.log`、`post-doaction-new-*.png`）
+- 冻件：`<HOME>/deploy-freeze/shim-pm0150-48bf452983a4/`
+- 回滚件：`<HOME>/deploy-freeze/rollback-0b3c3b5d/`

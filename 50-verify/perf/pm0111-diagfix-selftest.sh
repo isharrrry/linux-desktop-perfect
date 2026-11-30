@@ -1,7 +1,7 @@
 #!/bin/bash
 # pm0111-diagfix-verify 自检：4 份合成日志，验四态
 set -u
-V=/home/links-dev/netTest/GitProj/linux-desktop-perfect/50-verify/perf/pm0111-diagfix-verify.py
+V=${HOME}/netTest/GitProj/linux-desktop-perfect/50-verify/perf/pm0111-diagfix-verify.py
 D=/tmp/pm0111-diagfix-cases
 mkdir -p "$D"
 

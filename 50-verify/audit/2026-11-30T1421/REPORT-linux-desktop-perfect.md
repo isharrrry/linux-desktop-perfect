@@ -261,4 +261,4 @@ linux-desktop-perfect（软件单元，268339 行，54 个功能团）
 
 - 提交 1991｜分支 8｜tag 1｜静默 0 天
 - 修复 197（产品 100）｜defective fix 0.1724｜CFR 0.002
-- 作者：the50w, system, links-dev, platform, 系统与底层开发程序员
+- 作者：the50w, system, <user>, platform, 系统与底层开发程序员

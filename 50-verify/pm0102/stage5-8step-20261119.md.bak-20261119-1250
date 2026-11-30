@@ -64,10 +64,10 @@
 ## 5. 复跑
 
 ```bash
-export DISPLAY=:10 XAUTHORITY=/home/links-dev/.Xauthority
-WID=$(xdotool search --onlyvisible --name SourceTree | head -1)
-bash /home/links-dev/deploy-freeze/qa-stage3/qa-stage3-l1-v4.sh $WID a
-bash /home/links-dev/deploy-freeze/qa-stage3/qa-l1-reanalyze.sh <README 里打印的 OUT 目录>
+export DISPLAY=:10 XAUTHORITY=<HOME>/.Xauthority
+WID=$(xdotool search --onlyvisible --name app-s | head -1)
+bash <HOME>/deploy-freeze/qa-stage3/qa-stage3-l1-v4.sh $WID a
+bash <HOME>/deploy-freeze/qa-stage3/qa-l1-reanalyze.sh <README 里打印的 OUT 目录>
 ```
 （v4 自己打印的 per-step 表**不要用**，只认 reanalyze 的 l1-corrected.json。）
 

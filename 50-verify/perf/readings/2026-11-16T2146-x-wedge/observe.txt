@@ -6,7 +6,7 @@ rc=124 out_bytes=0 err=
 == xdotool getdisplaygeometry ==
 rc=124 out_bytes=0 err=
 == procs ==
-339566 /home/links-dev/.local/share/ldp/dotnet/dotnet SourceTree.exe /tmp/stgit
+339566 <HOME>/.local/share/ldp/dotnet/dotnet app-s.exe /tmp/stgit
 == xorg ==
     PID STAT WCHAN                %CPU     ELAPSED
  209699 Sl   ep_poll               0.2  3-00:30:33

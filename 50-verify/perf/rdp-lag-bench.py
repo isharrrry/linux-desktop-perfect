@@ -3,7 +3,7 @@
 """rdp-lag-bench.py — RDP 会话内「真实输入 → 可见响应」计时器
 
 背景（2026-11-16 实测 / K-1263 / L-17 / PM-0104 §1.1 B）：
-  XTEST 合成点击进不了 SourceTree 的 WPF 输入管线（3 个靶点 0 像素变化），
+  XTEST 合成点击进不了 app-s 的 WPF 输入管线（3 个靶点 0 像素变化），
   所以 8 步流程只能由人在 RDP 客户端里真实点击。本脚本不注入事件，只做两件事：
     1) 监听 X 服务器上的真实输入事件（xinput test-xi2 的 XI2 raw 事件）；
     2) 以 ~30-40Hz 抓屏，测「事件到达 X 服务器 → 应用窗口首个可见变化」的毫秒数。
@@ -12,7 +12,7 @@
 测量边界（写进判据，不许含糊）：
   本脚本测得的是【服务端响应 T_s】：输入事件到达 X server → Xorg 出帧。
   不含：RDP 客户端→服务端的输入传输、服务端画面→客户端的编码/传输/解码/呈现。
-  用户端到端 T_u 需要客户端侧录屏，当前环境（第三方 RDP 会话 192.168.193.38）不可控。
+  用户端到端 T_u 需要客户端侧录屏，当前环境（第三方 RDP 会话 192.0.2.11）不可控。
 
 用法：
   check   ：只读自检（不注入、不点任何东西）
@@ -804,7 +804,7 @@ def build_parser():
 
     def common(sp):
         sp.add_argument("--display", default=":10")
-        sp.add_argument("--window-name", default="Sourcetree")
+        sp.add_argument("--window-name", default="app-s")
         sp.add_argument("--margin", type=int, default=0)
 
     c = sub.add_parser("check", help="只读自检")

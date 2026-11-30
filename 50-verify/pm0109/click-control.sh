@@ -11,10 +11,10 @@
 # 用法：bash click-control.sh [--display :10] [--screen-point 268,262] [--client-point 124,166]
 set -uo pipefail
 
-TOOLS=/home/links-dev/netTest/GitProj/linux-desktop-perfect/50-verify/pm0109
-QA=/home/links-dev/deploy-artifacts/pm0109/qa-pointstate.py
+TOOLS=${HOME}/netTest/GitProj/linux-desktop-perfect/50-verify/pm0109
+QA=${HOME}/deploy-artifacts/pm0109/qa-pointstate.py
 DISP=:10
-XAUTH=/home/links-dev/.Xauthority
+XAUTH=${HOME}/.Xauthority
 SPT=""; CPT=""
 
 while [ $# -gt 0 ]; do
@@ -29,12 +29,12 @@ while [ $# -gt 0 ]; do
 done
 
 TS=$(date +%Y%m%d-%H%M%S)
-OUT=/home/links-dev/deploy-artifacts/pm0109-control/$TS
+OUT=${HOME}/deploy-artifacts/pm0109-control/$TS
 mkdir -p "$OUT"
 LOG=$OUT/steps.log
 say(){ printf '== %s\n' "$*" | tee -a "$LOG"; }
 
-WIDS=$(env DISPLAY=$DISP XAUTHORITY=$XAUTH xdotool search --onlyvisible --name Sourcetree 2>/dev/null)
+WIDS=$(env DISPLAY=$DISP XAUTHORITY=$XAUTH xdotool search --onlyvisible --name app-s 2>/dev/null)
 N=$(printf '%s\n' "$WIDS" | grep -c .)
 say "display=$DISP 主窗候选数=$N"
 [ "$N" -ge 1 ] || { say "CTRL=BLOCKED reason=no_window"; echo "READINGS=$OUT"; exit 2; }

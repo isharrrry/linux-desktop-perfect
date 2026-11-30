@@ -17,19 +17,19 @@
 #
 # 用法：
 #   bash pm0139-baseline.sh --dry-run
-#   bash pm0139-baseline.sh --out /home/links-dev/deploy-artifacts/pm0139/base-<ts> --view filestatus
+#   bash pm0139-baseline.sh --out ${HOME}/deploy-artifacts/pm0139/base-<ts> --view filestatus
 #   bash pm0139-baseline.sh --attach 0x00c00008 --no-stimulus --out ...   # 只采样已在跑的实例
 # 退出码：0 全通过；2 前置不满足；3 起实例失败；4 帧数不足；其余沿用子脚本
 set -u
-LAUNCHER=${LAUNCHER:-/home/links-dev/deploy-scripts/launch-10-7env-atspi1.sh}
-RESTART=${RESTART:-/home/links-dev/deploy-scripts/restart-10-guarded.sh}
-PREF=${PREF:-/home/links-dev/deploy-scripts/preflight-launch.sh}
+LAUNCHER=${LAUNCHER:-${HOME}/deploy-scripts/launch-10-7env-atspi1.sh}
+RESTART=${RESTART:-${HOME}/deploy-scripts/restart-10-guarded.sh}
+PREF=${PREF:-${HOME}/deploy-scripts/preflight-launch.sh}
 HERE=$(cd "$(dirname "$0")" && pwd)
 COL=$HERE/pm0139-collect.py
 REP=$HERE/pm0139-report.py
-SHAFILE=/home/links-dev/deploy-scripts/expected-shim.sha
+SHAFILE=${HOME}/deploy-scripts/expected-shim.sha
 BUS_SOCK=/run/user/1000/at-spi/bus
-LOG=${X10_LOG:-/home/links-dev/app-x10.log}
+LOG=${X10_LOG:-${HOME}/app-x10.log}
 OUT=""; VIEW=""; CS=""; ROUNDS=3; FRAMES=60; NEED=9; WAIT=90; DRY=0
 ATTACH=""; STIM=1; POLL_TIMEOUT=180
 
@@ -86,7 +86,7 @@ if [ "$S1SPLIT" -lt 1 ] && [ -z "$ATTACH" ]; then
 fi
 
 if [ "$DRY" -eq 1 ] && [ -z "$OUT" ]; then
-  OUT=/home/links-dev/deploy-artifacts/pm0139/base-$(date +%Y%m%d-%H%M%S)
+  OUT=${HOME}/deploy-artifacts/pm0139/base-$(date +%Y%m%d-%H%M%S)
 fi
 [ -n "$OUT" ] || { echo "BAD_ARG 缺 --out（读数目录）"; exit 2; }
 
@@ -113,7 +113,7 @@ fi
 
 mkdir -p "$OUT" || { echo "OUT_FAIL $OUT"; exit 2; }
 : > "$OUT/stim-pulses.log"
-export DISPLAY=:10 XAUTHORITY=/home/links-dev/.Xauthority
+export DISPLAY=:10 XAUTHORITY=${HOME}/.Xauthority
 
 if [ -n "$ATTACH" ]; then
   WID=$ATTACH

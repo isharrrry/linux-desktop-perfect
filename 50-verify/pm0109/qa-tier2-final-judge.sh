@@ -10,13 +10,13 @@
 #      且 client == 目标点；该次没有 “ACTION_XY 兜底” 行（有则整次 INVALID）。
 #
 # 用法：
-#   qa-tier2-final-judge.sh --run <run_dir> --pid <pid> [--app-log /home/links-dev/app-x10.log] \
+#   qa-tier2-final-judge.sh --run <run_dir> --pid <pid> [--app-log ${HOME}/app-x10.log] \
 #        [--target 124,166] [--history 60,190] [--min-ae 5000] [--window 600x518]
 set -uo pipefail
 
-RUN=""; PID=""; APPLOG=/home/links-dev/app-x10.log
+RUN=""; PID=""; APPLOG=${HOME}/app-x10.log
 TP="124,166"; HP="60,190"; MINAE=5000; WIN="600x518"
-PS=/home/links-dev/deploy-artifacts/pm0109/qa-pointstate.py
+PS=${HOME}/deploy-artifacts/pm0109/qa-pointstate.py
 
 while [ $# -gt 0 ]; do
   case "$1" in

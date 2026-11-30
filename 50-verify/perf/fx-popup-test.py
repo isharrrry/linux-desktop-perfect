@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """fx-popup-test.py — pm0106-accept.py 的判定器自检靶机（仅 Xvfb 测试用）
 
-主窗口名含 Sourcetree；每 1.6s 显示/隐藏一个 65×24 无边框小窗（模拟 tooltip popup）。
+主窗口名含 app-s；每 1.6s 显示/隐藏一个 65×24 无边框小窗（模拟 tooltip popup）。
 用法：DISPLAY=:407 GDK_BACKEND=x11 python3 fx-popup-test.py [hide_every_s]
 """
 

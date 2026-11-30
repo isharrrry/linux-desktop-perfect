@@ -35,7 +35,7 @@ import sys
 import time
 from pathlib import Path
 
-BASE = Path("/home/links-dev/netTest/GitProj/linux-desktop-perfect/50-verify/perf")
+BASE = Path("<HOME>/netTest/GitProj/linux-desktop-perfect/50-verify/perf")
 CLEAR_MIN_MAX = 150      # 基线 min 必须低于它
 R_CLEAR = 0.5            # r >= 0.5 清晰
 R_FADED = 0.2            # r < 0.2 退化
@@ -68,7 +68,7 @@ def find_pid(display):
             cmd = Path("/proc/%s/cmdline" % name).read_bytes().replace(b"\0", b" ").decode("utf-8", "replace")
         except OSError:
             continue
-        if "SourceTree.exe" not in cmd:
+        if "app-s.exe" not in cmd:
             continue
         try:
             raw = Path("/proc/%s/environ" % name).read_bytes()

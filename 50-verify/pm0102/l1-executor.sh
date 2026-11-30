@@ -10,7 +10,7 @@
 # 用法：
 #   bash l1-executor.sh --display :10 --window 0x03200008
 #   bash l1-executor.sh --dry-run
-# 输出：/home/links-dev/deploy-artifacts/pm0102-fixture/l1-<ts>/{steps.log,step*-*.png}
+# 输出：${HOME}/deploy-artifacts/pm0102-fixture/l1-<ts>/{steps.log,step*-*.png}
 #
 # 坐标：客户区坐标；脚本自动从 xwininfo 取窗口左上角偏移。
 
@@ -30,7 +30,7 @@ while [ $# -gt 0 ]; do
 done
 
 TS=$(date +%Y%m%d-%H%M%S)
-OUT=${OUT:-/home/links-dev/deploy-artifacts/pm0102-fixture/l1-$TS}
+OUT=${OUT:-${HOME}/deploy-artifacts/pm0102-fixture/l1-$TS}
 mkdir -p "$OUT"
 LOG="$OUT/steps.log"
 

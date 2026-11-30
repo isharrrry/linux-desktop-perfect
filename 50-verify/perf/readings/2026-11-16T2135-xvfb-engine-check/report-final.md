@@ -1,5 +1,5 @@
 == rdp-lag-bench report ==
-phase=final  runs=3  scenario=/home/links-dev/netTest/GitProj/linux-desktop-perfect/50-verify/perf/rdp-lag-scenario.json
+phase=final  runs=3  scenario=<HOME>/netTest/GitProj/linux-desktop-perfect/50-verify/perf/rdp-lag-scenario.json
 测量口径：服务端响应 T_s = 输入到达 X server → 应用窗口首个可见变化；
            不含 RDP 客户端→服务端输入传输与画面回传（客户端环境不可控）。
 合计口径：每轮 8 步 T_react 之和 → 3 轮取中位数；不是各步中位数相加。
@@ -18,4 +18,4 @@ phase=final  runs=3  scenario=/home/links-dev/netTest/GitProj/linux-desktop-perf
 | — | **合计（每轮 8 步之和）** | — | 61.2 / 73.0 / 92.2 | 73.0 | 可接受 |
 
 RESULT 可接受（3 轮中位数；合计 73.0 ms）
-report json: /home/links-dev/netTest/GitProj/linux-desktop-perfect/50-verify/perf/readings/2026-11-16T2135-xvfb-engine-check/report-final.json
+report json: <HOME>/netTest/GitProj/linux-desktop-perfect/50-verify/perf/readings/2026-11-16T2135-xvfb-engine-check/report-final.json

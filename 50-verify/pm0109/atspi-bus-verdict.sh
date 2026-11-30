@@ -5,7 +5,7 @@
 #   本脚本判的是两件事：socket 实体在不在、能不能真连上做一次方法调用；
 #   registry 是否已激活只作为信息报告（新总线在首个客户端请求前就是 absent）。
 # 用法：
-#   bash atspi-bus-verdict.sh [--bus unix:path=/run/user/1000/at-spi/bus] [--log <sourcetree.log>]
+#   bash atspi-bus-verdict.sh [--bus unix:path=/run/user/1000/at-spi/bus] [--log <app-s.log>]
 #                             [--require-registry]
 # 判据：socket 实体存在 + 能建立连接并完成一次方法调用 ⇒ PASS。
 #   registry 是否已激活默认只报不判：新重绑的总线在第一个客户端请求前 registry=absent，

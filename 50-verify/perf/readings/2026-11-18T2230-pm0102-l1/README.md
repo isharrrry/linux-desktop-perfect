@@ -26,7 +26,7 @@
 | s7 取消所有暂存 | 0 | — | — | — | — | — |
 | s8 关窗口 | 1 | 0.66 | 270.63 | 257.26 | 7.61 | 5.75 |
 
-原始数据：`/home/links-dev/deploy-artifacts/pm0102-fixture/l1-20261118-222638/l1.json`（s3–s6）、`l1-20261118-222752/`（第二轮，几何污染，**不进报告**）。
+原始数据：`<HOME>/deploy-artifacts/pm0102-fixture/l1-20261118-222638/l1.json`（s3–s6）、`l1-20261118-222752/`（第二轮，几何污染，**不进报告**）。
 
 ## 二、上屏链（S2+S3）基线与「还能省多少」
 
@@ -51,14 +51,14 @@
 ## 五、待补
 
 - L1 第 2、3 轮（每轮需重启到固定起始态）。
-- L2 长 diff 连续滚动（需 app 打开 `/home/links-dev/stgit-l2`；命令行仓库参数会被忽略，须 UI「打开仓库」）。
+- L2 长 diff 连续滚动（需 app 打开 `<HOME>/stgit-l2`；命令行仓库参数会被忽略，须 UI「打开仓库」）。
 - 掩码判据：等局部 damage 源头决定（当前结论：源头不存在，需新设计，评估后不做）。
 
 ## 六、复跑命令
 
 ```bash
 # L1（会关窗；跑完需重启）
-bash /home/links-dev/deploy-freeze/qa-stage3/qa-stage3-l1.sh 0x03200008 --close
+bash <HOME>/deploy-freeze/qa-stage3/qa-stage3-l1.sh 0x03200008 --close
 # 连拍 + 判定（掩码需 --damage-log，当前整窗下不可判）
-bash /home/links-dev/deploy-freeze/qa-stage3/qa-stage3-run.sh 0x03200008 12 base600
+bash <HOME>/deploy-freeze/qa-stage3/qa-stage3-run.sh 0x03200008 12 base600
 ```

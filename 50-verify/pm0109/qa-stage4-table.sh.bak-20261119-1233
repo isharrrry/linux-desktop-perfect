@@ -14,10 +14,10 @@
 set -uo pipefail
 
 DISP=:10
-XAUTH=/home/links-dev/.Xauthority
-APP_LOG=/home/links-dev/app-x10.log
-OUT=/home/links-dev/deploy-artifacts/pm0109-table
-R=/home/links-dev/netTest/GitProj/linux-desktop-perfect
+XAUTH=<HOME>/.Xauthority
+APP_LOG=<HOME>/app-x10.log
+OUT=<HOME>/deploy-artifacts/pm0109-table
+R=<HOME>/netTest/GitProj/linux-desktop-perfect
 TIER=""; TAG=""; RUN=0; VERDICT_JSON=""
 
 while [ $# -gt 0 ]; do
@@ -41,7 +41,7 @@ mkdir -p "$OUT"
 TS=$(date +%Y-%m-%d_%H:%M:%S)
 export DISPLAY="$DISP" XAUTHORITY="$XAUTH"
 
-WID=$(xdotool search --onlyvisible --name SourceTree 2>/dev/null | head -1)
+WID=$(xdotool search --onlyvisible --name app-s 2>/dev/null | head -1)
 [ -n "${WID:-}" ] || { echo "TABLE=FAIL reason=no_window"; exit 3; }
 PID=$(xdotool getwindowpid "$WID" 2>/dev/null || echo 0)
 [ "$PID" != "0" ] || { echo "TABLE=FAIL reason=no_pid"; exit 3; }
@@ -69,7 +69,7 @@ if [ -z "${LAUNCH_LINE:-}" ]; then LAUNCH_LINE="NO_LAUNCH"; fi
 VERDICT="NOT_RUN"; DETAIL=""
 if [ "$RUN" = "1" ]; then
   if [ "$TIER" = "d0" ]; then
-    J=$(bash /home/links-dev/deploy-freeze/qa-pm0109/qa-pm0109-d0.sh "$WID" "$TAG" 2>&1)
+    J=$(bash <HOME>/deploy-freeze/qa-pm0109/qa-pm0109-d0.sh "$WID" "$TAG" 2>&1)
     RC=$?
     echo "$J" | tee "$OUT/d0-$TAG.json" >/dev/null
     V=$(printf '%s' "$J" | sed -n 's/.*"verdict":"\([A-Z]*\)".*/\1/p')

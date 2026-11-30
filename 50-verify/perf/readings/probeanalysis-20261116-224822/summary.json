@@ -1,8 +1,8 @@
 {
   "tool": "frame-cost-bench.py",
   "mode": "probe-log",
-  "probe_log": "/home/links-dev/netTest/GitProj/linux-desktop-perfect/50-verify/pm0105/probe-fps-animoff-v5.log",
-  "schedstat": "/home/links-dev/netTest/GitProj/linux-desktop-perfect/50-verify/pm0105/probe-fps-animoff-v5-schedstat.txt",
+  "probe_log": "<HOME>/netTest/GitProj/linux-desktop-perfect/50-verify/pm0105/probe-fps-animoff-v5.log",
+  "schedstat": "<HOME>/netTest/GitProj/linux-desktop-perfect/50-verify/pm0105/probe-fps-animoff-v5-schedstat.txt",
   "segments": {
     "A": {
       "frames": 34,

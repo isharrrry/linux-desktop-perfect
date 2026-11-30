@@ -11,13 +11,13 @@
 #
 # 用法：
 #   bash tier2-drive-view.sh --display :10 --app-log /abs/app.log --target filestatus [--bus <addr>]
-# 输出：/home/links-dev/deploy-artifacts/pm0109-tier2/<ts>/{before,after,noise}.png + verdict.json
+# 输出：${HOME}/deploy-artifacts/pm0109-tier2/<ts>/{before,after,noise}.png + verdict.json
 set -uo pipefail
 
-R=/home/links-dev/netTest/GitProj/linux-desktop-perfect
+R=${HOME}/netTest/GitProj/linux-desktop-perfect
 TOOLS=$R/50-verify/pm0109
 DISP=:10
-XAUTH=/home/links-dev/.Xauthority
+XAUTH=${HOME}/.Xauthority
 BUS=unix:path=/run/user/1000/at-spi/bus
 APP_LOG=""
 TARGET_KEY=filestatus
@@ -52,7 +52,7 @@ case "$TARGET_KEY" in
 esac
 
 TS=$(date +%Y%m%d-%H%M%S)
-OUT=/home/links-dev/deploy-artifacts/pm0109-tier2/$TS
+OUT=${HOME}/deploy-artifacts/pm0109-tier2/$TS
 mkdir -p "$OUT"
 LOG="$OUT/steps.log"
 say(){ printf '== %s\n' "$*" | tee -a "$LOG"; }
@@ -85,9 +85,9 @@ shot_root(){  # shot_root <out.png> —— root 截图后按几何裁剪，绝�
 say "tier2-v3 ts=$TS display=$DISP bus=$BUS target=$TARGET_NAME"
 [ -n "$APP_LOG" ] && [ -f "$APP_LOG" ] || { say "TIER2=BLOCKED reason=no_app_log"; echo "READINGS=$OUT"; exit 2; }
 
-WIDS=$(env DISPLAY=$DISP XAUTHORITY=$XAUTH xdotool search --onlyvisible --name Sourcetree 2>/dev/null)
+WIDS=$(env DISPLAY=$DISP XAUTHORITY=$XAUTH xdotool search --onlyvisible --name app-s 2>/dev/null)
 NPID=$(printf "%s\n" "$WIDS" | grep -c . )
-say "显示 $DISP 上 SourceTree 窗口数=$NPID（全机 dotnet 进程=$(pgrep -f 'dotnet SourceTree' 2>/dev/null | wc -l)）"
+say "显示 $DISP 上 app-s 窗口数=$NPID（全机 dotnet 进程=$(pgrep -f 'dotnet app-s' 2>/dev/null | wc -l)）"
 [ "$NPID" -eq 1 ] || { say "TIER2=BLOCKED reason=window_count_${NPID}_not_1"; echo "READINGS=$OUT"; exit 2; }
 WID=$(printf "%s\n" "$WIDS" | head -1)
 PID=$(env DISPLAY=$DISP XAUTHORITY=$XAUTH xdotool getwindowpid "$WID" 2>/dev/null)
@@ -157,7 +157,7 @@ fi
 
 # 3) guard：点击前先取控件矩形（GetExtents），拿不到就退化为 DoAction 后读日志
 PT=""; PT_SRC=none; GUARD=""
-EXT=$(timeout 10 gdbus call --address "$BUS" --dest org.a11y.atspi.SourceTree \
+EXT=$(timeout 10 gdbus call --address "$BUS" --dest org.a11y.atspi.app-s \
        --object-path "$TARGET" --method org.a11y.atspi.Component.GetExtents 0 2>&1)
 case "$EXT" in
   "(("*) : ;;
@@ -187,7 +187,7 @@ fi
 # 4) DoAction（一次）
 LN0=$(wc -l < "$APP_LOG")
 say "2) DoAction(0) → $TARGET"
-RA=$(timeout 15 gdbus call --address "$BUS" --dest org.a11y.atspi.SourceTree \
+RA=$(timeout 15 gdbus call --address "$BUS" --dest org.a11y.atspi.app-s \
       --object-path "$TARGET" --method org.a11y.atspi.Action.DoAction 0 2>&1)
 say "DoAction 返回: $RA"
 
@@ -234,7 +234,7 @@ shot_root "$OUT/after.png" || { say "TIER2=BLOCKED reason=after_shot_failed"; ec
 
 
 # 5.6) 否决判据（大肥鱼 11-18）：注入点 before 必须是目标行灰白、after 必须是选中蓝
-VETO_ROW=0; VETO_SEL=0; B_ST=""; A_ST=""; QA=/home/links-dev/deploy-artifacts/pm0109/qa-pointstate.py
+VETO_ROW=0; VETO_SEL=0; B_ST=""; A_ST=""; QA=${HOME}/deploy-artifacts/pm0109/qa-pointstate.py
 if [ -n "$PT" ] && [ -f "$QA" ]; then
   WX=${PTC%,*}; WY=${PTC#*,}
   B_ST=$(python3 "$QA" "$OUT/before.png" "$WX" "$WY" 2>/dev/null | sed -n "s/.*state=\([A-Z_]*\).*/\1/p")

@@ -12,7 +12,7 @@ import json
 import sys
 from pathlib import Path
 
-ACC = Path("/home/links-dev/netTest/GitProj/linux-desktop-perfect/50-verify/perf/pm0106-accept.py")
+ACC = Path("<HOME>/netTest/GitProj/linux-desktop-perfect/50-verify/perf/pm0106-accept.py")
 spec = importlib.util.spec_from_file_location("acc", ACC)
 acc = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(acc)

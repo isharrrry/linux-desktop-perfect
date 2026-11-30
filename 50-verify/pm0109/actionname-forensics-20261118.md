@@ -5,7 +5,7 @@
 
 ## 反汇编证据（已观测）
 
-文件 `/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/libwpfwin32.so`
+文件 `<HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/libwpfwin32.so`
 （sha `2679f21018444bca…`、820,848 B、inode 4757418）
 
 `xxd -s 0x5e810 -l 96`：

@@ -37,7 +37,7 @@
   "authors": {
     "the50w": 1917,
     "system": 18,
-    "links-dev": 12,
+    "<user>": 12,
     "platform": 10,
     "系统与底层开发程序员": 4,
     "运维": 4,
@@ -60,7 +60,7 @@
     "PM-0281",
     "ldp",
     "lead",
-    "links-dev",
+    "<user>",
     "ops",
     "platform",
     "platform-lead",

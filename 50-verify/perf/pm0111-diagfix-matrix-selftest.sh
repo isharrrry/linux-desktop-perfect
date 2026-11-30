@@ -1,7 +1,7 @@
 #!/bin/bash
 # pm0111-diagfix 矩阵判定器自检：三组组合，正例 + 两个反例
 set -u
-V=/home/links-dev/netTest/GitProj/linux-desktop-perfect/50-verify/perf/pm0111-diagfix-verify.py
+V=${HOME}/netTest/GitProj/linux-desktop-perfect/50-verify/perf/pm0111-diagfix-verify.py
 D=/tmp/pm0111-matrix-cases
 mkdir -p "$D"
 

@@ -41,7 +41,7 @@ CRASH_PATTERNS = [
     "SIGABRT",
     "Aborted",
 ]
-BASE = Path("/home/links-dev/netTest/GitProj/linux-desktop-perfect/50-verify/perf")
+BASE = Path("<HOME>/netTest/GitProj/linux-desktop-perfect/50-verify/perf")
 
 
 def sh(cmd, timeout=8, env=None):
@@ -60,7 +60,7 @@ def find_pid(display):
             cmd = Path("/proc/%s/cmdline" % name).read_bytes().replace(b"\0", b" ").decode("utf-8", "replace")
         except Exception:
             continue
-        if "SourceTree.exe" not in cmd:
+        if "app-s.exe" not in cmd:
             continue
         try:
             raw = Path("/proc/%s/environ" % name).read_bytes()
@@ -121,10 +121,10 @@ def log_files(pid):
             pass
     try:
         cwd = os.readlink("/proc/%d/cwd" % pid)
-        files.append(str(Path(cwd) / "\\Atlassian\\SourceTree\\sourcetree.log"))
+        files.append(str(Path(cwd) / "\\Atlassian\\app-s\\sourcetree.log"))
     except Exception:
         pass
-    files.append(str(Path.home() / ".local/share/Atlassian/SourceTree/sourcetree.log"))
+    files.append(str(Path.home() / ".local/share/Atlassian/app-s/sourcetree.log"))
     seen, out = set(), []
     for f in files:
         if f not in seen:
@@ -195,7 +195,7 @@ def main():
 
     pid = args.pid if str(args.pid).isdigit() else find_pid(args.display)
     if not pid or not Path("/proc/%d" % int(pid)).exists():
-        print("FATAL: 找不到 :10 上的 SourceTree 进程")
+        print("FATAL: 找不到 :10 上的 app-s 进程")
         return 2
     pid = int(pid)
     wid = find_window(args.display, pid)

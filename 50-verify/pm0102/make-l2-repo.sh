@@ -2,7 +2,7 @@
 # make-l2-repo.sh — 构造 L2 负载夹具（长 diff 连续滚动，验证 present 快路径的掩码与连续重绘）
 #
 # 用法：
-#   bash make-l2-repo.sh                  # 默认建/重置到 /home/links-dev/stgit-l2
+#   bash make-l2-repo.sh                  # 默认建/重置到 ${HOME}/stgit-l2
 #   bash make-l2-repo.sh /path/to/repo    # 指定目录（会被 rm -rf 重建！）
 #
 # 产物（固定状态，可反复重建得到同一份 diff）：
@@ -11,7 +11,7 @@
 #   note.txt   未被 Git 跟踪的新文件（制造 ?? 行，可选）
 # 设计与纪律：只在指定目录内重建，不碰 /tmp/stgit（团队共用测试仓）。
 set -euo pipefail
-REPO="${1:-/home/links-dev/stgit-l2}"
+REPO="${1:-${HOME}/stgit-l2}"
 case "$REPO" in
   /tmp/stgit|/tmp/stgit*) echo "拒绝操作团队测试仓: $REPO" >&2; exit 2 ;;
 esac

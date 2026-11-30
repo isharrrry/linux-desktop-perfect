@@ -1,8 +1,0 @@
-<Project>
-  <ItemGroup>
-    <KnownFrameworkReference Update="Microsoft.WindowsDesktop.App;Microsoft.WindowsDesktop.App.WPF;Microsoft.WindowsDesktop.App.WindowsForms"
-                              RuntimePackRuntimeIdentifiers="win-x64;win-x86;win-arm64;linux-x64"
-                              LatestRuntimeFrameworkVersion="10.0.11"
-                              IsWindowsOnly="" />
-  </ItemGroup>
-</Project>

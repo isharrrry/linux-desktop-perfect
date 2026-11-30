@@ -4,9 +4,9 @@
 #   动作桶 hover|scroll 各自过 20% 极差门；quiet 桶只报不判；代表性不足判 INSUFFICIENT。
 # T7 是守卫拿掉对照（证明 T2 的 FAIL 来自硬门本身）
 set -u
-DIR="${DIR:-/home/links-dev/deploy-artifacts/pm0139/selftest-$(date +%Y%m%d-%H%M%S)}"
-COL="${COL:-/home/links-dev/netTest/GitProj/linux-desktop-perfect/50-verify/perf/pm0139-collect.py}"
-REP="${REP:-/home/links-dev/netTest/GitProj/linux-desktop-perfect/50-verify/perf/pm0139-report.py}"
+DIR="${DIR:-${HOME}/deploy-artifacts/pm0139/selftest-$(date +%Y%m%d-%H%M%S)}"
+COL="${COL:-${HOME}/netTest/GitProj/linux-desktop-perfect/50-verify/perf/pm0139-collect.py}"
+REP="${REP:-${HOME}/netTest/GitProj/linux-desktop-perfect/50-verify/perf/pm0139-report.py}"
 mkdir -p "$DIR" || exit 9
 FAIL=0
 ok(){ printf 'PASS  %s\n' "$*"; }

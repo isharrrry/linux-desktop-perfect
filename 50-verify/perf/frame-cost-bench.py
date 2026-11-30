@@ -26,7 +26,7 @@
   FX=$DOTNET_ROOT/shared/Microsoft.WindowsDesktop.App/10.0.11
   WPF_LINUX_ATSPI=0 WPF_LINUX_UI_FONT="Noto Sans CJK SC" DOTNET_ReadyToRun=0
   WPF_LINUX_WIN32_SHIM=<--shim>  LD_LIBRARY_PATH=$FX/native:$FX:
-  cwd=/tmp/stpkg/SourceTree/app-3.4.15  dotnet SourceTree.exe <--repo>
+  cwd=/tmp/stpkg/app-s/app-3.4.15  dotnet app-s.exe <--repo>
 """
 
 import argparse
@@ -47,8 +47,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 DOTNET_ROOT = Path.home() / ".local/share/ldp/dotnet"
 FX_DEFAULT = DOTNET_ROOT / "shared/Microsoft.WindowsDesktop.App/10.0.11"
-APP_DIR_DEFAULT = Path("/tmp/stpkg/SourceTree/app-3.4.15")
-APP_DN105_DEFAULT = Path("/tmp/stpkg/SourceTree/app-dn105")
+APP_DIR_DEFAULT = Path("/tmp/stpkg/app-s/app-3.4.15")
+APP_DN105_DEFAULT = Path("/tmp/stpkg/app-s/app-dn105")
 TOOL_DIR = Path.home() / ".dotnet/tools"
 STACK_TOOL = TOOL_DIR / "dotnet-stack"
 
@@ -86,7 +86,7 @@ def read_proc_env(pid):
     return out
 
 
-def find_pid(display=None, match="SourceTree.exe"):
+def find_pid(display=None, match="app-s.exe"):
     my_proc = os.getpid()
     for name in os.listdir("/proc"):
         if not name.isdigit() or int(name) == my_proc:
@@ -676,7 +676,7 @@ def cmd_sample(args):
     if pid in (None, 0, "auto"):
         pid = find_pid(args.display)
         if not pid:
-            die("找不到 SourceTree 实例（display=%r）" % args.display)
+            die("找不到 app-s 实例（display=%r）" % args.display)
     s = run_window(args, int(pid), out_dir)
     write_markdown(out_dir, s)
     print("== frame-cost sample ==")
@@ -707,7 +707,7 @@ def cmd_launch(args):
     out_dir.mkdir(parents=True, exist_ok=True)
     env = os.environ.copy()
     env.update({
-        "PATH": "%s:/home/links-dev/bin:%s/bin:%s" % (
+        "PATH": "%s:<HOME>/bin:%s/bin:%s" % (
             TOOL_DIR, Path.home(), env.get("PATH", "")),
         "DOTNET_ROOT": str(dotnet_root),
         "LD_LIBRARY_PATH": "%s/native:%s:" % (fx, fx),
@@ -726,7 +726,7 @@ def cmd_launch(args):
     log_out = open(out_dir / "app.out", "w", encoding="utf-8")
     log_err = open(out_dir / "app.err", "w", encoding="utf-8")
     proc = subprocess.Popen(
-        [str(dotnet_root / "dotnet"), "SourceTree.exe", args.repo],
+        [str(dotnet_root / "dotnet"), "app-s.exe", args.repo],
         cwd=str(app_dir), env=env, stdout=log_out, stderr=log_err)
     print("launched pid=%d display=%s shim=%s" % (proc.pid, args.display, shim))
     deadline = now() + args.wait_window
@@ -994,7 +994,7 @@ def cmd_shot(args):
     if pid in (None, "auto"):
         pid = find_pid(display)
         if not pid:
-            die("找不到 SourceTree 实例")
+            die("找不到 app-s 实例")
     wid = find_window(display, int(pid))
     if not wid:
         die("找不到窗口")
@@ -1044,7 +1044,7 @@ def cmd_p0(args):
     if pid in (None, "auto"):
         pid = find_pid(display)
         if not pid:
-            die("找不到 SourceTree 实例（display=%r）" % display)
+            die("找不到 app-s 实例（display=%r）" % display)
     out = Path(args.out).resolve() if args.out else (
         HERE / "readings" / ("p0-%s" % datetime.now().strftime("%Y%m%d-%H%M%S")))
     big_dir, small_dir = out / "big", out / "small"
@@ -1129,7 +1129,7 @@ def cmd_burst(args):
     if pid in (None, "auto"):
         pid = find_pid(display)
         if not pid:
-            die("找不到 SourceTree 实例")
+            die("找不到 app-s 实例")
     wid = find_window(display, int(pid))
     if not wid:
         die("找不到窗口")

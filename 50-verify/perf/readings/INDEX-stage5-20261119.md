@@ -6,9 +6,9 @@
 
 | 轮次 | 时间 | 起点视图 | 有效步 | 不可达步 | 读数目录（绝对路径） |
 |---|---|---|---|---|---|
-| 第一轮 | 10:06 | 起点未受控（无起点像素核对） | **6/8** | s3、s5 UNREACHABLE | `/home/links-dev/deploy-artifacts/pm0102-fixture/l1v4-a-100609/` |
-| 第二轮 | 10:24:44 | History 选中（档 2 前置门口径） | **6/8** | s2、s3 结构性不可达 | `/home/links-dev/deploy-artifacts/pm0102-fixture/l1v4-a-102444/` |
-| 第三轮 | 10:26:41 | 文件状态选中（交付基准） | **7/8** | s2 记 N/A | `/home/links-dev/deploy-artifacts/pm0102-fixture/l1v4-a-102641/` |
+| 第一轮 | 10:06 | 起点未受控（无起点像素核对） | **6/8** | s3、s5 UNREACHABLE | `<HOME>/deploy-artifacts/pm0102-fixture/l1v4-a-100609/` |
+| 第二轮 | 10:24:44 | History 选中（档 2 前置门口径） | **6/8** | s2、s3 结构性不可达 | `<HOME>/deploy-artifacts/pm0102-fixture/l1v4-a-102444/` |
+| 第三轮 | 10:26:41 | 文件状态选中（交付基准） | **7/8** | s2 记 N/A | `<HOME>/deploy-artifacts/pm0102-fixture/l1v4-a-102641/` |
 
 每个目录 19 个文件：8 步 `before/after` 截图、`steps.log`、`l1.json`、`l1-corrected.json`。**权威数据是 `l1-corrected.json`**（`qa-l1-reanalyze.sh` 按 sed 1-based 区间重算；执行器 v4 自打印的 per-step 表不得使用）。
 
@@ -34,4 +34,4 @@
 
 - 三轮条件不同（起点视图不同），**不构成同一条件下的重复测量**；方差按报告 §7 区间报，不跨轮平均。
 - 全部延迟为**自连 xrdp 会话（显示号 10）的相对对比**，不并入真机口径。
-- 结论与逐轮细节见 `/home/links-dev/netTest/GitProj/linux-desktop-perfect/50-verify/pm0102/stage5-8step-20261119.md`（§0 三轮口径对照、§9 第三轮）。
+- 结论与逐轮细节见 `<HOME>/netTest/GitProj/linux-desktop-perfect/50-verify/pm0102/stage5-8step-20261119.md`（§0 三轮口径对照、§9 第三轮）。

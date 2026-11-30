@@ -98,7 +98,7 @@ env -i \
 | `DISPLAY` | `:10`（default）/ 调用方环境（rdp） | 指定 X server | 无窗口（进程在但连不上 X） |
 | `DOTNET_ROOT` | `~/.local/share/ldp/dotnet` | `dotnet` host 与共享框架根的定位 | 用错运行时：框架不匹配直接退出 |
 | `DOTNET_ReadyToRun` | `1` | 全链路 R2R（29 件 Windows R2R 已剥离为纯 IL + 3 件自建 Linux R2R）；关掉退化到 JIT | 启动/首帧明显变慢（仍可运行） |
-| `WPF_LINUX_ATSPI` | **`1`**（cl-a 必需，与 sourcetree 相反） | 开 AT-SPI 桥，导出 172 控件树 | 控件树为空，结构判据读不到（像素渲染不受影响） |
+| `WPF_LINUX_ATSPI` | **`1`**（cl-a 必需，与 app-s 相反） | 开 AT-SPI 桥，导出 172 控件树 | 控件树为空，结构判据读不到（像素渲染不受影响） |
 | `AT_SPI_BUS_ADDRESS` | `unix:path=/run/user/1000/at-spi/bus`（uid=1000 时） | AT-SPI 总线地址 | a11y 注册失败/控件树为空 |
 | `XDG_RUNTIME_DIR` | `/run/user/1000`（实测；按 `$(id -u)` 推） | 会话运行目录，AT-SPI 总线 socket 所在 | `AT_SPI_BUS_ADDRESS` 推不出来；a11y 不可用 |
 | `LANG` | `zh_CN.UTF-8` | .NET 区域设置、中文界面资源 | 界面英文/乱码；日期与数字格式变化 |
@@ -199,15 +199,15 @@ env -i \
    这条差异指向“当前部署件集 ≠ perf-17 件集”。两条差异都不能归咎于启动器：窗口、文档打开、
    主窗静置 CPU 都正常；但第 1 条（`[0x3c]`）尚未归因，需按 §6.2 第 1 条复跑。
 
-## 7. 与 `sourcetree` 的差异
+## 7. 与 `app-s` 的差异
 
-| 维度 | `sourcetree` | `cl-a` |
+| 维度 | `app-s` | `cl-a` |
 |---|---|---|
 | `WPF_LINUX_ATSPI` | **`0` 必需**（K-1379：缺了 UI 线程卡在 AT-SPI 初始化，窗口不出现=白屏） | **`1` 必需**（a11y 成果 172 控件依赖 AT-SPI；关掉控件树为空） |
-| profile 复用 | `profiles/{default,rdp,xvfb,xvfb-b}.conf` | `profiles/cl-a-{default,rdp}.conf`；**不能与 sourcetree 互相复用**（方向相反） |
+| profile 复用 | `profiles/{default,rdp,xvfb,xvfb-b}.conf` | `profiles/cl-a-{default,rdp}.conf`；**不能与 app-s 互相复用**（方向相反） |
 | a11y 钩子 | 不需要 | 结构判据需要（`DOTNET_STARTUP_HOOKS` 可选，缺省关） |
 | Skia / ScottPlot | 无 | **仅 cl-a 有**：`SkiaSharp 2.88.9` + `ScottPlot 5.0.55`（绘图控件走 SKElement/WIC，是 `[0x3c]` 的来源） |
 | 停靠框架 | 无 | `AvalonDock 4.72.1`（文档页签/工具窗格） |
-| 入口 | `sourcetree` 启动器（写死了它自己的程序名与安装路径） | `<主程序集>.dll` 由 `CL_A_MAIN` 变量指入，仓内不写实名 |
+| 入口 | `app-s` 启动器（写死了它自己的程序名与安装路径） | `<主程序集>.dll` 由 `CL_A_MAIN` 变量指入，仓内不写实名 |
 | 启动交互 | 无试用对话框 | 每次启动需点一次「继续试用」（rdp profile 已注明） |
 | 进程清理 | 启动前按 PID 文件杀旧进程 | 不杀：允许多实例，避免误杀客户正在运行的实例 |

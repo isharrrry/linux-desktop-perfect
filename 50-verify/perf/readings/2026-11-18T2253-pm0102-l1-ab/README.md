@@ -6,7 +6,7 @@
 - 几何：第 1 步最大化后 **1600×973+0,27**
 - 件：shim `76dbd3c2`、WB `06c470e0`、PC `ca0a2e6e`、wpfgfx 计时件 `fa11e67f`、9 env
 - 仓库：`/tmp/stgit`（` M a.txt`、`?? bin/git.exe`、`?? "bin\git.exe"`）
-- 执行器：`/home/links-dev/deploy-freeze/qa-stage3/qa-stage3-l1-v4.sh` sha `e681205dcb4bf8a9`
+- 执行器：`<HOME>/deploy-freeze/qa-stage3/qa-stage3-l1-v4.sh` sha `e681205dcb4bf8a9`
   - 修订：① 第1步用**最大化**（原版用 `toggle,fullscreen`，几何与 max 坐标不符）；② **每步重读窗口偏移**（最大化后窗口移到 0,27，原版只读一次导致后续点击偏 144/96）；③ 每步记日志行区间以便算 `[PRESENT]`；④ 支持 L1-b
 
 ## 判读（首页）
@@ -28,7 +28,7 @@
 | s7 取消所有暂存 | OK | 9 | 4.07 | 405.65 | 383.81 | 7.36 | 5.72 |
 | s8 关窗口 | OK | 0 | — | — | — | — | — |
 
-原始：`/home/links-dev/deploy-artifacts/pm0102-fixture/l1v4-a-225146/`
+原始：`<HOME>/deploy-artifacts/pm0102-fixture/l1v4-a-225146/`
 
 ## 二、L1-b（含 F5 绕过；实例 423898，`[LAUNCH]` 141,942）
 
@@ -44,7 +44,7 @@
 | s7 取消所有暂存 | OK | 14 | 6.30 | 447.09 | 434.79 | 11.51 | 5.81 |
 | s8 关窗口 | OK | 0 | — | — | — | — | — |
 
-原始：`/home/links-dev/deploy-artifacts/pm0102-fixture/l1v4-b-225246/`
+原始：`<HOME>/deploy-artifacts/pm0102-fixture/l1v4-b-225246/`
 
 **F5 成本必须单列**：3,234ms 里 3,000ms 是脚本等待；**F5 触发的可见变化约 234ms**。整段标「含绕过动作，不等于用户路径」。
 
@@ -62,7 +62,7 @@
 ## 五、复跑
 
 ```bash
-bash /home/links-dev/deploy-freeze/qa-stage3/qa-stage3-l1-v4.sh 0x03200008 a   # 严格版
-bash /home/links-dev/deploy-freeze/qa-stage3/qa-stage3-l1-v4.sh 0x03200008 b   # 含 F5
+bash <HOME>/deploy-freeze/qa-stage3/qa-stage3-l1-v4.sh 0x03200008 a   # 严格版
+bash <HOME>/deploy-freeze/qa-stage3/qa-stage3-l1-v4.sh 0x03200008 b   # 含 F5
 ```
 步骤 8 会关窗，每轮之间需重启一次。

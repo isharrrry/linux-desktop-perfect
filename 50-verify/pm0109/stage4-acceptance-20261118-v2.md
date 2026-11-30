@@ -34,7 +34,7 @@
 | [4] 暂存所有 | `text '暂存所有'` ctl_89 |
 | [5] 已暂存首行 | **`list item 'a.txt_a.txt'` ctl_92** |
 | [6] 取消所有暂存 | `push button '取消所有暂存'` ctl_83 |
-| [7] 关窗口（7a） | `frame 'SourceTree'` win_3200003（7b 由 close 测试单判） |
+| [7] 关窗口（7a） | `frame 'app-s'` win_3200003（7b 由 close 测试单判） |
 
 **判定纠正记录**：首版匹配器先命中 `text 'second commit: modify a.txt'`（ctl_67，提交信息）当文件行；改「按角色优先」（`list item` 优先）后，用**同一份 report.json** 重判命中 ctl_92。原 `enum-fmt.txt` 的 [5] 为误判，以本表为准。
 
@@ -53,18 +53,18 @@
 
 ## 证据
 
-- 档 0（新 shim）：`/home/links-dev/deploy-artifacts/pm0109/d0/`（d0new1 JSON+截图）
-- 稳定性：`/home/links-dev/deploy-artifacts/pm0109-stability/20261118-230806/`（`samples.txt` 12 行全 `ctl=113`）
-- 档 1：`/home/links-dev/deploy-artifacts/pm0109-tier1/20261118-230819/`（`report.json`）＋用 `qa-enum-format.py` 重判输出
-- 档 2：`/home/links-dev/deploy-artifacts/pm0109/d2/`（判定器目录）
-- 日志：`/home/links-dev/app-x10.log`（166,791 起）
+- 档 0（新 shim）：`<HOME>/deploy-artifacts/pm0109/d0/`（d0new1 JSON+截图）
+- 稳定性：`<HOME>/deploy-artifacts/pm0109-stability/20261118-230806/`（`samples.txt` 12 行全 `ctl=113`）
+- 档 1：`<HOME>/deploy-artifacts/pm0109-tier1/20261118-230819/`（`report.json`）＋用 `qa-enum-format.py` 重判输出
+- 档 2：`<HOME>/deploy-artifacts/pm0109/d2/`（判定器目录）
+- 日志：`<HOME>/app-x10.log`（166,791 起）
 
 
 ---
 
 ## 附：档 2 判据预登记（数据产生前写定）
 
-完整版见 /home/links-dev/deploy-artifacts/pm0109-tier2/criteria-preregistered-20261118.md
+完整版见 <HOME>/deploy-artifacts/pm0109-tier2/criteria-preregistered-20261118.md
 
 C3 阻断：注入点必须等于控件 bounds 中心（日志 [ATSPI] DoAction：控件 bounds=[..] ⇒ 注入点 X,Y，出现「控件无 bounds，回退窗口默认坐标」即 FAIL）。
 C4 阻断：动作后二次枚举节点名集合必须有变化，否则 FAIL reason=no_view_change；「视图变化」不许只打印。

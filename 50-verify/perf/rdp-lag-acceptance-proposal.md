@@ -11,7 +11,7 @@
 ## 0. 状态
 
 - 判据表：**大肥鱼 2026-11-16 已认可**（数值未改）。**首轮只作基线、不判档**；合计按「每轮总时长」取中位数，不许把各步中位数相加；每轮追加用户主观「卡/不卡」；报告写明服务端测不到 RDP 客户端回传。
-- 8 步语义（大肥鱼定）：全屏=主窗口最大化（客户端全屏不计入判据）；进入 commit=点工具栏「提交」；关窗口=关 SourceTree 主窗口；每轮 8 次真实点击，3 轮共 24 次；只监听+截屏、零注入。
+- 8 步语义（大肥鱼定）：全屏=主窗口最大化（客户端全屏不计入判据）；进入 commit=点工具栏「提交」；关窗口=关 app-s 主窗口；每轮 8 次真实点击，3 轮共 24 次；只监听+截屏、零注入。
 - **3 轮计时当前不启动**（大肥鱼指令）：316351 已由大肥鱼于 21:38:18 按计划杀掉（架构取证完成）；首次重启因启动器未带 `XAUTHORITY` 失败（`XOpenDisplay(":10") 失败` → `CreateWindowEx 1400`，日志 `/tmp/st-restart-2155.log`）；随后 `:10` 的 Xorg 只发 setup 后 EOF；大肥鱼 21:45:53 `kill -TERM` Xorg 209699，RDP 会话断开。**现在等用户重连 RDP**；新会话起来后由大肥鱼叫我先跑只读 `check`。在此之前不跑任何计时。PM-0105 若二次确认改判为「离屏无 WM 环境缺陷」，则 `:10`（有 xfwm4）每轮重开的风险下降，但以调查/大肥鱼结论为准。
 - 本文档只写测量与判据，不替代 PM 台账的排期。
 
@@ -42,7 +42,7 @@
 | 口径 | 定义 | 是否可测 |
 |---|---|---|
 | **T_s（服务端响应）** | 真实输入事件到达 X 服务器（XI2 raw `ButtonPress`/`KeyPress`）→ 应用窗口内首个可见帧变化（变化像素 ≥ 阈值） | **本脚本测这个**；127 上可测 |
-| **T_u（用户端到端）** | 用户按下 → 客户端屏幕上看到变化 | **未观测**：RDP 客户端是第三方在线会话 `192.168.193.38`，不归我们控制；需客户端侧录屏/取证资源 |
+| **T_u（用户端到端）** | 用户按下 → 客户端屏幕上看到变化 | **未观测**：RDP 客户端是第三方在线会话 `192.0.2.11`，不归我们控制；需客户端侧录屏/取证资源 |
 
 - T_s **包含**：应用事件泵、WPF 布局/渲染、Xorg 出图。
 - **不包含**：RDP 客户端→服务端的输入传输、服务端画面→客户端的编码/传输/解码/呈现。
@@ -78,22 +78,22 @@
 ## 4. 脚本与命令（绝对路径）
 
 目标机（127）落盘位置：
-- 脚本：`/home/links-dev/netTest/GitProj/linux-desktop-perfect/50-verify/perf/rdp-lag-bench.py`（v1.1）
-- 场景：`/home/links-dev/netTest/GitProj/linux-desktop-perfect/50-verify/perf/rdp-lag-scenario.json`
-- 判据：`/home/links-dev/netTest/GitProj/linux-desktop-perfect/50-verify/perf/rdp-lag-criteria.json`（v2-approved）
-- 靶机（仅 Xvfb 自检）：`/home/links-dev/netTest/GitProj/linux-desktop-perfect/50-verify/perf/perf-fixture.py`
-- 读数：`/home/links-dev/netTest/GitProj/linux-desktop-perfect/50-verify/perf/readings/<时间戳>-*/`
+- 脚本：`<HOME>/netTest/GitProj/linux-desktop-perfect/50-verify/perf/rdp-lag-bench.py`（v1.1）
+- 场景：`<HOME>/netTest/GitProj/linux-desktop-perfect/50-verify/perf/rdp-lag-scenario.json`
+- 判据：`<HOME>/netTest/GitProj/linux-desktop-perfect/50-verify/perf/rdp-lag-criteria.json`（v2-approved）
+- 靶机（仅 Xvfb 自检）：`<HOME>/netTest/GitProj/linux-desktop-perfect/50-verify/perf/perf-fixture.py`
+- 读数：`<HOME>/netTest/GitProj/linux-desktop-perfect/50-verify/perf/readings/<时间戳>-*/`
 
 ### 4.1 真机运行（PM-0106/PM-0105 绿之后执行；脚本只监听+截屏，零注入）
 
 ```bash
-PERF=/home/links-dev/netTest/GitProj/linux-desktop-perfect/50-verify/perf
+PERF=<HOME>/netTest/GitProj/linux-desktop-perfect/50-verify/perf
 
 # ① 只读自检（不注入）：窗口/抓屏速度/inotify 余量
-python3 $PERF/rdp-lag-bench.py check --display :10 --window-name Sourcetree
+python3 $PERF/rdp-lag-bench.py check --display :10 --window-name app-s
 
 # ② 人工执行一轮 8 步流程（整屏抓取；关主窗口自动收尾）
-python3 $PERF/rdp-lag-bench.py record --display :10 --window-name Sourcetree \
+python3 $PERF/rdp-lag-bench.py record --display :10 --window-name app-s \
   --inputs 8 --full-screen --subjective 卡 --out $PERF/readings/run1
 
 # ③ 用启动器重开应用，重复 ②，输出 run2 / run3
@@ -110,7 +110,7 @@ python3 $PERF/rdp-lag-bench.py report --runs ... --phase final --out .../report-
 
 1. 应用停在「文件状态」视图；`/tmp/stgit` 为 `?? README.md` / `?? difftest.txt`、无已暂存文件。
 2. `check` PASS（窗口存在、抓屏可达、inotify instances 余量 >20%）。
-3. 用户就位后脚本先启动，再开始点；第 8 步关主窗口后应用退出，**下一轮用启动器重开**（`bash /home/links-dev/netTest/GitProj/linux-desktop-perfect/70-operate/启动器/sourcetree --profile rdp`，需大肥鱼授权的窗口内执行）。
+3. 用户就位后脚本先启动，再开始点；第 8 步关主窗口后应用退出，**下一轮用启动器重开**（`bash <HOME>/netTest/GitProj/linux-desktop-perfect/70-operate/启动器/app-s --profile rdp`，需大肥鱼授权的窗口内执行）。
 4. 每轮独立目录，保留 `frames.csv`（逐帧原始 diff）、`events.csv`（每步原始毫秒）、`screens/`（每步前后帧）、`meta.json`（含主观卡/不卡）。
 
 ---
@@ -124,7 +124,7 @@ python3 $PERF/rdp-lag-bench.py report --runs ... --phase final --out .../report-
    - 每轮 8 个输入事件全部测到；帧周期 15.7–16.1 ms。
    - 3 轮合计：61.2 / 73.0 / 92.2 ms → 中位数 **73.0 ms**。
    - 旧版（会判档）输出 `RESULT 可接受`；新版按大肥鱼口径重跑基线：`RESULT BASELINE（首轮只作基线，不判档；数据完整=是）`，rc=0。
-   - 原始读数：`/home/links-dev/netTest/GitProj/linux-desktop-perfect/50-verify/perf/readings/2026-11-16T2135-xvfb-engine-check/`（`report-baseline.md/json`、`report-final.md/json`、`run{1,2,3}/events.csv`、`frames.csv`、`screens/`）。
+   - 原始读数：`<HOME>/netTest/GitProj/linux-desktop-perfect/50-verify/perf/readings/2026-11-16T2135-xvfb-engine-check/`（`report-baseline.md/json`、`report-final.md/json`、`run{1,2,3}/events.csv`、`frames.csv`、`screens/`）。
    - 用途**只有一个**：证明「事件切分 + 首帧检测 + 3 轮中位数 + 分档」链路可靠；**不代表 :10 性能**。
 3. 整屏模式验证：`record --full-screen` 在 :99 上 1 次点击 → 区域 `1280x800+0+0`、`app_window_id` 有值、`subjective=不卡`、T_react 5.6 ms、rc=0（`/tmp/qa-fs2/`，一次性验证，不入台账）。
 4. 目标机 `:10` 只读自检（21:31，挂死前）：窗口 `52428808` 1090×733+384+120；抓屏 18.2–21.8 ms/帧；inotify instances **68/128（53.1%）**。
@@ -142,13 +142,13 @@ python3 $PERF/rdp-lag-bench.py report --runs ... --phase final --out .../report-
 **已观测**
 
 1. 21:36 只读抓屏（窗口区 1090×733，终端输出，未单独落盘）：117 帧、**0 帧变化**（挂死进程 316351 期间）。
-2. 21:38:12 落盘：`/home/links-dev/netTest/GitProj/linux-desktop-perfect/50-verify/perf/readings/2026-11-16T2152-hang-observe/`
+2. 21:38:12 落盘：`<HOME>/netTest/GitProj/linux-desktop-perfect/50-verify/perf/readings/2026-11-16T2152-hang-observe/`
    - `observe.txt`：316351 当时仍存活（`ELAPSED 01:25:20`、主线程 `TID=316351` 在 `do_poll`、线程 316412 状态 `R` 60.3% 平均 CPU）、窗口 `52428808` 1090×733+384+120、弹层 `0x3200050` 65×24@623,524 `IsViewable`+override-redirect。
-   - `mainwin-hung-2152.png`（21:38:18 截）：画面是**终端窗口 + 日志尾巴 + 「已杀死」**，SourceTree 窗口已不在 ⇒ 有人在终端里杀了旧进程。**21:38:1x 杀进程的是大肥鱼本人**（其群内说明＋截图吻合），不是我（我只做只读命令）。
+   - `mainwin-hung-2152.png`（21:38:18 截）：画面是**终端窗口 + 日志尾巴 + 「已杀死」**，app-s 窗口已不在 ⇒ 有人在终端里杀了旧进程。**21:38:1x 杀进程的是大肥鱼本人**（其群内说明＋截图吻合），不是我（我只做只读命令）。
    - 同次 6 秒抓屏：119 帧、2 帧变化，首次变化在 **5953.8 ms / 179,324 px** —— 这是「杀旧进程 + 终端窗口出现」的过渡，**不是挂死窗口自己恢复重绘**。§6.1 的「0 帧变化」是 21:36 那次，两个读数不要混用。
 3. 首次重启失败（已观测，日志原文）：`/tmp/st-restart-2155.log` 第 1 行起 `CreateWindowEx 失败：where=X11 不可用 … last_error=1400`，紧接 `XOpenDisplay(":10") 失败：无 X server 或 DISPLAY 不可用`，栈为 `CreateWindowEx → HwndWrapper..ctor → MessageOnlyHwndWrapper..ctor → Dispatcher..ctor → Application..ctor`。即**启动器缺 `XAUTHORITY` 失败**，不是产品崩溃。
-4. 21:41–21:46 `:10` Xorg 对外只发 setup 后 EOF（大肥鱼与我的读数一致；我的落盘：`/home/links-dev/netTest/GitProj/linux-desktop-perfect/50-verify/perf/readings/2026-11-16T2146-x-wedge/observe.txt`：`xdpyinfo`/`xwininfo`/`xdotool` 各 `timeout 5` → 全 `rc=124`、0 字节；Xorg `209699` 存活 `Sl/ep_poll` 0.2%；X11 socket 全 `ESTAB 0/0`）。原因**未观测**；21:45:53 大肥鱼 `kill -TERM` Xorg 209699，xrdp-sesman 记干净退出，RDP 会话断开。
-5. 现状（21:46:48 与 21:49 两次只读复核）：无 Xorg `:10` 进程、`/tmp/.X11-unix` 只剩 `X0`/`X1`/`X303`、`ss` 无 `:3389` ESTAB 连接（**等用户重连**）；`:303` 上 调查和知识专家 的探针实例 `342922`（`SourceTree.exe /tmp/stgit`）在跑，不是我的。
+4. 21:41–21:46 `:10` Xorg 对外只发 setup 后 EOF（大肥鱼与我的读数一致；我的落盘：`<HOME>/netTest/GitProj/linux-desktop-perfect/50-verify/perf/readings/2026-11-16T2146-x-wedge/observe.txt`：`xdpyinfo`/`xwininfo`/`xdotool` 各 `timeout 5` → 全 `rc=124`、0 字节；Xorg `209699` 存活 `Sl/ep_poll` 0.2%；X11 socket 全 `ESTAB 0/0`）。原因**未观测**；21:45:53 大肥鱼 `kill -TERM` Xorg 209699，xrdp-sesman 记干净退出，RDP 会话断开。
+5. 现状（21:46:48 与 21:49 两次只读复核）：无 Xorg `:10` 进程、`/tmp/.X11-unix` 只剩 `X0`/`X1`/`X303`、`ss` 无 `:3389` ESTAB 连接（**等用户重连**）；`:303` 上 调查和知识专家 的探针实例 `342922`（`app-s.exe /tmp/stgit`）在跑，不是我的。
 6. 归属更正：**316351 与 Xorg 209699 都是大肥鱼杀的**（按计划重启/处置），不是我；我的所有操作均为只读（`xdpyinfo`/`xwininfo`/`xdotool search`/PIL 截屏/`grep`/`ps`/`ss`），未 kill/重启任何应用或 X 进程。
 
 ---

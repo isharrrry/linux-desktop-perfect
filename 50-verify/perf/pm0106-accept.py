@@ -33,7 +33,7 @@ import time
 from datetime import datetime
 from pathlib import Path
 
-BASE = Path("/home/links-dev/netTest/GitProj/linux-desktop-perfect/50-verify/perf")
+BASE = Path("<HOME>/netTest/GitProj/linux-desktop-perfect/50-verify/perf")
 
 RE_ENTRY = re.compile(r"\[XSYNC\]\s*entry\b")
 RE_TERM = re.compile(r"\[XSYNC\]\s*(exit|cache hit)\b")
@@ -155,7 +155,7 @@ def find_pid(display):
             cmd = Path("/proc/%s/cmdline" % name).read_bytes().replace(b"\0", b" ").decode("utf-8", "replace")
         except OSError:
             continue
-        if "SourceTree.exe" not in cmd:
+        if "app-s.exe" not in cmd:
             continue
         env = proc_env(int(name))
         if display and env.get("DISPLAY") and env["DISPLAY"] != display:
@@ -373,7 +373,7 @@ def main():
 
     pid = int(args.pid) if str(args.pid).isdigit() else find_pid(args.display)
     if not pid or not Path("/proc/%d" % pid).exists():
-        print("FATAL: 找不到 %s 上的 SourceTree" % args.display)
+        print("FATAL: 找不到 %s 上的 app-s" % args.display)
         return 2
     main_wid = find_main(args.display, pid)
     if not main_wid:

@@ -10,11 +10,11 @@
 # 用法：
 #   bash tier2-drive-history.sh                    # :10 上的实例（attach）
 #   bash tier2-drive-history.sh --display :482     # 私有根
-# 输出：/home/links-dev/deploy-artifacts/pm0109-tier2/<ts>/
+# 输出：${HOME}/deploy-artifacts/pm0109-tier2/<ts>/
 
 set -uo pipefail
 DISP=:10
-XAUTH=/home/links-dev/.Xauthority
+XAUTH=${HOME}/.Xauthority
 BUS=unix:path=/run/user/1000/at-spi/bus
 SAMPLES=3
 APP_LOG=""
@@ -30,9 +30,9 @@ while [ $# -gt 0 ]; do
   esac
 done
 
-R=/home/links-dev/netTest/GitProj/linux-desktop-perfect
+R=${HOME}/netTest/GitProj/linux-desktop-perfect
 TS=$(date +%Y%m%d-%H%M%S)
-OUT=/home/links-dev/deploy-artifacts/pm0109-tier2/$TS
+OUT=${HOME}/deploy-artifacts/pm0109-tier2/$TS
 mkdir -p "$OUT"
 LOG="$OUT/steps.log"
 say(){ printf '== %s\n' "$*" | tee -a "$LOG"; }
@@ -43,8 +43,8 @@ shot(){ env DISPLAY=$DISP XAUTHORITY=$XAUTH import -window root "$1" 2>/dev/null
 say "tier2 ts=$TS display=$DISP bus=$BUS"
 
 # 0) 总线隔离
-NPID=$(pgrep -f "dotnet SourceTree.exe" 2>/dev/null | wc -l)
-say "SourceTree 实例数=$NPID"
+NPID=$(pgrep -f "dotnet app-s.exe" 2>/dev/null | wc -l)
+say "app-s 实例数=$NPID"
 [ "$NPID" -ge 1 ] || { say "TIER2=BLOCKED reason=no_instance"; echo "READINGS=$OUT"; exit 2; }
 
 # 1) 枚举，找 History 节点
@@ -69,7 +69,7 @@ say "2) 已截 before.png"
 
 # 3) DoAction(0)
 say "3) DoAction(0) → $HIST"
-RA=$(timeout 15 gdbus call --address "$BUS" --dest org.a11y.atspi.SourceTree \
+RA=$(timeout 15 gdbus call --address "$BUS" --dest org.a11y.atspi.app-s \
       --object-path "$HIST" --method org.a11y.atspi.Action.DoAction 0 2>&1)
 say "DoAction 返回: $RA"
 sleep 1.5

@@ -2,7 +2,7 @@
 # run481.sh — 在 :481 私有根起 ATSPI=1 实例，递归枚举 AT-SPI 树（PM-0109 档 1 探路）
 #
 # 用法：
-#   bash 50-verify/pm0109/run481.sh                 # 默认 :481 + /tmp/stpkg/SourceTree/app-3.4.15
+#   bash 50-verify/pm0109/run481.sh                 # 默认 :481 + /tmp/app-s-pkg/app-s/app-3.4.15
 #   APP=/path/to/app DISP=:482 bash .../run481.sh   # 换 app 目录 / display
 #   --cleanup                                       # 跑完关掉本次自起的 Xvfb/openbox/实例
 #
@@ -10,7 +10,7 @@
 set -uo pipefail
 R="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 DISP="${DISP:-:481}"
-APP="${APP:-/tmp/stpkg/SourceTree/app-3.4.15}"
+APP="${APP:-/tmp/app-s-pkg/app-s/app-3.4.15}"
 FX="${FX:-$HOME/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11}"
 DEPTH="${DEPTH:-8}"
 SHIM="${SHIM:-$FX/libwpfwin32.so}"
@@ -18,7 +18,7 @@ REPO="${REPO:-}"
 export A11Y_SETTLE="${SETTLE:-2}"
 export A11Y_WAIT_UIA="${WAIT_UIA:-0}"
 export A11Y_FX="$FX"
-export A11Y_DOTNET="${DOTNET:-/home/links-dev/.local/share/ldp/dotnet/dotnet}"
+export A11Y_DOTNET="${DOTNET:-${HOME}/.local/share/ldp/dotnet/dotnet}"
 CLEANUP=0
 for a in "$@"; do [ "$a" = "--cleanup" ] && CLEANUP=1; done
 
@@ -29,7 +29,7 @@ LOG="$OUT/run.log"
 exec > >(tee -a "$LOG") 2>&1
 
 echo "== PM-0109 档1 枚举 @ $DISP  $(date '+%F %T')"
-[ -f "$APP/SourceTree.exe" ] || { echo "FATAL app 目录缺 SourceTree.exe: $APP（先跑 40-build/appliers/sourcetree-boot/rebuild.sh）"; exit 2; }
+[ -f "$APP/app-s.exe" ] || { echo "FATAL app 目录缺 app-s.exe: $APP（先跑 40-build/appliers/app-s-boot/rebuild.sh）"; exit 2; }
 [ -f "$FX/libwpfwin32.so" ] || { echo "FATAL 缺 shim: $FX/libwpfwin32.so"; exit 2; }
 echo "app=$APP"
 echo "shim=$(sha256sum "$SHIM" | cut -d' ' -f1)"
