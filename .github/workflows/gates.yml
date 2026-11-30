@@ -292,3 +292,21 @@ jobs:
 # 50-verify/samples/WpfPrintDoc/WpfPrintDoc.csproj
 # 50-verify/samples/WpfTextDemo/WpfTextDemo.csproj
 # 50-verify/text/page-app/PageApp.csproj
+
+# ---- 登记补充（2026-11-30：appliers 与 50-verify 的 16 条，使 80/80）----
+# 40-build/appliers/app-s-boot/app-s-boot.csproj
+# 40-build/appliers/diffpanel-hscroll/diffpanel-hscroll.csproj
+# 40-build/appliers/diffpanel-hscroll/fix/DiffPanelFix.csproj
+# 40-build/appliers/explorer-shim/explorer-shim.csproj
+# 40-build/appliers/gitselfheal/GitSelfHeal.csproj
+# 40-build/appliers/pm0120-probe/pm0120-probe.csproj
+# 40-build/appliers/pm0134-abspath/pm0134-abspath.csproj
+# 40-build/appliers/pm0137a/pm0137a-patcher.csproj
+# 40-build/appliers/pm0138/pm0138-patcher.csproj
+# 40-build/appliers/pm0138fix/Pm0138Fix.csproj
+# 40-build/appliers/pm0148/pm0148-patcher.csproj
+# 40-build/appliers/pm0256-managed/UiaBridge.csproj
+# 40-build/appliers/pm0281-prio/pm0281-prio.csproj
+# 40-build/appliers/pnsguard/PnsGuard.csproj
+# 40-build/appliers/uiabridge/UiaBridge.csproj
+# 50-verify/runtime/ops-hook/ops-hook.csproj

@@ -1,7 +1,23 @@
 # 更新记录（CHANGELOG）
 
-格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)；本仓**尚未发布版本**（tag=0、无版本声明），因此只有「未发布」段。
+格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。版本声明见仓根 `Directory.Build.props`；每个发行 tag 与本文顶层版本段一一对应。
 每条记录必须能追到判据或提交；未验证的不写「已支持」。
+
+## 10.0.11-preview2
+
+**预览发行**：[Gitee Releases](https://gitee.com/the50w/linux-desktop-perfect/releases) / tag `v10.0.11-preview2`。
+
+本版相对 `10.0.11-preview1` 的变化：
+
+### 修复
+
+- **Ink 笔迹不可用**（ACC-023 FAIL → PASS）：`MILQueryInterface` 只放行 `IID_IUnknown`，导致 `InkCanvas._OnQueryCursor → BitmapVisualManager.Render` 的 `QueryInterface(IID_IMILRenderTargetBitmap)` 返 `E_NOINTERFACE` ⇒ `InvalidCastException` 崩进程。改为按 IID + 对象类别定向放行；修完暴露的第二层（WIC 缺 `CreateFormatConverter`）一并补齐。
+- **`verify-manifest` 与 `MANIFEST-发布前删除.md` 的链接目标**：后者指向未入库文件，干净 clone 下 `check-links` 报错，已改纯文本引用。
+
+### 变更
+
+- 目录归位：`licenses/ → 00-admin/licenses/`、`make-deb.sh → 60-deliver/`、`dist/ → 60-deliver/dist/`。
+- 构建登记补齐：`gates.yml` 增加 16 条 csproj 登记（80/80）。
 
 ## 未发布（Unreleased）
 
