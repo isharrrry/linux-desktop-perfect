@@ -11,7 +11,7 @@ public static class StartupHook
     {
         private static readonly string LogPath =
             Environment.GetEnvironmentVariable("LDP_PNSGUARD_LOG")
-            ?? "/home/links-dev/deploy-artifacts/pnsguard.log";
+            ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "deploy-artifacts", "pnsguard.log");
         private static int _prompting;
 
         private static void Log(string s)

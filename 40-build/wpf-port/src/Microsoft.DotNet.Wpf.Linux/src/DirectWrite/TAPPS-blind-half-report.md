@@ -18,7 +18,7 @@
 
 **复算命令（唯一两条，`rc` 逐条记）**：
 ```bash
-cd /home/links-dev/netTest/wpf-linux-20260906/wpf-linux
+cd <HOME>/netTest/wpf-linux-20260906/wpf-linux
 python3 build/DirectWrite.Linux/wic-shim/applocal-expect.py "$PWD" | grep -E '^#INVISIBLE\||^#INVISIBLE-CAPPED|^#SUMMARY'
 bash    build/DirectWrite.Linux/wic-shim/check-applocal-sync.sh
 ```
@@ -148,7 +148,7 @@ UNEXPECTED=N[DECL-GAP-EQ=n DECL-GAP-DIFF=m]      ← 计数行与 APPSYNC=MISMAT
 
 ## 4. 两极化证据（**每条都给了确切命令与确切 `rc`**）
 
-工作目录一律 `/home/links-dev/netTest/wpf-linux-20260906/wpf-linux`；证据文件在 `$HOME/wfp-runs/w17-laneAPPS/`。
+工作目录一律 `<HOME>/netTest/wpf-linux-20260906/wpf-linux`；证据文件在 `$HOME/wfp-runs/w17-laneAPPS/`。
 
 ### 4.0 前置：先记"没碰之前"的读数（**这是"我改了没有"的唯一凭据**）
 ```bash

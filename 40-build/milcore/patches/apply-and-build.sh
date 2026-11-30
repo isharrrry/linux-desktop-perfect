@@ -44,10 +44,10 @@ if [ "$NOBUILD" = 1 ]; then
     NODE=""
 else
     NODE=$(command -v node 2>/dev/null || true)
-    if [ -z "$NODE" ] && [ -x /home/links-dev/node/bin/node ]; then
-        NODE=/home/links-dev/node/bin/node
+    if [ -z "$NODE" ] && [ -x ${HOME}/node/bin/node ]; then
+        NODE=${HOME}/node/bin/node
     fi
-    [ -n "$NODE" ] || die "找不到 node（PATH 与 /home/links-dev/node/bin/node 都没有）；ssh 里请先 export PATH=/home/links-dev/node/bin:\$PATH" 13
+    [ -n "$NODE" ] || die "找不到 node（PATH 与 ${HOME}/node/bin/node 都没有）；ssh 里请先 export PATH=${HOME}/node/bin:\$PATH" 13
 fi
 
 # --- 2. 互斥：同一时刻只允许一个重建 ---

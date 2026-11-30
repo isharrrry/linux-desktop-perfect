@@ -268,7 +268,7 @@ namespace UiaInvokeHelper
             try
             {
                 var asm = owner.GetType().Assembly;
-                var t = asm.GetType("SourceTree.View.Repository.AddToBookmarksWindow");
+                var t = asm.GetType("app-s.View.Repository.AddToBookmarksWindow");
                 if (t == null) { Console.WriteLine("[DLG2] 找不到 AddToBookmarksWindow"); return; }
                 Console.WriteLine("[DLG2] creating " + t.FullName);
                 var w = Activator.CreateInstance(t) as System.Windows.Window;

@@ -43,8 +43,8 @@
 | 位置 | 旧路径 | 为何不改 |
 |---|---|---|
 | `50-verify/读数/**` | `samples/` | 判据读数只追加、不回溯改写（08 §3.6） |
-| `70-operate/已知坑清单.md` 中少量条目 | 旧仓绝对路径 `/home/links-dev/netTest/GitProj/sourcetree-shots/...`、`/home/links-dev/netTest/wpf-linux-20260906/...` | 记录的是当时的仓外目录与上一代工程，改写即伪造 |
+| `70-operate/已知坑清单.md` 中少量条目 | 旧仓绝对路径 `<HOME>/netTest/GitProj/app-s-shots/...`、`<HOME>/netTest/wpf-linux-20260906/...` | 记录的是当时的仓外目录与上一代工程，改写即伪造 |
 | `40-build/wpf-port/**` 历史报告与 `src/Linux/samples/**` | `samples/HelloWpf`、`samples/HelloMil`、`samples/ThirdPartyMini`、`samples/WpfFeatureProbe` | 上游快照与旧仓样本名，本仓无对应目录 |
 | `90-archive/`、`10-input/` | 任意 | 只读归档与原始输入 |
 
-当前有效路径：签入样本在 `50-verify/samples/`，SourceTree 证据在 `50-verify/evidence/sourcetree/`，运行时本体在 `30-design/ontology/`。
+当前有效路径：签入样本在 `50-verify/samples/`，app-s 证据在 `50-verify/evidence/app-s/`，运行时本体在 `30-design/ontology/`。

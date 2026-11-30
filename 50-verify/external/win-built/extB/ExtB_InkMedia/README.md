@@ -1,7 +1,7 @@
 # `ExtB_InkMedia` —— Windows 上编译，Linux 上免编运行（**含 MediaElement：崩溃**）
 
 ## 来源
-`PC@192.168.15.125`（Windows 10.0.22631，.NET SDK 10.0.203），
+`PC@192.0.2.11`（Windows 10.0.22631，.NET SDK 10.0.203），
 `C:\Users\PC\ldpwb\extB\ExtB_InkMedia`，`dotnet build -c Release`（0 错 0 警）。
 
 ## 源项目形状

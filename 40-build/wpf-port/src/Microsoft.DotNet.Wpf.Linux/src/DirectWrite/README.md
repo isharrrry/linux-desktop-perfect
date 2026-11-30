@@ -35,7 +35,7 @@
 
 ```bash
 export PATH="$HOME/.dotnet:$PATH"
-cd /home/links-dev/netTest/wpf-linux-20260906/wpf-linux
+cd <HOME>/netTest/wpf-linux-20260906/wpf-linux
 
 # provider + 取证 + 端到端（-m:1：本机核少，避免并行 MSBuild 抢内存）
 dotnet build build/DirectWrite.Linux/Provider/DirectWrite.Linux.Provider.csproj -m:1

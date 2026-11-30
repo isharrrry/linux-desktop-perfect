@@ -6,7 +6,7 @@ using Mono.Cecil.Cil;
 // and let the existing xdg-open fallback run. Two opcodes change, nothing else.
 internal static class P
 {
-    private const string TypeName = "SourceTree.Utils.FileHelper";
+    private const string TypeName = "app-s.Utils.FileHelper";
     private const string MethodName = "OpenFile";
 
     private static IEnumerable<TypeDefinition> All(IEnumerable<TypeDefinition> ts)

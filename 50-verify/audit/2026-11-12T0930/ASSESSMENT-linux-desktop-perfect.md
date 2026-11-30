@@ -24,7 +24,7 @@
 
 | 改动 | 内容 | 评估影响 |
 |---|---|---|
-| 目录规整 | `本体/`→`30-design/ontology/`、`sourcetree-shots/`→`50-verify/evidence/sourcetree/`、`samples/`→`50-verify/samples/`、`audit_out/`→`50-verify/audit/<时间戳>/` | 0（分数不变，路径更稳） |
+| 目录规整 | `本体/`→`30-design/ontology/`、`app-s-shots/`→`50-verify/evidence/app-s/`、`samples/`→`50-verify/samples/`、`audit_out/`→`50-verify/audit/<时间戳>/` | 0（分数不变，路径更稳） |
 | Issue 模板 | `.github/ISSUE_TEMPLATE/{bug,feature}.md` + 根 `ISSUE_TEMPLATE.md` | +4.5 |
 | CI 登记 | `50-verify/gates.sh`（4 文档门禁 + 2 C ABI 断言，本地可复跑）+ `.github/workflows/gates.yml`（含 263 个 csproj 清单） | +12.1 |
 | 关键路径 | `70-operate/关键路径.md`（8 子系统接管步骤）+ `CONTRIBUTING.md` 链接 + `names.json` 登记 | 0（`bus_factor` 由 git 作者数决定） |
@@ -48,7 +48,7 @@
 4. **`bus_factor` 不因文档改变**：`min(1, 近90天作者数/3)`，纯 git 统计。
 5. **时间敏感项**：`silence_days = 1 - days/90`（权重 5）⇒ 总分约 −0.08/天，跨天比较须扣除。
 
-## 4 行动项状态（AIDash 通道 `devhost/linux/sourcetree`）
+## 4 行动项状态（AIDash 通道 `devhost/linux/app-s`）
 
 | 任务 | 状态 |
 |---|---|

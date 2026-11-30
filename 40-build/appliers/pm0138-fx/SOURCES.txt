@@ -2,7 +2,7 @@
 # 用途：40-build/appliers/pm0138fix/Pm0138Fix.csproj 三个 <HintPath> 的目标目录
 purpose: build-time-reference
 deploy: no（构建期引用、不入部署；运行期不加载这四件，用的仍是 FX 现役件）
-origin: SourceTree app-3.4.15 部署件同名文件（= 127 FX 现役件）；本机 11-19 16:20 暂存副本，2026-11-20 22:1x 补进仓
+origin: app-s app-3.4.15 部署件同名文件（= 127 FX 现役件）；本机 11-19 16:20 暂存副本，2026-11-20 22:1x 补进仓
 git_rev: 0e2ef8d
 file: PresentationCore.dll        bytes=3609088  sha256=ca0a2e6e0b685746acb6763f6dcd09435c3cb4842810b23324d122e01f11c5a2
 file: PresentationFramework.dll   bytes=6188544  sha256=db2dd06b1a122427fbe570d6646bb3b740d997d4f768687ed149e514d2d7b50f

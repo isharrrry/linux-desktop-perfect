@@ -1,11 +1,11 @@
 ﻿# 六件补丁/垫片的源码与重建口径（PM-0166，2026-11-19 系统与底层）
 
-这些源码原先只在开发者工作区（Windows）与 /home/links-dev/pnsguard，未入库；本轮实测全部可重建，收进这里。
+这些源码原先只在开发者工作区（Windows）与 <HOME>/pnsguard，未入库；本轮实测全部可重建，收进这里。
 
 | 目录 | 产物 | 重建方式 | 与部署件对比 |
 |---|---|---|---|
 | pm0148 | GongSolutions.Wpf.DragDrop.dll | `pm0148-patcher <原件> <输出> GongSolutions.Wpf.DragDrop.DragDrop DoDragSourceMove insert` | 同尺寸 105,984，仅 PE TimeDateStamp 2 字节不同 |
-| pm0138 | SourceTree.Ui.FileListContainer.Split.Wpf.dll | `pm0138-patcher <原件> <输出>` | 同尺寸 37,888，仅 PE TimeDateStamp 2 字节不同 |
+| pm0138 | app-s.Ui.FileListContainer.Split.Wpf.dll | `pm0138-patcher <原件> <输出>` | 同尺寸 37,888，仅 PE TimeDateStamp 2 字节不同 |
 | pm0138fix | Pm0138Fix.dll（运行时 Hook） | `dotnet build -c Release`（引用 pm0138-fx 的 WPF 三件） | **逐字节相同**（sha 一致） |
 | gitselfheal | GitSelfHeal.dll | `dotnet build -c Release` | 同尺寸 7,680，差异 = PE 时间戳 + MVID |
 | uiabridge | UiaBridge.dll | `dotnet build -c Release` | 同尺寸 9,728，差异 = PE 时间戳 + MVID |

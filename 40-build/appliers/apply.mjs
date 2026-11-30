@@ -24,12 +24,12 @@ const CHECK = argv.includes('--check');
 
 // 二进制 DLL 补丁（K-1428/K-1431/K-1433）：派生树文本之外的「二进制段」。
 // 为什么必须有：apply.mjs 只做确定性文本改写、不产出二进制，而 UI 三处修复都在已部署的
-// `SourceTree.Api.UI.Wpf.dll` 上做 IL 补丁（History 首帧 NRE / 提交前的用户信息对话框 /
+// `app-s.Api.UI.Wpf.dll` 上做 IL 补丁（History 首帧 NRE / 提交前的用户信息对话框 /
 // 确认对话框 SetIcon）。不接进来则「重建」后三处修复全失效。
 // 顺序与幂等由 `40-build/appliers/apply-bin.mjs` 及其子 applier 保证；返回 rc（0=成功）。
 async function runBinPatches(check) {
-  const app = process.env.APP || '/tmp/stpkg/SourceTree/app-3.4.15';
-  const target = path.join(app, 'SourceTree.Api.UI.Wpf.dll');
+  const app = process.env.APP || `/tmp/${process.env.APP_S_STAGE || 'app-s-pkg'}/app-s/app-3.4.15`;
+  const target = path.join(app, 'app-s.Api.UI.Wpf.dll');
   if (!fs.existsSync(target)) {
     console.log(`apply: 跳过二进制 DLL 补丁（未找到 ${target}；用 APP=<dir> 指定已部署的 app 目录）`);
     return 0;

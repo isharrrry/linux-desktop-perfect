@@ -3185,7 +3185,7 @@ int wpf_x11_moveresize_window(HWND hwnd, int x, int y, int w, int h)
     //   `_NET_MOVERESIZE_WINDOW` ⇒ 尺寸停在 1x1（WPF 已算出 220.17x84、HWND 仍是 1x1
     //   的实测现象）。实测判据两条，命中任一就走裸 `XMoveResizeWindow`：
     //     ① `override_redirect`（经典 Popup）；
-    //     ② **parent == root**（没有被 WM reparent 到 frame）—— SourceTree 的菜单 Popup
+    //     ② **parent == root**（没有被 WM reparent 到 frame）—— app-s 的菜单 Popup
     //        是非 override-redirect 但 parent 就是 root（实测 `Override Redirect State: no`
     //        + `Parent window id: 0x520 (the root window)`），只判 ① 会漏掉它。
     //   普通顶层窗口被 WM reparent 时 parent != root，仍走上面对 WM 的消息路径。

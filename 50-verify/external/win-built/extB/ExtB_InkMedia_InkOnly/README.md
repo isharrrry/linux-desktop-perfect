@@ -6,7 +6,7 @@
 所以另编一个**只去掉 `MediaElement`** 的变体，单独验证 `InkCanvas` + 笔画计数链路。
 
 ## 来源
-同 `ExtB_InkMedia`：`PC@192.168.15.125`，.NET SDK 10.0.203，`dotnet build -c Release`（0 错 0 警）。
+同 `ExtB_InkMedia`：`PC@192.0.2.11`，.NET SDK 10.0.203，`dotnet build -c Release`（0 错 0 警）。
 
 ## 实测结果
 

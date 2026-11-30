@@ -1,7 +1,7 @@
 # 相对上游 PresentationBuildTasks.csproj 的改动清单
 
 > 由 `build/port-pbt.sh` 自动生成，请勿手改。上游仓库保持只读。
-> 上游文件：`/home/links-dev/netTest/GitProj/WPFOnLinux/upstream/wpf/src/Microsoft.DotNet.Wpf/src/PresentationBuildTasks/PresentationBuildTasks.csproj`
+> 上游文件：`<HOME>/netTest/GitProj/WPFOnLinux/upstream/wpf/src/Microsoft.DotNet.Wpf/src/PresentationBuildTasks/PresentationBuildTasks.csproj`
 > 生成时间：2026-10-03T18:16:04Z
 > 上游文件 SHA256：`391aaa797ed730e8090ae104dbcb182dc8a0fca56e0a82f12a144fc486f4b151`
 
@@ -14,7 +14,7 @@
 Linux 的 MSBuild **不会**把反斜杠当分隔符，会当成文件名的一部分导致文件找不到。已全部转为正斜杠。
 
 **3. 路径变量**：`WpfSourceDir` / `WpfSharedDir` / `WpfCommonDir` 在上游由 Arcade 的 `eng/WpfArcadeSdk/tools/FolderPaths.props` 注入。
-此处改为在本 csproj 内显式定义，指向上游只读目录 `/home/links-dev/netTest/GitProj/WPFOnLinux/upstream/wpf` 并用正斜杠结尾。
+此处改为在本 csproj 内显式定义，指向上游只读目录 `<HOME>/netTest/GitProj/WPFOnLinux/upstream/wpf` 并用正斜杠结尾。
 
 **6. 资源文件路径**：`&lt;EmbeddedResource Include="Resources/Strings.resx" /&gt;` 是相对「上游项目目录」的路径。
 本工程换了目录后该相对路径失效，报 `error MSB3552: Resource file "Resources/Strings.resx" cannot be found.`
@@ -50,7 +50,7 @@ csproj 的 `Compile` 项由 `$(WpfSharedDir)/…/ReflectionHelper.cs` 改为本�
 `System.Reflection.MetadataLoadContext` 与 `System.CodeDom` 上游用的是 `11.0.0-rc.1.26411.119`（预览版，镜像源上不一定有），改用稳定版 `9.0.0`。
 
 **4. 移除 Arcade 依赖**：上游 csproj 继承仓库根 `Directory.Build.props`（引入 Microsoft.DotNet.Arcade.Sdk）与 WpfArcadeSdk。
-本工程位于 `/home/links-dev/netTest/GitProj/WPFOnLinux/build/..` 下，通过自带 `Directory.Build.props` / `.targets` 切断继承，改为自包含。
+本工程位于 `<HOME>/netTest/GitProj/WPFOnLinux/build/..` 下，通过自带 `Directory.Build.props` / `.targets` 切断继承，改为自包含。
 
   受影响的 Arcade 专属性质（`BinPlaceRuntime`、`PackagingContent`、`PackagingAssemblyContent`、`EnablePInvokeAnalyzer`）在无 Arcade 时为空操作，保留不删以便与上游 diff。
 

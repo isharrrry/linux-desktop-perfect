@@ -22,10 +22,10 @@
 
 ```bash
 read -rs PW                      # 人在终端输入，密码不进 argv/日志/历史
-printf '%s\n' "$PW" | bash /home/links-dev/deploy-artifacts/pm0115/pm0115-capture.sh \
-  --evidence /home/links-dev/deploy-artifacts/pm0115/<ts>-native \
+printf '%s\n' "$PW" | bash <HOME>/deploy-artifacts/pm0115/pm0115-capture.sh \
+  --evidence <HOME>/deploy-artifacts/pm0115/<ts>-native \
   --xvfb-pid "$(pgrep -f 'Xvfb :10 ' | head -1)" \
-  --app-pid  "$(pgrep -f SourceTree | head -1)"
+  --app-pid  "$(pgrep -f app-s | head -1)"
 ```
 
 它写 `META.txt`（`HANG_OBSERVED=1`、`TOOL=gdb`、`CAPTURE_RC`、`THREADS`、`PTRACE_SCOPE_BEFORE/AFTER`、`HANG_TS`、失败原因）＋ `stack.txt`（`thread apply all bt full`）＋ `app/`；恢复后 `PTRACE_SCOPE_AFTER≠1` 直接 `VERDICT=FAIL exit=1`。
@@ -68,7 +68,7 @@ pid=$(pgrep -f 'Xvfb :10 ' | head -1); echo "pid=$pid"
 kill -0 "$pid" && echo alive
 awk '{print "state="$3}' "/proc/$pid/stat"                    # T/t = 暂停，不是死锁
 cat "/proc/$pid/wchan"                                        # 空闲期应为 ep_poll
-app=$(pgrep -f SourceTree | head -1); echo "app=$app"         # 客户端半边，缺了判 UNASSERTABLE
+app=$(pgrep -f app-s | head -1); echo "app=$app"         # 客户端半边，缺了判 UNASSERTABLE
 
 # 1) 抓前记录现值（写进证据 META，不覆盖）
 cat /proc/sys/kernel/yama/ptrace_scope                         # BEFORE
@@ -102,15 +102,15 @@ sudo kill -CONT "$pid" 2>/dev/null || true
 一次跑完（冻结件，自动记 BEFORE/AFTER、自动恢复）：
 
 ```bash
-printf '%s\n' "$PW" | bash /home/links-dev/deploy-artifacts/pm0115/pm0115-capture.sh \
-  --evidence /home/links-dev/deploy-artifacts/pm0115/<ts>-native \
+printf '%s\n' "$PW" | bash <HOME>/deploy-artifacts/pm0115/pm0115-capture.sh \
+  --evidence <HOME>/deploy-artifacts/pm0115/<ts>-native \
   --xvfb-pid "$pid" --app-pid "$app"
 ```
 
 只读探测（随时可跑，不改任何东西）：
 
 ```bash
-bash /home/links-dev/deploy-artifacts/pm0115/pm0115-x-hang-capture.sh detect --display :10
+bash <HOME>/deploy-artifacts/pm0115/pm0115-x-hang-capture.sh detect --display :10
 ```
 
 ## 5. 怎样判断「栈里确实有卡点」

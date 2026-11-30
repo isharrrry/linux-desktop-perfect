@@ -1,4 +1,4 @@
-// PM-0119 applier：把 SourceTree 的「资源管理器」调用从 Windows 的 `explorer.exe`
+// PM-0119 applier：把 app-s 的「资源管理器」调用从 Windows 的 `explorer.exe`
 //   改到 Linux shim（`wpf-explorer-shim`），其余 IL 一字不动。
 //
 // 为什么只换字面量、不改方法体：

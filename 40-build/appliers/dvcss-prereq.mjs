@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Dvcss 前置链（D 链）：让 `SourceTree.Dvcss.Git::GetHandler` 非 null 的**运行时前置**
+// Dvcss 前置链（D 链）：让 `app-s.Dvcss.Git::GetHandler` 非 null 的**运行时前置**
 //
 // 背景（三条 K 条目串起来）：
 //   · K-1413：`GetHandler` 首判 `CurrentInstallationConfiguration` 为 null 就 `ret null`
@@ -55,7 +55,7 @@ const WRAPPER_DIR = HOME_DIR;
 const EXPECT_SLEEP = 'sleep 0.15';
 const WRAPPER_BODY = `#!/bin/sh
 # Dvcss 前置 wrapper（D 链，K-1441）
-# 为什么要有它：SourceTree 的 get_ExePath 硬编码 "cmd\\git.exe"（K-1415）；
+# 为什么要有它：app-s 的 get_ExePath 硬编码 "cmd\\git.exe"（K-1415）；
 # 而裸符号链接会让 git 毫秒级退出，与 .NET 异步读输出形成竞态（K-1441）。
 # 延迟 0.15s 再退出即可把 "Cannot process request because the process has exited" 降到 0。
 /usr/bin/git "$@"

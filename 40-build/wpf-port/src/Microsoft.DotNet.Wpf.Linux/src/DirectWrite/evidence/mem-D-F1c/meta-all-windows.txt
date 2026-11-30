@@ -1,11 +1,11 @@
 ########## df1c-sysfont-A2 ##########
-CMD=bash -c export DOTNET_GCHeapHardLimit=0x80000000; exec dotnet '/home/links-dev/netTest/wpf-linux-20260906/wpf-linux/build/DirectWrite.Linux/FallbackCriteria/bin/Debug/FallbackCriteria.dll' --mode=all --strict-probe  PID=190632  START=2026-09-15 11:28:00
+CMD=bash -c export DOTNET_GCHeapHardLimit=0x80000000; exec dotnet '<HOME>/netTest/wpf-linux-20260906/wpf-linux/build/DirectWrite.Linux/FallbackCriteria/bin/Debug/FallbackCriteria.dll' --mode=all --strict-probe  PID=190632  START=2026-09-15 11:28:00
 RC=0
 PEAK_HWM_KB=3476872
 CPU_TICKS_LAST=1178（/100 = 秒；ticks 取自 /proc/<pid>/stat 的 utime+stime）
 WALL_S=12
 OPENED_FONT_FACES（maps ∪ fd 去重）：
-    /home/links-dev/netTest/wpf-linux-20260906/wpf-linux/build/fonts/NotoSans-Regular.ttf
+    <HOME>/netTest/wpf-linux-20260906/wpf-linux/build/fonts/NotoSans-Regular.ttf
     /usr/share/fonts/opentype/malayalam/Chilanka-Regular.otf
     /usr/share/fonts/opentype/malayalam/Gayathri-Bold.otf
     /usr/share/fonts/opentype/malayalam/Gayathri-Regular.otf
@@ -307,13 +307,13 @@ OPENED_FONT_FACES（maps ∪ fd 去重）：
     /usr/share/fonts/truetype/ubuntu/UbuntuMono-RI.ttf
 
 ########## df1c-localize-B2 ##########
-CMD=bash -c export DOTNET_GCHeapHardLimit=0x60000000; exec dotnet '/home/links-dev/netTest/wpf-linux-20260906/wpf-linux/build/DirectWrite.Linux/FallbackCriteria/bin/Debug/FallbackCriteria.dll' --mode=null --para=b34  PID=195459  START=2026-09-15 11:28:41
+CMD=bash -c export DOTNET_GCHeapHardLimit=0x60000000; exec dotnet '<HOME>/netTest/wpf-linux-20260906/wpf-linux/build/DirectWrite.Linux/FallbackCriteria/bin/Debug/FallbackCriteria.dll' --mode=null --para=b34  PID=195459  START=2026-09-15 11:28:41
 RC=0
 PEAK_HWM_KB=3463368
 CPU_TICKS_LAST=427（/100 = 秒；ticks 取自 /proc/<pid>/stat 的 utime+stime）
 WALL_S=4
 OPENED_FONT_FACES（maps ∪ fd 去重）：
-    /home/links-dev/netTest/wpf-linux-20260906/wpf-linux/build/fonts/NotoSans-Regular.ttf
+    <HOME>/netTest/wpf-linux-20260906/wpf-linux/build/fonts/NotoSans-Regular.ttf
     /usr/share/fonts/opentype/malayalam/Chilanka-Regular.otf
     /usr/share/fonts/opentype/malayalam/Gayathri-Bold.otf
     /usr/share/fonts/opentype/malayalam/Gayathri-Regular.otf
@@ -615,19 +615,19 @@ OPENED_FONT_FACES（maps ∪ fd 去重）：
     /usr/share/fonts/truetype/ubuntu/UbuntuMono-RI.ttf
 
 ########## df1c-fontdir-E2 ##########
-CMD=bash -c export DOTNET_GCHeapHardLimit=0x80000000 WPF_LINUX_FONT_DIR='/home/links-dev/netTest/wpf-linux-20260906/wpf-linux/build/fonts'; exec dotnet '/home/links-dev/netTest/wpf-linux-20260906/wpf-linux/build/DirectWrite.Linux/FallbackCriteria/bin/Debug/FallbackCriteria.dll' --mode=all --strict-probe  PID=194528  START=2026-09-15 11:28:29
+CMD=bash -c export DOTNET_GCHeapHardLimit=0x80000000 WPF_LINUX_FONT_DIR='<HOME>/netTest/wpf-linux-20260906/wpf-linux/build/fonts'; exec dotnet '<HOME>/netTest/wpf-linux-20260906/wpf-linux/build/DirectWrite.Linux/FallbackCriteria/bin/Debug/FallbackCriteria.dll' --mode=all --strict-probe  PID=194528  START=2026-09-15 11:28:29
 RC=0
 PEAK_HWM_KB=63192
 CPU_TICKS_LAST=20（/100 = 秒；ticks 取自 /proc/<pid>/stat 的 utime+stime）
 WALL_S=0
 OPENED_FONT_FACES（maps ∪ fd 去重）：
-    /home/links-dev/netTest/wpf-linux-20260906/wpf-linux/build/fonts/NotoSans-Bold.ttf
-    /home/links-dev/netTest/wpf-linux-20260906/wpf-linux/build/fonts/NotoSans-BoldItalic.ttf
-    /home/links-dev/netTest/wpf-linux-20260906/wpf-linux/build/fonts/NotoSans-Italic.ttf
-    /home/links-dev/netTest/wpf-linux-20260906/wpf-linux/build/fonts/NotoSans-Regular.ttf
+    <HOME>/netTest/wpf-linux-20260906/wpf-linux/build/fonts/NotoSans-Bold.ttf
+    <HOME>/netTest/wpf-linux-20260906/wpf-linux/build/fonts/NotoSans-BoldItalic.ttf
+    <HOME>/netTest/wpf-linux-20260906/wpf-linux/build/fonts/NotoSans-Italic.ttf
+    <HOME>/netTest/wpf-linux-20260906/wpf-linux/build/fonts/NotoSans-Regular.ttf
 
 ########## w3-mem-system ##########
-CMD=bash -c export DOTNET_GCHeapHardLimit=0x10000000 DF1_REPO='/home/links-dev/netTest/wpf-linux-20260906/wpf-linux'; exec /home/links-dev/.dotnet/dotnet '/home/links-dev/netTest/wpf-linux-20260906/wpf-linux/build/DirectWrite.Linux/FallbackCriteria/bin/Debug/FallbackCriteria.dll' --mode=null --para=b34  PID=910216  START=2026-09-15 12:15:53
+CMD=bash -c export DOTNET_GCHeapHardLimit=0x10000000 DF1_REPO='<HOME>/netTest/wpf-linux-20260906/wpf-linux'; exec <HOME>/.dotnet/dotnet '<HOME>/netTest/wpf-linux-20260906/wpf-linux/build/DirectWrite.Linux/FallbackCriteria/bin/Debug/FallbackCriteria.dll' --mode=null --para=b34  PID=910216  START=2026-09-15 12:15:53
 TIMEV_MAX_RSS_KB=2119824（/usr/bin/time -v 的权威峰值）
 RC=0
 PEAK_HWM_KB=2119824
@@ -636,7 +636,7 @@ WALL_S=3
 OPENED_FONT_FACES（maps ∪ fd 去重）：
 
 ########## w3-prefix-system ##########
-CMD=bash -c export DOTNET_GCHeapHardLimit=0x10000000 DF1_REPO='/home/links-dev/netTest/wpf-linux-20260906/wpf-linux'; exec /home/links-dev/.dotnet/dotnet '/home/links-dev/wfp-runs/df1c-prefix-host2/FallbackCriteria.dll' --mode=null --para=b34  PID=930403  START=2026-09-15 12:17:34
+CMD=bash -c export DOTNET_GCHeapHardLimit=0x10000000 DF1_REPO='<HOME>/netTest/wpf-linux-20260906/wpf-linux'; exec <HOME>/.dotnet/dotnet '<HOME>/wfp-runs/df1c-prefix-host2/FallbackCriteria.dll' --mode=null --para=b34  PID=930403  START=2026-09-15 12:17:34
 TIMEV_MAX_RSS_KB=3459876（/usr/bin/time -v 的权威峰值）
 RC=0
 PEAK_HWM_KB=3459876
@@ -645,7 +645,7 @@ WALL_S=4
 OPENED_FONT_FACES（maps ∪ fd 去重）：
 
 ########## w4-mem-system ##########
-CMD=bash -c export DOTNET_GCHeapHardLimit=0x10000000 DF1_REPO='/home/links-dev/netTest/wpf-linux-20260906/wpf-linux'; exec /home/links-dev/.dotnet/dotnet '/home/links-dev/netTest/wpf-linux-20260906/wpf-linux/build/DirectWrite.Linux/FallbackCriteria/bin/Debug/FallbackCriteria.dll' --mode=null --para=b34  PID=937955  START=2026-09-15 12:20:23
+CMD=bash -c export DOTNET_GCHeapHardLimit=0x10000000 DF1_REPO='<HOME>/netTest/wpf-linux-20260906/wpf-linux'; exec <HOME>/.dotnet/dotnet '<HOME>/netTest/wpf-linux-20260906/wpf-linux/build/DirectWrite.Linux/FallbackCriteria/bin/Debug/FallbackCriteria.dll' --mode=null --para=b34  PID=937955  START=2026-09-15 12:20:23
 TIMEV_MAX_RSS_KB=2119788（/usr/bin/time -v 的权威峰值）
 RC=0
 SNAP_AT_PEAK time=12:20:26.620 rss_kb=1979960 priv_dirty_kb=201044 priv_clean_kb=31132 shared_clean_kb=1748632 shared_dirty_kb=24 anon_kb=195884（**峰值那一刻**的 smaps_rollup 分解，整棵树求和）
@@ -655,7 +655,7 @@ WALL_S=4
 OPENED_FONT_FACES（maps ∪ fd 去重）：
 
 ########## w4-criteria ##########
-CMD=bash -c export DOTNET_GCHeapHardLimit=0x10000000 DF1_REPO='/home/links-dev/netTest/wpf-linux-20260906/wpf-linux'; exec bash src/Microsoft.DotNet.Wpf.Linux/src/DirectWrite/FallbackCriteria/run-df1-criteria.sh  PID=945174  START=2026-09-15 12:20:49
+CMD=bash -c export DOTNET_GCHeapHardLimit=0x10000000 DF1_REPO='<HOME>/netTest/wpf-linux-20260906/wpf-linux'; exec bash src/Microsoft.DotNet.Wpf.Linux/src/DirectWrite/FallbackCriteria/run-df1-criteria.sh  PID=945174  START=2026-09-15 12:20:49
 TIMEV_MAX_RSS_KB=2101504（/usr/bin/time -v 的权威峰值）
 RC=0
 SNAP_AT_PEAK time=12:20:53.618 rss_kb=2110680 priv_dirty_kb=314164 priv_clean_kb=34668 shared_clean_kb=1761720 shared_dirty_kb=36 anon_kb=308000（**峰值那一刻**的 smaps_rollup 分解，整棵树求和）
@@ -665,7 +665,7 @@ WALL_S=5
 OPENED_FONT_FACES（maps ∪ fd 去重）：
 
 ########## w5-mem-system ##########
-CMD=bash -c export DOTNET_GCHeapHardLimit=0x10000000 DF1_REPO='/home/links-dev/netTest/wpf-linux-20260906/wpf-linux'; exec /home/links-dev/.dotnet/dotnet '/home/links-dev/netTest/wpf-linux-20260906/wpf-linux/build/DirectWrite.Linux/FallbackCriteria/bin/Debug/FallbackCriteria.dll' --mode=null --para=b34  PID=986437  START=2026-09-15 12:24:20
+CMD=bash -c export DOTNET_GCHeapHardLimit=0x10000000 DF1_REPO='<HOME>/netTest/wpf-linux-20260906/wpf-linux'; exec <HOME>/.dotnet/dotnet '<HOME>/netTest/wpf-linux-20260906/wpf-linux/build/DirectWrite.Linux/FallbackCriteria/bin/Debug/FallbackCriteria.dll' --mode=null --para=b34  PID=986437  START=2026-09-15 12:24:20
 TIMEV_MAX_RSS_KB=2099304（/usr/bin/time -v 的权威峰值）
 RC=0
 SNAP_AT_PEAK time=12:24:23.769 rss_kb=2067276 priv_dirty_kb=282056 priv_clean_kb=32968 shared_clean_kb=1752776 shared_dirty_kb=24 anon_kb=276092（**峰值那一刻**的 smaps_rollup 分解，整棵树求和）
@@ -675,7 +675,7 @@ WALL_S=3
 OPENED_FONT_FACES（maps ∪ fd 去重）：
 
 ########## w5-scale-1CJK ##########
-CMD=bash -c export DOTNET_GCHeapHardLimit=0x10000000 DF1_REPO='/home/links-dev/netTest/wpf-linux-20260906/wpf-linux' WPF_LINUX_FONT_DIR='/home/links-dev/wfp-runs/fontdir-1'; exec /home/links-dev/.dotnet/dotnet '/home/links-dev/netTest/wpf-linux-20260906/wpf-linux/build/DirectWrite.Linux/FallbackCriteria/bin/Debug/FallbackCriteria.dll' --mode=null --para=b34  PID=990003  START=2026-09-15 12:24:35
+CMD=bash -c export DOTNET_GCHeapHardLimit=0x10000000 DF1_REPO='<HOME>/netTest/wpf-linux-20260906/wpf-linux' WPF_LINUX_FONT_DIR='<HOME>/wfp-runs/fontdir-1'; exec <HOME>/.dotnet/dotnet '<HOME>/netTest/wpf-linux-20260906/wpf-linux/build/DirectWrite.Linux/FallbackCriteria/bin/Debug/FallbackCriteria.dll' --mode=null --para=b34  PID=990003  START=2026-09-15 12:24:35
 TIMEV_MAX_RSS_KB=410128（/usr/bin/time -v 的权威峰值）
 RC=0
 SNAP_AT_PEAK time=12:24:36.442 rss_kb=393128 priv_dirty_kb=173444 priv_clean_kb=16068 shared_clean_kb=203604 shared_dirty_kb=32 anon_kb=168628（**峰值那一刻**的 smaps_rollup 分解，整棵树求和）
@@ -685,7 +685,7 @@ WALL_S=1
 OPENED_FONT_FACES（maps ∪ fd 去重）：
 
 ########## w5-scale-7CJK ##########
-CMD=bash -c export DOTNET_GCHeapHardLimit=0x10000000 DF1_REPO='/home/links-dev/netTest/wpf-linux-20260906/wpf-linux' WPF_LINUX_FONT_DIR='/home/links-dev/wfp-runs/fontdir-7'; exec /home/links-dev/.dotnet/dotnet '/home/links-dev/netTest/wpf-linux-20260906/wpf-linux/build/DirectWrite.Linux/FallbackCriteria/bin/Debug/FallbackCriteria.dll' --mode=null --para=b34  PID=990923  START=2026-09-15 12:24:36
+CMD=bash -c export DOTNET_GCHeapHardLimit=0x10000000 DF1_REPO='<HOME>/netTest/wpf-linux-20260906/wpf-linux' WPF_LINUX_FONT_DIR='<HOME>/wfp-runs/fontdir-7'; exec <HOME>/.dotnet/dotnet '<HOME>/netTest/wpf-linux-20260906/wpf-linux/build/DirectWrite.Linux/FallbackCriteria/bin/Debug/FallbackCriteria.dll' --mode=null --para=b34  PID=990923  START=2026-09-15 12:24:36
 TIMEV_MAX_RSS_KB=979676（/usr/bin/time -v 的权威峰值）
 RC=0
 SNAP_AT_PEAK time=12:24:37.318 rss_kb=691868 priv_dirty_kb=192552 priv_clean_kb=32672 shared_clean_kb=467000 shared_dirty_kb=36 anon_kb=188164（**峰值那一刻**的 smaps_rollup 分解，整棵树求和）
@@ -695,7 +695,7 @@ WALL_S=2
 OPENED_FONT_FACES（maps ∪ fd 去重）：
 
 ########## w5-scale-4LAT ##########
-CMD=bash -c export DOTNET_GCHeapHardLimit=0x10000000 DF1_REPO='/home/links-dev/netTest/wpf-linux-20260906/wpf-linux' WPF_LINUX_FONT_DIR='/home/links-dev/netTest/wpf-linux-20260906/wpf-linux/build/fonts'; exec /home/links-dev/.dotnet/dotnet '/home/links-dev/netTest/wpf-linux-20260906/wpf-linux/build/DirectWrite.Linux/FallbackCriteria/bin/Debug/FallbackCriteria.dll' --mode=null --para=b34  PID=992720  START=2026-09-15 12:24:38
+CMD=bash -c export DOTNET_GCHeapHardLimit=0x10000000 DF1_REPO='<HOME>/netTest/wpf-linux-20260906/wpf-linux' WPF_LINUX_FONT_DIR='<HOME>/netTest/wpf-linux-20260906/wpf-linux/build/fonts'; exec <HOME>/.dotnet/dotnet '<HOME>/netTest/wpf-linux-20260906/wpf-linux/build/DirectWrite.Linux/FallbackCriteria/bin/Debug/FallbackCriteria.dll' --mode=null --para=b34  PID=992720  START=2026-09-15 12:24:38
 TIMEV_MAX_RSS_KB=71316（/usr/bin/time -v 的权威峰值）
 RC=0
 SNAP_AT_PEAK time=NA rss_kb=0 priv_dirty_kb=0 priv_clean_kb=0 shared_clean_kb=0 shared_dirty_kb=0 anon_kb=0（**峰值那一刻**的 smaps_rollup 分解，整棵树求和）
@@ -705,7 +705,7 @@ WALL_S=0
 OPENED_FONT_FACES（maps ∪ fd 去重）：
 
 ########## w5-criteria ##########
-CMD=bash -c export DOTNET_GCHeapHardLimit=0x10000000 DF1_REPO='/home/links-dev/netTest/wpf-linux-20260906/wpf-linux'; exec bash src/Microsoft.DotNet.Wpf.Linux/src/DirectWrite/FallbackCriteria/run-df1-criteria.sh  PID=993202  START=2026-09-15 12:24:48
+CMD=bash -c export DOTNET_GCHeapHardLimit=0x10000000 DF1_REPO='<HOME>/netTest/wpf-linux-20260906/wpf-linux'; exec bash src/Microsoft.DotNet.Wpf.Linux/src/DirectWrite/FallbackCriteria/run-df1-criteria.sh  PID=993202  START=2026-09-15 12:24:48
 TIMEV_MAX_RSS_KB=2115536（/usr/bin/time -v 的权威峰值）
 RC=0
 SNAP_AT_PEAK time=12:24:51.172 rss_kb=2023264 priv_dirty_kb=235808 priv_clean_kb=31448 shared_clean_kb=1755972 shared_dirty_kb=36 anon_kb=230820（**峰值那一刻**的 smaps_rollup 分解，整棵树求和）
@@ -715,7 +715,7 @@ WALL_S=5
 OPENED_FONT_FACES（maps ∪ fd 去重）：
 
 ########## w6-sys ##########
-CMD=bash -c export DOTNET_GCHeapHardLimit=0x10000000 DF1_REPO='/home/links-dev/netTest/wpf-linux-20260906/wpf-linux'; exec /home/links-dev/.dotnet/dotnet '/home/links-dev/netTest/wpf-linux-20260906/wpf-linux/build/DirectWrite.Linux/FallbackCriteria/bin/Debug/FallbackCriteria.dll' --mode=null --para=b34  PID=1005943  START=2026-09-15 12:27:14
+CMD=bash -c export DOTNET_GCHeapHardLimit=0x10000000 DF1_REPO='<HOME>/netTest/wpf-linux-20260906/wpf-linux'; exec <HOME>/.dotnet/dotnet '<HOME>/netTest/wpf-linux-20260906/wpf-linux/build/DirectWrite.Linux/FallbackCriteria/bin/Debug/FallbackCriteria.dll' --mode=null --para=b34  PID=1005943  START=2026-09-15 12:27:14
 TIMEV_MAX_RSS_KB=2119948（/usr/bin/time -v 的权威峰值）
 RC=0
 SNAP_AT_PEAK time=12:27:18.863 rss_kb=2068488 priv_dirty_kb=282412 priv_clean_kb=32984 shared_clean_kb=1753220 shared_dirty_kb=32 anon_kb=276496（**峰值那一刻**的 smaps_rollup 分解，整棵树求和）
@@ -725,7 +725,7 @@ WALL_S=5
 OPENED_FONT_FACES（maps ∪ fd 去重）：
 
 ########## w6-1CJK ##########
-CMD=bash -c export DOTNET_GCHeapHardLimit=0x10000000 DF1_REPO='/home/links-dev/netTest/wpf-linux-20260906/wpf-linux' WPF_LINUX_FONT_DIR='/home/links-dev/wfp-runs/fontdir-1'; exec /home/links-dev/.dotnet/dotnet '/home/links-dev/netTest/wpf-linux-20260906/wpf-linux/build/DirectWrite.Linux/FallbackCriteria/bin/Debug/FallbackCriteria.dll' --mode=null --para=b34  PID=1009506  START=2026-09-15 12:27:19
+CMD=bash -c export DOTNET_GCHeapHardLimit=0x10000000 DF1_REPO='<HOME>/netTest/wpf-linux-20260906/wpf-linux' WPF_LINUX_FONT_DIR='<HOME>/wfp-runs/fontdir-1'; exec <HOME>/.dotnet/dotnet '<HOME>/netTest/wpf-linux-20260906/wpf-linux/build/DirectWrite.Linux/FallbackCriteria/bin/Debug/FallbackCriteria.dll' --mode=null --para=b34  PID=1009506  START=2026-09-15 12:27:19
 TIMEV_MAX_RSS_KB=415348（/usr/bin/time -v 的权威峰值）
 RC=0
 SNAP_AT_PEAK time=12:27:19.827 rss_kb=416208 priv_dirty_kb=193028 priv_clean_kb=17204 shared_clean_kb=205972 shared_dirty_kb=28 anon_kb=187880（**峰值那一刻**的 smaps_rollup 分解，整棵树求和）
@@ -735,7 +735,7 @@ WALL_S=1
 OPENED_FONT_FACES（maps ∪ fd 去重）：
 
 ########## w6-7CJK ##########
-CMD=bash -c export DOTNET_GCHeapHardLimit=0x10000000 DF1_REPO='/home/links-dev/netTest/wpf-linux-20260906/wpf-linux' WPF_LINUX_FONT_DIR='/home/links-dev/wfp-runs/fontdir-7'; exec /home/links-dev/.dotnet/dotnet '/home/links-dev/netTest/wpf-linux-20260906/wpf-linux/build/DirectWrite.Linux/FallbackCriteria/bin/Debug/FallbackCriteria.dll' --mode=null --para=b34  PID=1010430  START=2026-09-15 12:27:20
+CMD=bash -c export DOTNET_GCHeapHardLimit=0x10000000 DF1_REPO='<HOME>/netTest/wpf-linux-20260906/wpf-linux' WPF_LINUX_FONT_DIR='<HOME>/wfp-runs/fontdir-7'; exec <HOME>/.dotnet/dotnet '<HOME>/netTest/wpf-linux-20260906/wpf-linux/build/DirectWrite.Linux/FallbackCriteria/bin/Debug/FallbackCriteria.dll' --mode=null --para=b34  PID=1010430  START=2026-09-15 12:27:20
 TIMEV_MAX_RSS_KB=994588（/usr/bin/time -v 的权威峰值）
 RC=0
 SNAP_AT_PEAK time=12:27:20.850 rss_kb=738572 priv_dirty_kb=192716 priv_clean_kb=17792 shared_clean_kb=528232 shared_dirty_kb=36 anon_kb=188328（**峰值那一刻**的 smaps_rollup 分解，整棵树求和）
@@ -745,7 +745,7 @@ WALL_S=1
 OPENED_FONT_FACES（maps ∪ fd 去重）：
 
 ########## w6-4LAT ##########
-CMD=bash -c export DOTNET_GCHeapHardLimit=0x10000000 DF1_REPO='/home/links-dev/netTest/wpf-linux-20260906/wpf-linux' WPF_LINUX_FONT_DIR='/home/links-dev/netTest/wpf-linux-20260906/wpf-linux/build/fonts'; exec /home/links-dev/.dotnet/dotnet '/home/links-dev/netTest/wpf-linux-20260906/wpf-linux/build/DirectWrite.Linux/FallbackCriteria/bin/Debug/FallbackCriteria.dll' --mode=null --para=b34  PID=1012231  START=2026-09-15 12:27:21
+CMD=bash -c export DOTNET_GCHeapHardLimit=0x10000000 DF1_REPO='<HOME>/netTest/wpf-linux-20260906/wpf-linux' WPF_LINUX_FONT_DIR='<HOME>/netTest/wpf-linux-20260906/wpf-linux/build/fonts'; exec <HOME>/.dotnet/dotnet '<HOME>/netTest/wpf-linux-20260906/wpf-linux/build/DirectWrite.Linux/FallbackCriteria/bin/Debug/FallbackCriteria.dll' --mode=null --para=b34  PID=1012231  START=2026-09-15 12:27:21
 TIMEV_MAX_RSS_KB=71356（/usr/bin/time -v 的权威峰值）
 RC=0
 SNAP_AT_PEAK time=NA rss_kb=0 priv_dirty_kb=0 priv_clean_kb=0 shared_clean_kb=0 shared_dirty_kb=0 anon_kb=0（**峰值那一刻**的 smaps_rollup 分解，整棵树求和）
@@ -755,7 +755,7 @@ WALL_S=1
 OPENED_FONT_FACES（maps ∪ fd 去重）：
 
 ########## w6-criteria ##########
-CMD=bash -c export DOTNET_GCHeapHardLimit=0x10000000 DF1_REPO='/home/links-dev/netTest/wpf-linux-20260906/wpf-linux'; exec bash src/Microsoft.DotNet.Wpf.Linux/src/DirectWrite/FallbackCriteria/run-df1-criteria.sh  PID=1015020  START=2026-09-15 12:28:05
+CMD=bash -c export DOTNET_GCHeapHardLimit=0x10000000 DF1_REPO='<HOME>/netTest/wpf-linux-20260906/wpf-linux'; exec bash src/Microsoft.DotNet.Wpf.Linux/src/DirectWrite/FallbackCriteria/run-df1-criteria.sh  PID=1015020  START=2026-09-15 12:28:05
 TIMEV_MAX_RSS_KB=2104812（/usr/bin/time -v 的权威峰值）
 RC=0
 SNAP_AT_PEAK time=12:28:10.767 rss_kb=1438996 priv_dirty_kb=232212 priv_clean_kb=26108 shared_clean_kb=1207580 shared_dirty_kb=36 anon_kb=227524（**峰值那一刻**的 smaps_rollup 分解，整棵树求和）
@@ -765,7 +765,7 @@ WALL_S=6
 OPENED_FONT_FACES（maps ∪ fd 去重）：
 
 ########## w6b-1CJK ##########
-CMD=bash -c export DOTNET_GCHeapHardLimit=0x10000000 DF1_REPO='/home/links-dev/netTest/wpf-linux-20260906/wpf-linux' WPF_LINUX_FONT_DIR='/home/links-dev/wfp-runs/fontdir-1'; exec /home/links-dev/.dotnet/dotnet '/home/links-dev/netTest/wpf-linux-20260906/wpf-linux/build/DirectWrite.Linux/FallbackCriteria/bin/Debug/FallbackCriteria.dll' --mode=null --para=b34  PID=1013211  START=2026-09-15 12:27:46
+CMD=bash -c export DOTNET_GCHeapHardLimit=0x10000000 DF1_REPO='<HOME>/netTest/wpf-linux-20260906/wpf-linux' WPF_LINUX_FONT_DIR='<HOME>/wfp-runs/fontdir-1'; exec <HOME>/.dotnet/dotnet '<HOME>/netTest/wpf-linux-20260906/wpf-linux/build/DirectWrite.Linux/FallbackCriteria/bin/Debug/FallbackCriteria.dll' --mode=null --para=b34  PID=1013211  START=2026-09-15 12:27:46
 TIMEV_MAX_RSS_KB=415144（/usr/bin/time -v 的权威峰值）
 RC=0
 SNAP_AT_PEAK time=12:27:47.968 rss_kb=414692 priv_dirty_kb=192620 priv_clean_kb=16264 shared_clean_kb=205776 shared_dirty_kb=32 anon_kb=187656（**峰值那一刻**的 smaps_rollup 分解，整棵树求和）
@@ -775,7 +775,7 @@ WALL_S=2
 OPENED_FONT_FACES（maps ∪ fd 去重）：
 
 ########## w6c-1CJK ##########
-CMD=bash -c export DOTNET_GCHeapHardLimit=0x10000000 DF1_REPO='/home/links-dev/netTest/wpf-linux-20260906/wpf-linux' WPF_LINUX_FONT_DIR='/home/links-dev/wfp-runs/fontdir-1'; exec /home/links-dev/.dotnet/dotnet '/home/links-dev/netTest/wpf-linux-20260906/wpf-linux/build/DirectWrite.Linux/FallbackCriteria/bin/Debug/FallbackCriteria.dll' --mode=null --para=b34  PID=1036579  START=2026-09-15 12:30:05
+CMD=bash -c export DOTNET_GCHeapHardLimit=0x10000000 DF1_REPO='<HOME>/netTest/wpf-linux-20260906/wpf-linux' WPF_LINUX_FONT_DIR='<HOME>/wfp-runs/fontdir-1'; exec <HOME>/.dotnet/dotnet '<HOME>/netTest/wpf-linux-20260906/wpf-linux/build/DirectWrite.Linux/FallbackCriteria/bin/Debug/FallbackCriteria.dll' --mode=null --para=b34  PID=1036579  START=2026-09-15 12:30:05
 TIMEV_MAX_RSS_KB=409772（/usr/bin/time -v 的权威峰值）
 RC=0
 SNAP_AT_PEAK time=12:30:07.074 rss_kb=402592 priv_dirty_kb=189688 priv_clean_kb=16188 shared_clean_kb=204576 shared_dirty_kb=32 anon_kb=184848（**峰值那一刻**的 smaps_rollup 分解，整棵树求和）
@@ -785,7 +785,7 @@ WALL_S=2
 OPENED_FONT_FACES（maps ∪ fd 去重）：
 
 ########## w6d-1CJK ##########
-CMD=bash -c export DOTNET_GCHeapHardLimit=0x10000000 DF1_REPO='/home/links-dev/netTest/wpf-linux-20260906/wpf-linux' WPF_LINUX_FONT_DIR='/home/links-dev/wfp-runs/fontdir-1'; exec /home/links-dev/.dotnet/dotnet '/home/links-dev/netTest/wpf-linux-20260906/wpf-linux/build/DirectWrite.Linux/FallbackCriteria/bin/Debug/FallbackCriteria.dll' --mode=null --para=b34  PID=1038462  START=2026-09-15 12:30:17
+CMD=bash -c export DOTNET_GCHeapHardLimit=0x10000000 DF1_REPO='<HOME>/netTest/wpf-linux-20260906/wpf-linux' WPF_LINUX_FONT_DIR='<HOME>/wfp-runs/fontdir-1'; exec <HOME>/.dotnet/dotnet '<HOME>/netTest/wpf-linux-20260906/wpf-linux/build/DirectWrite.Linux/FallbackCriteria/bin/Debug/FallbackCriteria.dll' --mode=null --para=b34  PID=1038462  START=2026-09-15 12:30:17
 TIMEV_MAX_RSS_KB=415288（/usr/bin/time -v 的权威峰值）
 RC=0
 SNAP_AT_PEAK time=12:30:18.924 rss_kb=397244 priv_dirty_kb=177340 priv_clean_kb=16244 shared_clean_kb=203636 shared_dirty_kb=24 anon_kb=172524（**峰值那一刻**的 smaps_rollup 分解，整棵树求和）
@@ -795,7 +795,7 @@ WALL_S=2
 OPENED_FONT_FACES（maps ∪ fd 去重）：
 
 ########## w2-criteria-final ##########
-CMD=bash -c export DOTNET_GCHeapHardLimit=0x10000000 DF1_REPO='/home/links-dev/netTest/wpf-linux-20260906/wpf-linux'; exec bash src/Microsoft.DotNet.Wpf.Linux/src/DirectWrite/FallbackCriteria/run-df1-criteria.sh  PID=885857  START=2026-09-15 12:04:02
+CMD=bash -c export DOTNET_GCHeapHardLimit=0x10000000 DF1_REPO='<HOME>/netTest/wpf-linux-20260906/wpf-linux'; exec bash src/Microsoft.DotNet.Wpf.Linux/src/DirectWrite/FallbackCriteria/run-df1-criteria.sh  PID=885857  START=2026-09-15 12:04:02
 TIMEV_MAX_RSS_KB=3470484（/usr/bin/time -v 的权威峰值）
 RC=1
 PEAK_HWM_KB=3470484

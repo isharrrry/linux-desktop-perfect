@@ -3,18 +3,18 @@
 ## 用法
 
 ```bash
-# 1. 启动 SourceTree —— 用仓库自带的启动器（推荐，自动带好全部环境变量）
-cp 70-operate/启动器/sourcetree /tmp/stpkg/SourceTree/app-3.4.15/sourcetree
-chmod +x /tmp/stpkg/SourceTree/app-3.4.15/sourcetree
-DISPLAY=:303 /tmp/stpkg/SourceTree/app-3.4.15/sourcetree >/tmp/st.log 2>&1 &
+# 1. 启动 app-s —— 用仓库自带的启动器（推荐，自动带好全部环境变量）
+cp 70-operate/启动器/app-s /tmp/app-s-pkg/app-s/app-3.4.15/app-s
+chmod +x /tmp/app-s-pkg/app-s/app-3.4.15/app-s
+DISPLAY=:303 /tmp/app-s-pkg/app-s/app-3.4.15/app-s >/tmp/st.log 2>&1 &
 
 # 等价的手动写法（启动器内部就是这些）：
 # export DOTNET_ROOT=~/.local/share/ldp/dotnet
 # FX=~/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11
-# cd /tmp/stpkg/SourceTree/app-3.4.15
+# cd /tmp/app-s-pkg/app-s/app-3.4.15
 # DISPLAY=:303 DOTNET_ROOT=$DOTNET_ROOT DOTNET_ReadyToRun=0 \
 #   LD_LIBRARY_PATH="$FX/native:$FX:" WPF_LINUX_WIN32_SHIM=$FX/libwpfwin32.so \
-#   ~/.local/share/ldp/dotnet/dotnet SourceTree.exe >/tmp/st.log 2>&1 &
+#   ~/.local/share/ldp/dotnet/dotnet app-s.exe >/tmp/st.log 2>&1 &
 #
 # 启动器还做了两件额外的事：
 #   - 检测 .lnk 快捷方式并明确报错（K-1310，不再静默失败）
@@ -32,14 +32,14 @@ DISPLAY=:303 ~/.local/share/ldp/dotnet/dotnet \
 |---|---|
 | 无参数 | 人类可读输出 |
 | `--json` | JSON 输出（含 apps/controls/bus/path）|
-| `--wait N` | 等最多 N 秒，直到找到 SourceTree |
+| `--wait N` | 等最多 N 秒，直到找到 app-s |
 | `--bus <addr>` | 指定 D-Bus 地址（默认自动发现 `bus_<display>`）|
 
 ## 退出码
 
 | 码 | 含义 |
 |---|---|
-| **0** | 找到 SourceTree 且枚举 ≥ 10 个控件 ✅ |
+| **0** | 找到 app-s 且枚举 ≥ 10 个控件 ✅ |
 | **1** | 找到但控件不足 |
 | **3** | 超时未找到 |
 | **4** | gdbus 不可用 / 找不到 bus |
@@ -55,15 +55,15 @@ DISPLAY=:303 ~/.local/share/ldp/dotnet/dotnet \
 
 ```
 桌面子项数: 2
-  [1] 'SourceTree' role=application children=9
+  [1] 'app-s' role=application children=9
 
-✅ 找到 SourceTree，枚举了 10 个控件（5 个有 name）
-[application] 'SourceTree' (childCount=9)
+✅ 找到 app-s，枚举了 10 个控件（5 个有 name）
+[application] 'app-s' (childCount=9)
   [frame] '' (childCount=0)
   [frame] 'SystemResourceNotifyWindow' (childCount=0)
   [frame] '' (childCount=0)
   [frame] '' (childCount=0)
-  [frame] 'Sourcetree' (childCount=0)
+  [frame] 'app-s' (childCount=0)
   [frame] '' (childCount=0)
   [frame] 'MediaContextNotificationWindow' (childCount=0)
   [frame] '' (childCount=0)
@@ -71,7 +71,7 @@ DISPLAY=:303 ~/.local/share/ldp/dotnet/dotnet \
 退出码=0
 ```
 
-**⇒ 达成「找到 SourceTree + ≥10 控件」；但控件树只有窗口级（无菜单/工具栏/按钮）。**
+**⇒ 达成「找到 app-s + ≥10 控件」；但控件树只有窗口级（无菜单/工具栏/按钮）。**
 
 ## 待办
 

@@ -1,4 +1,4 @@
-// 程序化操作 SourceTree 的最小骨架（对应《程序化操作清单》①~⑤）
+// 程序化操作 app-s 的最小骨架（对应《程序化操作清单》①~⑤）
 // 用法：把 Run(window) 插到 MainWindow_Loaded 开头（Cecil 注入器见 40-build/appliers/loglabel-brush/）
 // 环境：GV_HOME=<home>（默认 /tmp/fakegit），仓库路径见 RepoPath
 // 依赖：$APP 目录下需有本 Helper 的 DLL；日志走 AppendAllText 即时落盘（进程被杀也能看到）
@@ -35,10 +35,10 @@ namespace StHelper
                 var dvcs = dvcsMgr.GetType().GetMethod("GetDvcs").Invoke(dvcsMgr, new object[] { 0 });
                 var cfgMgr = Prop(vm, "ConfigurationManager");
                 var verCfg = Activator.CreateInstance(
-                    Type.GetType("SourceTree.Dvcss.GitVersionOneConfiguration, SourceTree.Dvcs.Git"),
+                    Type.GetType("app-s.Dvcss.GitVersionOneConfiguration, app-s.Dvcs.Git"),
                     new object[] { cfgMgr });
                 var instCfg = Activator.CreateInstance(
-                    Type.GetType("SourceTree.Model.Dvcss.DvcsInstallationConfiguration, SourceTree.Api.Dvcs"),
+                    Type.GetType("app-s.Model.Dvcss.DvcsInstallationConfiguration, app-s.Api.Dvcs"),
                     new object[] { Home, "2.30.0", verCfg });
                 Field(dvcs.GetType(), "<CurrentInstallationConfiguration>k__BackingField").SetValue(dvcs, instCfg);
                 Log("GetHandler.notnull=" + (dvcs.GetType().GetMethod("GetHandler").Invoke(dvcs, null) != null ? 1 : 0));

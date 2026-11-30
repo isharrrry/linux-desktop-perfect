@@ -35,7 +35,7 @@
 
 ```bash
 git worktree add --detach /tmp/re-<ts> <commit>
-bash /home/links-dev/netTest/GitProj/.sak/run-eval.sh /tmp/re-<ts> /tmp/reout-<ts> <该轮 groups 绝对路径>
+bash <HOME>/netTest/GitProj/.sak/run-eval.sh /tmp/re-<ts> /tmp/reout-<ts> <该轮 groups 绝对路径>
 git worktree remove --force /tmp/re-<ts>
 ```
 

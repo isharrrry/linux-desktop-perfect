@@ -12,7 +12,7 @@
 // 退出码: 0 = 全 PASS 或有 SKIP 且无 FAIL；1 = 有 FAIL；2 = 脚本自身错误。
 //
 // 前置（不满足即 SKIP，不误报 FAIL）：
-//   - app 目录 $ST_APP 或 /tmp/stpkg/SourceTree/app-3.4.15 存在 SourceTree.exe
+//   - app 目录 $APP_S_ROOT 或 /tmp/app-s-pkg/app-s/app-3.4.15 存在 app-s.exe
 //   - ~/bin/which、~/bin/git 存在（K-1500：RepoProcess 读竞态需要包装脚本）
 //   - /tmp/stgit 是 git 仓库（可用 LDP_OPS_REPO 覆盖）
 //   - DISPLAY 可用的 X（默认 :0）
@@ -22,7 +22,7 @@ import os from 'node:os';
 import path from 'node:path';
 
 const ROOT = path.resolve(import.meta.dirname, '../..');
-const APP = process.env.ST_APP || '/tmp/stpkg/SourceTree/app-3.4.15';
+const APP = process.env.APP_S_ROOT || '/tmp/app-s-pkg/app-s/app-3.4.15';
 const REPO = process.env.LDP_OPS_REPO || '/tmp/stgit';
 const BRANCH = process.env.LDP_OPS_BRANCH || 'feature-x';
 const DISPLAY = process.env.DISPLAY || ':0';
@@ -41,7 +41,7 @@ function sh(cmd, args, opts = {}) {
 
 function envCheck() {
   const miss = [];
-  if (!fs.existsSync(path.join(APP, 'SourceTree.exe'))) miss.push(`app 不存在：${APP}/SourceTree.exe`);
+  if (!fs.existsSync(path.join(APP, 'app-s.exe'))) miss.push(`app 不存在：${APP}/app-s.exe`);
   for (const b of ['which', 'git']) {
     if (!fs.existsSync(path.join(os.homedir(), 'bin', b))) miss.push(`缺 ~/bin/${b}（K-1500 包装脚本）`);
   }
@@ -97,7 +97,7 @@ function startApp() {
     LDP_OPS_BRANCH: BRANCH,
   };
   const log = fs.openSync(path.join(OUT, 'app.log'), 'w');
-  const child = spawn('bash', ['70-operate/启动器/sourcetree', '--profile', 'rdp'], {
+  const child = spawn('bash', ['70-operate/启动器/app-s', '--profile', 'rdp'], {
     cwd: ROOT, env, detached: true, stdio: ['ignore', log, log],
   });
   child.unref();
@@ -130,12 +130,12 @@ function waitResult(timeoutMs = 180000) {
 }
 
 function stopApp() {
-  try { sh('bash', ['70-operate/启动器/stop-sourcetree'], { cwd: ROOT }); } catch { /* 已退出 */ }
+  try { sh('bash', ['70-operate/启动器/stop-app-s'], { cwd: ROOT }); } catch { /* 已退出 */ }
 }
 
 function screenshot() {
   try {
-    const ids = sh('xdotool', ['search', '--name', 'Sourcetree'], { env: { ...process.env, DISPLAY } })
+    const ids = sh('xdotool', ['search', '--name', 'app-s'], { env: { ...process.env, DISPLAY } })
       .trim().split('\n').filter(Boolean);
     const id = ids[ids.length - 1];
     if (!id) return null;

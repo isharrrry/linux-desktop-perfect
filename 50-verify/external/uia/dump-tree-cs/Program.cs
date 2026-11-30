@@ -21,7 +21,7 @@ internal static class Program
     private static string _busAddr = "";
     private const string Registry = "org.a11y.atspi.Registry";
     private const string Root = "/org/a11y/atspi/accessible/root";
-    private const string KnownAppBus = "org.a11y.atspi.SourceTree";
+    private const string KnownAppBus = "org.a11y.atspi.app-s";
     private const string KnownAppRoot = "/org/a11y/atspi/accessible/wpf/root";
 
     private static int Main(string[] argv)
@@ -166,7 +166,7 @@ internal static class Program
         snap.DesktopChildCount = allRefs.Count;
 
         // 【K-653】**去重**：`at-spi2-registryd` 不会清理死进程的条目，
-        //   每次 `kill -9` + 重启 SourceTree 就多一个重复条目。
+        //   每次 `kill -9` + 重启 app-s 就多一个重复条目。
         //   按 `(bus, path)` 去重后再枚举，避免「105 个控件」这种假象。
         var seen = new HashSet<string>();
         var refs = new List<(string bus, string path)>();
@@ -174,7 +174,7 @@ internal static class Program
             if (seen.Add(b + p)) refs.Add((b, p));
 
         // 【K-870】fallback：`org.a11y.atspi.Registry` 上没有 `RegisterApplication`
-        //   （见 SourceTree 日志）⇒ registryd 的桌面 `GetChildren` 永远是空 ⇒ 找不到我们的 app。
+        //   （见 app-s 日志）⇒ registryd 的桌面 `GetChildren` 永远是空 ⇒ 找不到我们的 app。
         //   这里在桌面为空时直连**已知 app 名 + `/wpf/root`**（`win32_atspi.c` 注册的真实路径）。
         if (refs.Count == 0)
         {
@@ -198,7 +198,7 @@ internal static class Program
                     "org.a11y.atspi.Accessible", "Name"));
             snap.Apps.Add(new DesktopApp(i, name, role, cnt));
 
-            if (name.Equals("SourceTree", StringComparison.OrdinalIgnoreCase) && !snap.Found)
+            if (name.Equals("app-s", StringComparison.OrdinalIgnoreCase) && !snap.Found)
             {
                 snap.Found = true;
                 Walk(bus, path, 0, snap.Controls, new HashSet<string>());
@@ -248,11 +248,11 @@ internal static class Program
             Console.WriteLine($"  [{a.Index}] '{a.Name}' role={a.Role} children={a.Children}");
         if (!snap.Found)
         {
-            Console.WriteLine("\n❌ 未找到 SourceTree");
+            Console.WriteLine("\n❌ 未找到 app-s");
             return;
         }
         var named = snap.Controls.Count(c => c.Name.Length > 0);
-        Console.WriteLine($"\n✅ 找到 SourceTree，枚举了 {snap.Controls.Count} 个控件（{named} 个有 name）");
+        Console.WriteLine($"\n✅ 找到 app-s，枚举了 {snap.Controls.Count} 个控件（{named} 个有 name）");
         foreach (var c in snap.Controls)
             Console.WriteLine($"{new string(' ', c.Depth * 2)}[{c.Role}] '{c.Name}' (childCount={c.ChildCount})");
     }
@@ -265,7 +265,7 @@ internal static class Program
             apps = snap.Apps.Select(a => new { index = a.Index, name = a.Name, role = a.Role, children = a.Children }),
             desktop_child_count_raw = snap.DesktopChildCount,
             desktop_child_count_dedup = snap.Apps.Count,
-            found_sourcetree = snap.Found,
+            found_app-s = snap.Found,
             controls = snap.Controls.Select(c => new
             {
                 depth = c.Depth, bus = c.Bus, path = c.Path, name = c.Name, role = c.Role, child_count = c.ChildCount

@@ -1,0 +1,27 @@
+SPDX-License-Identifier: MIT
+组件：dotnet/wpf 上游源码（构建时取件，不入库）
+版本：release/10.0 @ 2565b0112
+来源：40-build/upstream/wpf/SNAPSHOT.json；.gitignore 排除 40-build/upstream/wpf/
+官方 URL：https://github.com/dotnet/wpf/blob/main/LICENSE.TXT
+核对状态：SPDX id 取自 upstream 仓 LICENSE.TXT 的通用表述（MIT，已核对仓内 SNAPSHOT.json 指向上游 dotnet/wpf）；MIT 正文为本仓 LICENSE 的标准文本；upstream 版权行未核对（仅指针）
+随仓分发：否（构建时取件）；但由它派生出的 6 件自编件随仓分发（A2/A3/A4）
+本文件由 THIRD-PARTY-NOTICE.md §1/§5 引用；正文若与官方原文冲突，以官方原文为准。
+------------------------------------------------------------------------
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

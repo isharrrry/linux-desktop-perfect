@@ -8,12 +8,12 @@
 //   而后者在 Linux 上抛 `System.ArgumentException: handle` ⇒ 提交在「确认提交」对话框
 //   构造处中断，`git log` 不产生新提交（K-1431）。
 //
-// 修法：把 `SourceTree.View.Dialogs.NotificationDialogWindow::SetIcon` 的方法体
+// 修法：把 `app-s.View.Dialogs.NotificationDialogWindow::SetIcon` 的方法体
 //   整体替换为单条 `ret`（void 方法，栈无需平衡）⇒ 对话框不再设图标，
 //   但确认流程本身照常走，提交能真正完成（K-1432 实测 `git log` 产生新提交）。
 //   代价：确认对话框不显示图标（功能不受影响）。
 //
-// 为什么必须 applier：`SourceTree.Api.UI.Wpf.dll` 一旦被重新部署/重装，手工 patch 会丢
+// 为什么必须 applier：`app-s.Api.UI.Wpf.dll` 一旦被重新部署/重装，手工 patch 会丢
 //   ⇒ 提交再次崩在 Icon.FromHandle。本 applier 与 loglabel-brush / commit-minreq 同构、幂等。
 //
 // 与另两个补丁的关系（三者改同一个 DLL）：
@@ -68,8 +68,8 @@ class SetIconRet
         var mod = asm.MainModule;
         var types = mod.Types.SelectMany(Flat).ToList();
 
-        var t = types.FirstOrDefault(x => x.FullName == "SourceTree.View.Dialogs.NotificationDialogWindow");
-        if (t == null) { Console.Error.WriteLine("[SI] 找不到 SourceTree.View.Dialogs.NotificationDialogWindow"); return 3; }
+        var t = types.FirstOrDefault(x => x.FullName == "app-s.View.Dialogs.NotificationDialogWindow");
+        if (t == null) { Console.Error.WriteLine("[SI] 找不到 app-s.View.Dialogs.NotificationDialogWindow"); return 3; }
         var m = t.Methods.FirstOrDefault(x => x.Name == "SetIcon" && x.Parameters.Count == 1);
         if (m == null) { Console.Error.WriteLine("[SI] 找不到 SetIcon(VistaTaskDialogIcon)"); return 3; }
         if (!m.HasBody) { Console.Error.WriteLine("[SI] SetIcon 没有方法体"); return 3; }
@@ -139,7 +139,7 @@ class SetIconRet
         // 指纹 1：LogLabelControl::.ctor 的 ret 前 5 条是否为 brush 补丁
         bool CheckBrush(List<TypeDefinition> ts)
         {
-            var ll = ts.FirstOrDefault(x => x.Name == "LogLabelControl" && x.Namespace == "SourceTree.Controls");
+            var ll = ts.FirstOrDefault(x => x.Name == "LogLabelControl" && x.Namespace == "app-s.Controls");
             if (ll == null) return false;
             foreach (var ctor in ll.Methods.Where(x => x.IsConstructor && !x.IsStatic))
             {

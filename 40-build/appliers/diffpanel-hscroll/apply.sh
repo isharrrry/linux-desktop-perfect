@@ -1,5 +1,5 @@
 #!/bin/sh
-# applier：给 SourceTree.View.Repo.DiffViewPanel 开水平滚动条（diff 面板 192px 过窄的修法）。
+# applier：给 app-s.View.Repo.DiffViewPanel 开水平滚动条（diff 面板 192px 过窄的修法）。
 #
 # 为什么需要：
 #   DiffViewPanel 里承载 diff 列表的 ItemsControl 外层 ScrollViewer 用 WPF 默认值
@@ -8,7 +8,7 @@
 #   ⇒ 无水平滚动条，长行被裁切。实测读数见交付记录（Extent 192→33136、ComputedH Collapsed→Visible）。
 #
 # 修法：
-#   1) Cecil 在 `SourceTree.View.Repo.DiffViewPanel..ctor` 末尾插入
+#   1) Cecil 在 `app-s.View.Repo.DiffViewPanel..ctor` 末尾插入
 #        DiffPanelFix.Hook.Apply(this);
 #   2) 把 `DiffPanelFix.dll` 拷进 app 目录；
 #   3) Hook 在面板 Loaded/LayoutUpdated 时找到 Content 为 ItemsPresenter 的 ScrollViewer，
@@ -19,15 +19,15 @@
 # 备份：首次执行把目标 DLL `cp -a` 成 `<dll>.pre-diffpanel-hscroll.bak`（不动既有 .orig/.pre-* 备份）。
 #
 # 用法：
-#   APP=/tmp/stpkg/SourceTree/app-3.4.15 sh 40-build/appliers/diffpanel-hscroll/apply.sh --check
-#   APP=/tmp/stpkg/SourceTree/app-3.4.15 sh 40-build/appliers/diffpanel-hscroll/apply.sh
+#   APP=<APP_DIR> sh 40-build/appliers/diffpanel-hscroll/apply.sh --check
+#   APP=<APP_DIR> sh 40-build/appliers/diffpanel-hscroll/apply.sh
 set -e
 ROOT=$(cd "$(dirname "$0")/../../.." && pwd)
-APP="${APP:?必须指定 APP=<SourceTree app 目录>（如 APP=/tmp/stpkg/SourceTree/app-3.4.15）}"
+APP="${APP:?必须指定 APP=<应用目录>（如 APP=<APP_DIR>）}"
 FX="${FX:-$HOME/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11}"
 DOTNET_BIN="${DOTNET_BIN:-$(command -v dotnet || echo /usr/share/dotnet/dotnet)}"
-SRC="$APP/SourceTree.Api.UI.Wpf.dll"
-BAK="$APP/SourceTree.Api.UI.Wpf.dll.pre-diffpanel-hscroll.bak"
+SRC="$APP/app-s.Api.UI.Wpf.dll"
+BAK="$APP/app-s.Api.UI.Wpf.dll.pre-diffpanel-hscroll.bak"
 TOOL_DIR="$ROOT/40-build/appliers/diffpanel-hscroll"
 FIX_SRC="$TOOL_DIR/fix/bin/Release/net10.0/DiffPanelFix.dll"
 

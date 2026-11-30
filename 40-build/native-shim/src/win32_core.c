@@ -1588,7 +1588,7 @@ INT_PTR GetWindowLongPtrW(HWND hwnd, int nIndex)
     if (!w) {
         pthread_mutex_unlock(&g_wpf.lock);
         // 【K-522】**不再设 ERROR_INVALID_WINDOW_HANDLE（1400）**。
-        //   实测（K-521）：SourceTree 的 `HwndSubclass.HookWindowProc` 在窗口被销毁后
+        //   实测（K-521）：app-s 的 `HwndSubclass.HookWindowProc` 在窗口被销毁后
         //   仍会调 `SetWindowLongPtr(GWLP_WNDPROC)`；WPF 的 `CriticalSetWindowLong`
         //   发现「返回 0 且 GetLastError != 0」就抛 `Win32Exception(1400)`
         //   ⇒ `SubclassWndProc` 异常 ⇒ 整个窗口过程链断裂 ⇒ 主窗口不显示（偶发）。

@@ -1,5 +1,5 @@
 #!/bin/sh
-# applier：给 SourceTree.Api.UI.Wpf 的 LogLabelControl 补 Brush 初始化。
+# applier：给 app-s.Api.UI.Wpf 的 LogLabelControl 补 Brush 初始化。
 #
 # 为什么需要（K-1427 / K-1428）：
 #   History 面板首帧渲染时，`LogLabelControl.OnRender` 先读 `_backgroundBrush`（`IL_0009 ldfld`）
@@ -13,23 +13,23 @@
 #   ldarg.0; ldarg.0; call get_Background(); newobj SolidColorBrush(Color); stfld _backgroundBrush
 #
 # 为什么要 applier（不能只手工 patch）：
-#   `40-build/appliers/apply.mjs` 只做文本改写、不产出二进制；`SourceTree.Api.UI.Wpf.dll`
+#   `40-build/appliers/apply.mjs` 只做文本改写、不产出二进制；`app-s.Api.UI.Wpf.dll`
 #   若被重新部署/重装，手工 patch 会丢 ⇒ History 面板再次崩。本 applier 与 gong-dnd / wb-registry
 #   同构，可重复执行（幂等）。
 #
 # 用法：
-#   APP=/tmp/stpkg/SourceTree/app-3.4.15 sh 40-build/appliers/loglabel-brush/apply.sh --check
-#   APP=/tmp/stpkg/SourceTree/app-3.4.15 sh 40-build/appliers/loglabel-brush/apply.sh
+#   APP=<APP_DIR> sh 40-build/appliers/loglabel-brush/apply.sh --check
+#   APP=<APP_DIR> sh 40-build/appliers/loglabel-brush/apply.sh
 #
 # 幂等判据：Program.cs 逐 ret 比对「紧邻 5 条指令」指纹；全部命中 ⇒ STATUS=ALREADY_PATCHED，不重写。
 # 备份：首次执行会 `cp -a` 到 `<dll>.pre-loglabel-brush.bak`（不占用既有 `.orig`，那份是更早的备份）。
 set -e
 ROOT=$(cd "$(dirname "$0")/../../.." && pwd)
-APP="${APP:?必须指定 APP=<SourceTree app 目录>（如 APP=/tmp/stpkg/SourceTree/app-3.4.15）}"
+APP="${APP:?必须指定 APP=<应用目录>（如 APP=<APP_DIR>）}"
 FX="${FX:-$HOME/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11}"
 DOTNET_BIN="${DOTNET_BIN:-$(command -v dotnet || echo /usr/share/dotnet/dotnet)}"
-SRC="$APP/SourceTree.Api.UI.Wpf.dll"
-BAK="$APP/SourceTree.Api.UI.Wpf.dll.pre-loglabel-brush.bak"
+SRC="$APP/app-s.Api.UI.Wpf.dll"
+BAK="$APP/app-s.Api.UI.Wpf.dll.pre-loglabel-brush.bak"
 TOOL_DIR="$ROOT/40-build/appliers/loglabel-brush"
 
 if [ "$1" = "--check" ]; then

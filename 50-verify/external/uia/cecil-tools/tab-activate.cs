@@ -6,11 +6,11 @@ using Mono.Cecil.Cil;
 class P {
   static void Main(string[] a) {
     var asm = AssemblyDefinition.ReadAssembly(a[0]);
-    var mw = asm.MainModule.Types.First(x => x.FullName == "SourceTree.MainWindow");
+    var mw = asm.MainModule.Types.First(x => x.FullName == "app-s.MainWindow");
     var m = mw.Methods.First(x => x.Name == "MainWindow_Loaded");
     var pf = AssemblyDefinition.ReadAssembly(a[2]);
     var pc = AssemblyDefinition.ReadAssembly(System.IO.Path.Combine(System.IO.Path.GetDirectoryName(a[2]), "PresentationCore.dll"));
-    var api = AssemblyDefinition.ReadAssembly(System.IO.Path.Combine(a[3], "SourceTree.Api.UI.Wpf.dll"));
+    var api = AssemblyDefinition.ReadAssembly(System.IO.Path.Combine(a[3], "app-s.Api.UI.Wpf.dll"));
     var cc = pf.MainModule.Types.SelectMany(Flat).First(x => x.Name == "ContentControl" && x.Namespace == "System.Windows.Controls");
     var getContentRef = asm.MainModule.ImportReference(cc.Methods.First(x => x.Name == "get_Content"));
     var fe = pf.MainModule.Types.SelectMany(Flat).First(x => x.Name == "FrameworkElement" && x.Namespace == "System.Windows");
@@ -89,7 +89,7 @@ class P {
     F(ilf.Create(OpCodes.Ldloc, fChild)); F(ilf.Create(OpCodes.Isinst, feRef)); F(ilf.Create(OpCodes.Stloc, fFe));
     F(ilf.Create(OpCodes.Ldloc, fFe)); F(ilf.Create(OpCodes.Brfalse, fincr));
     F(ilf.Create(OpCodes.Ldloc, fFe)); F(ilf.Create(OpCodes.Callvirt, objGetType)); F(ilf.Create(OpCodes.Callvirt, typeFull));
-    F(ilf.Create(OpCodes.Ldstr, "SourceTree.View.Repo.RepoTabPanel"));
+    F(ilf.Create(OpCodes.Ldstr, "app-s.View.Repo.RepoTabPanel"));
     F(ilf.Create(OpCodes.Call, strEq));
     var fNot = ilf.Create(OpCodes.Nop);
     F(ilf.Create(OpCodes.Brfalse, fNot));
@@ -183,14 +183,14 @@ class P {
     MethodReference showDlgRef = null;
     TypeReference bookmarksTypeRef = null;
     {
-      /* K-1242：AddToBookmarksWindow 在 SourceTree.Api.UI.Wpf.dll（不在主模块） */
+      /* K-1242：AddToBookmarksWindow 在 app-s.Api.UI.Wpf.dll（不在主模块） */
       TypeDefinition bt = asm.MainModule.Types.SelectMany(Flat).FirstOrDefault(x => x.Name == (Environment.GetEnvironmentVariable("ST_DLG_TYPE") ?? "AddToBookmarksWindow"));
       if (bt == null && a.Length > 3) {
         try {
           var r2 = new DefaultAssemblyResolver();
           r2.AddSearchDirectory(a[3]);
           var apiAsm = AssemblyDefinition.ReadAssembly(
-            System.IO.Path.Combine(a[3], "SourceTree.Api.UI.Wpf.dll"),
+            System.IO.Path.Combine(a[3], "app-s.Api.UI.Wpf.dll"),
             new ReaderParameters { AssemblyResolver = r2 });
           bt = apiAsm.MainModule.Types.SelectMany(Flat)
                  .FirstOrDefault(x => x.Name == (Environment.GetEnvironmentVariable("ST_DLG_TYPE") ?? "AddToBookmarksWindow"));
@@ -308,7 +308,7 @@ class P {
        改为无条件生成（用 ST_OPEN_DLG 控制的是「生成与否」，由调用方在 patch 前设置）。 */
     if (mbShowRef != null && Environment.GetEnvironmentVariable("ST_PATCH_DLG") == "msgbox") {
       Push(il2.Create(OpCodes.Ldstr, "[DLG] about to show MessageBox")); Push(il2.Create(OpCodes.Call, wlS));
-      Push(il2.Create(OpCodes.Ldstr, "SourceTree 对话框测试")); Push(il2.Create(OpCodes.Call, mbShowRef)); Push(il2.Create(OpCodes.Pop));
+      Push(il2.Create(OpCodes.Ldstr, "app-s 对话框测试")); Push(il2.Create(OpCodes.Call, mbShowRef)); Push(il2.Create(OpCodes.Pop));
       Push(il2.Create(OpCodes.Ldstr, "[DLG] MessageBox returned")); Push(il2.Create(OpCodes.Call, wlS));
     }
     /* K-1241：创建并显示业务对话框（ST_PATCH_DLG=1 时才生成） */
@@ -333,7 +333,7 @@ class P {
       try {
         var rr2 = new DefaultAssemblyResolver(); rr2.AddSearchDirectory(a[3]);
         var apiAsm2 = AssemblyDefinition.ReadAssembly(
-          System.IO.Path.Combine(a[3], "SourceTree.Api.UI.Wpf.dll"),
+          System.IO.Path.Combine(a[3], "app-s.Api.UI.Wpf.dll"),
           new ReaderParameters { AssemblyResolver = rr2 });
         var contType = apiAsm2.MainModule.Types.SelectMany(Flat).FirstOrDefault(x => x.Name == "IRepositoryTabContainerViewModel");
         var repoTab  = apiAsm2.MainModule.Types.SelectMany(Flat).FirstOrDefault(x => x.Name == "IRepoTabViewModel");

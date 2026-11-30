@@ -636,7 +636,7 @@ int32_t WindowPattern_WaitForInputIdle(void) { return E_NOTIMPL; }
 // ═══════════════════════════════════════════════════════════════════════════
 // 【K-611】最小 AT-SPI Accessible 对象树
 //
-// 目标：让 pyatspi 能枚举到本进程（SourceTree）的顶层窗口。
+// 目标：让 pyatspi 能枚举到本进程（app-s）的顶层窗口。
 // 实现：在 AT-SPI bus 上注册一个 D-Bus 对象路径，实现
 //       org.a11y.atspi.Accessible 的 6 个方法：
 //         GetChildAtIndex(i) -> (so)      返回 (bus_name, object_path)
@@ -1174,7 +1174,7 @@ static void atspi_reply_cache_items(DBusMessageIter *it)
                原实现对所有非 root 节点一律写 root ⇒ 122 个控件的 parent 全指向 root，
                而 root 的 child_count 只有 9 ⇒ 树结构与计数自相矛盾，
                libatspi 只按 child_count 读 9 个 ⇒ 控件全部丢失
-               （pyatspi 实测「122 个节点全是 frame|SourceTree」就是这个机制）。 */
+               （pyatspi 实测「122 个节点全是 frame|app-s」就是这个机制）。 */
             int pi = cn->parent_index;
             snprintf(ppath_buf, sizeof ppath_buf, "%s", WPF_ATSPI_PATH_ROOT);
             /* 【补丁四】锁已在手，直接读父节点 path，不再嵌套加锁。 */
@@ -1394,7 +1394,7 @@ static DBusHandlerResult atspi_msg_handler(DBusConnection *conn, DBusMessage *ms
            固定返回「第一个顶层窗口」，且对非 root 节点回空 object path。
            抓包实证（mon-150536.log）：pyatspi 对 wpf/root 调 10370 次
            GetChildAtIndex，10370 次全部拿到同一个 win_3200003
-           ⇒ 每个 app 长出 122 个重复的 frame|SourceTree 子节点。
+           ⇒ 每个 app 长出 122 个重复的 frame|app-s 子节点。
            越界与无子节点按 AT-SPI 约定回空引用 ("", /org/a11y/atspi/null)。 */
         char cpbuf[128];
         snprintf(cpbuf, sizeof cpbuf, "%s", WPF_ATSPI_PATH_NULL);

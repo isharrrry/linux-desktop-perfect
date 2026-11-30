@@ -1,0 +1,27 @@
+SPDX-License-Identifier: MIT
+组件：.NET 运行时 + Microsoft.WindowsDesktop.App（含 SDK apphost）
+版本：10.0.11 / SDK 10.0.401
+来源：Microsoft 官方发布；本机 ~/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11
+官方 URL：https://github.com/dotnet/runtime/blob/main/LICENSE.TXT
+核对状态：SPDX id 取自 dotnet/runtime LICENSE.TXT（MIT）；未在本机取到原件全文，正文用本仓 LICENSE 的标准 MIT 文本代替
+随仓分发：否（框架根；其 apphost 作为自有启动器随仓，见 A5）
+本文件由 THIRD-PARTY-NOTICE.md §1/§5 引用；正文若与官方原文冲突，以官方原文为准。
+------------------------------------------------------------------------
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

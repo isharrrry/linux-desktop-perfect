@@ -2,7 +2,7 @@ using Mono.Cecil;
 using Mono.Cecil.Cil;
 
 // diffpanel-hscroll-patcher <in.dll> <out.dll>
-// 在 SourceTree.View.Repo.DiffViewPanel..ctor 末尾插入：
+// 在 app-s.View.Repo.DiffViewPanel..ctor 末尾插入：
 //   DiffPanelFix.Hook.Apply(this);
 // 真正把 diff 列表的 ScrollViewer.HorizontalScrollBarVisibility 从 Disabled 改成 Auto 的逻辑
 // 在 DiffPanelFix.dll（C#，可 jitverify）。
@@ -20,7 +20,7 @@ using Mono.Cecil.Cil;
 //   退出码：0 成功（或已 patch）；2 参数错；3 找不到类型/ctor；4 前置形态不符
 internal static class P
 {
-    private const string TypeName = "SourceTree.View.Repo.DiffViewPanel";
+    private const string TypeName = "app-s.View.Repo.DiffViewPanel";
     private const string HookAsm = "DiffPanelFix";
     private const string HookNs = "DiffPanelFix";
     private const string HookType = "Hook";

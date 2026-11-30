@@ -1,11 +1,11 @@
 // ICO 解码（D-018 补充：客户图标链）—— .ico 容器 + 内嵌 PNG / BMP(DIB) 两种载荷。
 //
 // 【为什么需要】客户日志 132 次「图标资源加载失败」：
-//   `pack://application:,,,/RTSimPlusAny;component/Resource/App/RTSimPlatform2_16px.ico`
+//   `pack://application:,,,/<APP_C_ASSEMBLY>;component/Resource/App/<APP_C_ICON2>.ico`
 //   → `BitmapImage` → `BitmapDecoder.SetupDecoderFromUriOrStream` → WIC `CreateDecoderFromStream`
 //   → 本 shim 的 `wic_decode_any` 只认 PNG/BMP/GIF/TIFF/JPEG ⇒ ICO 落到 PNG 分支 ⇒ 签名不匹配
 //   ⇒ E_INVALIDARG(0x80070057) ⇒ 托管侧 `HRESULT.Check` 抛 ArgumentException。
-//   实测（修前）：`wic-dec-probe RTSimPlatform_16px.ico` = hr_fromfile -2147024809。
+//   实测（修前）：`wic-dec-probe <APP_C_ICON>.ico` = hr_fromfile -2147024809。
 //
 // 【格式】ICONDIR(6) + ICONDIRENTRY[count](每条 16 字节)；
 //   载荷 = 整段 PNG，或 DIB（BITMAPINFOHEADER + 调色板(≤8bpp) + XOR 像素 + 1bpp AND 掩码）。

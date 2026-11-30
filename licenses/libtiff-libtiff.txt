@@ -1,0 +1,30 @@
+SPDX-License-Identifier: libtiff
+组件：libtiff
+版本：4.3.0
+来源：系统库；dlopen("libtiff.so.5")（40-build/wic-dwrite/src/tiff_decode.c:51-53）
+官方 URL：https://gitlab.com/libtiff/libtiff/-/blob/master/LICENSE.md
+核对状态：全文取自本机 Debian 版权文件 /usr/share/doc/libtiff5/copyright 的 Hylafax stanza（已核对；SPDX 标识为 libtiff）
+随仓分发：否（系统库）
+上游许可标签：Hylafax（Debian DEP-5 分类，非 SPDX id）
+本文件由 THIRD-PARTY-NOTICE.md §1/§5 引用；正文若与官方原文冲突，以官方原文为准。
+------------------------------------------------------------------------
+
+Permission to use, copy, modify, distribute, and sell this software
+and its documentation for any purpose is hereby granted without fee,
+provided that (i) the above copyright notices and this permission
+notice appear in all copies of the software and related
+documentation, and (ii) the names of Sam Leffler and Silicon Graphics
+may not be used in any advertising or publicity relating to the
+software without the specific, prior written permission of Sam
+Leffler and Silicon Graphics.
+
+THE SOFTWARE IS PROVIDED "AS-IS" AND WITHOUT WARRANTY OF ANY KIND,
+EXPRESS, IMPLIED OR OTHERWISE, INCLUDING WITHOUT LIMITATION, ANY
+WARRANTY OF MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE.
+
+IN NO EVENT SHALL SAM LEFFLER OR SILICON GRAPHICS BE LIABLE FOR ANY
+SPECIAL, INCIDENTAL, INDIRECT OR CONSEQUENTIAL DAMAGES OF ANY KIND,
+OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR
+PROFITS, WHETHER OR NOT ADVISED OF THE POSSIBILITY OF DAMAGE, AND ON
+ANY THEORY OF LIABILITY, ARISING OUT OF OR IN CONNECTION WITH THE USE
+OR PERFORMANCE OF THIS SOFTWARE.

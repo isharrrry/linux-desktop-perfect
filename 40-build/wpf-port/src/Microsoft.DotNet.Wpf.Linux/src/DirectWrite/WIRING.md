@@ -871,7 +871,7 @@ T2 已在 Tests 里把这条链路的前提验证过（`ProviderShapeTests.Font_
 
 ```bash
 export PATH="$HOME/.dotnet:$PATH"
-cd /home/links-dev/netTest/wpf-linux-20260906/wpf-linux
+cd <HOME>/netTest/wpf-linux-20260906/wpf-linux
 
 # 1. provider 与探针仍然自洽（T2 的 82 条断言）
 dotnet build build/DirectWrite.Linux/Provider/DirectWrite.Linux.Provider.csproj

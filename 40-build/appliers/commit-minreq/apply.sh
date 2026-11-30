@@ -18,7 +18,7 @@
 #    `PlatformNotSupportedException` 计数 0、History 顶部出现该提交，截图 68527B）。
 #
 # 为什么要 applier（不能只手工 patch）：
-#   `SourceTree.Api.UI.Wpf.dll` 若被重新部署/重装，手工 patch 会丢 ⇒ 提交再次崩。
+#   `app-s.Api.UI.Wpf.dll` 若被重新部署/重装，手工 patch 会丢 ⇒ 提交再次崩。
 #   本 applier 与 loglabel-brush / gong-dnd / wb-registry 同构，可重复执行（幂等）。
 #
 # 与 loglabel-brush 的顺序（两者改同一个 DLL）：
@@ -27,18 +27,18 @@
 #   避免在错基线上产出不可用 DLL。
 #
 # 用法：
-#   APP=/tmp/stpkg/SourceTree/app-3.4.15 sh 40-build/appliers/commit-minreq/apply.sh --check
-#   APP=/tmp/stpkg/SourceTree/app-3.4.15 sh 40-build/appliers/commit-minreq/apply.sh
+#   APP=<APP_DIR> sh 40-build/appliers/commit-minreq/apply.sh --check
+#   APP=<APP_DIR> sh 40-build/appliers/commit-minreq/apply.sh
 #
 # 幂等判据：Program.cs 看 `IL_000d` 处是否已是 `ldc.i4.0`；是 ⇒ STATUS=ALREADY_PATCHED，不重写。
 # 备份：首次执行会 `cp -a` 到 `<dll>.pre-commit-minreq.bak`（不动 loglabel-brush 的备份）。
 set -e
 ROOT=$(cd "$(dirname "$0")/../../.." && pwd)
-APP="${APP:?必须指定 APP=<SourceTree app 目录>（如 APP=/tmp/stpkg/SourceTree/app-3.4.15）}"
+APP="${APP:?必须指定 APP=<应用目录>（如 APP=<APP_DIR>）}"
 FX="${FX:-$HOME/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11}"
 DOTNET_BIN="${DOTNET_BIN:-$(command -v dotnet || echo /usr/share/dotnet/dotnet)}"
-SRC="$APP/SourceTree.Api.UI.Wpf.dll"
-BAK="$APP/SourceTree.Api.UI.Wpf.dll.pre-commit-minreq.bak"
+SRC="$APP/app-s.Api.UI.Wpf.dll"
+BAK="$APP/app-s.Api.UI.Wpf.dll.pre-commit-minreq.bak"
 TOOL_DIR="$ROOT/40-build/appliers/commit-minreq"
 
 if [ "$1" = "--check" ]; then

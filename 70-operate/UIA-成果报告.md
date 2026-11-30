@@ -1,27 +1,27 @@
-# SourceTree 3.4.15 UIA 成果报告（2026-11-02）
+# app-s 3.4.15 UIA 成果报告（2026-11-02）
 
 ## 一、已达成（有实测证据 + 可复现）
 
 | 项 | 结果 | 证据 |
 |---|---|---|
-| **UIA 控件树枚举** | **140 控件 / 30 类** | `50-verify/evidence/sourcetree/proof-uia-tree-140.json` |
-| **几何布局** | **140 条 `{type,w,h}`，全部非零** | `50-verify/evidence/sourcetree/proof-uia-tree-geometry.json` |
+| **UIA 控件树枚举** | **140 控件 / 30 类** | `50-verify/evidence/app-s/proof-uia-tree-140.json` |
+| **几何布局** | **140 条 `{type,w,h}`，全部非零** | `50-verify/evidence/app-s/proof-uia-tree-geometry.json` |
 | **类别覆盖** | **6 类**（menu 9 / button 8 / text 7 / list 3 / tab 2 / scroll 3）| 同上 |
 | **菜单** | `MenuItem` ×7 | 同上 |
 | **工具栏按钮** | `Button` ×6 + `ToggleButton` ×2 | 同上 |
 | **仓库标签页** | `RepoTabPanel` **919.6×617** | 同上 |
 | **滚动条** | `ScrollViewer` / `ScrollBar` / `ScrollContentPresenter` | 同上 |
-| **布局可视化** | 140 个矩形的 SVG（22283 字节）| `50-verify/evidence/sourcetree/layout-tree.svg` |
-| **PNG 布局图（全量）** | **106 色 / 16139 字节**（1200x1720，140 个控件）| `50-verify/evidence/sourcetree/layout-tree.png` |
-| **PNG 按类对照（6/6 达标）** | menu 64001色/179127B · button 64001色/178911B · text 60001色/167817B · itemspresenter 20001色/56108B · tab 25601色/71420B · scroll 28001色/78371B | `50-verify/evidence/sourcetree/layout-*.png` |
-| **AT-SPI 通路** | `org.a11y.atspi.SourceTree` + 10 控件 | `50-verify/evidence/sourcetree/proof-uia-sourcetree.json` |
-| **AT-SPI frame name（已修复）** | **9/9 为 `'SourceTree'`**（不再空串）| `50-verify/evidence/sourcetree/proof-uia-sourcetree-v2.json` |
+| **布局可视化** | 140 个矩形的 SVG（22283 字节）| `50-verify/evidence/app-s/layout-tree.svg` |
+| **PNG 布局图（全量）** | **106 色 / 16139 字节**（1200x1720，140 个控件）| `50-verify/evidence/app-s/layout-tree.png` |
+| **PNG 按类对照（6/6 达标）** | menu 64001色/179127B · button 64001色/178911B · text 60001色/167817B · itemspresenter 20001色/56108B · tab 25601色/71420B · scroll 28001色/78371B | `50-verify/evidence/app-s/layout-*.png` |
+| **AT-SPI 通路** | `org.a11y.atspi.app-s` + 10 控件 | `50-verify/evidence/app-s/proof-uia-app-s.json` |
+| **AT-SPI frame name（已修复）** | **9/9 为 `'app-s'`**（不再空串）| `50-verify/evidence/app-s/proof-uia-app-s-v2.json` |
 | **shim 可构建 + 可复现** | `./build-shim.sh` ⇒ **783624 字节，md5 `17e6d15d...`（两次一致）** | K-1074 / K-1077 |
 | **可复现性** | 从入库代码重新生成 ⇒ **140 / 280 / 30 一致** | K-1028 |
 
 ## 二、实现方式（C#）
 
-- **注入点**：`SourceTree.MainWindow.MainWindow_Loaded`（稳定，K-1006）
+- **注入点**：`app-s.MainWindow.MainWindow_Loaded`（稳定，K-1006）
 - **API**：`VisualTreeHelper.GetChildrenCount/GetChild` + `UIElementAutomationPeer.CreatePeerForElement`
 - **递归**：`_depth` 静态计数，上限 12
 - **代码**：`50-verify/external/uia/cecil-tools/inject-dump.cs`（137 行，**C#**）
@@ -32,10 +32,10 @@
 
 | 项 | 现状 | 证据 |
 |---|---|---|
-| **像素截图** | **✅ 已达成** | `50-verify/evidence/sourcetree/` 共 **26 张 PNG，其中 17 张 > 20000B**（如 `st-26` 37801B / `st-30` 47080B / `st-31` 36292B）；`xwd -root` + 裁剪法（K-1238）|
+| **像素截图** | **✅ 已达成** | `50-verify/evidence/app-s/` 共 **26 张 PNG，其中 17 张 > 20000B**（如 `st-26` 37801B / `st-30` 47080B / `st-31` 36292B）；`xwd -root` + 裁剪法（K-1238）|
 | **截图存证** | **✅ 已达成** | 11 张关键截图均有 `proof-*.json` 像素分析（`st-21`~`st-35`）|
 | **`RenderTargetBitmap`** | **❌ 不可用（确认）** | 构造成功但 `.Render()` 抛 `InvalidCastException`（栈：`MS.Internal.HRESULT.Check` ← `BitmapVisualManager.Render`）⇒ native 层不支持，**K-1308 复验确认** |
-| **`AutomationPeer.GetName()`** | **❌ 仍崩溃** | K-989；但 AT-SPI 侧的 `GetName` 可用（K-1249，返回 `('SourceTree',)`）|
+| **`AutomationPeer.GetName()`** | **❌ 仍崩溃** | K-989；但 AT-SPI 侧的 `GetName` 可用（K-1249，返回 `('app-s',)`）|
 | **`AutomationPeer.Invoke()`** | **⚠️ 部分达成** | IL 直接构造仍失败（K-1019/K-1021），但**进程内反射调 `InvokeProviderWrapper` 可用**（K-1143）|
 | **合成输入**（点击/键盘） | **❌ 确认不可用** | 五步排除完成（K-1263）：事件到达 / IBUS 不吞 / 消息出队 / 指针移动 / 无 filter，WPF 仍不响应 |
 | **「暂存」操作** | **⚠️ 受环境限制** | 反射链全通（K-1296）但 `UnstagedFileList.Count=0`；根因是 `fs.inotify.max_user_instances=128` 已用 124（K-1306），**提高上限即可修复**（非架构限制）|
@@ -60,11 +60,11 @@
 cd 50-verify/external/uia/cecil-tools && dotnet build -c Release
 
 # 2. 生成 patch
-dotnet bin/Release/net10.0/rre.dll SourceTree.exe SourceTree.uia.dll \
+dotnet bin/Release/net10.0/rre.dll app-s.exe app-s.uia.dll \
   $FX/PresentationFramework.dll
 
 # 3. 替换并启动
-cp SourceTree.uia.dll $APP/SourceTree.exe
+cp app-s.uia.dll $APP/app-s.exe
 # 用 WPF_LINUX_KEY_DIAG=1 启动，stdout 里看 [LOOP]/[GEO]
 ```
 
@@ -167,7 +167,7 @@ cp SourceTree.uia.dll $APP/SourceTree.exe
 | `st-27` | 34955 | **同上**（文件状态视图）| ⚠️ 文件名 `commits` 错误（K-1360）|
 | `st-31` | 36292 | **菜单弹出框是空白的**（只有白框没文字）| ⚠️ 字节达标但内容空（K-1367）；**注**：「文字缺失」部分**已由 K-1423/K-1425 的字体族名修复覆盖**（`MARLETT`/`SEGOE UI SEMIBOLD`/`GLOBAL USER INTERFACE`/`ARIAL` 现均有解析），菜单空白本身是另一问题（K-1398：`MainMenu` 是 XAML partial class，需遍历视觉树）|
 | **`st-32`** | **21254** | **「New tab」欢迎页 + 本地仓库列表含 `stgit`（`/tmp/stgit`）** | **✅ 有效**（K-1369）|
-| **`st-33`** | **38074** | **真正的对话框**：「SourceTree对话框测试」+「确定」按钮，主窗口同时完整渲染 | **✅ 有效** |
+| **`st-33`** | **38074** | **真正的对话框**：「app-s对话框测试」+「确定」按钮，主窗口同时完整渲染 | **✅ 有效** |
 | **`st-34`** | **实际 24854**（文件名说 29474）| **「建立书签?」对话框：表头（创建/路径/书签名称）+ 确定/取消** | **✅ 有效**（K-1384，命名不符）|
 | **`st-35`** | **27500** | **真正的「Repository Details」对话框**：所有字段标签渲染正确，值全为 `-`（空，因为没有仓库）| **✅ 有效** |
 

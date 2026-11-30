@@ -5,7 +5,7 @@ using Mono.Cecil;
 using Mono.Cecil.Cil;
 
 // PM-0281 B15-S4-AG: neutralize the RepoProcess launch race at the IL level.
-// Target: SourceTree.Utils.RepoProcess::InternalLaunch(bool, ProcessPriorityClass)
+// Target: app-s.Utils.RepoProcess::InternalLaunch(bool, ProcessPriorityClass)
 //
 // Two Process members inside the try race an instantly-exiting child and both throw
 // InvalidOperationException("Cannot process request because the process (PID) has exited."),
@@ -29,7 +29,7 @@ using Mono.Cecil.Cil;
 //   pm0281-prio --dump <dll>                     print InternalLaunch IL + EH
 internal static class P
 {
-    private const string TypeName = "SourceTree.Utils.RepoProcess";
+    private const string TypeName = "app-s.Utils.RepoProcess";
     private const string MethodName = "InternalLaunch";
     private const string ProcType = "System.Diagnostics.Process";
     private const string PrioType = "System.Diagnostics.ProcessPriorityClass";

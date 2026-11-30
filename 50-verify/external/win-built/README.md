@@ -24,7 +24,7 @@
 ## 怎么复现
 
 ```bash
-cd /home/links-dev/netTest/GitProj/linux-desktop-perfect
+cd <HOME>/netTest/GitProj/linux-desktop-perfect
 # 前置：三个自建 .so 必须在 $FX 根目录
 sh 40-build/install-shims.sh --check
 

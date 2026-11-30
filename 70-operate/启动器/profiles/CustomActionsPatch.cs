@@ -1,7 +1,7 @@
 // 远程操作 ⑥-1 的探针前置：旁路 RepoTabViewModel.Fetch/Pull/Push 的「自定义动作」对话框。
 // 用法：
-//   dotnet ca-patch.dll <SourceTree.Api.UI.Wpf.dll>            # 打补丁（幂等）
-//   dotnet ca-patch.dll <SourceTree.Api.UI.Wpf.dll> --verify   # 只校验
+//   dotnet ca-patch.dll <app-s.Api.UI.Wpf.dll>            # 打补丁（幂等）
+//   dotnet ca-patch.dll <app-s.Api.UI.Wpf.dll> --verify   # 只校验
 // 输出：PATCHED <method> / ALREADY <method> / MISS / NO_PUSHDIALOG / VM_NOT_FOUND。
 //
 // 三个必踩的坑（K-1466）：
@@ -26,9 +26,9 @@ class CustomActionsPatch {
 
         // 每个宿主方法要确认的 DialogVM 类型（fetch/pull/push 各有 Git/Hg 两套）
         var plan = new (string host, string[] vms)[] {
-            ("Fetch", new[] { "SourceTree.ViewModel.Git.GitFetchDialogViewModel" }),
-            ("Pull",  new[] { "SourceTree.ViewModel.Git.GitPullDialogViewModel", "SourceTree.ViewModel.Hg.HgPullDialogViewModel" }),
-            ("Push",  new[] { "SourceTree.ViewModel.Git.GitPushDialogViewModel", "SourceTree.ViewModel.Hg.HgPushDialogViewModel" }),
+            ("Fetch", new[] { "app-s.ViewModel.Git.GitFetchDialogViewModel" }),
+            ("Pull",  new[] { "app-s.ViewModel.Git.GitPullDialogViewModel", "app-s.ViewModel.Hg.HgPullDialogViewModel" }),
+            ("Push",  new[] { "app-s.ViewModel.Git.GitPushDialogViewModel", "app-s.ViewModel.Hg.HgPushDialogViewModel" }),
         };
 
         var patched = 0;

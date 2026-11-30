@@ -6,11 +6,11 @@ using System.Reflection;
 namespace LdpFix
 {
     // PM-0128: 打开仓库时惰性自愈。
-    // 纯反射，不静态依赖任何 SourceTree 类型；健康机器上（handler 不是 RepoHandlerNone）
+    // 纯反射，不静态依赖任何 app-s 类型；健康机器上（handler 不是 RepoHandlerNone）
     // 打完 [GHEAL] before=… 就直接返回，零副作用。
     public static class GitSelfHeal
     {
-        private const string NoneHandler = "SourceTree.Dvcs.None.Repo.RepoHandlerNone";
+        private const string NoneHandler = "app-s.Dvcs.None.Repo.RepoHandlerNone";
         private static int s_attempts;
         private static void Log(string s) { Console.Error.WriteLine("[GHEAL] " + s); }
 
@@ -55,7 +55,7 @@ namespace LdpFix
                     if (ps.Length == 1 && ps[0].ParameterType.IsEnum) { repoTypeEnum = ps[0].ParameterType; break; }
                 }
                 if (repoTypeEnum == null) { Log("EX RepoType enum not found"); return; }
-                object git = Enum.ToObject(repoTypeEnum, 0);   // SourceTree.Model.RepoType.Git = 0
+                object git = Enum.ToObject(repoTypeEnum, 0);   // app-s.Model.RepoType.Git = 0
 
                 var enable = Method(mgrType, "EnableSupport", new[] { repoTypeEnum });
                 if (enable == null) { Log("EX EnableSupport(RepoType) not found"); return; }
@@ -95,7 +95,7 @@ namespace LdpFix
         private static bool Validate(object handler, string path)
         {
             Type t = handler.GetType();
-            var iface = t.GetInterface("SourceTree.Repositories.IConfigurationSupport");
+            var iface = t.GetInterface("app-s.Repositories.IConfigurationSupport");
             MethodInfo m = iface == null ? null : iface.GetMethod("ValidateWorkingDirectory");
             if (m == null)
                 m = t.GetMethod("ValidateWorkingDirectory", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);

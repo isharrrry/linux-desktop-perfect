@@ -21,7 +21,7 @@ using Mono.Cecil.Cil;
 // 每个点每进程最多 200 行（静态计数器）。
 class Program
 {
-    const string TargetType = "SourceTree.View.Bookmarks.BookmarksPanel";
+    const string TargetType = "app-s.View.Bookmarks.BookmarksPanel";
     const string HelperNs = "LdpProbe";
     const string HelperType = "OpenTrace";
     const string EnvName = "WPF_LINUX_OPEN_TRACE";
@@ -51,7 +51,8 @@ class Program
     {
         var resolver = new DefaultAssemblyResolver();
         resolver.AddSearchDirectory(Path.GetDirectoryName(Path.GetFullPath(src)));
-        var appDir = "/home/links-dev/stpkg/SourceTree/app-3.4.15";
+        var appDir = Environment.GetEnvironmentVariable("APP_DIR")
+            ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "app-s");
         if (Directory.Exists(appDir)) resolver.AddSearchDirectory(appDir);
 
         var asm = AssemblyDefinition.ReadAssembly(src, new ReaderParameters { AssemblyResolver = resolver });
@@ -276,15 +277,15 @@ class Program
         var concat4 = new MethodReference("Concat", mod.TypeSystem.String, mod.TypeSystem.String) { HasThis = false };
         for (int i = 0; i < 4; i++) concat4.Parameters.Add(new ParameterDefinition(mod.TypeSystem.String));
 
-        var frameworkRef = mod.AssemblyReferences.FirstOrDefault(r => r.Name == "Sourcetree.Api.Framework");
-        var dvcsRef = mod.AssemblyReferences.FirstOrDefault(r => r.Name == "SourceTree.Api.Dvcs");
+        var frameworkRef = mod.AssemblyReferences.FirstOrDefault(r => r.Name == "app-s.Api.Framework");
+        var dvcsRef = mod.AssemblyReferences.FirstOrDefault(r => r.Name == "app-s.Api.Dvcs");
         if (frameworkRef == null || dvcsRef == null)
             throw new Exception($"缺程序集引用: framework={frameworkRef != null} dvcs={dvcsRef != null}");
 
-        var treeNodeType = mod.GetTypeReferences().FirstOrDefault(t => t.FullName == "SourceTree.Model.TreeViewNode")
-                           ?? new TypeReference("SourceTree.Model", "TreeViewNode", mod, frameworkRef);
-        var bookmarkNodeType = mod.GetTypeReferences().FirstOrDefault(t => t.FullName == "SourceTree.Model.BookmarkNode")
-                               ?? new TypeReference("SourceTree.Model", "BookmarkNode", mod, dvcsRef);
+        var treeNodeType = mod.GetTypeReferences().FirstOrDefault(t => t.FullName == "app-s.Model.TreeViewNode")
+                           ?? new TypeReference("app-s.Model", "TreeViewNode", mod, frameworkRef);
+        var bookmarkNodeType = mod.GetTypeReferences().FirstOrDefault(t => t.FullName == "app-s.Model.BookmarkNode")
+                               ?? new TypeReference("app-s.Model", "BookmarkNode", mod, dvcsRef);
         var fastTreeNodeType = mod.GetTypeReferences().FirstOrDefault(t => t.FullName == "Atlassian.FastTree.TreeNode");
         if (fastTreeNodeType == null)
         {

@@ -1,6 +1,6 @@
-// inject-dump.cs —— 把 UIA 控件树遍历（含几何）注入 SourceTree.exe 的 MainWindow_Loaded
-// 用法：rre <SourceTree.exe> <output.dll> <PresentationFramework.dll>
-// 生成后替换 app 目录的 SourceTree.exe，用 WPF_LINUX_KEY_DIAG=1 启动，stdout 里看 [LOOP]/[GEO]
+// inject-dump.cs —— 把 UIA 控件树遍历（含几何）注入 app-s.exe 的 MainWindow_Loaded
+// 用法：rre <app-s.exe> <output.dll> <PresentationFramework.dll>
+// 生成后替换 app 目录的 app-s.exe，用 WPF_LINUX_KEY_DIAG=1 启动，stdout 里看 [LOOP]/[GEO]
 using System;
 using System.Linq;
 using Mono.Cecil;
@@ -9,7 +9,7 @@ using Mono.Cecil.Cil;
 class P {
   static void Main(string[] a) {
     var asm = AssemblyDefinition.ReadAssembly(a[0]);
-    var t = asm.MainModule.Types.First(x => x.FullName == "SourceTree.MainWindow");
+    var t = asm.MainModule.Types.First(x => x.FullName == "app-s.MainWindow");
     var m = t.Methods.First(x => x.Name == "MainWindow_Loaded");
     var pf = AssemblyDefinition.ReadAssembly(a[2]);
     var pc = AssemblyDefinition.ReadAssembly(System.IO.Path.Combine(System.IO.Path.GetDirectoryName(a[2]), "PresentationCore.dll"));

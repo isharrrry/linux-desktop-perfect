@@ -1,8 +1,8 @@
 #!/bin/bash
 # wpf-explorer-shim —— 把 Windows 风格的 explorer.exe 调用翻成 Linux 文件管理器动作。
 #
-# 为什么要它：SourceTree 的「资源管理器」按钮是
-#   SourceTree.Utils.WindowsOSHelper::ShowPathInExplorer
+# 为什么要它：app-s 的「资源管理器」按钮是
+#   app-s.Utils.WindowsOSHelper::ShowPathInExplorer
 #   → Process.Start("explorer.exe", "/select, \"<path>\"")   文件分支
 #   → Process.Start("explorer.exe", "<path>")                目录分支
 # 端口没有任何 Win→Linux 程序名映射，.NET 的 Process.Start 直接 execvp("explorer.exe")

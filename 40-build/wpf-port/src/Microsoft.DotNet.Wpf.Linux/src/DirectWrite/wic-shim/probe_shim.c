@@ -31,7 +31,10 @@ static const char *HR(int32_t hr) {
 int main(int argc, char **argv) {
     setvbuf(stdout, NULL, _IONBF, 0);
     const char *shim = argc > 1 ? argv[1] : "libwpfwic.so";
-    const char *png  = argc > 2 ? argv[2] : "/home/links-dev/netTest/wpf-linux-20260906/wpf-linux/samples/HelloMil/screenshot.png";
+    const char *home = getenv("HOME");
+    char png_default[4096];
+    snprintf(png_default, sizeof png_default, "%s/netTest/wpf-linux-20260906/wpf-linux/samples/HelloMil/screenshot.png", home ? home : ".");
+    const char *png  = argc > 2 ? argv[2] : png_default;
     const char *notimage = argc > 3 ? argv[3] : "/etc/hostname";   /* 非图像文件 */
 
     void *h = dlopen(shim, RTLD_NOW);

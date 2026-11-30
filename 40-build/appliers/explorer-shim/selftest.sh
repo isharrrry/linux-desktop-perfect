@@ -1,7 +1,7 @@
 ﻿#!/bin/bash
 # PM-0119 launcher 鍗曟祴锛氱敤 stub 椤舵浛 gdbus/nautilus/xdg-open锛岄獙璇?#   鈶?涓ょ鍏ュ弬瑙ｆ瀽锛坄/select, "<path>"` 涓庤８璺緞锛?#   鈶?涓夌骇闄嶇骇椤哄簭涓庛€屽叏澶辫触閫€鍑?1銆?#   鈶?姣忔閮藉啓瀹¤鏃ュ織锛堣皝鑳界湅鍒板懡涓簡鍝竴绾э級
 set -u
-SHIM="${SHIM:-/home/links-dev/bin/wpf-explorer-shim}"
+SHIM="${SHIM:-${HOME}/bin/wpf-explorer-shim}"
 T=/tmp/pm0119-stub
 LOG=/tmp/wpf-explorer-shim.log
 rm -rf "$T"; mkdir -p "$T/bin" "$T/log"

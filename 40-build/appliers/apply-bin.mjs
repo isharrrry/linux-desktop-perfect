@@ -3,7 +3,7 @@
 //
 // 为什么存在：
 //   `apply.mjs` 只做派生树文本改写、**不产出二进制**（见其文件头注释）。
-//   而 UI 相关的三处修复都必须在已经部署的 `SourceTree.Api.UI.Wpf.dll` 上做 IL 补丁：
+//   而 UI 相关的三处修复都必须在已经部署的 `app-s.Api.UI.Wpf.dll` 上做 IL 补丁：
 //     · loglabel-brush（K-1428）：History 面板首帧 `_backgroundBrush=null` 的 NRE
 //     · commit-minreq （K-1431）：提交前的用户信息对话框 → `WindowsIdentity.GetCurrent()` 崩
 //     · seticon-ret   （K-1433）：确认提交对话框 `Icon.FromHandle` 抛 `ArgumentException: handle`
@@ -11,7 +11,7 @@
 //   （后两者在 patch 前会读回前一处的指纹，顺序错会以非 0 退出码拒绝）。
 //
 // 用法：
-//   node 40-build/appliers/apply-bin.mjs                 # 默认 APP=/tmp/stpkg/SourceTree/app-3.4.15
+//   node 40-build/appliers/apply-bin.mjs                 # 默认 APP=/tmp/<APP_S_STAGE>/app-s/app-3.4.15
 //   APP=<dir> node 40-build/appliers/apply-bin.mjs       # 指定 APP
 //   node 40-build/appliers/apply-bin.mjs --app <dir>     # 同上（显式参数优先）
 //   node 40-build/appliers/apply-bin.mjs --check         # 只检查前置（不写盘）
@@ -34,9 +34,9 @@ const arg = (name, def) => {
   return i >= 0 && argv[i + 1] ? path.resolve(ROOT, argv[i + 1]) : def;
 };
 
-const APP = arg('app', process.env.APP || '/tmp/stpkg/SourceTree/app-3.4.15');
+const APP = arg('app', process.env.APP || `/tmp/${process.env.APP_S_STAGE || 'app-s-pkg'}/app-s/app-3.4.15`);
 const CHECK = argv.includes('--check');
-const TARGET = path.join(APP, 'SourceTree.Api.UI.Wpf.dll');
+const TARGET = path.join(APP, 'app-s.Api.UI.Wpf.dll');
 
 // 顺序固定且不可重排：每一项的 Program.cs 都会读回前项指纹，乱序会以退出码 5 拒绝。
 const STEPS = [

@@ -26,7 +26,10 @@ typedef void (*fn_codec_destroy)(sk_codec_t *);
 typedef void (*fn_data_unref)(sk_data_t *);   /* 正确名字是 sk_data_unref（没有 sk_data_destroy）*/
 
 int main(int argc, char **argv) {
-    const char *path = argc > 1 ? argv[1] : "/home/links-dev/netTest/wpf-linux-20260906/wpf-linux/samples/HelloMil/screenshot.png";
+    const char *home = getenv("HOME");
+    char png_default[4096];
+    snprintf(png_default, sizeof png_default, "%s/netTest/wpf-linux-20260906/wpf-linux/samples/HelloMil/screenshot.png", home ? home : ".");
+    const char *path = argc > 1 ? argv[1] : png_default;
     const char *lib = argc > 2 ? argv[2] : "libSkiaSharp.so";
     setvbuf(stdout, NULL, _IONBF, 0);   /* 崩溃时也要看到已经走到哪一步 */
 

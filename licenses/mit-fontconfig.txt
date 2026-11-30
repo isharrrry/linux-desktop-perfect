@@ -1,0 +1,38 @@
+SPDX-License-Identifier: MIT
+组件：fontconfig
+版本：2.13.1
+来源：系统库；libSkiaSharp.so 的 DT_NEEDED（readelf -d 实测）
+官方 URL：https://gitlab.freedesktop.org/fontconfig/fontconfig/-/blob/main/COPYING
+核对状态：全文取自本机 Debian 版权文件 /usr/share/doc/libfontconfig1/copyright（已核对；该文本即 fontconfig 的 MIT 变体，Debian 不带 DEP-5 的 SPDX 标签）
+随仓分发：否（系统库）
+本文件由 THIRD-PARTY-NOTICE.md §1/§5 引用；正文若与官方原文冲突，以官方原文为准。
+------------------------------------------------------------------------
+
+This package was debianized by Colin Walters <walters@debian.org> on
+Sun, 13 Oct 2002 15:01:50 -0400
+
+It was downloaded from http://www.fontconfig.org/
+
+Upstream Author: Keith Packard
+
+Copyright:
+
+Copyright © 2001,2003 Keith Packard
+
+Permission to use, copy, modify, distribute, and sell this software and its
+documentation for any purpose is hereby granted without fee, provided that
+the above copyright notice appear in all copies and that both that
+copyright notice and this permission notice appear in supporting
+documentation, and that the name of Keith Packard not be used in
+advertising or publicity pertaining to distribution of the software without
+specific, written prior permission.  Keith Packard makes no
+representations about the suitability of this software for any purpose.  It
+is provided "as is" without express or implied warranty.
+
+KEITH PACKARD DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE,
+INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS, IN NO
+EVENT SHALL KEITH PACKARD BE LIABLE FOR ANY SPECIAL, INDIRECT OR
+CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE,
+DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
+TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
+PERFORMANCE OF THIS SOFTWARE.

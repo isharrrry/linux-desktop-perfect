@@ -6,7 +6,7 @@
 //   AppContext.BaseDirectory（跑 `dotnet app.dll` 时就是 ~/.dotnet/），
 //   不是 .so 所在目录，于是：
 //     DllNotFoundException: libSkiaSharp
-//       tried /home/links-dev/.dotnet/libSkiaSharp.so ...
+//       tried $HOME/.dotnet/libSkiaSharp.so ...
 //   而 libSkiaSharp.so 其实就躺在 wpfgfx_cor3.so 旁边（pubilsh 输出里）。
 //   `LD_LIBRARY_PATH=<publish dir>` 能绕过，但要求调用方配环境变量 —— 不可接受。
 //

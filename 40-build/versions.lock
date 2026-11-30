@@ -1,0 +1,381 @@
+schema: ldp-versions/1
+generated_by: "00-admin/版本登记.md（版本唯一事实源）→ 本文件；由 50-verify/versions/check-versions.mjs 实测校验，非自动生成"
+entries:
+  - name: Ubuntu
+    kind: toolchain
+    version: "22.04.5"
+    sha256: null
+    source_url: "file:/etc/os-release"
+    license: NOASSERTION
+    pinned_by: "—"
+    measured_at: "2026-11-30"
+    note: "发行版聚合，无单一 SPDX；dpkg 侧精确到包（见 system-lib）"
+  - name: Linux kernel
+    kind: toolchain
+    version: "6.8.0-138-generic"
+    sha256: null
+    source_url: "cmd:uname -r"
+    license: GPL-2.0-only
+    pinned_by: "—"
+    measured_at: "2026-11-30"
+    note: "HWE 内核；原生件只依赖 libc/X11 接口"
+  - name: glibc
+    kind: toolchain
+    version: "2.35"
+    sha256: null
+    source_url: "apt:libc6"
+    license: LGPL-2.1-or-later
+    pinned_by: "—"
+    measured_at: "2026-11-30"
+    note: "apt libc6 = 2.35-0ubuntu3.15；本机 glibc 下限事实，换发行版必须重测"
+  - name: binutils
+    kind: toolchain
+    version: "2.38"
+    sha256: null
+    source_url: "apt:binutils"
+    license: GPL-3.0-or-later
+    pinned_by: "—"
+    measured_at: "2026-11-30"
+    note: "apt binutils = 2.38-4ubuntu2.12；GNU ld (GNU Binutils for Ubuntu) 2.38"
+  - name: gcc
+    kind: toolchain
+    version: "11.4.0"
+    sha256: null
+    source_url: "apt:gcc-11"
+    license: GPL-3.0-or-later
+    pinned_by: "40-build/native-shim/Makefile:16（CC ?= gcc）"
+    measured_at: "2026-11-30"
+    note: "gcc -dumpversion 只报主版本 11，全版本用 gcc -dumpfullversion；apt gcc-11 = 11.4.0-1ubuntu1~22.04.3"
+  - name: dotnet SDK
+    kind: runtime
+    version: "10.0.401"
+    sha256: null
+    source_url: "https://dotnet.microsoft.com/download/dotnet/10.0"
+    license: MIT
+    pinned_by: "40-build/global.json:3（sdk.version，rollForward=latestFeature）"
+    measured_at: "2026-11-30"
+    note: "本机另装 9.0.203；派生构建只认 10.0.401（rollForward=latestFeature）"
+  - name: Microsoft.WindowsDesktop.App
+    kind: runtime
+    version: "10.0.11"
+    sha256: null
+    source_url: "https://www.nuget.org/packages/Microsoft.WindowsDesktop.App.Runtime.linux-x64/10.0.11"
+    license: MIT
+    pinned_by: "40-build/Directory.Packages.props:5（WindowsDesktopPackVersion）"
+    measured_at: "2026-11-30"
+    note: "Runtime 侧；部署位 ${LDP_FX} 自带 6 件自建/改造件，与包内原件不同"
+  - name: Microsoft.WindowsDesktop.App.Ref
+    kind: runtime
+    version: "10.0.11"
+    sha256: null
+    source_url: "file:~/.nuget/packages/microsoft.windowsdesktop.app.ref/10.0.11"
+    license: MIT
+    pinned_by: "40-build/Directory.Packages.props:5（同上，一个字段管 Runtime+Ref）"
+    measured_at: "2026-11-30"
+    note: "编译期引用包；与 Runtime 同版是硬要求（一个字段管两个包）"
+  - name: RID
+    kind: runtime
+    version: "linux-x64"
+    sha256: null
+    source_url: "file:runtimes/linux-x64"
+    license: "—"
+    pinned_by: "40-build/Directory.Packages.props:7（RuntimeIdentifier）"
+    measured_at: "2026-11-30"
+    note: "非软件版本号，登记它是为了锁定取件路径"
+  - name: TFM
+    kind: runtime
+    version: "net10.0"
+    sha256: null
+    source_url: "file:40-build/Directory.Packages.props"
+    license: "—"
+    pinned_by: "40-build/Directory.Packages.props:6（TargetFramework）"
+    measured_at: "2026-11-30"
+    note: "非软件版本号；与 SDK 10.0.x 绑定"
+  - name: SkiaSharp
+    kind: nuget
+    version: "2.88.9"
+    sha256: "17ee1284313749f73a5cf5f309318d831741a8d6d397c998c5fc6485843c28bb"
+    source_url: "https://www.nuget.org/packages/SkiaSharp/2.88.9"
+    license: MIT
+    pinned_by: "40-build/Directory.Packages.props:10（PackageVersion Include=SkiaSharp）"
+    measured_at: "2026-11-30"
+    note: "客户包实测件 437,808 B，FileVersion=2.88.9.0 / AssemblyVersion=2.88.0.0；同版还有 SkiaSharp.NativeAssets.Linux（同文件 :11）"
+  - name: Dirkster.AvalonDock
+    kind: nuget
+    version: "4.72.1"
+    sha256: "b122c1b983dadc185d9e8b59e58c3b11ddaf5e1cfba4e1bfcf2107bf83333d42"
+    source_url: "https://www.nuget.org/packages/Dirkster.AvalonDock/4.72.1"
+    license: MIT
+    pinned_by: "—"
+    measured_at: "2026-11-30"
+    note: "客户包实测件 500,736 B，FileVersion=4.72.1；Xceed.Wpf.AvalonDock.NET5 16.0.0.0 未被 deps.json 引用，不登记"
+  - name: ScottPlot
+    kind: nuget
+    version: "5.0.55"
+    sha256: "894f47032c2d63dbb5a8e4d2315f0509629858163d0f3ce3a852167508789598"
+    source_url: "https://www.nuget.org/packages/ScottPlot/5.0.55"
+    license: MIT
+    pinned_by: "—"
+    measured_at: "2026-11-30"
+    note: "客户包实测件 1,144,320 B；ScottPlot.WPF.dll 26,624 B / sha256 09b61e70c6418a2fd6c31a1950b7b485cf7a3b87bea1b9929f4f79241d978c96"
+  - name: Mono.Cecil
+    kind: nuget
+    version: "0.11.6"
+    sha256: "831dca77470d85cb6ffbea3072daa7a3df5b7c9fcfd9c3f43674a9be99d4bfcf"
+    source_url: "https://www.nuget.org/packages/Mono.Cecil/0.11.6"
+    license: MIT
+    pinned_by: "40-build/appliers/gong-dnd/gong-dnd.csproj:10（PackageReference Include=Mono.Cecil）"
+    measured_at: "2026-11-30"
+    note: "全部 applier 同版；实测件 361,472 B；部分老 applier 走 HintPath 引用同名 dll，不入共享包清单"
+  - name: GongSolutions.Wpf.DragDrop
+    kind: nuget
+    version: "3.1.1-rc.3"
+    sha256: "c595b8cc1f71f36327a89fe97a312a7d102420d0fc8781c27485767bb070d654"
+    source_url: "file:${LDP_CL_A_APP}/GongSolutions.Wpf.DragDrop.dll"
+    license: BSD-3-Clause
+    pinned_by: "—"
+    measured_at: "2026-11-30"
+    note: "客户件 105,984 B，FileVersion=3.1.1.3 / AssemblyVersion=3.0.0.0；已被 gong-dnd + pm0148 两段补丁改过，sha 是补丁后现役件"
+  - name: libx11-6
+    kind: system-lib
+    version: "2:1.7.5-1ubuntu0.3"
+    sha256: null
+    source_url: "apt:libx11-6"
+    license: MIT
+    pinned_by: "—"
+    measured_at: "2026-11-30"
+    note: "X11 协议库；libwpfwin32.so 链接 -lX11（Makefile:27）；弱下限见 50-verify/env/probe-env.mjs:40"
+  - name: libatspi2.0-0
+    kind: system-lib
+    version: "2.44.0-3"
+    sha256: null
+    source_url: "apt:libatspi2.0-0"
+    license: LGPL-2.1-or-later
+    pinned_by: "—"
+    measured_at: "2026-11-30"
+    note: "无障碍树后端；弱下限 ≥2.44 见 50-verify/env/probe-env.mjs:49；配套 at-spi2-core 2.44.0-3"
+  - name: dbus
+    kind: system-lib
+    version: "1.12.20-2ubuntu4.1"
+    sha256: null
+    source_url: "apt:dbus"
+    license: AFL-2.1 OR GPL-2.0-or-later
+    pinned_by: "—"
+    measured_at: "2026-11-30"
+    note: "会话总线 + AT-SPI 总线；libwpfwin32.so 可选链接 dbus-1（Makefile:26-27）"
+  - name: libgstreamer1.0-0
+    kind: system-lib
+    version: "1.20.3-0ubuntu1.1"
+    sha256: null
+    source_url: "apt:libgstreamer1.0-0"
+    license: LGPL-2.0-or-later
+    pinned_by: "—"
+    measured_at: "2026-11-30"
+    note: "gst-inspect-1.0 --version = 1.20.3；插件基座 gstreamer1.0-plugins-base 1.20.1-1ubuntu0.7；弱下限 ≥1.20 见 probe-env.mjs:50"
+  - name: liblcms2-2
+    kind: system-lib
+    version: "2.12~rc1-2ubuntu0.1"
+    sha256: null
+    source_url: "apt:liblcms2-2"
+    license: MIT
+    pinned_by: "—"
+    measured_at: "2026-11-30"
+    note: "WIC 色彩管理后端；~rc1 是 Ubuntu 实际版本串，照抄"
+  - name: libtiff5
+    kind: system-lib
+    version: "4.3.0-6ubuntu0.13"
+    sha256: null
+    source_url: "apt:libtiff5"
+    license: libtiff
+    pinned_by: "—"
+    measured_at: "2026-11-30"
+    note: "Debian copyright 记作 Hylafax，与上游 libtiff 许可声明不一致；SPDX 取上游 libtiff"
+  - name: libjpeg-turbo8
+    kind: system-lib
+    version: "2.1.2-0ubuntu1"
+    sha256: null
+    source_url: "apt:libjpeg-turbo8"
+    license: IJG
+    pinned_by: "—"
+    measured_at: "2026-11-30"
+    note: "libjpeg8 是 ABI 兼容元包（8c-2ubuntu10），实际实现是 libjpeg-turbo8"
+  - name: libcups2
+    kind: system-lib
+    version: "2.4.1op1-1ubuntu4.21"
+    sha256: null
+    source_url: "apt:libcups2"
+    license: Apache-2.0
+    pinned_by: "—"
+    measured_at: "2026-11-30"
+    note: "打印面；弱下限 ≥2.3 见 50-verify/env/probe-env.mjs:47（非必需项）"
+  - name: libharfbuzz0b
+    kind: system-lib
+    version: "2.7.4-1ubuntu3.2"
+    sha256: null
+    source_url: "apt:libharfbuzz0b"
+    license: MIT
+    pinned_by: "—"
+    measured_at: "2026-11-30"
+    note: "文本整形核心；弱下限 ≥2.6 见 50-verify/env/probe-env.mjs:41"
+  - name: libfreetype6
+    kind: system-lib
+    version: "2.11.1+dfsg-1ubuntu0.3"
+    sha256: null
+    source_url: "apt:libfreetype6"
+    license: FTL
+    pinned_by: "—"
+    measured_at: "2026-11-30"
+    note: "字形栅格；弱下限 ≥2.10 见 50-verify/env/probe-env.mjs:43"
+  - name: libicu70
+    kind: system-lib
+    version: "70.1-2"
+    sha256: null
+    source_url: "apt:libicu70"
+    license: ICU
+    pinned_by: "—"
+    measured_at: "2026-11-30"
+    note: "包名带 ICU 主版本号 70；弱下限 ≥70 见 50-verify/env/probe-env.mjs:42"
+  - name: fontconfig
+    kind: system-lib
+    version: "2.13.1-4.2ubuntu5"
+    sha256: null
+    source_url: "apt:fontconfig"
+    license: MIT
+    pinned_by: "—"
+    measured_at: "2026-11-30"
+    note: "字体枚举后端；弱下限 ≥2.13 见 50-verify/env/probe-env.mjs:44"
+  - name: Noto Sans CJK SC
+    kind: font
+    version: "1:20220127+repack1-1"
+    sha256: "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a"
+    source_url: "file:/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"
+    license: OFL-1.1
+    pinned_by: "—"
+    measured_at: "2026-11-30"
+    note: "apt fonts-noto-cjk；文件 19,484,784 B；fc-list 命中 7 条 SC；fontversion=131334；fc-list 家族名即本项 name"
+  - name: DejaVu Sans
+    kind: font
+    version: "2.37-2build1"
+    sha256: "690243adfefe0ce154b547db6205794bd30ac4277275179517a90994f4980648"
+    source_url: "file:/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+    license: Bitstream-Vera
+    pinned_by: "—"
+    measured_at: "2026-11-30"
+    note: "apt fonts-dejavu-core；文件 757,076 B；fc-list 命中 4 条；fontversion=155320"
+  - name: Liberation Sans
+    kind: font
+    version: "1:1.07.4-11"
+    sha256: "36efda825bcd7d1de846204c3adad51ced9d9b5cb7df571fb33edc21207e324a"
+    source_url: "file:/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"
+    license: OFL-1.1
+    pinned_by: "—"
+    measured_at: "2026-11-30"
+    note: "apt fonts-liberation；文件 139,512 B；fc-list 命中 12 条；fontversion=70123"
+  - name: node
+    kind: toolchain
+    version: "24.22.3"
+    sha256: null
+    source_url: "cmd:node --version"
+    license: MIT
+    pinned_by: "—"
+    measured_at: "2026-11-30"
+    note: "本地安装（v24.22.3），非 apt 包；仓内全部 .mjs 检查器/构建入口的执行者"
+  - name: python3
+    kind: toolchain
+    version: "3.10.12-1~22.04.18"
+    sha256: null
+    source_url: "apt:python3.10"
+    license: PSF-2.0
+    pinned_by: "—"
+    measured_at: "2026-11-30"
+    note: "python3 --version = Python 3.10.12；python3 元包为 3.10.6-1~22.04.1"
+  - name: xdotool
+    kind: toolchain
+    version: "1:3.20160805.1-4"
+    sha256: null
+    source_url: "apt:xdotool"
+    license: BSD-3-Clause
+    pinned_by: "—"
+    measured_at: "2026-11-30"
+    note: "xdotool --version = xdotool version 3.20160805.1；界面判据的鼠标/键盘注入"
+  - name: Xvfb
+    kind: toolchain
+    version: "2:21.1.4-2ubuntu1.7~22.04.16"
+    sha256: null
+    source_url: "apt:xvfb"
+    license: MIT
+    pinned_by: "—"
+    measured_at: "2026-11-30"
+    note: "Xvfb 无 -version 输出，以 apt 包版本为准；无头 X server（Xvfb :99）"
+  - name: ImageMagick
+    kind: toolchain
+    version: "8:6.9.11.60+dfsg-1.3ubuntu0.22.04.5"
+    sha256: null
+    source_url: "apt:imagemagick"
+    license: ImageMagick
+    pinned_by: "—"
+    measured_at: "2026-11-30"
+    note: "convert -version = ImageMagick 6.9.11-60 Q16；magick 入口在 IM6 不存在"
+  - name: jq
+    kind: toolchain
+    version: "未安装"
+    sha256: null
+    source_url: "cmd:command -v jq"
+    license: "—"
+    pinned_by: "—"
+    measured_at: "2026-11-30"
+    note: "command -v jq 无输出；仓内脚本不依赖 jq（JSON 一律走 node/python3）"
+  - name: PresentationCore.dll
+    kind: deployed-binary
+    version: "pack 10.0.11 + Linux R2R 自建件"
+    sha256: "a0529f7cafb88373d82d6323999b8ed9b6ac6e0e94d3eeff6075366e2281159a"
+    source_url: "file:${LDP_FX}/PresentationCore.dll"
+    license: MIT
+    pinned_by: "—"
+    measured_at: "2026-11-30"
+    note: "5,010,432 B；deploy-manifest.yaml current 快照成员 presentationcore 同 sha；重建配方见该文件 rebuild 段"
+  - name: PresentationFramework.dll
+    kind: deployed-binary
+    version: "pack 10.0.11 + Linux R2R 自建件"
+    sha256: "1974f5397e7e67fda86c38818ba2f2ea4d81ef72671a9c4de80bcc357c57b3f2"
+    source_url: "file:${LDP_FX}/PresentationFramework.dll"
+    license: MIT
+    pinned_by: "—"
+    measured_at: "2026-11-30"
+    note: "8,778,240 B；current 快照成员 presentationframework 同 sha"
+  - name: wpfgfx_cor3.so
+    kind: deployed-binary
+    version: "pack 10.0.11 + patch-chain 重建件"
+    sha256: "5a38fbbc7aaafc1f087cf9273513a1c751140d3e27ed7819909adfb12b922cb5"
+    source_url: "file:${LDP_FX}/wpfgfx_cor3.so"
+    license: MIT
+    pinned_by: "—"
+    measured_at: "2026-11-30"
+    note: "5,185,200 B；current 快照成员 wpfgfx.timer 同 sha；重建只到 partial（逐字节不等）"
+  - name: libwpfwin32.so
+    kind: deployed-binary
+    version: "pack 10.0.11 + make -C 40-build/native-shim 产物"
+    sha256: "c848b15ff5f8030e9bb19eb540bb4f2416792a63092e6efa6856d176ad96f301"
+    source_url: "file:${LDP_FX}/libwpfwin32.so"
+    license: MIT
+    pinned_by: "40-build/native-shim/Makefile:16-18,27（CC/CSTD/OPT/DEFS/LDLIBS）"
+    measured_at: "2026-11-30"
+    note: "853,832 B；current 快照成员 shim.native 同 sha；构建参数变了必须换 sha"
+  - name: libwpfwic.so
+    kind: deployed-binary
+    version: "pack 10.0.11 + WIC 原生面自建件"
+    sha256: "fbd8b9bd47b2b53ae0705245f6ca269b47f0db158297997dd2c87e3cd3e2d6eb"
+    source_url: "file:${LDP_FX}/libwpfwic.so"
+    license: MIT
+    pinned_by: "—"
+    measured_at: "2026-11-30"
+    note: "86,608 B；deploy-manifest.yaml 快照成员未覆盖此件，属未纳管（重建入口未入库）"
+  - name: DirectWrite.Linux.Provider.dll
+    kind: deployed-binary
+    version: "pack 10.0.11 + 托管侧 provider"
+    sha256: "8c4cfacbb9e898c7478745dd6e220edbc8a0a8903b20e0ee0744a659d9640d7b"
+    source_url: "file:${LDP_FX}/DirectWrite.Linux.Provider.dll"
+    license: MIT
+    pinned_by: "—"
+    measured_at: "2026-11-30"
+    note: "110,080 B；同样未列入 deploy-manifest.yaml 快照成员"

@@ -298,7 +298,7 @@ uint32_t SHAppBarMessage(int32_t dwMessage, SH_APPBARDATA *abd)
 // ── ★TASK-0747 段结束（以下不属于本段）───────────────────────────────────────
 
 // ── advapi32：凭据管理器（Credential Manager）──────────────────────────────
-// 【为什么必须有】SourceTree 的「选项」窗口切到凭据/身份相关 tab 时会 P/Invoke
+// 【为什么必须有】app-s 的「选项」窗口切到凭据/身份相关 tab 时会 P/Invoke
 //   `advapi32!CredReadW`；本 shim 没有该导出 ⇒
 //   `EntryPointNotFoundException: Unable to find an entry point named 'CredReadW' in shared library 'advapi32.dll'`
 //   （实测：选项窗口点几下 tab 直接把进程打崩）。

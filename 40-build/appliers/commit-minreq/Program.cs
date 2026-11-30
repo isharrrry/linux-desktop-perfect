@@ -31,7 +31,7 @@ using Mono.Cecil.Cil;
 //   （`/tmp/stgit` HEAD 9a74d4a → 61df0d9 "P1 test commit"、`git status` 变空、
 //    `PlatformNotSupportedException` 计数 0、界面 History 顶部出现该提交）。
 //
-// 为什么要 applier（不能只手工 patch）：`SourceTree.Api.UI.Wpf.dll` 若被重新部署/重装，
+// 为什么要 applier（不能只手工 patch）：`app-s.Api.UI.Wpf.dll` 若被重新部署/重装，
 //   手工 patch 会丢 ⇒ 提交再次崩溃。本 applier 与 loglabel-brush / gong-dnd / wb-registry 同构、幂等。
 //
 // 与 loglabel-brush 的关系（两者改同一个 DLL）：
@@ -39,7 +39,7 @@ using Mono.Cecil.Cil;
 //   （`LogLabelControl::.ctor` 的 ret 前 5 条）并打印 `[MR] brush=present|absent`，
 //   缺席时以退出码 5 拒绝（避免在错基线上打出不可用的 DLL）。
 //
-// 用法：commit-minreq <SourceTree.Api.UI.Wpf.dll> <out.dll> <appDir> [--fx <PresentationCore 目录>] [--verify]
+// 用法：commit-minreq <app-s.Api.UI.Wpf.dll> <out.dll> <appDir> [--fx <PresentationCore 目录>] [--verify]
 //   退出码：0 成功（或已 patch）；2 参数错；3 找不到类型/方法；4 前置形态不符（拒绝生成非法 IL）；
 //           5 与 loglabel-brush 共存校验失败（brush 指纹缺席）
 class CommitMinReq
@@ -159,7 +159,7 @@ class CommitMinReq
         // 指纹：LogLabelControl::.ctor 的 ret 前 5 条是否为 brush 补丁
         bool CheckBrush(List<TypeDefinition> ts)
         {
-            var ll = ts.FirstOrDefault(x => x.Name == "LogLabelControl" && x.Namespace == "SourceTree.Controls");
+            var ll = ts.FirstOrDefault(x => x.Name == "LogLabelControl" && x.Namespace == "app-s.Controls");
             if (ll == null) return false;
             foreach (var ctor in ll.Methods.Where(x => x.IsConstructor && !x.IsStatic))
             {

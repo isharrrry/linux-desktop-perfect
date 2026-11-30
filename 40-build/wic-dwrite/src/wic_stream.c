@@ -2,7 +2,7 @@
  * wic_stream.c —— 【K-499】最小 `IStream` 实现 + `CreateStream`/`InitializeFromMemory`
  *
  * 背景（K-498 实测）：
- *   SourceTree 的 XAML 里有 `<Image Source="pack://...">`，加载时走
+ *   app-s 的 XAML 里有 `<Image Source="pack://...">`，加载时走
  *   `ImageSourceConverter` → `BitmapFrame.CreateFromUriOrStream` → `BitmapDecoder`。
  *   `StreamAsIStream.IStreamFrom(memoryBuffer, bufferSize)` 先调
  *   `IWICImagingFactory_CreateStream`（**我们原来是 E_NOINTERFACE 空桩**），

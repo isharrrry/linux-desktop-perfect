@@ -430,7 +430,7 @@ build/DirectWrite.Linux/                      ← T2 的全部新增内容（只
 
 ```bash
 export PATH="$HOME/.dotnet:$PATH"
-cd /home/links-dev/netTest/wpf-linux-20260906/wpf-linux
+cd <HOME>/netTest/wpf-linux-20260906/wpf-linux
 
 # 1) provider + 取证 + 断言（84/84）
 dotnet build build/DirectWrite.Linux/Provider/DirectWrite.Linux.Provider.csproj -m:1
@@ -2330,7 +2330,7 @@ fi
 ### 24.7 边界与现场（诚实登记）
 
 * **改动只有我车道的 3 个文件**：`check-applocal-sync.sh`（`d92fcf31eb5a6323…`）、`sync-applocal-authority.sh`（`80eb3eb88c9860de…`，新增）、`Directory.Build.targets`（`dd081aebd7d926e4…`，新增）+ 本报告。**没碰** `src/**`、`build/shims/**`、`samples/**`、`build/MilBridge/**`、`build/publish-milbridge.sh`、`build/integration-wave.sh`。
-* **跑构建前的确认**（派单要求）：`pgrep` 显示在跑的全是**外来构建 `wpf2web`**（`/home/links-dev/netTest/wpf2web_handoff_20260906/…`，`tools/locked.sh` + flock 保护），**没有我们的应用在跑**；`loadavg` 7.08/9.73/7.14（3 核，外来负载）。全程 `-m:1`、`--no-restore`、`-p:BuildProjectReferences=false`、`-p:UseSharedCompilation=false -nodeReuse:false`；**没杀** `wpf2web`；**没碰** T3 的 `:97`/`:99`。
+* **跑构建前的确认**（派单要求）：`pgrep` 显示在跑的全是**外来构建 `wpf2web`**（`<HOME>/netTest/wpf2web_handoff_20260906/…`，`tools/locked.sh` + flock 保护），**没有我们的应用在跑**；`loadavg` 7.08/9.73/7.14（3 核，外来负载）。全程 `-m:1`、`--no-restore`、`-p:BuildProjectReferences=false`、`-p:UseSharedCompilation=false -nodeReuse:false`；**没杀** `wpf2web`；**没碰** T3 的 `:97`/`:99`。
 * **过程中踩到并如实登记的坑**：① 我写的 `Directory.Build.targets` 头一版在 XML 注释里带了开关原文（含连续两个连字符）⇒ MSB4024，5 个构建全 rc=1；改掉后 rc=0（**教训写进文件注释**：注释里不写命令行开关原文）。② 校验器旧版在 NO-AUTHORITY 分支 `shopt -s nocasematch` 只在自己分支里 unset ⇒ 该全局开关**泄漏到后续所有匹配** ⇒ 改成全程 `${1,,}` 小写化，不用 nocasematch。③ 我第一版刷新脚本在干跑时把同一份文件列了两次（路 1 + 路 2）⇒ 已按"路 1 处理过的不再列"去重（干跑 5 行 → 3 行）。
 * **读数时间戳**：修前 `00:29:00`；修后全仓 `00:31:06`；我车道 `00:31:09`；`obj`/`.artifacts` 两个口径错件的现场值取于 `00:31:36`。**期间别的车道在并发重建**（`WpfGfx.Linux.dll` 权威 `1b63203e` @00:14:27、`.artifacts` release `d91a3b1f` @00:21:51 都是这几分钟内出现的）⇒ 任何"全仓 PASS"的读数都有保鲜期，这也是把刷新接进波脚本的理由。
 

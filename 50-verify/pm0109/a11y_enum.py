@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # PM-0109 AT-SPI 枚举器（僵尸过滤版）
 # 只走 D-Bus，不 import pyatspi：死应用不会把调用卡死在 pyatspi 的 Cache 请求上。
-# 用法：python3 a11y_enum.py --name SourceTree --depth 8 [--bus unix:path=...]
-#   --only 按 **总线名**（:1.49 这种）过滤，--name 按可访问名（SourceTree）过滤；
-#   21:15 那次窗口就是错用了 --only SourceTree 导致 SELECTED 0。
+# 用法：python3 a11y_enum.py --name app-s --depth 8 [--bus unix:path=...]
+#   --only 按 **总线名**（:1.49 这种）过滤，--name 按可访问名（app-s）过滤；
+#   21:15 那次窗口就是错用了 --only app-s 导致 SELECTED 0。
 #   --selftest 离线自测（不需要总线）：3 元组旧形态必红、5 元组错误项不抛、选择器语义。
 import subprocess, os, sys, collections, re, argparse
 
@@ -116,7 +116,7 @@ def selftest():
     rn = role_names()
 
     # 1) 修好后的 5 元组错误项：渲染不许抛，且错误项要单独计一桶
-    out = [(1, 23, ":1.1", "/a", "SourceTree"),
+    out = [(1, 23, ":1.1", "/a", "app-s"),
            (2, "GETCHILDREN_ERR", ":1.1", "/b", "timeout"),
            (2, 32, ":1.1", "/c", "a.txt")]
     try:
@@ -143,12 +143,12 @@ def selftest():
         ng("红测异常类型不对 %r" % (e,))
 
     # 3) 选择器语义：--only 认总线名、--name 认可访问名
-    if app_selected(":1.49", "SourceTree", "", "SourceTree"):
-        ok("--name SourceTree 命中可访问名")
+    if app_selected(":1.49", "app-s", "", "app-s"):
+        ok("--name app-s 命中可访问名")
     else:
         ng("--name 不命中")
-    if not app_selected(":1.49", "SourceTree", "SourceTree", ""):
-        ok("--only SourceTree 不命中（总线名是 :1.49）——21:15 那次 SELECTED 0 的根因")
+    if not app_selected(":1.49", "app-s", "app-s", ""):
+        ok("--only app-s 不命中（总线名是 :1.49）——21:15 那次 SELECTED 0 的根因")
     else:
         ng("--only 语义被改坏")
 

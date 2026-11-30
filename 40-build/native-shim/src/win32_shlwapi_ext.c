@@ -1,6 +1,6 @@
 // ── shlwapi 组：K-1436/K-1437 真实现 ─────────────────────────────────────────
 //
-// K-1436 实测：`RepoWatcher.ProcessEvent` → `SourceTree.Utils.FileHelper.GetRelativePath`
+// K-1436 实测：`RepoWatcher.ProcessEvent` → `app-s.Utils.FileHelper.GetRelativePath`
 //   → DllImport `shlwapi.dll!PathRelativePathTo` 抛 `DllNotFoundException` ⇒ **文件事件被整条丢弃**
 //   （写文件 + `git add` 后 9 秒 `staged` 仍 0；手动 `RefreshStatus()` 后立刻 `staged=1`）。
 //

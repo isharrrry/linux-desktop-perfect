@@ -7,7 +7,7 @@
 #   提供占位实现 ⇒ 抛 PlatformNotSupportedException ⇒ XamlParseException ⇒ RepoTabPanel 加载失败。
 #   本 patch 把那一条 `call GetDataFormat` 改成 `pop` + `ldnull`（字段变 null，不抛异常）。
 #
-# 为什么不能只靠 SourceTree.exe 的注入（K-1135 的依赖）：
+# 为什么不能只靠 ${APP_EXE} 的注入（K-1135 的依赖）：
 #   AddOrActivate 在 patch 前会崩（K-1131）；patch 后成功 ⇒ 提交列表填充 16 个提交（37801B 截图）。
 #
 # 用法：
@@ -15,7 +15,7 @@
 #   sh 40-build/appliers/gong-dnd/apply.sh           # 注入，原地替换（先备份 .orig）
 set -e
 ROOT=$(cd "$(dirname "$0")/../../.." && pwd)
-APP="${APP:?必须指定 APP=<SourceTree app 目录>（如 APP=/path/to/SourceTree/app-3.4.15）}"
+APP="${APP:?必须指定 APP=<应用目录>（如 APP=<APP_DIR>）}"
 SRC="$APP/GongSolutions.Wpf.DragDrop.dll"
 BAK="$APP/GongSolutions.Wpf.DragDrop.dll.orig"
 TOOL_DIR="$ROOT/40-build/appliers/gong-dnd"

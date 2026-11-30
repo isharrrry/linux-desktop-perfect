@@ -18,7 +18,7 @@ import path from 'node:path';
 const ROOT = path.resolve(import.meta.dirname, '..');
 const HOME = os.homedir();
 const FX = path.join(HOME, '.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11');
-const APP = process.env.ST_APP || '/tmp/stpkg/SourceTree/app-3.4.15';
+const APP = process.env.APP_S_ROOT || '/tmp/app-s-pkg/app-s/app-3.4.15';
 const WRAPPER_HOMES = ['/tmp/fakegit2', '/tmp/fakegit'];
 const GUI = process.argv.includes('--with-gui');
 const FULL = process.argv.includes('--full');
@@ -26,11 +26,11 @@ const JSON_OUT = process.argv.includes('--json');
 
 // 能力可达性（L1 静态）：查的是「类型/方法名是否出现在 DLL 元数据字符串堆」，只读不解析、不改 DLL
 const CAPABILITY_PROBES = [
-  ['ITagSupport', 'SourceTree.Api.Dvcs.dll', '标签（K-1471）'],
-  ['IStashSupport', 'SourceTree.Api.Dvcs.dll', '储藏（K-1469/K-1470）'],
-  ['IPushSupport', 'SourceTree.Api.Dvcs.dll', '远程推送（K-1466/K-1467）'],
-  ['GetReverseCommitProcess', 'SourceTree.Dvcs.Git.dll', '撤销提交（K-1473）'],
-  ['RunThis', 'SourceTree.Dvcs.Git.dll', 'IRepoProcess 执行入口（K-1470）'],
+  ['ITagSupport', 'app-s.Api.Dvcs.dll', '标签（K-1471）'],
+  ['IStashSupport', 'app-s.Api.Dvcs.dll', '储藏（K-1469/K-1470）'],
+  ['IPushSupport', 'app-s.Api.Dvcs.dll', '远程推送（K-1466/K-1467）'],
+  ['GetReverseCommitProcess', 'app-s.Dvcs.Git.dll', '撤销提交（K-1473）'],
+  ['RunThis', 'app-s.Dvcs.Git.dll', 'IRepoProcess 执行入口（K-1470）'],
 ];
 const DOC_CONTRACTS = [
   ['70-operate/启动器/程序化操作清单.md', /第\s*⑥\s*条|远程操作/, '程序化清单第 ⑥ 条（远程操作）'],
@@ -59,10 +59,10 @@ function exists(p) {
 
 // ---------- 静态：四链 ----------
 function checkChainA() {
-  const dll = path.join(APP, 'SourceTree.Api.UI.Wpf.dll');
-  if (!exists(dll)) return record('A', 'SourceTree.Api.UI.Wpf.dll', false, `缺失 ${dll}`);
+  const dll = path.join(APP, 'app-s.Api.UI.Wpf.dll');
+  if (!exists(dll)) return record('A', 'app-s.Api.UI.Wpf.dll', false, `缺失 ${dll}`);
   const h = md5(dll);
-  record('A', 'SourceTree.Api.UI.Wpf.dll (四补丁)', h === KNOWN.A_md5, h);
+  record('A', 'app-s.Api.UI.Wpf.dll (四补丁)', h === KNOWN.A_md5, h);
 }
 function checkChainB() {
   const dll = path.join(FX, 'PresentationCore.dll');
@@ -102,7 +102,7 @@ function checkChainD() {
 // ---------- 静态：四类（可离线判定的部分） ----------
 function checkCategoriesOffline() {
   // 提交/切分支/History 需要 GUI，离线只能验「前置存在」
-  const handlerOk = exists(path.join(APP, 'SourceTree.Api.UI.Wpf.dll'));
+  const handlerOk = exists(path.join(APP, 'app-s.Api.UI.Wpf.dll'));
   record('四类', '前置：四链齐备', results.every((r) => r.ok), results.every((r) => r.ok) ? '是' : '否');
   record('四类', '前置：APP 目录', handlerOk, APP);
 }
@@ -160,13 +160,13 @@ function sleep(ms) {
 }
 
 function checkChainDynamic() {
-  const probeExe = '/tmp/fo/ST.fo.exe';
+  const probeExe = '/tmp/fo/app-s.fo.exe';
   const probeDll = '/tmp/fo/helper/bin/Debug/net10.0/FoHelper.dll';
   if (!exists(probeExe) || !exists(probeDll)) {
     record('四类', '动态验收', false, `探针资产缺失（${probeExe} / ${probeDll}）`);
     return;
   }
-  const appExe = path.join(APP, 'SourceTree.exe');
+  const appExe = path.join(APP, 'app-s.exe');
   const backup = appExe + '.deliver-check.bak';
   const dllDst = path.join(APP, 'FoHelper.dll');
   const LOG_CANDIDATES = ['/tmp/fo/fo.log', path.join(APP, 'fo.log')];
@@ -233,14 +233,14 @@ function checkChainDynamic() {
     record('四类', '动态验收', false, String(e.message).slice(0, 120));
   } finally {
     try {
-      if (exists(backup)) { fs.copyFileSync(backup, path.join(APP, 'SourceTree.exe')); fs.unlinkSync(backup); restored = true; }
+      if (exists(backup)) { fs.copyFileSync(backup, path.join(APP, 'app-s.exe')); fs.unlinkSync(backup); restored = true; }
       if (exists(dllDst)) fs.unlinkSync(dllDst);
     } catch {}
   }
   try { process.kill(-child.pid, 'SIGTERM'); } catch {}
-  try { execFileSync('bash', ['-c', 'pkill -f "dotnet .*SourceTree\.exe" || true']); } catch {}
+  try { execFileSync('bash', ['-c', 'pkill -f "dotnet .*app-s\.exe" || true']); } catch {}
   sleep(1500);
-  record('四类', '探针复原', restored, restored ? 'SourceTree.exe 已还原' : '还原失败，请手工检查');
+  record('四类', '探针复原', restored, restored ? 'app-s.exe 已还原' : '还原失败，请手工检查');
 }
 
 // ---------- main ----------

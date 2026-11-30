@@ -1,4 +1,4 @@
-608ea7c6e000-608ea7c72000 r--p 00000000 08:02 4865442                    /home/links-dev/.dotnet/dotnet
+608ea7c6e000-608ea7c72000 r--p 00000000 08:02 4865442                    <HOME>/.dotnet/dotnet
 Size:                 16 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -23,7 +23,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd mr mw me sd 
-608ea7c72000-608ea7c88000 r-xp 00004000 08:02 4865442                    /home/links-dev/.dotnet/dotnet
+608ea7c72000-608ea7c88000 r-xp 00004000 08:02 4865442                    <HOME>/.dotnet/dotnet
 Size:                 88 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -48,7 +48,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd ex mr mw me sd 
-608ea7c88000-608ea7c90000 r--p 0001a000 08:02 4865442                    /home/links-dev/.dotnet/dotnet
+608ea7c88000-608ea7c90000 r--p 0001a000 08:02 4865442                    <HOME>/.dotnet/dotnet
 Size:                 32 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -73,7 +73,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd mr mw me sd 
-608ea7c90000-608ea7c91000 r--p 00021000 08:02 4865442                    /home/links-dev/.dotnet/dotnet
+608ea7c90000-608ea7c91000 r--p 00021000 08:02 4865442                    <HOME>/.dotnet/dotnet
 Size:                  4 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -98,7 +98,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd mr mw me ac sd 
-608ea7c91000-608ea7c92000 rw-p 00022000 08:02 4865442                    /home/links-dev/.dotnet/dotnet
+608ea7c91000-608ea7c92000 rw-p 00022000 08:02 4865442                    <HOME>/.dotnet/dotnet
 Size:                  4 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -1198,7 +1198,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd wr mr mw me ac sd nh 
-7b3638e00000-7b363969e000 r-xp 00000000 08:02 4981231                    /home/links-dev/netTest/wpf-linux-20260906/wpf-linux/build/MilBridge/.artifacts/publish/MilBridge.Linux/release_linux-x64/libSkiaSharp.so
+7b3638e00000-7b363969e000 r-xp 00000000 08:02 4981231                    <HOME>/netTest/wpf-linux-20260906/wpf-linux/build/MilBridge/.artifacts/publish/MilBridge.Linux/release_linux-x64/libSkiaSharp.so
 Size:               8824 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -1223,7 +1223,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd ex mr mw me sd 
-7b363969e000-7b363989d000 ---p 0089e000 08:02 4981231                    /home/links-dev/netTest/wpf-linux-20260906/wpf-linux/build/MilBridge/.artifacts/publish/MilBridge.Linux/release_linux-x64/libSkiaSharp.so
+7b363969e000-7b363989d000 ---p 0089e000 08:02 4981231                    <HOME>/netTest/wpf-linux-20260906/wpf-linux/build/MilBridge/.artifacts/publish/MilBridge.Linux/release_linux-x64/libSkiaSharp.so
 Size:               2044 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -1248,7 +1248,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: mr mw me sd 
-7b363989d000-7b36398c7000 r--p 0089d000 08:02 4981231                    /home/links-dev/netTest/wpf-linux-20260906/wpf-linux/build/MilBridge/.artifacts/publish/MilBridge.Linux/release_linux-x64/libSkiaSharp.so
+7b363989d000-7b36398c7000 r--p 0089d000 08:02 4981231                    <HOME>/netTest/wpf-linux-20260906/wpf-linux/build/MilBridge/.artifacts/publish/MilBridge.Linux/release_linux-x64/libSkiaSharp.so
 Size:                168 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -1273,7 +1273,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd mr mw me ac sd 
-7b36398c7000-7b36398d1000 rw-p 008c7000 08:02 4981231                    /home/links-dev/netTest/wpf-linux-20260906/wpf-linux/build/MilBridge/.artifacts/publish/MilBridge.Linux/release_linux-x64/libSkiaSharp.so
+7b36398c7000-7b36398d1000 rw-p 008c7000 08:02 4981231                    <HOME>/netTest/wpf-linux-20260906/wpf-linux/build/MilBridge/.artifacts/publish/MilBridge.Linux/release_linux-x64/libSkiaSharp.so
 Size:                 40 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -1323,7 +1323,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd wr mr mw me ac sd 
-7b36398f2000-7b363996c000 r--s 00000000 08:02 4886085                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Diagnostics.DiagnosticSource.dll
+7b36398f2000-7b363996c000 r--s 00000000 08:02 4886085                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Diagnostics.DiagnosticSource.dll
 Size:                488 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -1348,7 +1348,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd mr me ms sd 
-7b363996c000-7b3639a00000 r--s 00000000 08:02 4886161                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Net.Sockets.dll
+7b363996c000-7b3639a00000 r--s 00000000 08:02 4886161                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Net.Sockets.dll
 Size:                592 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -1448,7 +1448,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd mr me ms sd 
-7b3639e6f000-7b3639ea4000 r--s 00000000 08:02 4886213                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Net.Primitives.dll
+7b3639e6f000-7b3639ea4000 r--s 00000000 08:02 4886213                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Net.Primitives.dll
 Size:                212 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -1473,7 +1473,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd mr me ms sd 
-7b3639ea4000-7b3639ec4000 r--s 00000000 08:02 4886099                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.IO.Pipes.dll
+7b3639ea4000-7b3639ec4000 r--s 00000000 08:02 4886099                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.IO.Pipes.dll
 Size:                128 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -1723,7 +1723,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd wr mr mw me ac sd nh 
-7b363a800000-7b363b09e000 r-xp 00000000 08:02 5017721                    /home/links-dev/netTest/wpf-linux-20260906/wpf-linux/build/DirectWrite.Linux/FallbackCriteria/bin/Debug/runtimes/linux-x64/native/libSkiaSharp.so
+7b363a800000-7b363b09e000 r-xp 00000000 08:02 5017721                    <HOME>/netTest/wpf-linux-20260906/wpf-linux/build/DirectWrite.Linux/FallbackCriteria/bin/Debug/runtimes/linux-x64/native/libSkiaSharp.so
 Size:               8824 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -1748,7 +1748,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd ex mr mw me sd 
-7b363b09e000-7b363b29d000 ---p 0089e000 08:02 5017721                    /home/links-dev/netTest/wpf-linux-20260906/wpf-linux/build/DirectWrite.Linux/FallbackCriteria/bin/Debug/runtimes/linux-x64/native/libSkiaSharp.so
+7b363b09e000-7b363b29d000 ---p 0089e000 08:02 5017721                    <HOME>/netTest/wpf-linux-20260906/wpf-linux/build/DirectWrite.Linux/FallbackCriteria/bin/Debug/runtimes/linux-x64/native/libSkiaSharp.so
 Size:               2044 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -1773,7 +1773,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: mr mw me sd 
-7b363b29d000-7b363b2c7000 r--p 0089d000 08:02 5017721                    /home/links-dev/netTest/wpf-linux-20260906/wpf-linux/build/DirectWrite.Linux/FallbackCriteria/bin/Debug/runtimes/linux-x64/native/libSkiaSharp.so
+7b363b29d000-7b363b2c7000 r--p 0089d000 08:02 5017721                    <HOME>/netTest/wpf-linux-20260906/wpf-linux/build/DirectWrite.Linux/FallbackCriteria/bin/Debug/runtimes/linux-x64/native/libSkiaSharp.so
 Size:                168 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -1798,7 +1798,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd mr mw me ac sd 
-7b363b2c7000-7b363b2d1000 rw-p 008c7000 08:02 5017721                    /home/links-dev/netTest/wpf-linux-20260906/wpf-linux/build/DirectWrite.Linux/FallbackCriteria/bin/Debug/runtimes/linux-x64/native/libSkiaSharp.so
+7b363b2c7000-7b363b2d1000 rw-p 008c7000 08:02 5017721                    <HOME>/netTest/wpf-linux-20260906/wpf-linux/build/DirectWrite.Linux/FallbackCriteria/bin/Debug/runtimes/linux-x64/native/libSkiaSharp.so
 Size:                 40 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -1848,7 +1848,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd wr mr mw me ac sd 
-7b363b2e9000-7b363b395000 r--s 00000000 08:02 5017752                    /home/links-dev/netTest/wpf-linux-20260906/wpf-linux/build/DirectWrite.Linux/FallbackCriteria/bin/Debug/System.Xaml.dll
+7b363b2e9000-7b363b395000 r--s 00000000 08:02 5017752                    <HOME>/netTest/wpf-linux-20260906/wpf-linux/build/DirectWrite.Linux/FallbackCriteria/bin/Debug/System.Xaml.dll
 Size:                688 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -1873,7 +1873,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd mr me ms sd 
-7b363b395000-7b363b3ff000 r--p 00000000 08:02 4851326                    /home/links-dev/netTest/wpf-linux-20260906/wpf-linux/build/fonts/NotoSans-Regular.ttf
+7b363b395000-7b363b3ff000 r--p 00000000 08:02 4851326                    <HOME>/netTest/wpf-linux-20260906/wpf-linux/build/fonts/NotoSans-Regular.ttf
 Size:                424 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -2298,7 +2298,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: mr mw me nr sd 
-7b3640006000-7b364004a000 r--s 00000000 08:02 4886074                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Diagnostics.Process.dll
+7b3640006000-7b364004a000 r--s 00000000 08:02 4886074                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Diagnostics.Process.dll
 Size:                272 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -2748,7 +2748,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd mr me ms sd 
-7b3641e2d000-7b3641e54000 r--s 00000000 08:02 5017704                    /home/links-dev/netTest/wpf-linux-20260906/wpf-linux/build/DirectWrite.Linux/FallbackCriteria/bin/Debug/System.IO.Packaging.dll
+7b3641e2d000-7b3641e54000 r--s 00000000 08:02 5017704                    <HOME>/netTest/wpf-linux-20260906/wpf-linux/build/DirectWrite.Linux/FallbackCriteria/bin/Debug/System.IO.Packaging.dll
 Size:                156 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -2898,7 +2898,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd wr mr mw me ac sd 
-7b3641e7c000-7b3641fab000 r--s 00000000 08:02 5017751                    /home/links-dev/netTest/wpf-linux-20260906/wpf-linux/build/DirectWrite.Linux/FallbackCriteria/bin/Debug/WindowsBase.dll
+7b3641e7c000-7b3641fab000 r--s 00000000 08:02 5017751                    <HOME>/netTest/wpf-linux-20260906/wpf-linux/build/DirectWrite.Linux/FallbackCriteria/bin/Debug/WindowsBase.dll
 Size:               1212 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -2948,7 +2948,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd wr mr mw me ac sd 
-7b3642000000-7b364200c000 r--p 00000000 08:02 4981207                    /home/links-dev/netTest/wpf-linux-20260906/wpf-linux/build/MilBridge/.artifacts/publish/MilBridge.Linux/release_linux-x64/wpfgfx_cor3.so
+7b3642000000-7b364200c000 r--p 00000000 08:02 4981207                    <HOME>/netTest/wpf-linux-20260906/wpf-linux/build/MilBridge/.artifacts/publish/MilBridge.Linux/release_linux-x64/wpfgfx_cor3.so
 Size:                 48 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -2973,7 +2973,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd mr mw me sd 
-7b364200c000-7b36421ef000 r-xp 0000c000 08:02 4981207                    /home/links-dev/netTest/wpf-linux-20260906/wpf-linux/build/MilBridge/.artifacts/publish/MilBridge.Linux/release_linux-x64/wpfgfx_cor3.so
+7b364200c000-7b36421ef000 r-xp 0000c000 08:02 4981207                    <HOME>/netTest/wpf-linux-20260906/wpf-linux/build/MilBridge/.artifacts/publish/MilBridge.Linux/release_linux-x64/wpfgfx_cor3.so
 Size:               1932 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -2998,7 +2998,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd ex mr mw me sd 
-7b36421ef000-7b3642412000 r--p 001ef000 08:02 4981207                    /home/links-dev/netTest/wpf-linux-20260906/wpf-linux/build/MilBridge/.artifacts/publish/MilBridge.Linux/release_linux-x64/wpfgfx_cor3.so
+7b36421ef000-7b3642412000 r--p 001ef000 08:02 4981207                    <HOME>/netTest/wpf-linux-20260906/wpf-linux/build/MilBridge/.artifacts/publish/MilBridge.Linux/release_linux-x64/wpfgfx_cor3.so
 Size:               2188 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -3023,7 +3023,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd mr mw me sd 
-7b3642412000-7b3642413000 r--p 00412000 08:02 4981207                    /home/links-dev/netTest/wpf-linux-20260906/wpf-linux/build/MilBridge/.artifacts/publish/MilBridge.Linux/release_linux-x64/wpfgfx_cor3.so
+7b3642412000-7b3642413000 r--p 00412000 08:02 4981207                    <HOME>/netTest/wpf-linux-20260906/wpf-linux/build/MilBridge/.artifacts/publish/MilBridge.Linux/release_linux-x64/wpfgfx_cor3.so
 Size:                  4 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -3048,7 +3048,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd mr mw me ac sd 
-7b3642413000-7b36424af000 r--p 00413000 08:02 4981207                    /home/links-dev/netTest/wpf-linux-20260906/wpf-linux/build/MilBridge/.artifacts/publish/MilBridge.Linux/release_linux-x64/wpfgfx_cor3.so
+7b3642413000-7b36424af000 r--p 00413000 08:02 4981207                    <HOME>/netTest/wpf-linux-20260906/wpf-linux/build/MilBridge/.artifacts/publish/MilBridge.Linux/release_linux-x64/wpfgfx_cor3.so
 Size:                624 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -3073,7 +3073,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd mr mw me sd 
-7b36424af000-7b36424b1000 r--p 004ae000 08:02 4981207                    /home/links-dev/netTest/wpf-linux-20260906/wpf-linux/build/MilBridge/.artifacts/publish/MilBridge.Linux/release_linux-x64/wpfgfx_cor3.so
+7b36424af000-7b36424b1000 r--p 004ae000 08:02 4981207                    <HOME>/netTest/wpf-linux-20260906/wpf-linux/build/MilBridge/.artifacts/publish/MilBridge.Linux/release_linux-x64/wpfgfx_cor3.so
 Size:                  8 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -3098,7 +3098,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd mr mw me ac sd 
-7b36424b1000-7b36424b9000 rw-p 004b0000 08:02 4981207                    /home/links-dev/netTest/wpf-linux-20260906/wpf-linux/build/MilBridge/.artifacts/publish/MilBridge.Linux/release_linux-x64/wpfgfx_cor3.so
+7b36424b1000-7b36424b9000 rw-p 004b0000 08:02 4981207                    <HOME>/netTest/wpf-linux-20260906/wpf-linux/build/MilBridge/.artifacts/publish/MilBridge.Linux/release_linux-x64/wpfgfx_cor3.so
 Size:                 32 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -3523,7 +3523,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd wr mr mw me ac sd 
-7b3642600000-7b36429ff000 r--s 00000000 08:02 5017750                    /home/links-dev/netTest/wpf-linux-20260906/wpf-linux/build/DirectWrite.Linux/FallbackCriteria/bin/Debug/PresentationCore.dll
+7b3642600000-7b36429ff000 r--s 00000000 08:02 5017750                    <HOME>/netTest/wpf-linux-20260906/wpf-linux/build/DirectWrite.Linux/FallbackCriteria/bin/Debug/PresentationCore.dll
 Size:               4092 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -3548,7 +3548,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd mr me ms sd 
-7b3642a00000-7b3642ab1000 r--p 00000000 08:02 4886215                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/libclrjit.so
+7b3642a00000-7b3642ab1000 r--p 00000000 08:02 4886215                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/libclrjit.so
 Size:                708 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -3573,7 +3573,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd mr mw me sd 
-7b3642ab1000-7b3642e76000 r-xp 000b0000 08:02 4886215                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/libclrjit.so
+7b3642ab1000-7b3642e76000 r-xp 000b0000 08:02 4886215                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/libclrjit.so
 Size:               3860 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -3598,7 +3598,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd ex mr mw me sd 
-7b3642e76000-7b3642e89000 r--p 00474000 08:02 4886215                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/libclrjit.so
+7b3642e76000-7b3642e89000 r--p 00474000 08:02 4886215                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/libclrjit.so
 Size:                 76 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -3623,7 +3623,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd mr mw me ac sd 
-7b3642e89000-7b3642e8a000 rw-p 00486000 08:02 4886215                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/libclrjit.so
+7b3642e89000-7b3642e8a000 rw-p 00486000 08:02 4886215                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/libclrjit.so
 Size:                  4 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -3998,7 +3998,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd wr mr mw me ac sd 
-7b3642eeb000-7b3642eef000 r--s 00000000 08:02 4886140                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Diagnostics.Tracing.dll
+7b3642eeb000-7b3642eef000 r--s 00000000 08:02 4886140                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Diagnostics.Tracing.dll
 Size:                 16 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -4073,7 +4073,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd wr mr mw me ac sd nh 
-7b3642ef3000-7b3642ef7000 r--s 00000000 08:02 4886077                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Numerics.Vectors.dll
+7b3642ef3000-7b3642ef7000 r--s 00000000 08:02 4886077                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Numerics.Vectors.dll
 Size:                 16 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -5323,7 +5323,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd wr mr mw me ac sd 
-7b3643000000-7b3643edb000 r--s 00000000 08:02 4886195                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Private.CoreLib.dll
+7b3643000000-7b3643edb000 r--s 00000000 08:02 4886195                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Private.CoreLib.dll
 Size:              15212 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -6998,7 +6998,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd mr me ms sd 
-7b36a8068000-7b36a80d3000 r--s 00000000 08:02 5017690                    /home/links-dev/netTest/wpf-linux-20260906/wpf-linux/build/DirectWrite.Linux/FallbackCriteria/bin/Debug/SkiaSharp.dll
+7b36a8068000-7b36a80d3000 r--s 00000000 08:02 5017690                    <HOME>/netTest/wpf-linux-20260906/wpf-linux/build/DirectWrite.Linux/FallbackCriteria/bin/Debug/SkiaSharp.dll
 Size:                428 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -7273,7 +7273,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd mr me ms sd 
-7b36a82d5000-7b36a82df000 r--s 00000000 08:02 5017749                    /home/links-dev/netTest/wpf-linux-20260906/wpf-linux/build/DirectWrite.Linux/FallbackCriteria/bin/Debug/DirectWriteForwarder.dll
+7b36a82d5000-7b36a82df000 r--s 00000000 08:02 5017749                    <HOME>/netTest/wpf-linux-20260906/wpf-linux/build/DirectWrite.Linux/FallbackCriteria/bin/Debug/DirectWriteForwarder.dll
 Size:                 40 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -7298,7 +7298,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd mr me ms sd 
-7b36a82df000-7b36a8305000 r--s 00000000 08:02 4886082                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Memory.dll
+7b36a82df000-7b36a8305000 r--s 00000000 08:02 4886082                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Memory.dll
 Size:                152 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -7323,7 +7323,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd mr me ms sd 
-7b36a8305000-7b36a8341000 r--s 00000000 08:02 4886212                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Private.Uri.dll
+7b36a8305000-7b36a8341000 r--s 00000000 08:02 4886212                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Private.Uri.dll
 Size:                240 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -7348,7 +7348,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd mr me ms sd 
-7b36a8341000-7b36a8354000 r--s 00000000 08:02 4886047                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Threading.dll
+7b36a8341000-7b36a8354000 r--s 00000000 08:02 4886047                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Threading.dll
 Size:                 76 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -7373,7 +7373,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd mr me ms sd 
-7b36a8354000-7b36a83ff000 r--s 00000000 08:02 4886096                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Linq.dll
+7b36a8354000-7b36a83ff000 r--s 00000000 08:02 4886096                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Linq.dll
 Size:                684 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -7498,7 +7498,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: mr mw me dd sd 
-7b36a9000000-7b36a9038000 r--s 00000000 08:02 4886093                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Collections.Concurrent.dll
+7b36a9000000-7b36a9038000 r--s 00000000 08:02 4886093                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Collections.Concurrent.dll
 Size:                224 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -7523,7 +7523,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd mr me ms sd 
-7b36a9038000-7b36a9053000 r--s 00000000 08:02 5017754                    /home/links-dev/netTest/wpf-linux-20260906/wpf-linux/build/DirectWrite.Linux/FallbackCriteria/bin/Debug/DirectWrite.Linux.Provider.dll
+7b36a9038000-7b36a9053000 r--s 00000000 08:02 5017754                    <HOME>/netTest/wpf-linux-20260906/wpf-linux/build/DirectWrite.Linux/FallbackCriteria/bin/Debug/DirectWrite.Linux.Provider.dll
 Size:                108 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -7548,7 +7548,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd mr me ms sd 
-7b36a9053000-7b36a906d000 r--s 00000000 08:02 4886103                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Runtime.InteropServices.dll
+7b36a9053000-7b36a906d000 r--s 00000000 08:02 4886103                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Runtime.InteropServices.dll
 Size:                104 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -8423,7 +8423,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: sh mr mw me ms sd 
-7b36ac480000-7b36ac481000 r--p 00000000 08:02 4886195                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Private.CoreLib.dll
+7b36ac480000-7b36ac481000 r--p 00000000 08:02 4886195                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Private.CoreLib.dll
 Size:                  4 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -8473,7 +8473,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: mr mw me dd sd 
-7b36ac490000-7b36acfdc000 r-xp 00000000 08:02 4886195                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Private.CoreLib.dll
+7b36ac490000-7b36acfdc000 r-xp 00000000 08:02 4886195                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Private.CoreLib.dll
 Size:              11568 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -8523,7 +8523,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: mr mw me dd sd 
-7b36acffc000-7b36ad37e000 rw-p 00b4c000 08:02 4886195                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Private.CoreLib.dll
+7b36acffc000-7b36ad37e000 rw-p 00b4c000 08:02 4886195                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Private.CoreLib.dll
 Size:               3592 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -8573,7 +8573,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: mr mw me dd sd 
-7b36ad39d000-7b36ad3a9000 r--p 00ecd000 08:02 4886195                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Private.CoreLib.dll
+7b36ad39d000-7b36ad3a9000 r--p 00ecd000 08:02 4886195                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Private.CoreLib.dll
 Size:                 48 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -8973,7 +8973,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: sh mr mw me ms sd 
-7b36ad570000-7b36ad571000 r--p 00000000 08:02 4886115                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Collections.dll
+7b36ad570000-7b36ad571000 r--p 00000000 08:02 4886115                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Collections.dll
 Size:                  4 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -9023,7 +9023,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: mr mw me dd sd 
-7b36ad580000-7b36ad5b3000 r-xp 00000000 08:02 4886115                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Collections.dll
+7b36ad580000-7b36ad5b3000 r-xp 00000000 08:02 4886115                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Collections.dll
 Size:                204 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -9073,7 +9073,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: mr mw me dd sd 
-7b36ad5d2000-7b36ad5e4000 rw-p 00032000 08:02 4886115                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Collections.dll
+7b36ad5d2000-7b36ad5e4000 rw-p 00032000 08:02 4886115                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Collections.dll
 Size:                 72 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -9123,7 +9123,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: mr mw me dd sd 
-7b36ad603000-7b36ad605000 r--p 00043000 08:02 4886115                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Collections.dll
+7b36ad603000-7b36ad605000 r--p 00043000 08:02 4886115                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Collections.dll
 Size:                  8 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -9273,7 +9273,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: sh mr mw me ms sd 
-7b36ad690000-7b36ad691000 r--p 00000000 08:02 4886231                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.ComponentModel.Primitives.dll
+7b36ad690000-7b36ad691000 r--p 00000000 08:02 4886231                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.ComponentModel.Primitives.dll
 Size:                  4 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -9323,7 +9323,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: mr mw me dd sd 
-7b36ad6a0000-7b36ad6ac000 r-xp 00000000 08:02 4886231                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.ComponentModel.Primitives.dll
+7b36ad6a0000-7b36ad6ac000 r-xp 00000000 08:02 4886231                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.ComponentModel.Primitives.dll
 Size:                 48 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -9373,7 +9373,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: mr mw me dd sd 
-7b36ad6cc000-7b36ad6cf000 rw-p 0000c000 08:02 4886231                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.ComponentModel.Primitives.dll
+7b36ad6cc000-7b36ad6cf000 rw-p 0000c000 08:02 4886231                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.ComponentModel.Primitives.dll
 Size:                 12 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -9423,7 +9423,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: mr mw me dd sd 
-7b36ad6ee000-7b36ad6ef000 r--p 0000e000 08:02 4886231                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.ComponentModel.Primitives.dll
+7b36ad6ee000-7b36ad6ef000 r--p 0000e000 08:02 4886231                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.ComponentModel.Primitives.dll
 Size:                  4 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -9473,7 +9473,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: mr mw me dd sd 
-7b36ad6f0000-7b36ad6f1000 r--p 00000000 08:02 4886079                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Console.dll
+7b36ad6f0000-7b36ad6f1000 r--p 00000000 08:02 4886079                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Console.dll
 Size:                  4 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -9523,7 +9523,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: mr mw me dd sd 
-7b36ad700000-7b36ad726000 r-xp 00000000 08:02 4886079                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Console.dll
+7b36ad700000-7b36ad726000 r-xp 00000000 08:02 4886079                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Console.dll
 Size:                152 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -9573,7 +9573,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: mr mw me dd sd 
-7b36ad745000-7b36ad74e000 rw-p 00025000 08:02 4886079                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Console.dll
+7b36ad745000-7b36ad74e000 rw-p 00025000 08:02 4886079                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Console.dll
 Size:                 36 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -9623,7 +9623,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: mr mw me dd sd 
-7b36ad76d000-7b36ad76f000 r--p 0002d000 08:02 4886079                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Console.dll
+7b36ad76d000-7b36ad76f000 r--p 0002d000 08:02 4886079                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Console.dll
 Size:                  8 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -9698,7 +9698,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd wr sh mr mw me ms sd 
-7b36ad780000-7b36ad781000 r--p 00000000 08:02 4886096                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Linq.dll
+7b36ad780000-7b36ad781000 r--p 00000000 08:02 4886096                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Linq.dll
 Size:                  4 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -9748,7 +9748,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: mr mw me dd sd 
-7b36ad790000-7b36ad807000 r-xp 00000000 08:02 4886096                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Linq.dll
+7b36ad790000-7b36ad807000 r-xp 00000000 08:02 4886096                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Linq.dll
 Size:                476 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -9798,7 +9798,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: mr mw me dd sd 
-7b36ad826000-7b36ad857000 rw-p 00076000 08:02 4886096                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Linq.dll
+7b36ad826000-7b36ad857000 rw-p 00076000 08:02 4886096                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Linq.dll
 Size:                196 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -9848,7 +9848,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: mr mw me dd sd 
-7b36ad876000-7b36ad878000 r--p 000a6000 08:02 4886096                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Linq.dll
+7b36ad876000-7b36ad878000 r--p 000a6000 08:02 4886096                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Linq.dll
 Size:                  8 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -9923,7 +9923,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd wr sh mr mw me ms sd 
-7b36ad8a0000-7b36ad8a1000 r--p 00000000 08:02 4886103                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Runtime.InteropServices.dll
+7b36ad8a0000-7b36ad8a1000 r--p 00000000 08:02 4886103                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Runtime.InteropServices.dll
 Size:                  4 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -9973,7 +9973,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: mr mw me dd sd 
-7b36ad8b0000-7b36ad8c3000 r-xp 00000000 08:02 4886103                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Runtime.InteropServices.dll
+7b36ad8b0000-7b36ad8c3000 r-xp 00000000 08:02 4886103                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Runtime.InteropServices.dll
 Size:                 76 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -10023,7 +10023,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: mr mw me dd sd 
-7b36ad8e2000-7b36ad8e7000 rw-p 00012000 08:02 4886103                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Runtime.InteropServices.dll
+7b36ad8e2000-7b36ad8e7000 rw-p 00012000 08:02 4886103                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Runtime.InteropServices.dll
 Size:                 20 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -10073,7 +10073,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: mr mw me dd sd 
-7b36ad906000-7b36ad907000 r--p 00016000 08:02 4886103                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Runtime.InteropServices.dll
+7b36ad906000-7b36ad907000 r--p 00016000 08:02 4886103                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Runtime.InteropServices.dll
 Size:                  4 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -10123,7 +10123,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: mr mw me dd sd 
-7b36ad910000-7b36ad911000 r--p 00000000 08:02 4886093                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Collections.Concurrent.dll
+7b36ad910000-7b36ad911000 r--p 00000000 08:02 4886093                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Collections.Concurrent.dll
 Size:                  4 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -10173,7 +10173,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: mr mw me dd sd 
-7b36ad920000-7b36ad947000 r-xp 00000000 08:02 4886093                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Collections.Concurrent.dll
+7b36ad920000-7b36ad947000 r-xp 00000000 08:02 4886093                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Collections.Concurrent.dll
 Size:                156 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -10223,7 +10223,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: mr mw me dd sd 
-7b36ad967000-7b36ad975000 rw-p 00027000 08:02 4886093                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Collections.Concurrent.dll
+7b36ad967000-7b36ad975000 rw-p 00027000 08:02 4886093                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Collections.Concurrent.dll
 Size:                 56 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -10273,7 +10273,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: mr mw me dd sd 
-7b36ad994000-7b36ad996000 r--p 00034000 08:02 4886093                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Collections.Concurrent.dll
+7b36ad994000-7b36ad996000 r--p 00034000 08:02 4886093                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Collections.Concurrent.dll
 Size:                  8 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -10348,7 +10348,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd wr sh mr mw me ms sd 
-7b36ad9d0000-7b36ad9d1000 r--p 00000000 08:02 4886047                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Threading.dll
+7b36ad9d0000-7b36ad9d1000 r--p 00000000 08:02 4886047                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Threading.dll
 Size:                  4 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -10398,7 +10398,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: mr mw me dd sd 
-7b36ad9e0000-7b36ad9ed000 r-xp 00000000 08:02 4886047                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Threading.dll
+7b36ad9e0000-7b36ad9ed000 r-xp 00000000 08:02 4886047                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Threading.dll
 Size:                 52 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -10448,7 +10448,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: mr mw me dd sd 
-7b36ada0c000-7b36ada10000 rw-p 0000c000 08:02 4886047                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Threading.dll
+7b36ada0c000-7b36ada10000 rw-p 0000c000 08:02 4886047                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Threading.dll
 Size:                 16 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -10498,7 +10498,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: mr mw me dd sd 
-7b36ada2f000-7b36ada30000 r--p 0000f000 08:02 4886047                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Threading.dll
+7b36ada2f000-7b36ada30000 r--p 0000f000 08:02 4886047                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Threading.dll
 Size:                  4 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -10523,7 +10523,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd mr mw me sd 
-7b36ada30000-7b36ada31000 r--p 00000000 08:02 4886212                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Private.Uri.dll
+7b36ada30000-7b36ada31000 r--p 00000000 08:02 4886212                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Private.Uri.dll
 Size:                  4 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -10573,7 +10573,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: mr mw me dd sd 
-7b36ada40000-7b36ada6e000 r-xp 00000000 08:02 4886212                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Private.Uri.dll
+7b36ada40000-7b36ada6e000 r-xp 00000000 08:02 4886212                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Private.Uri.dll
 Size:                184 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -10623,7 +10623,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: mr mw me dd sd 
-7b36ada8e000-7b36ada9a000 rw-p 0002e000 08:02 4886212                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Private.Uri.dll
+7b36ada8e000-7b36ada9a000 rw-p 0002e000 08:02 4886212                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Private.Uri.dll
 Size:                 48 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -10673,7 +10673,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: mr mw me dd sd 
-7b36adab9000-7b36adaba000 r--p 00039000 08:02 4886212                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Private.Uri.dll
+7b36adab9000-7b36adaba000 r--p 00039000 08:02 4886212                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Private.Uri.dll
 Size:                  4 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -10748,7 +10748,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd wr sh mr mw me ms sd 
-7b36adad0000-7b36adad1000 r--p 00000000 08:02 4886082                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Memory.dll
+7b36adad0000-7b36adad1000 r--p 00000000 08:02 4886082                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Memory.dll
 Size:                  4 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -10798,7 +10798,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: mr mw me dd sd 
-7b36adae0000-7b36adafb000 r-xp 00000000 08:02 4886082                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Memory.dll
+7b36adae0000-7b36adafb000 r-xp 00000000 08:02 4886082                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Memory.dll
 Size:                108 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -10848,7 +10848,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: mr mw me dd sd 
-7b36adb1a000-7b36adb23000 rw-p 0001a000 08:02 4886082                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Memory.dll
+7b36adb1a000-7b36adb23000 rw-p 0001a000 08:02 4886082                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Memory.dll
 Size:                 36 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -10898,7 +10898,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: mr mw me dd sd 
-7b36adb42000-7b36adb43000 r--p 00022000 08:02 4886082                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Memory.dll
+7b36adb42000-7b36adb43000 r--p 00022000 08:02 4886082                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Memory.dll
 Size:                  4 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -11623,7 +11623,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd wr sh mr mw me ms sd 
-7b36addb0000-7b36addb1000 r--p 00000000 08:02 4886074                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Diagnostics.Process.dll
+7b36addb0000-7b36addb1000 r--p 00000000 08:02 4886074                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Diagnostics.Process.dll
 Size:                  4 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -11673,7 +11673,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: mr mw me dd sd 
-7b36addc0000-7b36addf3000 r-xp 00000000 08:02 4886074                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Diagnostics.Process.dll
+7b36addc0000-7b36addf3000 r-xp 00000000 08:02 4886074                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Diagnostics.Process.dll
 Size:                204 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -11723,7 +11723,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: mr mw me dd sd 
-7b36ade12000-7b36ade21000 rw-p 00032000 08:02 4886074                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Diagnostics.Process.dll
+7b36ade12000-7b36ade21000 rw-p 00032000 08:02 4886074                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Diagnostics.Process.dll
 Size:                 60 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -11773,7 +11773,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: mr mw me dd sd 
-7b36ade40000-7b36ade41000 r--p 00040000 08:02 4886074                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Diagnostics.Process.dll
+7b36ade40000-7b36ade41000 r--p 00040000 08:02 4886074                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Diagnostics.Process.dll
 Size:                  4 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -11848,7 +11848,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd wr sh mr mw me ms sd 
-7b36ade60000-7b36ade61000 r--p 00000000 08:02 4886099                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.IO.Pipes.dll
+7b36ade60000-7b36ade61000 r--p 00000000 08:02 4886099                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.IO.Pipes.dll
 Size:                  4 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -11898,7 +11898,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: mr mw me dd sd 
-7b36ade70000-7b36ade87000 r-xp 00000000 08:02 4886099                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.IO.Pipes.dll
+7b36ade70000-7b36ade87000 r-xp 00000000 08:02 4886099                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.IO.Pipes.dll
 Size:                 92 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -11948,7 +11948,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: mr mw me dd sd 
-7b36adea6000-7b36adead000 rw-p 00016000 08:02 4886099                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.IO.Pipes.dll
+7b36adea6000-7b36adead000 rw-p 00016000 08:02 4886099                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.IO.Pipes.dll
 Size:                 28 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -11998,7 +11998,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: mr mw me dd sd 
-7b36adecc000-7b36adecd000 r--p 0001c000 08:02 4886099                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.IO.Pipes.dll
+7b36adecc000-7b36adecd000 r--p 0001c000 08:02 4886099                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.IO.Pipes.dll
 Size:                  4 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -12148,7 +12148,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd wr sh mr mw me ms sd 
-7b36adee0000-7b36adee1000 r--p 00000000 08:02 4886213                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Net.Primitives.dll
+7b36adee0000-7b36adee1000 r--p 00000000 08:02 4886213                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Net.Primitives.dll
 Size:                  4 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -12198,7 +12198,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: mr mw me dd sd 
-7b36adef0000-7b36adf19000 r-xp 00000000 08:02 4886213                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Net.Primitives.dll
+7b36adef0000-7b36adf19000 r-xp 00000000 08:02 4886213                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Net.Primitives.dll
 Size:                164 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -12248,7 +12248,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: mr mw me dd sd 
-7b36adf38000-7b36adf42000 rw-p 00028000 08:02 4886213                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Net.Primitives.dll
+7b36adf38000-7b36adf42000 rw-p 00028000 08:02 4886213                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Net.Primitives.dll
 Size:                 40 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -12298,7 +12298,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: mr mw me dd sd 
-7b36adf61000-7b36adf62000 r--p 00031000 08:02 4886213                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Net.Primitives.dll
+7b36adf61000-7b36adf62000 r--p 00031000 08:02 4886213                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Net.Primitives.dll
 Size:                  4 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -12373,7 +12373,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd wr sh mr mw me ms sd 
-7b36adf80000-7b36adf81000 r--p 00000000 08:02 4886161                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Net.Sockets.dll
+7b36adf80000-7b36adf81000 r--p 00000000 08:02 4886161                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Net.Sockets.dll
 Size:                  4 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -12423,7 +12423,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: mr mw me dd sd 
-7b36adf90000-7b36ae002000 r-xp 00000000 08:02 4886161                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Net.Sockets.dll
+7b36adf90000-7b36ae002000 r-xp 00000000 08:02 4886161                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Net.Sockets.dll
 Size:                456 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -12473,7 +12473,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: mr mw me dd sd 
-7b36ae021000-7b36ae041000 rw-p 00071000 08:02 4886161                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Net.Sockets.dll
+7b36ae021000-7b36ae041000 rw-p 00071000 08:02 4886161                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Net.Sockets.dll
 Size:                128 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -12523,7 +12523,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: mr mw me dd sd 
-7b36ae060000-7b36ae061000 r--p 00090000 08:02 4886161                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Net.Sockets.dll
+7b36ae060000-7b36ae061000 r--p 00090000 08:02 4886161                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Net.Sockets.dll
 Size:                  4 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -12623,7 +12623,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: sh mr mw me ms sd 
-7b36ae090000-7b36ae091000 r--p 00000000 08:02 4886085                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Diagnostics.DiagnosticSource.dll
+7b36ae090000-7b36ae091000 r--p 00000000 08:02 4886085                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Diagnostics.DiagnosticSource.dll
 Size:                  4 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -12673,7 +12673,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: mr mw me dd sd 
-7b36ae0a0000-7b36ae0fd000 r-xp 00000000 08:02 4886085                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Diagnostics.DiagnosticSource.dll
+7b36ae0a0000-7b36ae0fd000 r-xp 00000000 08:02 4886085                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Diagnostics.DiagnosticSource.dll
 Size:                372 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -12723,7 +12723,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: mr mw me dd sd 
-7b36ae11c000-7b36ae137000 rw-p 0005c000 08:02 4886085                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Diagnostics.DiagnosticSource.dll
+7b36ae11c000-7b36ae137000 rw-p 0005c000 08:02 4886085                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Diagnostics.DiagnosticSource.dll
 Size:                108 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -12773,7 +12773,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: mr mw me dd sd 
-7b36ae156000-7b36ae158000 r--p 00076000 08:02 4886085                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Diagnostics.DiagnosticSource.dll
+7b36ae156000-7b36ae158000 r--p 00076000 08:02 4886085                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Diagnostics.DiagnosticSource.dll
 Size:                  8 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -12973,7 +12973,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: mr mw me dd sd 
-7b372b400000-7b372b4bd000 r--p 00000000 08:02 4886048                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/libcoreclr.so
+7b372b400000-7b372b4bd000 r--p 00000000 08:02 4886048                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/libcoreclr.so
 Size:                756 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -12998,7 +12998,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd mr mw me sd 
-7b372b4bd000-7b372b4be000 r--p 000bd000 08:02 4886048                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/libcoreclr.so
+7b372b4bd000-7b372b4be000 r--p 000bd000 08:02 4886048                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/libcoreclr.so
 Size:                  4 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -13023,7 +13023,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd mr mw me ac sd 
-7b372b4be000-7b372b5c9000 r--p 000be000 08:02 4886048                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/libcoreclr.so
+7b372b4be000-7b372b5c9000 r--p 000be000 08:02 4886048                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/libcoreclr.so
 Size:               1068 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -13048,7 +13048,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd mr mw me sd 
-7b372b5c9000-7b372ba7a000 r-xp 001c8000 08:02 4886048                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/libcoreclr.so
+7b372b5c9000-7b372ba7a000 r-xp 001c8000 08:02 4886048                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/libcoreclr.so
 Size:               4804 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -13073,7 +13073,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd ex mr mw me sd 
-7b372ba7a000-7b372baa2000 r--p 00678000 08:02 4886048                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/libcoreclr.so
+7b372ba7a000-7b372baa2000 r--p 00678000 08:02 4886048                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/libcoreclr.so
 Size:                160 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -13098,7 +13098,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd mr mw me ac sd 
-7b372baa2000-7b372bacb000 rw-p 0069f000 08:02 4886048                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/libcoreclr.so
+7b372baa2000-7b372bacb000 rw-p 0069f000 08:02 4886048                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/libcoreclr.so
 Size:                164 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -13273,7 +13273,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd wr mr mw me ac sd 
-7b372bb29000-7b372bb5a000 r--s 00000000 08:02 4886079                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Console.dll
+7b372bb29000-7b372bb5a000 r--s 00000000 08:02 4886079                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Console.dll
 Size:                196 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -13298,7 +13298,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd mr me ms sd 
-7b372bb5a000-7b372bb6c000 r--s 00000000 08:02 4886231                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.ComponentModel.Primitives.dll
+7b372bb5a000-7b372bb6c000 r--s 00000000 08:02 4886231                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.ComponentModel.Primitives.dll
 Size:                 72 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -13323,7 +13323,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd mr me ms sd 
-7b372bb6c000-7b372bbb3000 r--s 00000000 08:02 4886115                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Collections.dll
+7b372bb6c000-7b372bbb3000 r--s 00000000 08:02 4886115                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Collections.dll
 Size:                284 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -13348,7 +13348,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd mr me ms sd 
-7b372bbb3000-7b372bbbe000 r--s 00000000 08:02 4886138                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Runtime.dll
+7b372bbb3000-7b372bbbe000 r--s 00000000 08:02 4886138                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Runtime.dll
 Size:                 44 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -13373,7 +13373,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd mr me ms sd 
-7b372bbbe000-7b372bbd6000 r--s 00000000 08:02 5017781                    /home/links-dev/netTest/wpf-linux-20260906/wpf-linux/build/DirectWrite.Linux/FallbackCriteria/bin/Debug/FallbackCriteria.dll
+7b372bbbe000-7b372bbd6000 r--s 00000000 08:02 5017781                    <HOME>/netTest/wpf-linux-20260906/wpf-linux/build/DirectWrite.Linux/FallbackCriteria/bin/Debug/FallbackCriteria.dll
 Size:                 96 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -13398,7 +13398,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd mr me ms sd 
-7b372bbd6000-7b372bbe2000 r--p 00000000 08:02 4886204                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/libSystem.Native.so
+7b372bbd6000-7b372bbe2000 r--p 00000000 08:02 4886204                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/libSystem.Native.so
 Size:                 48 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -13423,7 +13423,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd mr mw me sd 
-7b372bbe2000-7b372bbee000 r-xp 0000b000 08:02 4886204                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/libSystem.Native.so
+7b372bbe2000-7b372bbee000 r-xp 0000b000 08:02 4886204                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/libSystem.Native.so
 Size:                 48 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -13448,7 +13448,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd ex mr mw me sd 
-7b372bbee000-7b372bbef000 r--p 00016000 08:02 4886204                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/libSystem.Native.so
+7b372bbee000-7b372bbef000 r--p 00016000 08:02 4886204                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/libSystem.Native.so
 Size:                  4 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -13473,7 +13473,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd mr mw me ac sd 
-7b372bbef000-7b372bbf0000 rw-p 00016000 08:02 4886204                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/libSystem.Native.so
+7b372bbef000-7b372bbf0000 rw-p 00016000 08:02 4886204                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/libSystem.Native.so
 Size:                  4 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -13848,7 +13848,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd wr mr mw me ac sd 
-7b372be57000-7b372be62000 r--p 00000000 08:02 4981394                    /home/links-dev/netTest/wpf-linux-20260906/wpf-linux/src/WpfGfx.Linux.Native/bin/libwpfwin32.so
+7b372be57000-7b372be62000 r--p 00000000 08:02 4981394                    <HOME>/netTest/wpf-linux-20260906/wpf-linux/src/WpfGfx.Linux.Native/bin/libwpfwin32.so
 Size:                 44 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -13873,7 +13873,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd mr mw me sd 
-7b372be62000-7b372be70000 r-xp 0000b000 08:02 4981394                    /home/links-dev/netTest/wpf-linux-20260906/wpf-linux/src/WpfGfx.Linux.Native/bin/libwpfwin32.so
+7b372be62000-7b372be70000 r-xp 0000b000 08:02 4981394                    <HOME>/netTest/wpf-linux-20260906/wpf-linux/src/WpfGfx.Linux.Native/bin/libwpfwin32.so
 Size:                 56 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -13898,7 +13898,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd ex mr mw me sd 
-7b372be70000-7b372be8a000 r--p 00019000 08:02 4981394                    /home/links-dev/netTest/wpf-linux-20260906/wpf-linux/src/WpfGfx.Linux.Native/bin/libwpfwin32.so
+7b372be70000-7b372be8a000 r--p 00019000 08:02 4981394                    <HOME>/netTest/wpf-linux-20260906/wpf-linux/src/WpfGfx.Linux.Native/bin/libwpfwin32.so
 Size:                104 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -13923,7 +13923,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd mr mw me sd 
-7b372be8a000-7b372be94000 r--p 00032000 08:02 4981394                    /home/links-dev/netTest/wpf-linux-20260906/wpf-linux/src/WpfGfx.Linux.Native/bin/libwpfwin32.so
+7b372be8a000-7b372be94000 r--p 00032000 08:02 4981394                    <HOME>/netTest/wpf-linux-20260906/wpf-linux/src/WpfGfx.Linux.Native/bin/libwpfwin32.so
 Size:                 40 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -13948,7 +13948,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd mr mw me ac sd 
-7b372be94000-7b372be95000 rw-p 0003c000 08:02 4981394                    /home/links-dev/netTest/wpf-linux-20260906/wpf-linux/src/WpfGfx.Linux.Native/bin/libwpfwin32.so
+7b372be94000-7b372be95000 rw-p 0003c000 08:02 4981394                    <HOME>/netTest/wpf-linux-20260906/wpf-linux/src/WpfGfx.Linux.Native/bin/libwpfwin32.so
 Size:                  4 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -13998,7 +13998,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd wr mr mw me ac sd 
-7b372be96000-7b372bf00000 r--p 00000000 08:02 4851326                    /home/links-dev/netTest/wpf-linux-20260906/wpf-linux/build/fonts/NotoSans-Regular.ttf
+7b372be96000-7b372bf00000 r--p 00000000 08:02 4851326                    <HOME>/netTest/wpf-linux-20260906/wpf-linux/build/fonts/NotoSans-Regular.ttf
 Size:                424 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -14073,7 +14073,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: mr mw me dd sd 
-7b372bf10000-7b372bf14000 r--s 00000000 08:02 4886202                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Threading.Thread.dll
+7b372bf10000-7b372bf14000 r--s 00000000 08:02 4886202                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Threading.Thread.dll
 Size:                 16 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -14223,7 +14223,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd wr mr mw me ac sd 
-7b372bf1c000-7b372bf20000 r--s 00000000 08:02 4886066                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Threading.ThreadPool.dll
+7b372bf1c000-7b372bf20000 r--s 00000000 08:02 4886066                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/System.Threading.ThreadPool.dll
 Size:                 16 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -14423,7 +14423,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd mr me ms sd 
-7b372bf35000-7b372bf39000 r--s 00000000 08:02 4886145                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/Microsoft.Win32.Primitives.dll
+7b372bf35000-7b372bf39000 r--s 00000000 08:02 4886145                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/Microsoft.Win32.Primitives.dll
 Size:                 16 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -14498,7 +14498,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd wr mr mw me ac sd nh 
-7b372bf3d000-7b372bf4f000 r--p 00000000 08:02 4886056                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/libhostpolicy.so
+7b372bf3d000-7b372bf4f000 r--p 00000000 08:02 4886056                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/libhostpolicy.so
 Size:                 72 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -14523,7 +14523,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd mr mw me sd 
-7b372bf4f000-7b372bf8a000 r-xp 00011000 08:02 4886056                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/libhostpolicy.so
+7b372bf4f000-7b372bf8a000 r-xp 00011000 08:02 4886056                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/libhostpolicy.so
 Size:                236 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -14548,7 +14548,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd ex mr mw me sd 
-7b372bf8a000-7b372bf8b000 r--p 0004b000 08:02 4886056                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/libhostpolicy.so
+7b372bf8a000-7b372bf8b000 r--p 0004b000 08:02 4886056                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/libhostpolicy.so
 Size:                  4 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -14573,7 +14573,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd mr mw me ac sd 
-7b372bf8b000-7b372bf8c000 rw-p 0004b000 08:02 4886056                    /home/links-dev/.dotnet/shared/Microsoft.NETCore.App/10.0.11/libhostpolicy.so
+7b372bf8b000-7b372bf8c000 rw-p 0004b000 08:02 4886056                    <HOME>/.dotnet/shared/Microsoft.NETCore.App/10.0.11/libhostpolicy.so
 Size:                  4 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -14623,7 +14623,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd wr mr mw me ac sd 
-7b372bf8d000-7b372bfa0000 r--p 00000000 08:02 4880455                    /home/links-dev/.dotnet/host/fxr/10.0.11/libhostfxr.so
+7b372bf8d000-7b372bfa0000 r--p 00000000 08:02 4880455                    <HOME>/.dotnet/host/fxr/10.0.11/libhostfxr.so
 Size:                 76 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -14648,7 +14648,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd mr mw me sd 
-7b372bfa0000-7b372bfdd000 r-xp 00012000 08:02 4880455                    /home/links-dev/.dotnet/host/fxr/10.0.11/libhostfxr.so
+7b372bfa0000-7b372bfdd000 r-xp 00012000 08:02 4880455                    <HOME>/.dotnet/host/fxr/10.0.11/libhostfxr.so
 Size:                244 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -14673,7 +14673,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd ex mr mw me sd 
-7b372bfdd000-7b372bfdf000 r--p 0004e000 08:02 4880455                    /home/links-dev/.dotnet/host/fxr/10.0.11/libhostfxr.so
+7b372bfdd000-7b372bfdf000 r--p 0004e000 08:02 4880455                    <HOME>/.dotnet/host/fxr/10.0.11/libhostfxr.so
 Size:                  8 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB
@@ -14698,7 +14698,7 @@ SwapPss:               0 kB
 Locked:                0 kB
 THPeligible:           0
 VmFlags: rd mr mw me ac sd 
-7b372bfdf000-7b372bfe0000 rw-p 0004f000 08:02 4880455                    /home/links-dev/.dotnet/host/fxr/10.0.11/libhostfxr.so
+7b372bfdf000-7b372bfe0000 rw-p 0004f000 08:02 4880455                    <HOME>/.dotnet/host/fxr/10.0.11/libhostfxr.so
 Size:                  4 kB
 KernelPageSize:        4 kB
 MMUPageSize:           4 kB

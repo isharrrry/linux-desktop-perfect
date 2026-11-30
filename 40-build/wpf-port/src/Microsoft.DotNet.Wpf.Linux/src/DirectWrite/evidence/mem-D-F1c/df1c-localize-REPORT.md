@@ -116,7 +116,7 @@ coverageProbe=36 coverageCacheHit=13 fallbackApplied=0 fallbackFailed=1 fromSyst
       WPF_LINUX_MULTIFONT=<值 或 <未设>>（=0 对 `plan==null` 路径**无效**：shim `:3486-3508` 不看这个开关）
 MODE=… PARA=… RESULT=OK … FONTDIR_ENV=<值 或 -> MULTIFONT_ENV=<值 或 ->
 ```
-实测样例（`fontdir-1`）：`FONTDIR_ENV=/home/links-dev/wfp-runs/fontdir-1`、`MULTIFONT_ENV=-`、峰值 516,432 KB、`LINE_W=16.0000 GID=9498`。
+实测样例（`fontdir-1`）：`FONTDIR_ENV=<HOME>/wfp-runs/fontdir-1`、`MULTIFONT_ENV=-`、峰值 516,432 KB、`LINE_W=16.0000 GID=9498`。
 仪器 sha 因此变更：`FallbackCriteria.dll` `c3e5d553c84666c5` ⇒ **`69c2dab1c04ca5ca`**（`REPORT.md` §31 那份产物属**旧**仪器；`D-F1c` 修好后我用新仪器重取，届时 §31 读数会带这一列）。
 判据侧同步：`[tag] 行宽 …` 行尾现在带 `｜**字体环境口径**：WPF_LINUX_FONT_DIR=… WPF_LINUX_MULTIFONT=…`；`run-df1-criteria.sh` 的四元组也印这两个变量。
 

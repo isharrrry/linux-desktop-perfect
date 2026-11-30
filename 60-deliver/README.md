@@ -46,7 +46,7 @@ node 40-build/milcore-bridge/build-bridge.mjs --install ~/.local/share/ldp/dotne
 
 派生树的重建用 `node 40-build/appliers/apply.mjs`（它会自动补建
 `PresentationBuildTasks`，见 K-002）。它同时按 `brush → minreq → seticon → noconfirm` 顺序给
-`SourceTree.Api.UI.Wpf.dll` 打**四处** IL 补丁（History 渲染 / 提交前置 / 确认框图标 / 跳过提交确认，
+`app-s.Api.UI.Wpf.dll` 打**四处** IL 补丁（History 渲染 / 提交前置 / 确认框图标 / 跳过提交确认，
 K-1428/K-1431/K-1433/K-1457），产物 md5 = `18e599a87059e1499f01cdc71c8e57c5`。
 
 **字体链（B 链）要单独跑**：`apply.mjs` **不会**替换全局共享框架
@@ -78,7 +78,7 @@ node 40-build/appliers/shim-chain.mjs --rollback      # 回滚到最近一次备
 > 补调后自动刷新 3/3（`git status` 调用数 4→6~8）。程序化场景请照
 > `70-operate/启动器/程序化操作清单.md` 的 ①~⑤ 顺序执行。
 
-**Dvcss 前置链（D 链）也要单独跑**：`SourceTree.Dvcss.Git::GetHandler` 为 null 时任何 VCS 操作都不执行
+**Dvcss 前置链（D 链）也要单独跑**：`app-s.Dvcss.Git::GetHandler` 为 null 时任何 VCS 操作都不执行
 （K-1413），而它需要的 `<home>/cmd\git.exe`（文件名**字面含反斜杠**，K-1415）**不能是裸符号链接** ——
 git 毫秒级退出会与 .NET 异步读输出形成竞态，抛
 `Cannot process request because the process has exited`（K-1441）。
@@ -100,7 +100,7 @@ node 50-verify/deliver-check.mjs --with-gui    # L1 + L2 动态：部署探针 �
 node 50-verify/deliver-check.mjs --full        # L1 + L2 + L3 预留（远程三/储藏三/revert 动态验证，未实现见 K-1475）
 ```
 
-判据：退出码 `0` 且输出末尾为「全部通过」；失败项会连同实际值一起列出。动态模式需要 `:303` 上的 Xvfb，跑完自动复原 `$APP/SourceTree.exe` 并清进程。
+判据：退出码 `0` 且输出末尾为「全部通过」；失败项会连同实际值一起列出。动态模式需要 `:303` 上的 Xvfb，跑完自动复原 `$APP/app-s.exe` 并清进程。
 
 判据：`--check` → `CHECK OK`；`"<home>/cmd\git.exe" --version` 耗时 **≥150 ms**（延迟生效）；
 启动日志里 `has exited` **0 次**。
@@ -113,12 +113,12 @@ node 50-verify/deliver-check.mjs --full        # L1 + L2 + L3 预留（远程三
 
 | 链 | 命令 | 产物 / 哈希 | 解决什么 |
 |---|---|---|---|
-| **A** | `node 40-build/appliers/apply.mjs` | `$APP/SourceTree.Api.UI.Wpf.dll` = `18e599a87059e1499f01cdc71c8e57c5`（四步 brush→minreq→seticon→noconfirm）| History 渲染、提交前置、确认框图标、跳过提交确认 |
+| **A** | `node 40-build/appliers/apply.mjs` | `$APP/app-s.Api.UI.Wpf.dll` = `18e599a87059e1499f01cdc71c8e57c5`（四步 brush→minreq→seticon→noconfirm）| History 渲染、提交前置、确认框图标、跳过提交确认 |
 | **B** | `node 40-build/appliers/font-chain.mjs` | `$FX/PresentationCore.dll` = `a6a32d4c912e3b66…` | 4 个缺失族名别名（菜单栏/树文字） |
 | **C** | `node 40-build/appliers/shim-chain.mjs` | `$FX/libwpfwin32.so` = `9f4b635a2a3254fa…` + `shlwapi.dll.so`/`libshlwapi.dll.so` 别名 | `shlwapi!PathRelativePathTo`（watcher 事件不再被 DllNotFound 丢弃）|
 | **D** | `node 40-build/appliers/dvcss-prereq.mjs` | `<home>/cmd\git.exe` wrapper（`sleep 0.15`）| 消除 `has exited` 竞态、让 `GetHandler` 可用路径稳定 |
 
-> `$FX` = `~/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/<ver>`；`$APP` = SourceTree 派生目录。
+> `$FX` = `~/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/<ver>`；`$APP` = app-s 派生目录。
 
 **四类操作在「四链齐备 + 使用方规则」下全绿**（K-1458，截图 `50-verify/读数/K-1458/shot-end.png`）：
 
@@ -178,11 +178,11 @@ env -i DISPLAY=:91 HOME=$HOME DOTNET_ReadyToRun=0 $D/dotnet /path/to/App.dll
 只拷三个文件（`<App>.dll` + `<App>.deps.json` + `<App>.runtimeconfig.json`）；
 `DOTNET_ReadyToRun=0` 是唯一省不掉的环境变量（D-005）；WinForms 另需框架目录里的 Win32 同名软链。
 
-> **跑本仓的主目标 SourceTree 时，用启动器更省事**：
+> **跑本仓的主目标 app-s 时，用启动器更省事**：
 > ```bash
-> cp 70-operate/启动器/sourcetree /tmp/stpkg/SourceTree/app-3.4.15/sourcetree
-> chmod +x /tmp/stpkg/SourceTree/app-3.4.15/sourcetree
-> DISPLAY=:303 /tmp/stpkg/SourceTree/app-3.4.15/sourcetree
+> cp 70-operate/启动器/app-s /tmp/app-s-pkg/app-s/app-3.4.15/app-s
+> chmod +x /tmp/app-s-pkg/app-s/app-3.4.15/app-s
+> DISPLAY=:303 /tmp/app-s-pkg/app-s/app-3.4.15/app-s
 > ```
 > 它自动带好全部环境变量、检测 `.lnk` 并报错（K-1310）。
 
@@ -250,7 +250,7 @@ node 50-verify/index/gen-index.mjs             # 汇总全部判据读数
 # ① 重建那一个工程（例：无障碍树导出钩子）
 cd 40-build/wpf-port
 dotnet build src/Microsoft.DotNet.Wpf.Linux/src/a11y/LdpA11y.csproj \
-  -c Release -p:UpstreamWpfRoot=/home/links-dev/netTest/GitProj/linux-desktop-perfect/40-build/build/wpf/
+  -c Release -p:UpstreamWpfRoot=<HOME>/netTest/GitProj/linux-desktop-perfect/40-build/build/wpf/
 cp src/Microsoft.DotNet.Wpf.Linux/src/a11y/bin/Release/LdpA11y.dll ../out/
 
 # ② 打包 + 安装 + 桥（顺序仍然是 K-003 那个顺序）
@@ -296,7 +296,7 @@ rm -rf ~/.local/share/ldp/dotnet      # 整目录删除即可
 
 ```bash
 $ du -sh ~/.local/share/ldp/dotnet
-70M     /home/links-dev/.local/share/ldp/dotnet
+70M     <HOME>/.local/share/ldp/dotnet
 
 $ rm -rf ~/.local/share/ldp/dotnet && ls ~/.local/share/ldp/
 （空）
@@ -309,7 +309,7 @@ $ node 40-build/milcore-bridge/build-bridge.mjs --install ~/.local/share/ldp/dot
 build-bridge: …wpfgfx_cor3.so 5086064 B，Mil* 导出 70 个
 
 $ du -sh ~/.local/share/ldp/dotnet
-70M     /home/links-dev/.local/share/ldp/dotnet      ← 与删除前一致
+70M     <HOME>/.local/share/ldp/dotnet      ← 与删除前一致
 ```
 
 **验证（重装后立刻跑）**：
@@ -336,7 +336,7 @@ $ node 50-verify/image/decode.mjs
 ## 一行启动（推荐）
 
 ```bash
-bash 70-operate/启动器/sourcetree --profile rdp
+bash 70-operate/启动器/app-s --profile rdp
 ```
 
 **配置名：`default`（桌面直连）/ `rdp`（远程桌面）/ `xvfb`（离屏验证）**
@@ -345,8 +345,8 @@ bash 70-operate/启动器/sourcetree --profile rdp
 
 | 脚本 | 用途 |
 |---|---|
-| `resize-sourcetree [WxH\|max]` | 调整窗口大小（默认窗口只有 625×540）|
-| `stop-sourcetree` | 优雅关闭（先发 `WM_DELETE_WINDOW`，超时再 kill）|
+| `resize-app-s [WxH\|max]` | 调整窗口大小（默认窗口只有 625×540）|
+| `stop-app-s` | 优雅关闭（先发 `WM_DELETE_WINDOW`，超时再 kill）|
 | `verify-inotify-fix.sh` | 环境自检（自动更新启动器 + 检查 inotify）|
 | `--list-profiles` | 列出所有配置 |
 

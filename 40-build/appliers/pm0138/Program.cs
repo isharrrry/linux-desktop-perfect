@@ -7,7 +7,7 @@ using Mono.Cecil.Cil;
 // 真正设 MinHeight/RowDefinition.MinHeight 的逻辑在 Pm0138Fix.dll（C#，可 jitverify）。
 internal static class P
 {
-    private const string TypeName = "SourceTree.View.Container.WorkingCopySplitFileListContainerView";
+    private const string TypeName = "app-s.View.Container.WorkingCopySplitFileListContainerView";
     private const string HookAsm = "Pm0138Fix";
     private const string HookNs = "Pm0138";
     private const string HookType = "Hook";

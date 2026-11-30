@@ -6,12 +6,12 @@
 //   Linux 上该对话框（`NotificationDialogWindow`）构造/等待路径会阻塞 `Execute`
 //   ⇒ 提交偶发卡住（K-1455 记录「不加补丁时偶发」）。
 //
-// 修法：`SourceTree.Notifications.NotificationsManager::ShowNotificationDialogWithYesConfirmation`
+// 修法：`app-s.Notifications.NotificationsManager::ShowNotificationDialogWithYesConfirmation`
 //   的**两个重载**方法体都替换为 `ldc.i4.1; ret`（恒 true）。
 //   代价：不再弹「确认提交？」对话框；提交本身照常完成
 //   （K-1456 实测：`ConfirmCommitCommand.Execute` 正常返回、`git log` 出现新提交 `3938e39`/`7159dbe`、3/3）。
 //
-// 为什么必须 applier：`SourceTree.Api.UI.Wpf.dll` 重装/重派生后手工 patch 会丢
+// 为什么必须 applier：`app-s.Api.UI.Wpf.dll` 重装/重派生后手工 patch 会丢
 //   ⇒ 提交回到偶发阻塞。本 applier 与 loglabel-brush / commit-minreq / seticon-ret 同构、幂等。
 //
 // 与另三个补丁的关系（四个补丁改同一个 DLL）：
@@ -19,8 +19,8 @@
 //   Program.cs 在 patch 前后都读回前三个补丁的指纹，任一缺席则以退出码 5 拒绝。
 //
 // 用法：
-//   APP=/tmp/stpkg/SourceTree/app-3.4.15 sh 40-build/appliers/commit-noconfirm/apply.sh --check
-//   APP=/tmp/stpkg/SourceTree/app-3.4.15 sh 40-build/appliers/commit-noconfirm/apply.sh
+//   APP=/tmp/app-s-pkg/app-s/app-3.4.15 sh 40-build/appliers/commit-noconfirm/apply.sh --check
+//   APP=/tmp/app-s-pkg/app-s/app-3.4.15 sh 40-build/appliers/commit-noconfirm/apply.sh
 //
 // 幂等判据：两个重载的方法体都已是 `ldc.i4.1; ret` ⇒ STATUS=ALREADY_PATCHED，不重写。
 // 备份：首次执行会 `cp -a` 到 `<dll>.pre-commit-noconfirm.bak`（不动前三个补丁的备份）。
@@ -33,7 +33,7 @@ using Mono.Cecil.Cil;
 
 class CommitNoConfirm
 {
-    const string DialogType = "SourceTree.Notifications.NotificationsManager";
+    const string DialogType = "app-s.Notifications.NotificationsManager";
     const string DialogMethod = "ShowNotificationDialogWithYesConfirmation";
 
     static IEnumerable<TypeDefinition> Flat(TypeDefinition t)
@@ -159,7 +159,7 @@ class CommitNoConfirm
     // 指纹 1：LogLabelControl::.ctor 的 ret 前 5 条是否为 brush 补丁
     static bool CheckBrush(List<TypeDefinition> ts)
     {
-        var ll = ts.FirstOrDefault(x => x.Name == "LogLabelControl" && x.Namespace == "SourceTree.Controls");
+        var ll = ts.FirstOrDefault(x => x.Name == "LogLabelControl" && x.Namespace == "app-s.Controls");
         if (ll == null) return false;
         foreach (var ctor in ll.Methods.Where(x => x.IsConstructor && !x.IsStatic))
         {
@@ -193,7 +193,7 @@ class CommitNoConfirm
     // 指纹 3：NotificationDialogWindow::SetIcon 是否为单条 ret
     static bool CheckSetIcon(List<TypeDefinition> ts)
     {
-        var win = ts.FirstOrDefault(x => x.FullName == "SourceTree.View.Dialogs.NotificationDialogWindow");
+        var win = ts.FirstOrDefault(x => x.FullName == "app-s.View.Dialogs.NotificationDialogWindow");
         if (win == null) return false;
         var m = win.Methods.FirstOrDefault(x => x.Name == "SetIcon" && x.Parameters.Count == 1);
         return m != null && m.HasBody && m.Body.Instructions.Count <= 2

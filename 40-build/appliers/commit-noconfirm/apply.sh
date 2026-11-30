@@ -6,12 +6,12 @@
 #   → `NotificationsManager.ShowNotificationDialogWithYesConfirmation(...)`；
 #   Linux 上该对话框构造/等待路径会阻塞 `Execute` ⇒ 提交偶发卡住（K-1455）。
 #
-# 修法：`SourceTree.Notifications.NotificationsManager::ShowNotificationDialogWithYesConfirmation`
+# 修法：`app-s.Notifications.NotificationsManager::ShowNotificationDialogWithYesConfirmation`
 #   的**两个重载**方法体都替换为 `ldc.i4.1; ret`（恒 true）。
 #   代价：不再弹「确认提交？」对话框；提交本身照常完成
 #   （K-1456 实测：`Execute` 正常返回、`git log` 出现新提交、3/3）。
 #
-# 为什么必须 applier：`SourceTree.Api.UI.Wpf.dll` 被重新部署/重装后手工 patch 会丢
+# 为什么必须 applier：`app-s.Api.UI.Wpf.dll` 被重新部署/重装后手工 patch 会丢
 #   ⇒ 提交回到偶发阻塞。本 applier 与 loglabel-brush / commit-minreq / seticon-ret 同构、幂等。
 #
 # 与另三个补丁的关系（四者改同一个 DLL）：
@@ -19,19 +19,19 @@
 #   Program.cs 在 patch 前后都读回前三处指纹，任一缺席则以退出码 5 拒绝。
 #
 # 用法：
-#   APP=/tmp/stpkg/SourceTree/app-3.4.15 sh 40-build/appliers/commit-noconfirm/apply.sh --check
-#   APP=/tmp/stpkg/SourceTree/app-3.4.15 sh 40-build/appliers/commit-noconfirm/apply.sh
+#   APP=<APP_DIR> sh 40-build/appliers/commit-noconfirm/apply.sh --check
+#   APP=<APP_DIR> sh 40-build/appliers/commit-noconfirm/apply.sh
 #
 # 幂等判据：两个重载都已是 `ldc.i4.1; ret` ⇒ STATUS=ALREADY_PATCHED，不重写。
 # 备份：首次执行会 `cp -a` 到 `<dll>.pre-commit-noconfirm.bak`（不动前三个补丁的备份）。
 set -e
 ROOT=$(cd "$(dirname "$0")/../../.." && pwd)
-APP="${APP:?必须指定 APP=<SourceTree app 目录>（如 APP=/tmp/stpkg/SourceTree/app-3.4.15）}"
+APP="${APP:?必须指定 APP=<应用目录>（如 APP=<APP_DIR>）}"
 FX="${FX:-$HOME/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11}"
 # 构建/运行本补丁程序用系统 SDK dotnet（专用 3.4.15 runtime 不带 SDK）
 DOTNET_BIN="${DOTNET_BIN:-$(command -v dotnet || echo /usr/share/dotnet/dotnet)}"
-SRC="$APP/SourceTree.Api.UI.Wpf.dll"
-BAK="$APP/SourceTree.Api.UI.Wpf.dll.pre-commit-noconfirm.bak"
+SRC="$APP/app-s.Api.UI.Wpf.dll"
+BAK="$APP/app-s.Api.UI.Wpf.dll.pre-commit-noconfirm.bak"
 TOOL_DIR="$ROOT/40-build/appliers/commit-noconfirm"
 
 if [ "$1" = "--check" ]; then

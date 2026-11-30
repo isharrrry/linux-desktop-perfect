@@ -1,7 +1,7 @@
 #!/bin/sh
-# applier：把 SourceTree 的「资源管理器」按钮从 Windows 的 `explorer.exe` 改到 Linux shim。
+# applier：把 app-s 的「资源管理器」按钮从 Windows 的 `explorer.exe` 改到 Linux shim。
 #
-# 为什么要 applier：`SourceTree.Api.UI.Wpf.dll` 被重新部署/重装后手工 patch 会丢 ⇒
+# 为什么要 applier：`app-s.Api.UI.Wpf.dll` 被重新部署/重装后手工 patch 会丢 ⇒
 #   「资源管理器」按钮又变回报错。本 applier 与 loglabel-brush / commit-minreq / seticon-ret
 #   同构、幂等，改同一个 DLL；**必须排在它们三个之后**（基线 sha 按"已打三补丁"的部署件标）。
 #
@@ -10,18 +10,18 @@
 #   app 升级或重装后 sha 会变：先跑前三个 applier，再用新 sha 更新本文件 EXPECT_SHA。
 #
 # 用法：
-#   APP=/tmp/stpkg/SourceTree/app-3.4.15 sh 40-build/appliers/explorer-shim/apply.sh --check
-#   APP=/tmp/stpkg/SourceTree/app-3.4.15 sh 40-build/appliers/explorer-shim/apply.sh
+#   APP=<APP_DIR> sh 40-build/appliers/explorer-shim/apply.sh --check
+#   APP=<APP_DIR> sh 40-build/appliers/explorer-shim/apply.sh
 #
 # 幂等：方法体两条 ldstr 已是 shim 路径 ⇒ ALREADY_PATCHED，零写入。
 # 备份：首次执行 `cp -a` 到 `<dll>.pre-explorer-shim.bak`（不动其它 applier 的备份）。
 
 set -e
 ROOT=$(cd "$(dirname "$0")/../../.." && pwd)
-APP="${APP:?必须指定 APP=<SourceTree app 目录>（如 APP=/tmp/stpkg/SourceTree/app-3.4.15）}"
-DLL="$APP/SourceTree.Api.UI.Wpf.dll"
+APP="${APP:?必须指定 APP=<应用目录>（如 APP=<APP_DIR>）}"
+DLL="$APP/app-s.Api.UI.Wpf.dll"
 BAK="$DLL.pre-explorer-shim.bak"
-SHIM="${SHIM:-/home/links-dev/bin/wpf-explorer-shim}"
+SHIM="${SHIM:-$HOME/bin/wpf-explorer-shim}"
 SHIM_SRC="$ROOT/40-build/appliers/explorer-shim/wpf-explorer-shim"
 EXPECT_SHA="${EXPECT_SHA:-3b09162bfbb0f5145f975b39742c0f515c5eee7b6a9196ca19d7b5537cd220aa}"
 DOTNET_BIN="${DOTNET_BIN:-$(command -v dotnet || echo /usr/bin/dotnet)}"

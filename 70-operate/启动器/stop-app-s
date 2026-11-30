@@ -1,0 +1,25 @@
+#!/bin/bash
+# 关闭 app-s（K-1387）
+# 优先发 WM_DELETE_WINDOW（优雅关闭），超时则 kill -9
+# 窗口标题正则来自 APP_S_TITLE_RE（无默认值）；可选 APP_EXE 用于进程兜底。
+D="${DISPLAY:-:303}"
+[ -n "${APP_S_TITLE_RE:-}" ] || { echo "错误：未设置 APP_S_TITLE_RE（窗口标题正则）" >&2; exit 2; }
+W=$(DISPLAY="$D" xdotool search --name "$APP_S_TITLE_RE" 2>/dev/null | head -1)
+if [ -n "$W" ]; then
+  echo "向窗口 $W 发送 WM_DELETE_WINDOW..."
+  DISPLAY="$D" xdotool windowclose "$W" 2>/dev/null
+  for _ in $(seq 1 5); do
+    sleep 1
+    DISPLAY="$D" xdotool search --name "$APP_S_TITLE_RE" >/dev/null 2>&1 || { echo "✅ 已优雅关闭"; exit 0; }
+  done
+  echo "优雅关闭超时，改用 kill"
+fi
+n=0
+if [ -n "${APP_EXE:-}" ]; then
+  for pid in $(pgrep -f "$APP_EXE" 2>/dev/null); do
+    kill -9 "$pid" 2>/dev/null && n=$((n+1))
+  done
+else
+  echo "提示：未设置 APP_EXE，跳过进程兜底 kill"
+fi
+echo "已强制结束 $n 个进程"

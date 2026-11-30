@@ -6,11 +6,11 @@ using Mono.Cecil.Cil;
 class P {
   static void Main(string[] a) {
     var asm = AssemblyDefinition.ReadAssembly(a[0]);
-    var mw = asm.MainModule.Types.First(x => x.FullName == "SourceTree.MainWindow");
+    var mw = asm.MainModule.Types.First(x => x.FullName == "app-s.MainWindow");
     var m = mw.Methods.First(x => x.Name == "MainWindow_Loaded");
     var pf = AssemblyDefinition.ReadAssembly(a[2]);
     var pc = AssemblyDefinition.ReadAssembly(System.IO.Path.Combine(System.IO.Path.GetDirectoryName(a[2]), "PresentationCore.dll"));
-    var api = AssemblyDefinition.ReadAssembly(System.IO.Path.Combine(a[3], "SourceTree.Api.UI.Wpf.dll"));
+    var api = AssemblyDefinition.ReadAssembly(System.IO.Path.Combine(a[3], "app-s.Api.UI.Wpf.dll"));
     var helper = AssemblyDefinition.ReadAssembly(System.IO.Path.Combine(a[3], "UiaInvokeHelper.dll"));
     var helperType = helper.MainModule.Types.First(x => x.Name == "Helper");
     var tryInvokeRef = asm.MainModule.ImportReference(helperType.Methods.First(x => x.Name == "TryInvoke"));
@@ -105,7 +105,7 @@ class P {
     A(il.Create(OpCodes.Ldloc, vFe));
     A(il.Create(OpCodes.Callvirt, objGetType));
     A(il.Create(OpCodes.Callvirt, typeFull));
-    A(il.Create(OpCodes.Ldstr, "SourceTree.View.Repo.RepoTabPanel"));
+    A(il.Create(OpCodes.Ldstr, "app-s.View.Repo.RepoTabPanel"));
     A(il.Create(OpCodes.Call, strEq));
     var notMatch = il.Create(OpCodes.Nop);
     A(il.Create(OpCodes.Brfalse, notMatch));

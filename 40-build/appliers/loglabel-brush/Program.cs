@@ -5,7 +5,7 @@ using System.Linq;
 using Mono.Cecil;
 using Mono.Cecil.Cil;
 
-// applier：给 SourceTree.Api.UI.Wpf 的 LogLabelControl 补 Brush 初始化（K-1427 / K-1428）
+// applier：给 app-s.Api.UI.Wpf 的 LogLabelControl 补 Brush 初始化（K-1427 / K-1428）
 //
 // 为什么需要（K-1427）：
 //   History 面板首次渲染时，`LogLabelControl.OnRender` 先读字段 `_backgroundBrush`（`IL_0009 ldfld`）
@@ -23,7 +23,7 @@ using Mono.Cecil.Cil;
 //
 // 幂等：逐 `ret` 比对「紧邻 5 条指令」是否已是指纹序列；全部已插则输出 ALREADY_PATCHED 并原样退出。
 //
-// 用法：loglabel-brush <SourceTree.Api.UI.Wpf.dll> <out.dll> <appDir> [--fx <PresentationCore 目录>]
+// 用法：loglabel-brush <app-s.Api.UI.Wpf.dll> <out.dll> <appDir> [--fx <PresentationCore 目录>]
 //   退出码：0 成功（或已 patch）；2 参数错；3 找不到类型/字段/方法；4 前置形态不符（拒绝生成非法 IL）
 class LogLabelBrush
 {
@@ -59,8 +59,8 @@ class LogLabelBrush
         var asm = AssemblyDefinition.ReadAssembly(src, new ReaderParameters { AssemblyResolver = resolver });
         var mod = asm.MainModule;
 
-        var ll = mod.Types.SelectMany(Flat).FirstOrDefault(x => x.Name == "LogLabelControl" && x.Namespace == "SourceTree.Controls");
-        if (ll == null) { Console.Error.WriteLine("[LLB] 找不到 SourceTree.Controls.LogLabelControl"); return 3; }
+        var ll = mod.Types.SelectMany(Flat).FirstOrDefault(x => x.Name == "LogLabelControl" && x.Namespace == "app-s.Controls");
+        if (ll == null) { Console.Error.WriteLine("[LLB] 找不到 app-s.Controls.LogLabelControl"); return 3; }
 
         var fld = ll.Fields.FirstOrDefault(x => x.Name == "_backgroundBrush");
         if (fld == null) { Console.Error.WriteLine("[LLB] 找不到字段 _backgroundBrush"); return 3; }
