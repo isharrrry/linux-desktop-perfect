@@ -2,7 +2,7 @@
 
 > 状态：新建（2026-11-30）。本文只写 `cl-a` 这一代号；**真实产品名、程序名、可执行文件名一律不出现**。
 > 配套：启动器《70-operate/启动器/cl-a》、配置《70-operate/启动器/profiles/cl-a-default.conf》《cl-a-rdp.conf》、
-> 证据索引《50-verify/evidence/cl-a/README.md》。
+> 证据索引：[cl-a 证据索引](../50-verify/evidence/cl-a/README.md)。
 
 ## 1. 适用范围与代号声明
 
