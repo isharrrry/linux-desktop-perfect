@@ -493,6 +493,24 @@ const dllTargets = {
   ],
 };
 
+// SDK 锁归一：上游快照自带一份 global.json（10.0.112 + allowPrerelease），dotnet 按「就近原则」选它，
+// 把本仓 40-build/global.json（10.0.401）顶掉 ⇒ 同一棵树两个 SDK 锁。派生树里的 `sdk` 段一律以本仓锁为准
+// （version/rollForward/allowPrerelease 取自 40-build/global.json），其余键（paths、msbuild-sdks 等）原样保留。
+function sdkLockTarget(treeDir) {
+  const target = path.join(treeDir, 'global.json');
+  if (!fs.existsSync(target)) return null; // 上游没有这份文件就不造
+  const lock = JSON.parse(fs.readFileSync(path.join(ROOT, '40-build/global.json'), 'utf8'));
+  const cur = JSON.parse(fs.readFileSync(target, 'utf8'));
+  const merged = { ...(cur.sdk ?? {}), ...(lock.sdk ?? {}) };
+  return {
+    target,
+    changed: JSON.stringify(cur.sdk ?? null) !== JSON.stringify(merged),
+    before: JSON.stringify(cur.sdk ?? null),
+    after: JSON.stringify(merged),
+    text: JSON.stringify({ ...cur, sdk: merged }, null, 2) + '\n',
+  };
+}
+
 if (CHECK) {
   if (!fs.existsSync(DST)) {
     console.error(`ERROR 派生树不存在：${path.relative(ROOT, DST)}（跑一次不带 --check）`);
@@ -506,6 +524,10 @@ if (CHECK) {
   }
   const report = path.join(DST, 'patch-report.json');
   if (!fs.existsSync(report)) problems.push('缺 patch-report.json');
+  const sdk = sdkLockTarget(DST);
+  if (sdk && sdk.changed) {
+    problems.push(`SDK 锁未归一 global.json（派生树 ${sdk.before} ≠ 本仓锁 ${sdk.after}；修法：node 40-build/appliers/apply.mjs）`);
+  }
   for (const p of problems) console.error(`ERROR ${p}`);
   console.log(`apply --check: 计划改写 ${rewrites.length} 个文件，问题 ${problems.length}`);
   // `--check` 也要覆盖二进制段，否则「一条命令检查」会漏掉 UI 三补丁（K-1428/K-1431/K-1433）
@@ -528,6 +550,14 @@ fs.writeFileSync(
   '<?xml version="1.0" encoding="utf-8"?>\n<configuration>\n  <!-- 由 apply.mjs 生成（P4）：dnceng 源不可达，统一走 nuget.org -->\n  <packageSources>\n    <clear />\n    <add key="nuget.org" value="https://api.nuget.org/v3/index.json" />\n  </packageSources>\n</configuration>\n',
   'utf8',
 );
+
+// SDK 锁归一（同上面 NuGet.config 的 P4 位置）：派生树 global.json 的 sdk 段以本仓锁为准，
+// 否则 build.sh 在派生树内执行时按就近原则用上游那份 10.0.112（见文件上方 sdkLockTarget 注释）。
+const sdkLock = sdkLockTarget(DST);
+if (sdkLock) {
+  if (sdkLock.changed) fs.writeFileSync(sdkLock.target, sdkLock.text, 'utf8');
+  console.log(`apply: SDK 锁归一 global.json（${sdkLock.changed ? `${sdkLock.before} → ${sdkLock.after}` : '已一致'}）`);
+}
 
 // 防止本仓 40-build/Directory.Packages.props 泄漏进派生构建（上游不用中央包管理）
 if (!fs.existsSync(path.join(SRC, 'Directory.Packages.props'))) {
@@ -559,6 +589,7 @@ fs.writeFileSync(
         { id: 'P16', desc: 'PBT 接线（PbtTfm net6.0 → net10.0）', files: extraRewrites.filter((r) => r.patch === 'P16') },
         { id: 'P3', desc: 'DllImport 库名 → .so 映射', files: ['DllImportTargets.props'], mapping: dllTargets.mapping },
         { id: 'P4', desc: '源覆盖（dnceng → nuget.org）', files: ['NuGet.config'] },
+        { id: 'SDK', desc: 'SDK 锁归一（派生树 global.json ← 40-build/global.json）', files: sdkLock ? ['global.json'] : [], sdk: sdkLock ? JSON.parse(sdkLock.after) : null },
         { id: 'P9', desc: '构建排除', skipped: [...SKIP_DIRS] },
       ],
       not_yet: ['P2 程序集身份', 'P4 平台常量/注册表替换', 'P5 资源与主题', 'P6 PBT 定位', 'P7 pack 组装', 'P8 兼容层开关', 'P10 必抛件替换', 'P17 SDK 名归一', 'P18 摘除原生工程引用'],

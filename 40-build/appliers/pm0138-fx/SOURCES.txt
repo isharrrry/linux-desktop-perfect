@@ -1,13 +1,39 @@
-# pm0138-fx —— Pm0138Fix 构建期引用（构建期引用、不入部署）
-# 用途：40-build/appliers/pm0138fix/Pm0138Fix.csproj 三个 <HintPath> 的目标目录
+# pm0138-fx —— Pm0138Fix / DiffPanelFix 构建期引用（构建期引用、不入部署、不入库）
+# 用途：40-build/appliers/pm0138fix/Pm0138Fix.csproj 与 40-build/appliers/diffpanel-hscroll/fix/DiffPanelFix.csproj
+#       的 <HintPath> 目标目录；这 4 件只在构建期当引用件用，运行期加载的仍是 ${LDP_FX} 的现役件。
+#
+# 入库状态：**已移出仓库**（发布清理 M1）。本目录只留 SOURCES.txt + fetch.sh，4 件由 fetch.sh 取到本地。
+# 取件：bash 40-build/appliers/pm0138-fx/fetch.sh          # 取到本目录并按下面的 sha256 逐件校验
+# 校验：bash 40-build/appliers/pm0138-fx/fetch.sh --check  # 只校验，不写文件
 purpose: build-time-reference
-deploy: no（构建期引用、不入部署；运行期不加载这四件，用的仍是 FX 现役件）
-origin: app-s app-3.4.15 部署件同名文件（= 127 FX 现役件）；本机 11-19 16:20 暂存副本，2026-11-20 22:1x 补进仓
-git_rev: 0e2ef8d
+deploy: no（构建期引用、不入部署；运行期不加载这四件）
+tracked: no（M1 移出；取件后校验值见下方 file: 行）
+archive: out-moved/（本机暂存副本，已移出索引；发布前由 fetch.sh 重新取件）
+
+# 来源（2026-11-30 实测更正）：**本仓自编 FX 的派生件快照，不是客户安装目录的同名件**
+#   - 4 件的 PE 资源 ProductVersion = 10.0.11-wpf-linux、FileVersion = 10.0.1126.37416；
+#     官方 .NET 10 运行时件的 ProductVersion 不带 `-wpf-linux` 后缀 ⇒ 这是本仓 WPF 移植链（MIT 上游 + 本仓补丁）的产物。
+#   - 旧记录「来源 = 客户安装目录同名件」**是错的**：实测该安装目录当前没有这 4 个同名件（同目录下现役件是 R2R 重建版，
+#     sha256 与这 4 件不同）。按旧记录去客户机找件必然找不到，故在此改对。
+#   - 快照时间：2026-11-19 16:20 暂存、2026-11-20 22:1x 补进仓（当时的自编 FX 快照）。
+#   - 重建入口：node 40-build/wpf-port/build-port.mjs --map ⇒ 40-build/wpf-port/out/<asm>.dll；
+#     但该链产物**逐字节不可复现**（构建元数据差异），故下面 4 个 sha256 只能当「取件后校验值」，不能当「重建必得值」。
+origin: 本仓自编 WPF FX 派生件快照（ProductVersion=10.0.11-wpf-linux）；非客户安装目录件
+product_version: 10.0.11-wpf-linux
+file_version: 10.0.1126.37416
+git_rev: 0e2ef8d（入仓时的提交；M1 移出后不再随仓分发）
+
+# 取件后校验值（bytes + sha256；fetch.sh 逐件比对，不符即 exit 1）
 file: PresentationCore.dll        bytes=3609088  sha256=ca0a2e6e0b685746acb6763f6dcd09435c3cb4842810b23324d122e01f11c5a2
 file: PresentationFramework.dll   bytes=6188544  sha256=db2dd06b1a122427fbe570d6646bb3b740d997d4f768687ed149e514d2d7b50f
 file: WindowsBase.dll             bytes=1108480  sha256=06c470e05dab76efa18c4b0460476a3963a7763440e66f38b79198570b1cdd9e
 file: System.Xaml.dll             bytes=613888   sha256=41a91420e3098cfd28830feae701ddd36c99fbfdf296c15afe96beb4b8129e2e
+
+# 取件优先级（fetch.sh 实现）：--from 指定目录 > ${LDP_FX} > 40-build/wpf-port/out（重建产物）> 本目录 out-moved/
+#   注：${LDP_FX} 缺省 $HOME/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11，
+#       该目录现役件与这 4 件不同（R2R 重建版），命中率通常只有 System.Xaml.dll 一件 —— 属正常，脚本会逐件报期望/实际。
+
+# Pm0138Fix 自身构建（与上面 4 件引用无关的另一条读数，保留作为历史记录）
 rebuild: |
   cd 40-build/appliers/pm0138fix && rm -rf bin obj
   dotnet build -c Release -p:RuntimeIdentifier= -p:IncludeSourceRevisionInInformationalVersion=false
@@ -15,6 +41,6 @@ rebuild: |
   现役（部署件）= 6656 B / sha256 4920114d59d5030267c05cafcd35a452f926ae874dea98fb8f006ab09a68ea7e
 result: reproducible=no（逐字节不等）
   - PE 结构完全相同：machine=0x014c / magic=0x10b / .text=4608 / .rsrc=1024 / .reloc=512
-  - 字节差 25 簇 / 260 B，全部落在 PE 头与元数据/调试区：TimeDateStamp、MVID×2、PDB 路径（Windows 构建机路径 vs 本机路径）、入口 stub 的少量位移
+  - 字节差 25 簇 / 260 B，全部落在 PE 头与元数据/调试区：TimeDateStamp、MVID×2、PDB 路径、入口 stub 的少量位移
   - 方法体区无成段差异
   - 证据 deploy-artifacts/pm0166/PM-0166-pm0138fix-REBUILD-20261120.txt

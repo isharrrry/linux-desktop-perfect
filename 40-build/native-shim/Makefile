@@ -24,7 +24,9 @@ WARN     = -Wall -Wextra -Wno-unused-parameter -Wno-cast-function-type
 DEFS    ?= -DWPF_PTS_FSP_PL_M1=1 -DWPF_PTS_FSP_PL_M2=1
 CFLAGS  ?= $(CSTD) $(OPT) $(WARN) -fPIC -fvisibility=default $(DEFS)
 CFLAGS   += $(shell pkg-config --cflags dbus-1 2>/dev/null)
-LDLIBS   = -lX11 -ldl -lpthread -lz $(shell pkg-config --libs dbus-1 2>/dev/null)
+# -lXext：win32_x11.c 的 XShapeCombineRectangles（输入透明区）；-lXtst：win32_atspi.c 的 XTestFakeButtonEvent（合成点击）。
+# 两个符号都不在 libX11 里，缺库时 `-Wl,--no-undefined` 会在链接期就报未定义引用（不静默降级）。
+LDLIBS   = -lX11 -lXext -lXtst -ldl -lpthread -lz $(shell pkg-config --libs dbus-1 2>/dev/null)
 
 SRCDIR   = src
 OBJDIR   = obj

@@ -262,7 +262,7 @@ artifacts:
           - "PresentationCore.dll 3,609,088 B / ca0a2e6e0b685746acb6763f6dcd09435c3cb4842810b23324d122e01f11c5a2（=部署件 presentationcore）"
           - "WindowsBase.dll 1,108,480 B / 06c470e05dab76efa18c4b0460476a3963a7763440e66f38b79198570b1cdd9e（=部署件 windowsbase）"
           - "System.Xaml.dll 613,888 B / 41a91420e3098cfd28830feae701ddd36c99fbfdf296c15afe96beb4b8129e2e（csproj 未引用、出现在构建输出，补进仓时一并带上并由构建验证）"
-        note: "以上四件已随 98044e8 入仓（40-build/appliers/pm0138-fx/ 下四件 + SOURCES.txt b5252f08…；构建期引用、不入部署）。本机工作区副本与构建输出同 sha；构建输出 Pm0138Fix.dll 6,656 B / 4920114d…（mtime 11-19 18:28:10）＝现役件。重建矩阵与差异簇见 :212 note 与 PM-0166-pm0138fix-REBUILD-20261120.txt（c8f584b4…）；reproducible 仍为 false（逐字节差仅构建元数据）"
+        note: "以上四件已于 2026-11-30 移出仓（改 40-build/appliers/pm0138-fx/fetch.sh + sha256 校验取件；SOURCES.txt 记校验值；构建期引用、不入部署）。本机工作区副本与构建输出同 sha；构建输出 Pm0138Fix.dll 6,656 B / 4920114d…（mtime 11-19 18:28:10）＝现役件。重建矩阵与差异簇见 :212 note 与 PM-0166-pm0138fix-REBUILD-20261120.txt（c8f584b4…）；reproducible 仍为 false（逐字节差仅构建元数据）"
 
   - id: hook.pnsguard
     path: "<HOME>/pnsguard/bin/Release/net10.0/PnsGuard.dll"

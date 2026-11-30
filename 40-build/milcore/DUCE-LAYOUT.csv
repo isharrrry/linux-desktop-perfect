@@ -2,7 +2,7 @@
 # 生成器：50-verify/contract/gen-duce-layout.mjs（勿手改）
 # 列：id,名称,参数结构体,字节长度,实现状态,降级编号,来源
 # 字节长度空 = 待对拍确认（见来源列）；变长命令的长度是固定头，尾部单独处理
-# 规模：118 行；定长 113、变长 17、gap 5
+# 规模：118 行；定长 115、变长 17、gap 3
 id,名称,参数结构体,字节长度,实现状态,降级编号,来源
 0x00,MilCmdInvalid,,,gap,—（哨兵命令，不参与解码）,无参数结构体；长度待对拍确认；0x00 哨兵
 0x01,MilCmdTransportSyncFlush,,8,impl,—,无参数结构体；MilCommandLayout.cs:FixedSize；参数结构体待对拍确认
@@ -63,8 +63,8 @@ id,名称,参数结构体,字节长度,实现状态,降级编号,来源
 0x38,MilCmdTargetSetFlags,MILCMD_TARGET_SETFLAGS,12,impl,—,MilCommandStructs.cs:MILCMD_TARGET_SETFLAGS(3 字段)；MilCommandLayout.cs:FixedSize
 0x39,MilCmdHwndTargetDpiChanged,MILCMD_HWNDTARGET_DPICHANGED,28,impl,—,MilCommandStructs.cs:MILCMD_HWNDTARGET_DPICHANGED(5 字段)；MilCommandLayout.cs:FixedSize
 0x3a,MilCmdGlyphRunCreate,MILCMD_GLYPHRUN_CREATE,76,impl,—,MilCommandStructs.cs:MILCMD_GLYPHRUN_CREATE(11 字段)；MilCommandLayout.cs:FixedSize；HasVariablePayload=变长（长度为固定头）
-0x3b,MilCmdDoubleBufferedBitmap,,,gap,D-007,无参数结构体；长度待对拍确认；s_notImpl（E_NOTIMPL；D-007）；参数结构体待对拍确认；字节长度待对拍确认
-0x3c,MilCmdDoubleBufferedBitmapCopyForward,,,gap,D-007,无参数结构体；长度待对拍确认；s_notImpl（E_NOTIMPL；D-007）；参数结构体待对拍确认；字节长度待对拍确认
+0x3b,MilCmdDoubleBufferedBitmap,MILCMD_DOUBLEBUFFEREDBITMAP,20,impl,—,MilCommandStructs.cs:MILCMD_DOUBLEBUFFEREDBITMAP(4 字段)；MilCommandLayout.cs:FixedSize
+0x3c,MilCmdDoubleBufferedBitmapCopyForward,MILCMD_DOUBLEBUFFEREDBITMAP_COPYFORWARD,16,impl,—,MilCommandStructs.cs:MILCMD_DOUBLEBUFFEREDBITMAP_COPYFORWARD(3 字段)；MilCommandLayout.cs:FixedSize
 0x3d,MilCmdPartitionNotifyPolicyChangeForNonInteractiveMode,MILCMD_PARTITION_NOTIFYPOLICYCHANGEFORNONINTERACTIVEMODE,8,impl,—,MilCommandStructs.cs:MILCMD_PARTITION_NOTIFYPOLICYCHANGEFORNONINTERACTIVEMODE(2 字段)；MilCommandLayout.cs:FixedSize
 0x57,MilCmdAxisAngleRotation3D,MILCMD_AXISANGLEROTATION3D,36,impl,—,MilCommandStructs.cs:MILCMD_AXISANGLEROTATION3D(6 字段)；MilCommandLayout.cs:FixedSize
 0x58,MilCmdQuaternionRotation3D,MILCMD_QUATERNIONROTATION3D,28,impl,—,MilCommandStructs.cs:MILCMD_QUATERNIONROTATION3D(4 字段)；MilCommandLayout.cs:FixedSize
