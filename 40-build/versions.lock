@@ -355,7 +355,7 @@ entries:
   - name: libwpfwin32.so
     kind: deployed-binary
     version: "pack 10.0.11 + make -C 40-build/native-shim 产物"
-    sha256: "c848b15ff5f8030e9bb19eb540bb4f2416792a63092e6efa6856d176ad96f301"
+    sha256: "64b6941799054eb08d2c718980e9fd061cfb0f094462fd454e145b67c3d31709"
     source_url: "file:${LDP_FX}/libwpfwin32.so"
     license: MIT
     pinned_by: "40-build/native-shim/Makefile:16-18,27（CC/CSTD/OPT/DEFS/LDLIBS）"

@@ -347,7 +347,20 @@ int wpf_draw_text_bg(HDC dc, const WPF_RECT *rc)
 void *wpf_hdc_hwnd(void *hdc)
 {
     wpf_hdc *d = wpf_hdc_of((HDC)hdc);
-    return d ? (void *)(uintptr_t)d->hwnd : NULL;
+    if (d) return (void *)(uintptr_t)d->hwnd;
+    /* 【ACC-028 / SCR-07】**屏幕 DC 的哨兵句柄必须映射到 root，不能返回 0。**
+       `GetDC(NULL)`（= 整个屏幕/桌面的 DC）在 `win32_misc.c` 里返回哨兵 `0x0001`
+       （语义："这个后端没有真的 GDI 屏幕 DC"）。这个哨兵**不在** g_hdcs 表里 ⇒ 旧实现
+       返回 NULL ⇒ 托管侧 `System.Drawing.Common.Graphics.FromHdc` 判定"不是 shim 的
+       HDC" ⇒ 落到 `GdipCreateFromHDC(0x1)` ⇒ libgdiplus 把 0x1 当 `GpGraphics*` 解引用
+       ⇒ **原生 SIGSEGV**（实测：WinFormsBasics 在 map 后约 1 s 崩在这条路上，
+       `[SDC] FromHdc hdc=0x1 hwndOfShim=0x0` 之后进程消失，窗口随之销毁 ⇒ 抓帧必失败）。
+       Win32 语义里屏幕 DC 画到的就是桌面 ⇒ 这里把它映射成 **root 窗口**：
+       托管侧于是走 `FromHwnd(root)` ⇒ `GdipCreateFromXDrawable(root)`，安全且有语义。
+       ⚠️ 只认哨兵值 0x1（见 `WPF_FAKE_DC`），其它非法 HDC 仍然返回 0（如实失败）。 */
+    if ((uintptr_t)hdc == 1 && g_wpf.dpy && g_wpf.root)
+        return (void *)(uintptr_t)g_wpf.root;
+    return NULL;
 }
 
 // 同理：返回该 HDC 的 X11 Drawable（离屏 DC 时是 Pixmap）
