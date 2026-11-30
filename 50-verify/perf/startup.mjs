@@ -150,6 +150,9 @@ try {
           dotnet_root: '$LDP_DOTNET_ROOT',
           sample_dir: sampleRel(sample),
           render_t_probe: 'WPF_LINUX_RENDER_T=1',
+          // 口径必录：D-005 的 R2R 开关会直接改变启动耗时（同日 10 次：window 2419.5 ms → 1181 ms），
+          //   不记录就无法比较历次读数（80-derived 已就此提过口径不可比）。
+          ready_to_run: process.env.LDP_READY_TO_RUN ?? '1',
           threshold_source: { doc: th.source, section: th.section },
         },
         diff,

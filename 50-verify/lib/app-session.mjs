@@ -123,7 +123,16 @@ export async function startApp({ sample = 'WpfFirstWindow', scr = 'SCR-01', disp
     env: {
       ...process.env,
       DOTNET_ROOT,
-      DOTNET_ReadyToRun: '0',
+      // 【PM-0281 B15-S4-AO 之后的纠偏】原来硬写 '0'（D-005：**上游** Runtime pack 的件是 win-x64 R2R，
+      //   Linux 上加载抛 BadImageFormatException 时的权宜之计）。PM-0281 已把 29 件 Windows R2R 剥成纯 IL、
+      //   3 件核心件（PresentationCore/PresentationFramework/WindowsBase）换成自建 **linux-x64 R2R**，
+      //   并让产线 env.sh 下发 `DOTNET_ReadyToRun=1`（40-build/pack/install-runtime.mjs:197）。
+      //   判据侧仍写 '0' ⇒ 每轮都把 R2R 关掉测，读数比产线配置差。同日 10 次实测：
+      //     =0 → startup 2559.5 / window 2419.5 ms（读数 2026-11-30T14-47-37-425Z）
+      //     =1 → startup 1292   / window 1181   ms（读数 2026-11-30T14-54-08-349Z）
+      //   且 =1 下不再抛 BadImageFormatException（D-005 的成因是上游 win-x64 R2R，PM-0281 已换成 Linux R2R）。
+      //   默认跟产线一致，可用 LDP_READY_TO_RUN=0 回退。
+      DOTNET_ReadyToRun: process.env.LDP_READY_TO_RUN ?? '1',
       DISPLAY: display,
       WPF_LINUX_WIN32_SHIM: SHIM,
       LD_LIBRARY_PATH: `${path.join(FRAMEWORK_DIR, 'native')}:${process.env.LD_LIBRARY_PATH || ''}`,
