@@ -109,18 +109,21 @@ WPF 源码 → 自产 Ref pack 编译 → 自产 Runtime pack 加载
 |---|---|---|---|
 | S0 冻结与骨架 | 快照冻结、applier 能空跑、契约文件初版 | 已完成 | [S0 阶段记录](30-design/阶段记录/S0-阶段记录.md) |
 | S1 首帧最小路径 | 能编、能开窗、首帧非空、树快照可导出 | 已完成 | [S1 阶段记录](30-design/阶段记录/S1-阶段记录.md) |
-| S2 文本与输入 | 字体回退、shaping、行布局、CFF、IME 四路径 | 进行中 | [#text 判据](50-verify/text/)、ACC-013~017 |
-| S3 图像/主题/控件 | WIC 五格式、ICC、六主题、Ribbon、DPI 三档 | 进行中 | [#image 判据](50-verify/image/)、ACC-018~021、ACC-011 |
-| S4 打印/媒体/Ink | XPS→CUPS、GStreamer 播放、笔迹采集 | 进行中 | [#print 判据](50-verify/print/)、ACC-022~025 |
-| S5 无障碍全量与合成 | 8 类控件角色/名称/动作/事件全通；DWM 降级路径 | 进行中 | [#a11y 判据](50-verify/a11y/)、ACC-026/027 |
-| S6 pack 与兼容层 | pack 安装即用；WinForms 六控件与缺失控件不崩 | 进行中 | [#winforms 判据](50-verify/winforms/)、ACC-028、ACC-002~005 回归 |
-| S7 全量验收 | 30 条 ACC 全绿或降级登记；性能与长跑 | 未开始 | 仓内无该片读数目录（见下注） |
+| S2 文本与输入 | 字体回退、shaping、行布局、CFF、IME 四路径 | **已完成** | [#text 判据](50-verify/text/)、ACC-013~017 全 PASS（2026-11-30 重跑） |
+| S3 图像/主题/控件 | WIC 五格式、ICC、六主题、Ribbon、DPI 三档 | **已完成** | [#image 判据](50-verify/image/)、ACC-018~021 与 ACC-011 全 PASS（2026-11-30 重跑） |
+| S4 打印/媒体/Ink | XPS→CUPS、GStreamer 播放、笔迹采集 | **进行中** | [#print 判据](50-verify/print/)、ACC-024/025 PASS；**ACC-023 FAIL、ACC-022 DEGRADED** |
+| S5 无障碍全量与合成 | 8 类控件角色/名称/动作/事件全通；DWM 降级路径 | **进行中** | [#a11y 判据](50-verify/a11y/)、ACC-026 PASS；**ACC-027 七屏 2 PASS / 4 FAIL / 1 DEGRADED** |
+| S6 pack 与兼容层 | pack 安装即用；WinForms 六控件与缺失控件不崩 | **已完成** | [#winforms 判据](50-verify/winforms/)、ACC-028 与 ACC-001~005 回归全 PASS（2026-11-30 重跑） |
+| S7 全量验收 | 30 条 ACC 全绿或降级登记；性能与长跑 | **进行中** | 31 条读数已齐：**28 PASS / 1 DEGRADED / 2 FAIL**；TG-015 四入口未实现 |
 
-**注（为什么 S2–S6 记「进行中」、S7 记「未开始」）**：
+**注（2026-11-30 重跑后的判定口径）**：
 
-- 各片判据脚本与降级登记都在仓，但片内仍有未清缺口：S2 的 IME 预编辑（D-014）、S4 的打印（D-012）与媒体播放状态机（ACC-022 收束 DEGRADED）、S6 的 `ACC-028` 仍 `DllNotFound(KERNEL32)`。
-- `50-verify/读数/ACC-*/` 里最新一份多为**早期读数**，与 [S1 阶段记录](30-design/阶段记录/S1-阶段记录.md) 里后来的转绿不对应 ⇒ 阶段关闭前要重跑，不在本表口径内。
-- S7 要求 30 条 ACC 全绿或降级登记 + 性能与长跑；仓内没有以 S7 为单位的读数目录 ⇒ 记「未开始」，不拿散落的 perf / degrade 读数冒充。
+- 判据来源：`50-verify/读数/ACC-*/` 全 31 条在 **2026-11-30 13:53–14:04Z 重跑落盘**，汇总见 [阶段关闭登记](50-verify/阶段关闭/S2-S7-关闭登记.md)。
+- **S2/S3/S6 判「已完成」**：其出口 ACC 全部 PASS（S2: 013~017；S3: 018~021+011；S6: 028+001~005）。
+- **S4 判「进行中」**：`ACC-023` FAIL（根因已定位 —— `InkCanvas._OnQueryCursor → BitmapVisualManager.Render → QueryInterface(IID_IMILRenderTargetBitmap)`，本仓 `MILQueryInterface` 只放行 `IID_IUnknown`）；`ACC-022` DEGRADED（实现可用，判据观测被 Ink 崩溃短路）。
+- **S5 判「进行中」**：`ACC-027` 七屏中 SCR-02/03/04/05 仍有结构差异（54 处，含 24 处 missing_node），SCR-07 依赖 ACC-028。
+- **S7 判「进行中」**：31 条读数已齐，但有 2 红 1 降级 + ACC-027 四屏红；且 `TG-015` 要求的 `startup/memory/fps/soak` 四个性能入口**尚未实现**。
+- 本表是**判据汇总，不是签署**；阶段正式关闭仍需按 [《09》](30-design/设计文档包/09-开工前置与切片计划.md) §6 的流程签署。
 
 ---
 
