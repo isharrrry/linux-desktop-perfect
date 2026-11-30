@@ -1,0 +1,42 @@
+PM-0271 判词附注：补丁二自死锁（事实登记，不改已签判词）
+======================================================================
+本附页附在 `win-stress-20261122-170714/JUDGE-PM0271-stress-20261122-170714.txt`
+= `98fdf2ff…`（52 行，末行 `EXIT=1`，判 `NEW_STILL_ABORTS`）之后。
+那份判词针对**补丁一** `abfcd54f…`；本页只登记**补丁二**的自死锁，
+不改它一个字、不改它所依据的任何窗口读数。
+
+一、件
+补丁二 `/home/links-dev/deploy-artifacts/pm0271/libwpfwin32.pm0271b.so` = `92b000b9…` / 843,208 B；
+commit `57dd6608…`（`win32_atspi.c` +29/−8）。
+
+二、实测事实（外部现象，窗 `win-stress-20261122-174853`，17:48:53 开）
+- 补丁二装上后起实例 pid 4133063：600 s 内 `[UIA] tick=0`（控件枚举一条都没有）、`[ATSPI]` 仅 1 条；
+- `gdbus Cache.GetItems` 无应答；进程仍活着（10.3% CPU、`atspi-pump` 线程在）；
+- 判据 `e228c01e…` 判 `UNASSERTABLE/4`（NEW 侧 `CALLS=0`）——不是客户端没起，是 app 不答。
+件：`SUMMARY.txt`=`a9a9daa6…`、`judge`=`8068971a…`、new `run.txt`=`409fa450…` / `client-stats.txt`=`27056217…`。
+
+三、代码链（同版 sha 内，`file:line` 绑定 `57dd6608`）
+```
+wpf_atspi_set_text_value:2228   持 g_nodes_lock
+  -> atspi_note_ifaces:2265
+  -> atspi_emit_add_accessible:1039
+  -> atspi_safe_path:903        再次 pthread_mutex_lock(&g_nodes_lock)
+wpf_atspi_set_value:2305/2313   同一条链的第二处
+```
+`g_nodes_lock` 是 `PTHREAD_MUTEX_INITIALIZER`（非递归）⇒ 同线程二次加锁 = 自锁；
+首个带 text/value 的控件注册就把锁永久占住，AT-SPI 从此不应答。
+
+四、质量侧独立复核（两条独立证据，不靠"应该不会"）
+1. 静态锁序门 `pm0271-lockgate.py`（`--selftest` 6/6）在补丁二源码 `57dd6608` 上：
+   `D1_BARE_PATH=0`、`D2_LOCK_IN_LOCK=2`，两条链正是上面那两处 ⇒ `LOCKGATE_FAIL`（exit 1）。
+   同一门在补丁一 `51b2fcd4` 上 `D1=2`（`:983`/`:1078`）、`D2=0`；在基线 `51b2fcd4^` 上 `D1=4`、`D2=0`。
+   ⇒ 两个补丁各自只红在一个维度，判据能分辨，不是一把糊。
+2. 运行时自死锁门 `pm0271-runtime-gate.sh`（`--selftest` 3/3）：
+   自死锁最小样例 `PROBE_RC=124` / `PROBE_MS=929`（>900ms 超时）⇒ `RUNTIME_GATE_FAIL`；
+   正常样例 `PROBE_MS=6` ⇒ `RUNTIME_GATE_PASS`；无 tick 样例 ⇒ `FAIL`。先红后绿已证。
+
+五、口径（防以后读错）
+1. 补丁二这一窗的**读数作废**（实例自锁卡死，不是被测行为）——不记为「仍崩」，也不记为「量不够」。
+2. 补丁二不得进任何常驻结论；不得写「补丁二修好了空 path」——它 `D1=0` 只是把裸 path 堵上，
+   `D2` 是它自己引入的新缺陷。
+3. 本附页不改 `98fdf2ff…` 的任何数字与判定；原 `app-abort.txt` 与恢复件的关系仍按原判词第二节执行。

@@ -1,0 +1,60 @@
+PM-0260 GetState 消费方判词（第六批 stage 5，2026-11-21 23:4x）
+判据 = pm0260-getstate-judge.py v2（质量；v1 留 .v1-superseded.py）。本判词只读本批证据，不重跑实验。
+
+一、判定
+VERDICT=INTERFACE_MISSING
+EXIT=1
+结论一句话：接口不在 + 消费方走。现役件 `17538e0d…` 没有 `Accessible.GetState` 实现，
+真实消费方 pyatspi 逐节点调用都被总线以 UnknownMethod 拒绝，读回的 states 全是 DEFUNCT。
+因此 PM-0260 记「未修」，不是「接口在、消费方未观测」，也不能按已修签。
+
+二、判据链（件与 sha256）
+JUDGE   /home/links-dev/deploy-artifacts/pm0260/pm0260-getstate-judge.py
+        = ebf9020ed3aac8df4233cb58cca413c0531c31544e5495870a93785d9d8420b4 / 307 行 / 12,742 B（v2）
+V1      /home/links-dev/deploy-artifacts/pm0260/pm0260-getstate-judge.v1-superseded.py
+        = 9b704cc69a815b2fa01719b04c66a8ec4ec878a4ad12dea2ff6632886542510e（v1，作废留存）
+SELFTEST=13 例 12 红/绿全过（`SELFTEST_CASES=13 FAILURES=0`、`SELFTEST=PASS`）
+RUN     /home/links-dev/deploy-artifacts/pm0260/pm0260-window-v2.out = 841700c3fbcb1d7f4c7ec61d56a9d7d8c3f7276a6486f769c88daaabe3e80942 / 7 行 / 450 B
+        输出：TIER1_A=absent / TIER1_B=unknown_method / TIER2 trace=…mon.log / VERDICT=INTERFACE_MISSING / EXIT=1
+
+三、证据（只读，:10 未动，pid 3386190 前后一致）
+E1 总线 error 回包  /home/links-dev/deploy-artifacts/pm0260/dbus-probe3-234123/err.log
+   = ad9c0bdeef01cb7e9e00584987e2f07aa2531b52c6ee4714f33a3c437dd0f8a0 / 13 行 / 1,112 B
+   第 11-12 行逐字：`error … error_name=org.freedesktop.DBus.Error.UnknownMethod`
+                    `string "Method "GetState" with signature "" on interface "org.a11y.atspi.Accessible" doesn't exist"`
+E2 消费方流量      /home/links-dev/deploy-artifacts/pm0260/dbus-probe2-234106/mon.log
+   = b7cf3da7b733816ad64705e4f818b7c998a77d5cca6c164451fdfafd619d29d3 / 79 行 / 9,761 B
+   其中 `member=GetState` 7 次（7 个节点各一次），另有 Cache.GetItems 预热。
+E3 消费方读回      /home/links-dev/deploy-artifacts/pm0260/dbus-probe2-234106/out.txt
+   = e0bc06dda0ada32ae60deecfee76dd6803eb7b7bc16f8c775fdc1c2e0a32171d / 9 行 / 763 B
+   7 个节点全部 `states=[ATSPI_STATE_DEFUNCT]`。
+E4 复核件          /home/links-dev/deploy-artifacts/pm0260/PM-0260-GETSTATE-CHAIN-REVIEW-20261121.md
+   = 58a06812e441ff4bae8bf50b33dadee48dd1a5d9034fbb5a6417049342bfc4d4 / 31 行 / 2,356 B（`30-design/` 同 sha）
+收证窗：/home/links-dev/deploy-artifacts/pm0260/win-20261121-2341/（E1/E2/E3 副本，判据扫描用）
+
+四、注记（大肥鱼要求写进判词）
+1. 直调不能用 pyatspi 判接口在不在：`pyatspi/Accessibility.py:127` 把 `getState` 绑到
+   `Atspi.Accessible.get_state_set`；libatspi 2.44.0 的 `atspi_accessible_get_state_set` 对
+   UnknownMethod 不报错、rc=0，返回 DEFUNCT 集合（本批实测 7/7）。⇒ 判接口必须用 gdbus 直发
+   `org.a11y.atspi.Accessible.GetState` 并检查 error 回包；只看 DEFUNCT 会把「接口不在」错记成「未观测」。
+   这一点已写进判据 v2：证据里只有 DEFUNCT、没有总线 error 也没有 DIRECT_RC ⇒ UNASSERTABLE/4。
+2. 缓存命中时 libatspi 不发 GetState（`0x1e7a0` 先查缓存位 `0x10`）。本窗未命中，故抓到 7 次真实调用；
+   若日后抓到 0 次，要先排除缓存命中，不能直接判「消费方不走」。
+3. 候选件 `ac1ac2ec…`（源 `349fefa7…`）带 GetState、`bdf48279…` 直调 PASS，但**从未部署**；
+   现役件 `17538e0d…` 的 GetState 实现 0 处。PM-0256 的 PASS 走的是 `Cache.GetItems` 那条路，
+   不能记成 GetState 通道已通。
+
+五、边界（不许外推）
+- 只验 pyatspi 一条链（orca 未测）；结论不外推到其它消费方。
+- 抓到的 7 个节点状态本身是 DEFUNCT（旧帧），不代表状态值语义；状态位是否正确另测。
+- 本判词不证明「加 GetState 后消费方就能读到正确状态」——那只在候选件上机后由同一判据判。
+
+六、三档结论（本 stage，PM-0260）
+已修：无。
+已知限制不修：无。
+未修（本环境）：现役件缺 `Accessible.GetState`，真实消费方 7/7 DEFUNCT。
+未观测：候选件 `ac1ac2ec…` 上机后的行为（下一步单开换件窗，回滚 `17538e0d…`）。
+
+七、下一步（不是本判词结论）
+含 GetState 的件单独开换件窗上机；判据用本 v2 四档，门槛「真实消费方 7/7 不再是 DEFUNCT」；
+回滚件 `17538e0d…`；不许把该窗结果并进本判词冒充已修。

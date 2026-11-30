@@ -1,0 +1,14 @@
+WINDOW=/home/links-dev/deploy-artifacts/window-20261121-131924-pm0255
+PIECE=pm0255 baseline=87a0fad82ece… patched=9767dc30041c… 与固化对一致
+SWAP ok=1 87a0fad82ece… -> 9767dc30041c…
+ROLLBACK ok=1 回到基线 87a0fad82ece…
+LAUNCHER sha=3f6b7c4c7ea4… lines=54 line27=有
+GEOM baseline=600x518 patched=600x518
+FRESH baseline=yes patched=yes
+baseline 相 dll=87a0fad82ece… check_rc=3；fail→exit=0 success=1（log_id=11800139）；ok→exit=0 success=1（log_id=23920519）
+patched 相 dll=9767dc30041c… check_rc=0；fail→exit=128 success=0（log_id=33526929）；ok→exit=0 success=1（log_id=60857861）
+NOTE 只认 `_exitCode`/`_success` 读数，不认「界面看起来像成功」；基线相 0 是 bug 复现证据，不是通过项；该栏是被写死字段的投影，不许写成「界面现在显示退出码」
+CELLS_PASS=PIECE,SWAP,ENV,PHASE,EVID,CRITERIA
+VERDICT=PASS
+REASON=pm0255_window_criteria_hold
+EXIT=0

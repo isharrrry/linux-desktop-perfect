@@ -1,0 +1,36 @@
+PM-0267 ③ 附页（补 b94d9f87… 的 ③ 段）— 质量，2026-11-22
+主判词 JUDGE-PM0267-window2-20261122.txt = b94d9f87…，原件一个字节未动（复核 sha 相同）。
+本附页不改那四段，只把 ③ 从 UNASSERTABLE 更新为判定结果。
+
+判据（窗口开跑前预登记，看数不改）：
+  pm0267-table-trace-check.py = e979fdde… / 206 行；自测 4/4（BOUNDED/0、LEAK/1、采样不足/4、无 trace/4）
+  门槛件 PM-0267-TABLE-TRACE-CRITERIA-20261122.md = b0b81af0…
+输入：
+  原始日志 app-window.log（本窗 delta，含 [UIA] REBUILD 与 tick/last 两类行）
+  ticks.txt = e04879b0…（75 拍 tick 行）；trace-series.tsv = 7e729ace…（tick/controls/last_state/last_value/cum）
+  运维读数件 PM-0267-TRACE-BOUND-20261122.txt = 3da0ef7a…（只作对照，不参与判定）
+
+判定（判据直接跑原始日志，不人工读数）：
+  TRACE_ROWS=75 REBUILD_TOTAL=1173
+  FIRST tick=1 controls=104 state=104 value=13 handles=104
+  LAST  tick=75 controls=122 state=122 value=19 handles=1173
+  LIVE=122 HANDLE_DELTA=1069 GROWTH_PER_1000=7.7 STATE_MIN=102 STATE_MED=122.0 STATE_MAX=123 RISE_FRAC=0.46
+  VERDICT=BOUNDED
+  REASON=每千 handle 增 7.7 条（存活 122），峰值 123 <= 2*LIVE+40=284，上升步占 0.46
+  EXIT=0
+
+一句判定：③ 有界。累计 handle 从 104 涨到 1173（Δ1069 ≥ 1000），state 表条目数只在 102–123 之间随存活控件数走，
+每千 handle 只增 7.7 条（阈值 ≤122），上升步 0.46（阈值 ≤0.6），无泄漏 ⇒ PruneDeadKeys 的每拍清理在真进程里成立。
+
+对账与负对照（证明不是人工凑数）：
+- 派生件独立对账一致：TSV 75 行、state 102..123、cum 104→1173（Δ1069）、75/75 每拍 last==controls、>200 的 0 拍。
+- 负对照：只喂 ticks.txt（没有 REBUILD 行）⇒ 累计 handle 增量按 0 算 ⇒ 判据给 UNASSERTABLE/4，
+  不会在没有累计序列的情况下凭空判「有界」。
+- value 表同样平稳（last_value 13..19，与存活同量级），不在本判据主口径内，只记 FACT。
+
+回滚与终态（质量核盘）：
+  UiaBridge.dll = e23a659a…（22,528 B）；libwpfwin32.so = ac1ac2ec…
+  回滚后不带 trace：TRACE_ENV_AFTER_ROLLBACK=0；双 FRESH（inode 4757622/4757507，pid 3875066）
+  几何 600×518+144,96、X10_RC=0、WINDOW=2097158
+
+边界：本附页只覆盖「state/value 表条目数有界」这一条；「id 永不复用」仍不可证（架构终评口径），不并入本条。

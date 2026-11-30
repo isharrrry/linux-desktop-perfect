@@ -1,0 +1,64 @@
+PM-0271 空路径/字符串竞态：补丁三窗判词（窗口 win-stress-20261122-180348）
+==============================================================================
+判据   pm0271-race-stress-judge-v4.py  = e228c01e… / 356 行（--selftest 11/11，本轮未改）
+客户端 pm0271-race-stress-client-v4.py = fe469f7d… / 604 行（本轮未改）
+契约   PM-0271-RACE-STRESS-CRITERIA-v4… = 498c6d70… / 62 行（本轮未改）
+窗脚本 777dd8c7…（= f10015a7… 上只加 `WINDOW_SCRIPT_SHA` 一行）
+复算   我重跑判据 v4 的输出与窗内 judge-output.txt = 0847a2b0… 逐字节相同（diff -q 无输出）
+
+零、演进段（三行都要在，不许只写最终结论）
+① 补丁一 `abfcd54f…` / commit `51b2fcd4…` → 窗 win-stress-20261122-170714：
+   `NEW_STILL_ABORTS/1`，abort=10、SERVICE_LOST=20（旧件 SERVICE_LOST=16 红）⇒ 判词 98fdf2ff…
+② 补丁二 `92b000b9…` / commit `57dd6608…` → 窗 win-stress-20261122-174853：
+   自死锁（[UIA] tick=0、GetItems 无应答、进程活着）⇒ `UNASSERTABLE/4`，**该窗读数作废** ⇒ 附注 42980034…
+③ 补丁三 `5ed6c1d3…` / commit `037bd06d…` → 本窗：`NEW_STILL_ABORTS/1`，
+   path 断言归零、UTF-8 断言 1 次（见第三节）⇒ 本判词。
+
+一、取数有效性（六门全过才允许判被测件）
+① 证据齐：old/new 各三份，六件全在；new/app-abort.txt = e3b0c442…（0 字节），
+   另加单列 new/app-abort-utf8.txt = 62258985… / 1 行（不经判据，见第三节）
+② 形状门：old/new 的 LOAD_SHAPE 均 = pyatspi-fulltree-v2
+③ 客户端门：CLIENT_EXC = 0 / 0；client_calls = 1,084,881 / 1,168,413（均 >0）
+④ 最低量：603 / 603 s；线程 2 / 2；TREE_CHANGES = 422 / 509（≥150）
+⑤ 公平门：Δseconds = 0.00%（≤10%）；Δcalls = 7.15%（≤20%）
+⑥ 三件 sha 与 run.txt 记录一致：JUDGE_SHA=e228c01e…、CLIENT_SHA=fe469f7d…、CRITERIA_SHA=498c6d70…
+口径：**旧臂是参照窗**（OLD_ARM=REFERENCE，取自 win-stress-20261122-170714/old，SUMMARY 58c7e664…），
+      与本窗新臂不是同窗配对；公平门是「参照臂 vs 本窗新臂」。
+`WINDOW_SCRIPT_SHA=777dd8c7…` 已写进 new/run.txt——字面量字节转义在这一版，不会出假零。
+⇒ 取数有效，允许判被测件。
+
+二、旧臂（shim ac1ac2ec…，参照）：红
+603 s / 1,084,881 调用 / 422 拍 / ABORTS=8 / RESTARTS=8 / SERVICE_LOST=16 / NULL_CHILD_REFS=0 / CLIENT_EXC=0。
+红成立由 service_lost=16 支撑；本臂的 crash 断言恢复件与口径沿用 98fdf2ff… 判词第二节
+（轮转截断 ⇒ app-abort.txt=0 字节，恢复件 1b08f0d2… 只作旁证，**不得写成 app-abort.txt=8**）。
+
+三、新臂（shim 5ed6c1d3…，补丁三）：path 已关、UTF-8 未关（两句必须分开写）
+3.1 path 竞态：**已关**。全窗 `_dbus_check_is_valid_path` = 0 次（new/app-abort.txt 0 字节，
+    CLEAR_CONTROLS=563 说明本窗确实有大量清空发生，不是没触发）；判据读数 abort(path)=0。
+3.2 UTF-8 竞态：**未关**。18:09:51 崩在另一条断言 `_dbus_check_is_valid_utf8`
+    （dbus-message.c:2760，pid 4158476），崩前最后一条是 `Properties.Get … prop=Name`
+    ⇒ 读侧裸指针这次撕的是 `n->name` 字符串（memset 把多字节名字截断成非法 UTF-8）。
+    证据 new/app-abort-utf8.txt = 62258985… / 1 行。
+    定性：与本轮前的 path 竞态**同一类「读侧裸指针」**，不是新 bug、也不是「基本修好」。
+3.3 判据为什么仍判红：判据 v4 的新件红条件是 `abort>0 或 service_lost>0`；
+    本窗 ABORTS=1 ⇒ 两条线程各掉一次线 ⇒ SERVICE_LOST=2 ⇒ 判 `NEW_STILL_ABORTS/1`。
+    即：**红是 service_lost 驱动的，不是 path 断言驱动的**。这句必须写清，否则会被读成「path 还在崩」。
+3.4 判据局限（本轮不改 sha，只登记）：判据只数 `app-abort.txt`（path 断言），
+    不数 `app-abort-utf8.txt`。大肥鱼已定补丁四的运行时门要把**任何** `_dbus_check_is_valid_*` 都算红；
+    建议下一版判据把 abort 计数扩到 `app-abort-*.txt` 全体（属放宽检测面，不改判定串，需重签）。
+
+FACT（单列，不入判定；排在判定段之前，保证末行是 EXIT）
+STALE_NODE：OLD=66，NEW=48（|差|/max=27%，未达 skew 线「两件>0 且 max≥1000 且 |差|/max≥0.5」，不出 STALE_NODE_SKEW）
+ERRORS：OLD=170，NEW=93；UNKNOWN_METHOD 0/0；THREADS_DIED 0/0；NULL_CHILD_REFS 0/0
+CLEAR_CONTROLS：OLD=0（轮转截断），NEW=563；REGISTER_LINES：OLD=0（同因），NEW=57,332
+
+四、判定与终态
+VERDICT=NEW_STILL_ABORTS
+REASON=旧臂参照窗红（SERVICE_LOST=16）→ 新臂补丁三仍崩：path 断言 0、UTF-8 断言 1、SERVICE_LOST=2 ⇒ 不上常驻
+终态（已核）：shim ac1ac2ec… / 839,008 B、managed cd9b633b…、FRESH=3、几何 600×518+144,96、
+app 4179125、回滚件在位未执行、trace env 0。
+下一步（大肥鱼已定 A 案）：补丁四做**类级修法**——读侧构建 reply 期间持 `g_nodes_lock`、
+全程只用 `_locked` 系列访问（path/name/role/desc/text/value/ifaces 全套），
+持锁区不得调用任何会加锁的函数；B 案（双缓冲＋原子换表）本轮不上。
+补丁四出件前必须先过：静态门 D1=0 **且** D2=0，运行时门把任何 `_dbus_check_is_valid_*` 都算红。
+EXIT=1

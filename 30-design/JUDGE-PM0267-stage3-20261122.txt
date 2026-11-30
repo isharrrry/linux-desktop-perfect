@@ -1,0 +1,64 @@
+PM-0267 stage 3 判词（质量，2026-11-22）
+窗口 /home/links-dev/deploy-artifacts/pm0267/win-20261122-121711（12:17:11→12:20:49，:10 已交回）
+判据 pm0267-stable-id-judge-v1.py = ae4fe68a…（大肥鱼 11-22 签，本窗一字未改）
+判据输入 F2-judge.txt = 76bf5400…（112 NODE）/ F3-judge.txt = cc640d9f…（118 NODE + 6 REBUILD）
+判据输出 judge-F2-F3.txt = 7687a4a9…
+质量独立复核：同一签名判据重跑 F2-judge/F3-judge，与 7687a4a9… 逐字节相同（diff=IDENTICAL，RC=0）；
+另一套独立脚本（pm0267-qa-crosscheck.py = 48f33724…）按 id 与 (role,name) 两路复算，数字与判据一致。
+
+一、标识稳定（主判：F2 → F3，点文件行插入 6 个节点）
+- ID_STABILITY matched=85 mismatch=0 rebuilt=1；ID_REUSE=0；ID_REUSE_AFTER_DELETE=0
+- CTL_BASELINE compared=112 mismatch=27（按 walk 序对齐暴露 27 处错配，例 ctl=85 从 scroll bar 变 text/a.txt）
+  ⇒ 新标识有判别力，「同快照内唯一」这条路被堵死。
+- G4 unchanged=86 ids_kept=85 added=5 removed=0
+- 独立复核：F2/F3 共享 id 112 个全保持、退休 id 0、退休 id 被复用 0；ctl 重排 27 处。
+- 必须说清的一处键：text/a.txt 在 F3 有两个节点（旧 ctl_106 仍在、新增 ctl_114）。G2 见 id 集合不等，
+  因 F3 输入含日志里的 REBUILD role=text name=a.txt 而豁免并记 FACT；旧 id 106 未被新节点占用。
+- 语义级只出 FACT：push button/打开 '之前'|'之后' 各 22 个 FOCUSABLE 候选（SEM_UNSTABLE）——
+  正说明语义键不足以对位，稳定只能靠句柄 id。
+- VERDICT=PASS_STABLE_ID
+
+二、取数方法的缺陷（①② 曾判 SAME_SNAPSHOT，重取后补正）——不算件缺陷
+- S1(12:17:36) 与 S2(12:17:45) 的 NODE 行逐字相同（5760d3f9… 同 sha，只差首行时间戳）；
+  判据 judge-s1-s2-control.txt = 24635fd3… → VERDICT=SAME_SNAPSHOT / EXIT=4。
+  原因：两拍之间驱动没有产生任何可观测变化（树、walk 序、语义位都没动），是取数方法问题，不是件缺陷。
+- 补正：重启实例（PHASE2 12:18:43→12:19:01）后按「先点提交信息框（F2，42/112 带位）→ 再点文件行（F3，44/118）」重取；
+  两拍有树变+顺序变，判据才可判。S1/S2/S3 只作对照留档，不参与判定。
+- 代价记录：本窗为此多花一次重启（12:18:43→12:19:01，18 s）。
+
+三、语义位补测（Tab / 拖拽 / 多窗）
+- Tab（F3→F4）：118 个 id 全同；3 个 a.txt 相关节点掉 FOCUSED、保留 FOCUSABLE|SELECTABLE|SELECTED
+  （丢位 3、到基线 0）。语义位随驱动实时变且未回落基线。判据在 F3→F4 判 UNASSERTABLE/4
+  （既无树变也无顺序变，G1 不许同快照自证）⇒ 这一对只作「零回落」回归哨兵，不作通过证据。
+- 拖拽（F4→F5）：112 个共享 id 全保持；6 个 id 退休、20 个新 id（其中 11 个带 FOCUSABLE）；退休 id 未被复用（0）。
+  判据在这一对不适用：G2 按 (role,name) 配对，重名多实例变化（scroll bar 12→18、text/a.txt 两实例减回一个）
+  会把「删掉一个同名节点」读成 id 漂移。故拖拽只给 id 级事实，不给判据判词。
+  该区间 REBUILD 增量未提取，「id 变化是否都被事件覆盖」记未观测。
+- 多窗（F8）：右键弹出第二窗 win_20002d（frame），窗内注册控件 0 个 ⇒ 跨窗同号 UNASSERTABLE（无节点可选）。
+  另记：句柄是每窗计数器，裸数字跨窗重复属设计预期，跨窗门必须按 (窗口,句柄) 判、不能按裸数字；该门未实现。
+- F1 弃用：12:19:01 刚起窗时只注册到 10 个节点（root+9 窗口节点，ctl_nodes=0），属启动未注册完；弃用，不凑轮次。
+- 语义位读数：F2 42/112、F3 44/118、F4 44/118、F5 53/132。
+
+四、回滚与现役终态
+- 窗内件：shim ac1ac2ec…（未动，SHIM_UNCHANGED=1）、托管 9296910e…（12:17:12 装入，本窗重启 2 次）
+- 回滚：12:20:31→12:20:49，ROLLBACK_MANAGED_OK=1；质量独立核盘：
+  /home/links-dev/stpkg/SourceTree/app-3.4.15/UiaBridge.dll = e23a659a…（22,528 B）
+  /home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/libwpfwin32.so = ac1ac2ec…
+- 双 FRESH：PresentationCore inode=4757622、libwpfwin32 inode=4757507，pid=3856269
+- 几何 600×518+144,96、X10_RC=0、WINDOW=2097158
+- 结论：本批「不换现役件」成立——终态与窗前进完全相同（e23a659a… + ac1ac2ec…）。
+
+五、未观测 / 已翻账的旧项（每条给证据或缺口）
+- 跨窗同号：UNASSERTABLE（win_20002d 控件 0 个）；跨窗串号门未实现（判据 v1 §7）。
+- 重启前后：已观测到「句柄每实例重来」（ID_RESET_AFTER_RESTART=1，phase2 启动再次 REBUILD … ctl=1；
+  S3 与 F3 的 NODE 行只差 2 行 ⇒ 两实例重建出几乎相同的 id）；「跨重启沿用旧 id」按设计不承诺，未观测。
+- REBUILD 实件：本窗已出（日志 6 条、F3 输入含同 6 条）。但只在「新增节点」上验过；
+  「旧 id 退休—新 id 顶替」是否也被事件覆盖，未观测（拖拽区间增量未提取）。
+- 判据输入接缝（本窗新发现，PIT 候选）：原始快照 F2.txt/F3.txt 尾部各有 10 行 CTL_BASELINE_* 元数据，
+  签名判据按格式不合规判 UNASSERTABLE/4（质量首跑踩到，留 QA-RECHECK-20261122.txt = ae69265d…）。
+  以后判据只喂 NODE 抽取件（F2-judge/F3-judge），或把元数据一律写成 # 注释行。
+
+判定
+VERDICT=PASS_STABLE_ID
+EXIT_SCOPE=F2→F3 两拍主判；第五节的 UNASSERTABLE 项不计入本行
+EXIT=0

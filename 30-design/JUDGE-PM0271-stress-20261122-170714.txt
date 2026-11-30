@@ -1,0 +1,52 @@
+PM-0271 空路径竞态：600 s 并发压测判词（窗口 win-stress-20261122-170714）
+============================================================================
+判据   pm0271-race-stress-judge-v4.py        = e228c01e… / 356 行（--selftest 11/11）
+客户端 pm0271-race-stress-client-v4.py       = fe469f7d… / 604 行
+契约   PM-0271-RACE-STRESS-CRITERIA-v4-…md   = 498c6d70… / 62 行
+窗脚本 pm0271-stress-window.sh               = c13ccab1…（字面量字节转义修复后）
+复算   我重跑判据 v4 的输出与窗内 judge-output.txt = 66abfd53… 逐字节相同（diff -q 无输出）
+
+一、取数有效性（六门全过才允许判被测件）
+① 证据齐：old/new 各三份，六件全在。old/app-abort.txt = e3b0c442…（0 字节空文件，见第二节）
+② 形状门：old/new 的 LOAD_SHAPE 均 = pyatspi-fulltree-v2
+③ 客户端门：client_exc = 0 / 0；client_calls = 1,084,881 / 1,027,584（均 >0）
+④ 最低量：603 / 602 s（≥600）；调用 1.08M / 1.03M（≥200k）；线程 2 / 2（≥2）；
+   TREE_CHANGES = 422 / 394（≥150）
+⑤ 公平门：Δseconds = 0.17%（≤10%）；Δcalls = 5.28%（≤20%）
+⑥ 判据 sha 与窗内 run.txt 记录的 JUDGE_SHA/CLIENT_SHA/CRITERIA_SHA 一致（= 上面三件）
+⇒ 取数有效，允许判被测件。
+
+二、旧件 ac1ac2ec…：红（判据判红成立）
+SERVICE_LOST = 16（8 次崩溃 × 2 条线程）⇒ 旧件红。abort=0、NULL_CHILD_REFS=0，红由服务丢失独立支撑。
+崩溃实测 8 次（run.txt: ABORTS=8 / RESTARTS=8），但 app-abort.txt 为 0 字节，原因已查明：
+  17:17:16 重启触发 copytruncate（launcher 阈值 500 MB），本段 delta 被截走——
+  取数侧 APP_LOG_OFFSET=358,865,516 > APP_LOG_END=3,996,864，尾部切片为空；
+  CLEAR_CONTROLS=0 / REGISTER_LINES=0 同因此为 0，不是「没有树变」（TREE_CHANGES=422 由 churn 侧独立记录）。
+8 条断言从轮转归档 a0da6199… 找回：old/app-abort.recovered.txt = 1b08f0d2… / 8 行，
+逐条 pid 与本窗 8 个实例对得上，并显式排除 14:58 的 dbus[3958385]。原 app-abort.txt 未替换。
+口径：旧件的红以 SERVICE_LOST=16 为准；恢复件只作旁证，**不得写成 app-abort.txt=8**。
+
+三、新件 abfcd54f…：仍崩（不许上常驻）
+abort = 10（app-abort.txt = 52157d7d… / 10 行，首条 pid 4083394）、SERVICE_LOST = 20、
+NULL_CHILD_REFS = 0、client_exc = 0。
+崩溃率与旧件同量级（8 vs 10，同为 600 s；该量级统计上不可区分）——
+既不许读成「更糟」，也不许读成「有改善」；唯一结论是：**补丁一没关住这条竞态**。
+⇒ 判 NEW_STILL_ABORTS/1，不换件。
+
+四、终态与下一步
+未换件。shim = ac1ac2ec… / 839,008 B、managed = cd9b633b…、FRESH = 3、
+几何 600×518+144,96、app = 4104762、回滚件在位、一条命令 580e0b1c… 未执行。
+下一步（需大肥鱼一句话）：补丁二 libwpfwin32.pm0271b.so = 92b000b9… / 843,208 B
+（commit 57dd6608…，+29/−8，覆盖 AddAccessible 信号 :983 与 Cache.GetItems :1078）需同参数重跑。
+建议：旧件的红已成立且与补丁二无关（同窗脚本、同形状、同负载、同一断言），
+重跑只需新件 600 s；若大肥鱼要求两件都重跑，则整轮再走一次。判据/客户端/契约 sha 不变。
+
+FACT（单列，不入判定）
+STALE_NODE：OLD = 66，NEW = 62（|差|/max = 6%，未达 skew 线「两件 >0 且 max≥1000 且 |差|/max≥0.5」，故不出 STALE_NODE_SKEW 行）
+ERRORS：OLD = 170，NEW = 202；UNKNOWN_METHOD 0 / 0；THREADS_DIED 0 / 0
+CLEAR_CONTROLS：OLD = 0（轮转截断），NEW = 442；REGISTER_LINES：OLD = 0（同因），NEW = 44,143
+  ⇒ 中文字面量字节转义修复生效（新件非 0，旧件为 0 已由 offset>end 解释）
+
+VERDICT=NEW_STILL_ABORTS
+REASON=旧件红（SERVICE_LOST=16）→ 新件 abfcd54f… 同负载仍 abort=10、SERVICE_LOST=20 ⇒ 补丁一未关住竞态，不上常驻
+EXIT=1

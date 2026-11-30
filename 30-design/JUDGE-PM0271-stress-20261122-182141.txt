@@ -1,0 +1,66 @@
+PM-0271 读侧裸指针竞态：补丁四窗正式判词（窗口 win-stress-20261122-182141）
+==============================================================================
+判据 `pm0271-race-stress-judge-v4.py` = `e228c01e…` / 356 行（--selftest 11/11）
+客户端 `pm0271-race-stress-client-v4.py` = `fe469f7d…` / 604 行
+契约 `PM-0271-RACE-STRESS-CRITERIA-v4-20261122.md` = `498c6d70…` / 62 行
+窗脚本 `548319ed…`（v5-utf8-split；`WINDOW_SCRIPT_SHA` 已写进 new/run.txt）
+复算：我重跑判据 v4 的输出与窗内 `judge-output.txt` = `dbfd70ad…` **逐字节相同**（diff -q 无输出）
+本件结构按大肥鱼 stage 2 要求排成四段；先前那版（含独立「取数有效性」段）留档
+`…-182141-v1-superseded.txt`，**数据一字未改**，只重排段落。
+
+一、演进（三个补丁各自结局，不许只写最终结论）
+① 补丁一 `abfcd54f…` / commit `51b2fcd4…`：600 s 内仍崩，`NEW_STILL_ABORTS/1`
+   （abort=10、`SERVICE_LOST=20`；旧件红 `SERVICE_LOST=16`）⇒ 判词 `98fdf2ff…`。
+   静态门实测 D1=2（`atspi_emit_add_accessible:983`、`atspi_reply_cache_items:1078` 裸 path）。
+② 补丁二 `92b000b9…` / commit `57dd6608…`：**自死锁**，`UNASSERTABLE/4`、**该窗读数作废**
+   （`[UIA] tick=0`、`GetItems` 无应答、进程活着；`g_nodes_lock` 非递归、锁内再锁）
+   ⇒ 附注 `42980034…`。静态门实测 D2=2（`set_text_value:2265`、`set_value:2313` → `note_ifaces`
+   → `emit_add_accessible:1039` → `safe_path:903`）。
+③ 补丁三 `5ed6c1d3…` / commit `037bd06d…`：锁序拆分成功，**path 竞态关掉**（全窗
+   `_dbus_check_is_valid_path`=0），但暴露同一类读侧裸指针的另一半——`_dbus_check_is_valid_utf8`
+   1 次（崩前 `Properties.Get … prop=Name`，撕的是 `n->name`）⇒ `NEW_STILL_ABORTS/1` ⇒ `15da623d…`。
+④ 补丁四 `7dce43e4…` / commit `6e038f49…`：本窗 `PASS_RACE_FIXED/0`（见第三节）。
+   静态门 D1=0、D2=0、D3=0（D3 自动报 2 处，均核为「调用方已持锁」误报：`atspi_reply_cache_items`
+   的入口在 `:1191` lock／`:1193` unlock 之间与 handler `:1238`→`:1250` 锁内；
+   `atspi_emit_add_accessible` 只经 `atspi_note_ifaces` 的 `:2269`/`:2317` 锁区进入）。
+
+二、旧件红（`ac1ac2ec…`，标 `OLD_ARM=REFERENCE`，**非同窗配对**）
+旧臂取自 `win-stress-20261122-170714/old`（`run.txt`=`649c7e1a…`、`client-stats.txt`=`9b80c855…`），
+与本窗新臂不是同窗配对；公平门是「参照臂 vs 本窗新臂」。
+读数：603 s / 1,084,881 调用 / 422 拍 / `ABORTS=8` / `RESTARTS=8` / `SERVICE_LOST=16` /
+`NULL_CHILD_REFS=0` / `CLIENT_EXC=0`。
+红成立由 **`SERVICE_LOST=16`** 支撑。口径：`app-abort.txt` = `e3b0c442…`（0 字节）是 17:17:16
+copytruncate 轮转截走本段 delta 所致，8 条断言恢复件 `1b08f0d2…` 只作旁证，
+**不得写成 `app-abort.txt=8`**（沿用 `98fdf2ff…` 判词第二节口径）。
+
+三、补丁四判定：`PASS_RACE_FIXED/0`（path 与 UTF-8 分开写）
+判定依据（六门全过）：证据齐（new 三份断言单列全为 0 字节）；`LOAD_SHAPE` 两臂均
+`pyatspi-fulltree-v2`；`CLIENT_EXC`=0/0 且 client_calls=1,084,881/1,155,400；603/603 s、2/2 线程、
+`TREE_CHANGES`=422/520；公平门 Δseconds=0.00%、Δcalls=6.07%；三件 sha 与 run.txt 一致。
+3.1 path 竞态：**已关**。`_dbus_check_is_valid_path` 全窗 0（`app-abort.txt`=`e3b0c442…`）；
+    本窗确有大量清空（`CLEAR_CONTROLS=575`），不是没触发。
+3.2 UTF-8 竞态：**已关**。`_dbus_check_is_valid_utf8` 全窗 0（`app-abort-utf8.txt`=`e3b0c442…`，
+    `UTF8_LINES=0`），全变体合集 `app-assert-dbuscheck.txt` 也 0（`DBUSCHECK_LINES=0`）。
+    ⇒ 补丁三暴露的 `n->name` 撕裂本窗不再出现，补丁四 A 案（读侧锁内构建 reply）有效。
+3.3 三数：`ABORTS=0`、`NULL_CHILD_REFS=0`、`SERVICE_LOST=0`；`UNKNOWN_METHOD=0`（只记 FACT）。
+3.4 代价（大肥鱼 18:2x 口径，FACT）：新 1,916.1 calls/s vs 旧 1,799.1（**+6.50%**，更快），
+    clears/拍 1.106（参照 `173053/old` 1.108，非同窗），**未低于 20%** ⇒ 不适用「代价待评」。
+3.5 常驻已执行（用户授权）：shim `7dce43e4…` / 843,208 B、managed `cd9b633b…` / 22,528 B、
+    app `49541`（上机时 16500）、`FRESH`=3、几何 600×518+144,96；20 s 探测 41,086 调用 / 0 异常。
+
+四、回滚可用性（本批不回滚，但必须现在就能退）
+回滚件在位未执行：`deploy-p4-20261122-183357/rollback-libwpfwin32.so.ac1ac2ec` = `ac1ac2ec…` / 839,008 B。
+回滚命令与核验写在 `deploy-p4-20261122-183357/POST-DEPLOY.md` = `429f4397…` / 57 行 / CR=0
+（19:14 更新版；旧版留档 `POST-DEPLOY.md.bak-20261122-191437` = `b5b29bee…` / 35 行）：
+回滚后必须核 `ac1ac2ec…`（sha 逐字节）、`FRESH`=3、几何 600×518+144,96；
+几何归位用 `xdotool windowsize/windowmove`——`wmctrl` 在本机 `:10` 无效（无 EWMH 窗口管理器，静默失败），
+且归位后四条（`600`/`518`/`144`/`96`）不满足任一条即 `exit 9`，不许靠眼看。
+两个旧固定值已失效、下次开窗前必须改（本轮不阻塞）：`pm0271-stress-window.sh` 的 `OLD_SHA` 仍钉
+`ac1ac2ec…`（现基线 `7dce43e4…`，跑它会 `need_sha` 安全失败）；`pm0271-deploy-abfcd54f.sh` 仍钉
+自锁件 `92b000b9…`（dry-run 已被自保护挡下）。
+
+FACT（单列，不入判定）
+STALE_NODE：OLD=66 NEW=43（|差|/max=35%，未达 skew 线「两件>0 且 max≥1000 且 |差|/max≥0.5」）
+ERRORS：OLD=170 NEW=86；CLEAR_CONTROLS：OLD=0（轮转假零）NEW=575；REGISTER_LINES：OLD=0（同因）NEW=58,644
+VERDICT=PASS_RACE_FIXED
+EXIT=0
