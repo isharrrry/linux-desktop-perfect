@@ -52,9 +52,11 @@ if (!useUia) {
 }
 const after = useUia ? uiaReadout : latestReadout('ACC-027');
 // 真树没拿到时的现场（SCR-07 实测：钩子写出 {"error":"timeout: MainWindow 未在 60 s 内出现"}）
+const uiaDetail = String((uiaData?.diff || []).map((d) => (typeof d === 'string' ? d : d.detail || JSON.stringify(d)))[0] || '无读数')
+  .replace(/^真树未导出：/, '');
 const uiaFailNote = useUia
   ? null
-  : `真树未导出：${(uiaData?.diff || []).map((d) => (typeof d === 'string' ? d : d.detail || JSON.stringify(d)))[0] || '无读数'}`;
+  : `真树未导出：${uiaDetail}${scr === 'SCR-07' ? '（SCR-07 的窗口由 WinForms 提供，依赖 ACC-028）' : ''}`;
 const env = {
   scr,
   selftest: selfLine,

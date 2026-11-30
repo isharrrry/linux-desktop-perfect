@@ -113,6 +113,15 @@ try {
 
 const failed = steps.filter((s) => !s.ok);
 const diff = failed.map((s) => `${s.step} 失败：${JSON.stringify(s).slice(0, 240)}`);
+// 【2026-11-30】笔画没画上时把应用侧第一手现场写进读数：
+//   实测根因是**指针一进 InkCanvas 就崩**（Unhandled exception: InvalidCastException @
+//   PenCursorManager.GetPenCursor → BitmapVisualManager.Render 的
+//   QueryInterface(IID_IMILRenderTargetBitmap) 返回 E_NOINTERFACE），窗口随之消失，
+//   截图从 ~15 KB 掉到 324 B 的纯色图 —— "画面被打空"就是这个崩溃，不是笔画生效。
+{
+  const crashLine = (app?.trace?.() || '').split('\n').find((l) => /Unhandled exception/.test(l)) || null;
+  if (crashLine && failed.length) diff.push(`应用日志：${crashLine.trim()}（崩溃 ⇒ 窗口消失，截图变纯色）`);
+}
 if (startupError) {
   diff.push(`应用起不来：${String(startupError).slice(0, 240)}`);
   diff.push('缺口：InkCanvas 的笔输入走 PenImc 的 COM 面，Linux 上无 COM ⇒ D-013');

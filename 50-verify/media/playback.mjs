@@ -140,6 +140,14 @@ const { startXvfb, waitDisplay, startApp, findWindow, waitMapped, sleep, DOTNET_
   // 【K-011-解4】观测失效（树文件在整段重试里没被重写过）⇒ 不能把"状态没变"当成实现失败。
   const scStep = steps.find((s) => s.step === 'state_changes');
   const obsInvalid = !!(scStep && scStep.observation_valid === false);
+  // 【2026-11-30】观测失效时把**应用侧第一手现场**写进读数：本次实测是「首次指针交互即崩」
+  //   （Unhandled exception: InvalidCastException @ PenCursorManager.GetPenCursor →
+  //    BitmapVisualManager.Render 的 QueryInterface(IID_IMILRenderTargetBitmap) 失败）。
+  //   崩溃后 LdpA11y 的重复导出停了、点击自然读不到状态 —— 这与"状态机没动"是两件事，
+  //   必须在读数里分开写，否则会被误读成实现缺口。
+  const crashLine = obsInvalid
+    ? (app?.trace?.() || '').split('\n').find((l) => /Unhandled exception/.test(l)) || null
+    : null;
   globalThis.__ldpPlaybackRan = true;   // 【K-006】标记真检查已执行，避免下面那个占位 finish 覆盖它
   finish({
     acc: 'ACC-022', started, env: { ...env, dotnet_root: DOTNET_ROOT, steps },
@@ -161,6 +169,7 @@ const { startXvfb, waitDisplay, startApp, findWindow, waitMapped, sleep, DOTNET_
     ].join(''),
     diff: [
       ...missingNotes,
+      ...(crashLine ? [`应用日志：${crashLine.trim()}（崩溃后树不再重写 ⇒ 状态读数无观测基础）`] : []),
       ...bad.map((s) => `${s.step} 失败：${JSON.stringify(s).slice(0, 240)}`),
     ],
   });
