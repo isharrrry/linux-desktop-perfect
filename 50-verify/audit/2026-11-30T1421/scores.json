@@ -1,0 +1,42 @@
+{
+  "linux-desktop-perfect": {
+    "score": 72.2,
+    "completion": 0.9,
+    "effective_weight": 76.0,
+    "layers": {
+      "completion": {
+        "score": 26.9,
+        "max": 30.0,
+        "pct": 89.6
+      },
+      "quality": {
+        "score": 8.0,
+        "max": 16.0,
+        "pct": 50.0
+      },
+      "shell": {
+        "score": 20.0,
+        "max": 30.0,
+        "pct": 66.7
+      }
+    },
+    "scores100": {
+      "weighted_completion": 90.0,
+      "gated_line_ratio": 96.9,
+      "build_registry_ratio": 80.0,
+      "defect_density": null,
+      "fix_closure_rate": null,
+      "reopen_proxy": 0.0,
+      "regression_proxy": 100.0,
+      "test_strength": null,
+      "release_ready": 0.0,
+      "doc_completeness": 100.0,
+      "contribution_path": 100.0,
+      "silence_days": 100.0,
+      "bus_factor": 100.0
+    },
+    "triggers": [
+      "R4 当前版本未发布 / 版本三处不一致"
+    ]
+  }
+}
