@@ -430,7 +430,7 @@ make_icon() { # 自产图标：几何窗口框 + 圆点（无任何第三方 log
     -stroke '#ffffff' -strokewidth 10 -fill none -draw 'rectangle 64,84 192,176' \
     -stroke '#ffffff' -strokewidth 8 -draw 'line 64,112 192,112' \
     -stroke none -fill '#ffffff' -draw 'circle 188,52 188,68' \
-    -strip "$out"
+    -strip -depth 8 "$out"
   [ -s "$out" ] || die "图标生成失败：$out"
   say "  图标：$(identify -format '%wx%h' "$out") → $(basename "$out")"
 }
