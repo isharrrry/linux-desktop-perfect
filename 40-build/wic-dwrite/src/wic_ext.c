@@ -87,7 +87,8 @@ WIC_PROXY_NOSTUB(IWICComponentFactory_CreateMetadataWriterFromReader_Proxy)
 WIC_PROXY_NOSTUB(IWICComponentFactory_CreateQueryWriterFromBlockWriter_Proxy)
 WIC_PROXY_NOSTUB(IWICFastMetadataEncoder_Commit_Proxy)
 WIC_PROXY_NOSTUB(IWICFastMetadataEncoder_GetMetadataQueryWriter_Proxy)
-WIC_PROXY_NOSTUB(IWICFormatConverter_Initialize_Proxy)
+/* IWICFormatConverter_Initialize_Proxy 已由 wic_proxy.c 提供真实现（ACC-023：Ink 笔刷光标
+ * 走 `FormatConvertedBitmap`，E_NOINTERFACE 桩会让 `PenCursorManager.GetPixels` 崩进程）。 */
 WIC_PROXY_NOSTUB(IWICImagingFactory_CreateBitmapClipper_Proxy)
 WIC_PROXY_NOSTUB(IWICImagingFactory_CreateBitmapFlipRotator_Proxy)
 WIC_PROXY_NOSTUB(IWICImagingFactory_CreateBitmapFromHBITMAP_Proxy)

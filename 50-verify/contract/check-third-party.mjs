@@ -103,7 +103,7 @@ for (const { rel } of binaries) {
   ok.push(rel);
 }
 
-const licDir = path.join(ROOT, 'licenses');
+const licDir = path.join(ROOT, '00-admin', 'licenses');
 const licFiles = fs.existsSync(licDir) ? fs.readdirSync(licDir) : [];
 const licWithSpdx = licFiles.filter((f) => {
   if (f === 'README.md') return false;
@@ -121,7 +121,7 @@ const lines = [
   CHECK_SHA
     ? `sha256 一致: ${ok.length - shaDrift.length}` + (shaDrift.length ? ` / 不符 ${shaDrift.length}` : '')
     : 'sha256: 跳过（--no-sha）',
-  `licenses/: ${licFiles.length} 个文件（带首行 SPDX: ${licWithSpdx.length}；索引 README.md 除外）`,
+  `00-admin/licenses/: ${licFiles.length} 个文件（带首行 SPDX: ${licWithSpdx.length}；索引 README.md 除外）`,
   `verdict=${verdict}`,
 ];
 

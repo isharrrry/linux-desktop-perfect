@@ -1,0 +1,778 @@
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+[Detaching after vfork from child process 424131]
+[Detaching after vfork from child process 424135]
+[Detaching after vfork from child process 424139]
+[Detaching after vfork from child process 424140]
+[Detaching after vfork from child process 424141]
+[Detaching after vfork from child process 424142]
+[Detaching after vfork from child process 424143]
+[Detaching after vfork from child process 424146]
+[Detaching after vfork from child process 424147]
+[Detaching after vfork from child process 424148]
+[Detaching after vfork from child process 424149]
+[Detaching after vfork from child process 424150]
+[Detaching after vfork from child process 424151]
+[Detaching after vfork from child process 424152]
+[Detaching after vfork from child process 424154]
+[Detaching after vfork from child process 424156]
+[Detaching after vfork from child process 424160]
+[Detaching after vfork from child process 424161]
+[Detaching after vfork from child process 424162]
+[Detaching after vfork from child process 424165]
+[Detaching after vfork from child process 424166]
+[Detaching after vfork from child process 424178]
+[Detaching after vfork from child process 424187]
+[Detaching after vfork from child process 424192]
+[Detaching after vfork from child process 424199]
+[Detaching after vfork from child process 424205]
+[Detaching after vfork from child process 424206]
+[Detaching after vfork from child process 424211]
+[Detaching after vfork from child process 424212]
+[Detaching after vfork from child process 424213]
+[Detaching after vfork from child process 424216]
+[Detaching after vfork from child process 424217]
+[Detaching after vfork from child process 424220]
+[Detaching after vfork from child process 424224]
+[Detaching after vfork from child process 424227]
+[Detaching after vfork from child process 424566]
+[Detaching after vfork from child process 424567]
+
+Thread 23 "dotnet" received signal SIGABRT, Aborted.
+[Switching to Thread 0x7ff13e3ff640 (LWP 424129)]
+__pthread_kill_implementation (no_tid=0, signo=6, threadid=140674108225088) at ./nptl/pthread_kill.c:44
+44	./nptl/pthread_kill.c: 没有那个文件或目录.
+Undefined command: "thread23".  Try "help".
+Undefined command: "btfull".  Try "help".
+Undefined command: "infothreads".  Try "help".
+Undefined command: "threadapplyallbt".  Try "help".
+Undefined command: "infothreads".  Try "help".
+
+Thread 43 (Thread 0x7fe2c1bff640 (LWP 424571) ".NET File Watch"):
+#0  __GI___libc_read (nbytes=32768, buf=0x7ff1a636f440, fd=438) at ../sysdeps/unix/sysv/linux/read.c:26
+#1  __GI___libc_read (fd=438, buf=0x7ff1a636f440, nbytes=32768) at ../sysdeps/unix/sysv/linux/read.c:24
+#2  0x00007ffff7a8c97e in SystemNative_Read () from /home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.NETCore.App/10.0.12/libSystem.Native.so
+#3  0x00007fff7c1e43ab in ?? ()
+#4  0x0000000000000000 in ?? ()
+
+Thread 42 (Thread 0x7fe2e4bff640 (LWP 424504) ".NET System Eve"):
+#0  0x00007ffff7918d1f in __GI___poll (fds=0x7fe2e4bfe6f0, nfds=2, timeout=-1) at ../sysdeps/unix/sysv/linux/poll.c:29
+#1  0x00007ff176715de2 in wait_for_input.isra () from /home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/shcore.dll
+#2  0x00007ff176718740 in GetMessageW () from /home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/shcore.dll
+#3  0x00007fff81c79e53 in ?? ()
+#4  0x00007fe2e4bfea10 in ?? ()
+#5  0x00007fe2e4bfea10 in ?? ()
+#6  0x0000000000000001 in ?? ()
+#7  0x00007fe2e4bfed40 in ?? ()
+#8  0x00007fff82b66368 in ?? ()
+#9  0x00007fe2e4bfe930 in ?? ()
+#10 0x00007fff81c79e53 in ?? ()
+#11 0x00007fe2e4bfe9d0 in ?? ()
+#12 0x0000000000000001 in ?? ()
+#13 0x0000555559b05630 in ?? ()
+#14 0x0000000000600001 in ?? ()
+#15 0x00007fe2e4bfea10 in ?? ()
+#16 0x0000000000000000 in ?? ()
+
+Thread 41 (Thread 0x7fe2e69ff640 (LWP 424400) "dotnet"):
+#0  __futex_abstimed_wait_common64 (private=0, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x55555565daf0) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=0, abstime=0x0, clockid=0, expected=0, futex_word=0x55555565daf0) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x55555565daf0, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x00007ffff7893a01 in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0x55555565daa0, cond=0x55555565dac8) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0x55555565dac8, mutex=0x55555565daa0) at ./nptl/pthread_cond_wait.c:627
+#5  0x00007ffff7631612 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#6  0x00007ffff763123f in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#7  0x00007ffff7635cd0 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#8  0x00007ffff7635fb3 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#9  0x00007ffff7421cf2 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#10 0x00007ffff741d1d4 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#11 0x00007ffff7475164 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#12 0x00007fff7adbe54a in ?? ()
+#13 0x0000000000000001 in ?? ()
+#14 0x00007fe2e69fed40 in ?? ()
+#15 0x00007fff799b4e10 in ?? ()
+#16 0x00007fe2e69fe8b0 in ?? ()
+#17 0x00007fff7adbe54a in ?? ()
+#18 0x00007fe2e69fe930 in ?? ()
+#19 0x0000000000000000 in ?? ()
+
+Thread 39 (Thread 0x7fe31a7fc640 (LWP 424223) "PrioritySchedul"):
+#0  __futex_abstimed_wait_common64 (private=0, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x7ff150027090) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=0, abstime=0x0, clockid=0, expected=0, futex_word=0x7ff150027090) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x7ff150027090, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x00007ffff7893a01 in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0x7ff150027040, cond=0x7ff150027068) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0x7ff150027068, mutex=0x7ff150027040) at ./nptl/pthread_cond_wait.c:627
+#5  0x00007ffff7631612 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#6  0x00007ffff763123f in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#7  0x00007ffff7635cd0 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#8  0x00007ffff7635fb3 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#9  0x00007ffff7421a62 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#10 0x00007ffff741d1d4 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#11 0x00007ffff75116b9 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#12 0x00007ffff7422acd in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#13 0x00007ffff741bae3 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#14 0x00007ffff72e5659 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#15 0x00007fff7a9d2725 in ?? ()
+#16 0x00007fe31a7fb6d0 in ?? ()
+#17 0x0000000000000001 in ?? ()
+#18 0x00007fe31a7fbd40 in ?? ()
+#19 0x00007fff79190cc0 in ?? ()
+#20 0x00007fe31a7fb6b0 in ?? ()
+#21 0x00007fff7a9d2725 in ?? ()
+#22 0x00007fe31a7fb730 in ?? ()
+#23 0x00007fff7abb2df0 in ?? ()
+#24 0x00007ff150025db0 in ?? ()
+#25 0xfffffffff74b0258 in ?? ()
+#26 0x00007fe31a7fb758 in ?? ()
+#27 0x00007fe31a7fbbf8 in ?? ()
+#28 0x0000000000000000 in ?? ()
+
+Thread 38 (Thread 0x7fe31affd640 (LWP 424222) "PrioritySchedul"):
+#0  __futex_abstimed_wait_common64 (private=0, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x7ff1500257a0) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=0, abstime=0x0, clockid=0, expected=0, futex_word=0x7ff1500257a0) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x7ff1500257a0, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x00007ffff7893a01 in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0x7ff150025750, cond=0x7ff150025778) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0x7ff150025778, mutex=0x7ff150025750) at ./nptl/pthread_cond_wait.c:627
+#5  0x00007ffff7631612 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#6  0x00007ffff763123f in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#7  0x00007ffff7635cd0 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#8  0x00007ffff7635fb3 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#9  0x00007ffff7421a62 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#10 0x00007ffff741d1d4 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#11 0x00007ffff75116b9 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#12 0x00007ffff7422acd in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#13 0x00007ffff741bae3 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#14 0x00007ffff72e5659 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#15 0x00007fff7a9d2725 in ?? ()
+#16 0x00007fe31affc6d0 in ?? ()
+#17 0x0000000000000001 in ?? ()
+#18 0x00007fe31affcd40 in ?? ()
+#19 0x00007fff79190cc0 in ?? ()
+#20 0x00007fe31affc6b0 in ?? ()
+#21 0x00007fff7a9d2725 in ?? ()
+#22 0x00007fe31affc730 in ?? ()
+#23 0x00007fff7abb2df0 in ?? ()
+#24 0x00007ff150024470 in ?? ()
+#25 0xfffffffff74b0258 in ?? ()
+#26 0x00007fe31affc758 in ?? ()
+#27 0x00007fe31affcbf8 in ?? ()
+#28 0x0000000000000000 in ?? ()
+
+Thread 37 (Thread 0x7fe31b7fe640 (LWP 424221) "PrioritySchedul"):
+#0  __futex_abstimed_wait_common64 (private=0, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x7ff150023e60) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=0, abstime=0x0, clockid=0, expected=0, futex_word=0x7ff150023e60) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x7ff150023e60, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x00007ffff7893a01 in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0x7ff150023e10, cond=0x7ff150023e38) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0x7ff150023e38, mutex=0x7ff150023e10) at ./nptl/pthread_cond_wait.c:627
+#5  0x00007ffff7631612 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#6  0x00007ffff763123f in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#7  0x00007ffff7635cd0 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#8  0x00007ffff7635fb3 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#9  0x00007ffff7421a62 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#10 0x00007ffff741d1d4 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#11 0x00007ffff75116b9 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#12 0x00007ffff7422acd in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#13 0x00007ffff741bae3 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#14 0x00007ffff72e5659 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#15 0x00007fff7a9d2725 in ?? ()
+#16 0x00007fe31b7fd6d0 in ?? ()
+#17 0x0000000000000001 in ?? ()
+#18 0x00007fe31b7fdd40 in ?? ()
+#19 0x00007fff79190cc0 in ?? ()
+#20 0x00007fe31b7fd6b0 in ?? ()
+#21 0x00007fff7a9d2725 in ?? ()
+#22 0x00007fe31b7fd730 in ?? ()
+#23 0x00007fff7abb2df0 in ?? ()
+#24 0x00007ff150022b80 in ?? ()
+#25 0xfffffffff74b0258 in ?? ()
+#26 0x00007fe31b7fd758 in ?? ()
+#27 0x00007fe31b7fdbf8 in ?? ()
+#28 0x0000000000000000 in ?? ()
+
+Thread 36 (Thread 0x7fe31bfff640 (LWP 424219) "PrioritySchedul"):
+#0  __futex_abstimed_wait_common64 (private=0, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x7ff150022570) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=0, abstime=0x0, clockid=0, expected=0, futex_word=0x7ff150022570) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x7ff150022570, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x00007ffff7893a01 in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0x7ff150022520, cond=0x7ff150022548) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0x7ff150022548, mutex=0x7ff150022520) at ./nptl/pthread_cond_wait.c:627
+#5  0x00007ffff7631612 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#6  0x00007ffff763123f in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#7  0x00007ffff7635cd0 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#8  0x00007ffff7635fb3 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#9  0x00007ffff7421a62 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#10 0x00007ffff741d1d4 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#11 0x00007ffff75116b9 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#12 0x00007ffff7422acd in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#13 0x00007ffff741bae3 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#14 0x00007ffff72e5659 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#15 0x00007fff7a9d2725 in ?? ()
+#16 0x00007fe31bffe6d0 in ?? ()
+#17 0x0000000000000001 in ?? ()
+#18 0x00007fe31bffed40 in ?? ()
+#19 0x00007fff79190cc0 in ?? ()
+#20 0x00007fe31bffe6b0 in ?? ()
+#21 0x00007fff7a9d2725 in ?? ()
+#22 0x00007fe31bffe730 in ?? ()
+#23 0x00007fff7abb2df0 in ?? ()
+#24 0x00007ff150021240 in ?? ()
+#25 0xfffffffff74b0258 in ?? ()
+#26 0x00007fe31bffe758 in ?? ()
+#27 0x00007fe31bffebf8 in ?? ()
+#28 0x0000000000000000 in ?? ()
+
+Thread 35 (Thread 0x7fe338ff9640 (LWP 424218) "PrioritySchedul"):
+#0  __futex_abstimed_wait_common64 (private=0, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x7ff150020c30) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=0, abstime=0x0, clockid=0, expected=0, futex_word=0x7ff150020c30) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x7ff150020c30, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x00007ffff7893a01 in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0x7ff150020be0, cond=0x7ff150020c08) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0x7ff150020c08, mutex=0x7ff150020be0) at ./nptl/pthread_cond_wait.c:627
+#5  0x00007ffff7631612 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#6  0x00007ffff763123f in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#7  0x00007ffff7635cd0 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#8  0x00007ffff7635fb3 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#9  0x00007ffff7421a62 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#10 0x00007ffff741d1d4 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#11 0x00007ffff75116b9 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#12 0x00007ffff7422acd in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#13 0x00007ffff741bae3 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#14 0x00007ffff72e5659 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#15 0x00007fff7a9d2725 in ?? ()
+#16 0x00007fe338ff86d0 in ?? ()
+#17 0x0000000000000001 in ?? ()
+#18 0x00007fe338ff8d40 in ?? ()
+#19 0x00007fff79190cc0 in ?? ()
+#20 0x00007fe338ff86b0 in ?? ()
+#21 0x00007fff7a9d2725 in ?? ()
+#22 0x00007fe338ff8730 in ?? ()
+#23 0x00007fff7abb2df0 in ?? ()
+#24 0x00007ff150013930 in ?? ()
+#25 0xfffffffff74b0258 in ?? ()
+#26 0x00007fe338ff8758 in ?? ()
+#27 0x00007fe338ff8bf8 in ?? ()
+#28 0x0000000000000000 in ?? ()
+
+Thread 34 (Thread 0x7fe3397fa640 (LWP 424215) "PrioritySchedul"):
+#0  __futex_abstimed_wait_common64 (private=0, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x7ff15001e880) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=0, abstime=0x0, clockid=0, expected=0, futex_word=0x7ff15001e880) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x7ff15001e880, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x00007ffff7893a01 in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0x7ff15001e830, cond=0x7ff15001e858) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0x7ff15001e858, mutex=0x7ff15001e830) at ./nptl/pthread_cond_wait.c:627
+#5  0x00007ffff7631612 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#6  0x00007ffff763123f in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#7  0x00007ffff7635cd0 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#8  0x00007ffff7635fb3 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#9  0x00007ffff7421a62 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#10 0x00007ffff741d1d4 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#11 0x00007ffff75116b9 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#12 0x00007ffff7422acd in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#13 0x00007ffff741bae3 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#14 0x00007ffff72e5659 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#15 0x00007fff7a9d2725 in ?? ()
+#16 0x00007fe3397f96d0 in ?? ()
+#17 0x0000000000000001 in ?? ()
+#18 0x00007fe3397f9d40 in ?? ()
+#19 0x00007fff79190cc0 in ?? ()
+#20 0x00007fe3397f96b0 in ?? ()
+#21 0x00007fff7a9d2725 in ?? ()
+#22 0x00007fe3397f9730 in ?? ()
+#23 0x00007fff7abb2df0 in ?? ()
+#24 0x00007ff150018620 in ?? ()
+#25 0xfffffffff74b0258 in ?? ()
+#26 0x00007fe3397f9758 in ?? ()
+#27 0x00007fe3397f9bf8 in ?? ()
+#28 0x0000000000000000 in ?? ()
+
+Thread 31 (Thread 0x7fe33affd640 (LWP 424159) "PrioritySchedul"):
+#0  __futex_abstimed_wait_common64 (private=0, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x7ff14c010914) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=0, abstime=0x0, clockid=0, expected=0, futex_word=0x7ff14c010914) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x7ff14c010914, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x00007ffff7893a01 in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0x7ff14c0108c0, cond=0x7ff14c0108e8) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0x7ff14c0108e8, mutex=0x7ff14c0108c0) at ./nptl/pthread_cond_wait.c:627
+#5  0x00007ffff7631612 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#6  0x00007ffff763123f in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#7  0x00007ffff7635cd0 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#8  0x00007ffff7635fb3 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#9  0x00007ffff7421a62 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#10 0x00007ffff741d1d4 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#11 0x00007ffff75116b9 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#12 0x00007ffff7422acd in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#13 0x00007ffff741bae3 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#14 0x00007ffff72e5659 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#15 0x00007fff8157f3bb in ?? ()
+#16 0x0000000000000000 in ?? ()
+
+Thread 30 (Thread 0x7fe33b7fe640 (LWP 424158) "PrioritySchedul"):
+#0  __futex_abstimed_wait_common64 (private=0, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x7ff14c00f150) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=0, abstime=0x0, clockid=0, expected=0, futex_word=0x7ff14c00f150) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x7ff14c00f150, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x00007ffff7893a01 in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0x7ff14c00f100, cond=0x7ff14c00f128) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0x7ff14c00f128, mutex=0x7ff14c00f100) at ./nptl/pthread_cond_wait.c:627
+#5  0x00007ffff7631612 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#6  0x00007ffff763123f in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#7  0x00007ffff7635cd0 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#8  0x00007ffff7635fb3 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#9  0x00007ffff7421a62 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#10 0x00007ffff741d1d4 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#11 0x00007ffff75116b9 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#12 0x00007ffff7422acd in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#13 0x00007ffff741bae3 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#14 0x00007ffff72e5659 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#15 0x00007fff7a9d2725 in ?? ()
+#16 0x00007fe33b7fd6d0 in ?? ()
+#17 0x0000000000000001 in ?? ()
+#18 0x00007fe33b7fdd40 in ?? ()
+#19 0x00007fff79190cc0 in ?? ()
+#20 0x00007fe33b7fd6b0 in ?? ()
+#21 0x00007fff7a9d2725 in ?? ()
+#22 0x00007fe33b7fd730 in ?? ()
+#23 0x00007fff7abb2df0 in ?? ()
+#24 0x00007ff14c00e020 in ?? ()
+#25 0xfffffffff74b0258 in ?? ()
+#26 0x00007fe33b7fd758 in ?? ()
+#27 0x00007fe33b7fdbf8 in ?? ()
+#28 0x0000000000000000 in ?? ()
+
+Thread 29 (Thread 0x7fe33bfff640 (LWP 424157) "PrioritySchedul"):
+#0  __futex_abstimed_wait_common64 (private=0, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x7ff14c00dce4) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=0, abstime=0x0, clockid=0, expected=0, futex_word=0x7ff14c00dce4) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x7ff14c00dce4, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x00007ffff7893a01 in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0x7ff14c00dc90, cond=0x7ff14c00dcb8) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0x7ff14c00dcb8, mutex=0x7ff14c00dc90) at ./nptl/pthread_cond_wait.c:627
+#5  0x00007ffff7631612 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#6  0x00007ffff763123f in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#7  0x00007ffff7635cd0 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#8  0x00007ffff7635fb3 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#9  0x00007ffff7421a62 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#10 0x00007ffff741d1d4 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#11 0x00007ffff75116b9 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#12 0x00007ffff7422acd in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#13 0x00007ffff741bae3 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#14 0x00007ffff72e5659 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#15 0x00007fff7a9d2725 in ?? ()
+#16 0x00007fe33bffe6d0 in ?? ()
+#17 0x0000000000000001 in ?? ()
+#18 0x00007fe33bffed40 in ?? ()
+#19 0x00007fff79190cc0 in ?? ()
+#20 0x00007fe33bffe6b0 in ?? ()
+#21 0x00007fff7a9d2725 in ?? ()
+#22 0x00007fe33bffe730 in ?? ()
+#23 0x00007fff7abb2df0 in ?? ()
+#24 0x00007ff14c00bd20 in ?? ()
+#25 0xfffffffff74b0258 in ?? ()
+#26 0x00007fe33bffe758 in ?? ()
+#27 0x00007fe33bffebf8 in ?? ()
+#28 0x0000000000000000 in ?? ()
+
+Thread 27 (Thread 0x7ff13c9ff640 (LWP 424153) "PrioritySchedul"):
+#0  __futex_abstimed_wait_common64 (private=0, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x5555559fc390) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=0, abstime=0x0, clockid=0, expected=0, futex_word=0x5555559fc390) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x5555559fc390, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x00007ffff7893a01 in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0x5555559fc340, cond=0x5555559fc368) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0x5555559fc368, mutex=0x5555559fc340) at ./nptl/pthread_cond_wait.c:627
+#5  0x00007ffff7631612 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#6  0x00007ffff763123f in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#7  0x00007ffff7635cd0 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#8  0x00007ffff7635fb3 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#9  0x00007ffff7421a62 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#10 0x00007ffff741d1d4 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#11 0x00007ffff75116b9 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#12 0x00007ffff7422acd in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#13 0x00007ffff741bae3 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#14 0x00007ffff72e5659 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#15 0x00007fff7a9d2725 in ?? ()
+#16 0x00007ffff76a0b58 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#17 0x0000000000000001 in ?? ()
+#18 0x00007ff13c9fed40 in ?? ()
+#19 0x00007fff79190cc0 in ?? ()
+#20 0x00007ff13c9fe6b0 in ?? ()
+#21 0x00007fff7a9d2725 in ?? ()
+#22 0x00007ff13c9fe730 in ?? ()
+#23 0x00007ffff7fdb20c in __tls_get_addr () at ../sysdeps/x86_64/tls_get_addr.S:55
+#24 0x00007fff7a9d1fa2 in ?? ()
+#25 0x00007ff13c9fe760 in ?? ()
+#26 0x00007ff13c9fe758 in ?? ()
+#27 0xffffffff3c9fe770 in ?? ()
+#28 0x00007ff1a30ea208 in ?? ()
+#29 0x00007ff13c9fe7e0 in ?? ()
+#30 0x00007fff7a9d1e82 in ?? ()
+#31 0x00007fe33c000e58 in ?? ()
+#32 0x00007fff000003e7 in ?? ()
+#33 0x00007ff13c9fe850 in ?? ()
+#34 0x00007ffff7fd7d0c in update_get_addr (ti=0x7ff13c9fe760) at ../elf/dl-tls.c:919
+#35 0x00007ff1a3329800 in ?? ()
+#36 0x0000000000000000 in ?? ()
+
+Thread 26 (Thread 0x7ff175dff640 (LWP 424134) ".NET Sockets"):
+#0  0x00007ffff7925ebe in epoll_wait (epfd=386, events=0x7ff150014450, maxevents=1024, timeout=-1) at ../sysdeps/unix/sysv/linux/epoll_wait.c:30
+#1  0x00007ffff7a90032 in SystemNative_WaitForSocketEvents () from /home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.NETCore.App/10.0.12/libSystem.Native.so
+#2  0x00007fff8008a9ca in ?? ()
+#3  0x0000000000000001 in ?? ()
+#4  0x00007ff175dfed40 in ?? ()
+#5  0x00007fff803e3948 in ?? ()
+#6  0x00007ff175dfe9c0 in ?? ()
+#7  0x00007fff8008a9ca in ?? ()
+#8  0x00007ff175dfea30 in ?? ()
+#9  0x00007ff175dfea10 in ?? ()
+#10 0x00007fff803e3948 in ?? ()
+#11 0x0000000075dfeaa0 in ?? ()
+#12 0x00007ff175dfebf8 in ?? ()
+#13 0x0000000000000000 in ?? ()
+
+Thread 24 (Thread 0x7ff13dbfe640 (LWP 424130) ".NET Finalizer"):
+#0  __futex_abstimed_wait_common64 (private=0, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x555556173608) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=0, abstime=0x0, clockid=0, expected=0, futex_word=0x555556173608) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x555556173608, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x00007ffff7893a01 in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0x555556173610, cond=0x5555561735e0) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0x5555561735e0, mutex=0x555556173610) at ./nptl/pthread_cond_wait.c:627
+#5  0x00007ff17e85da92 in ?? () from /home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/wpfgfx_cor3.so
+#6  0x00007fe368c00028 in ?? ()
+#7  0x00007fe36b004468 in ?? ()
+#8  0x00007ff13dbfdd70 in ?? ()
+#9  0x7c83711278f41e00 in ?? ()
+#10 0x000055555631f6e0 in ?? ()
+#11 0x0000000000000000 in ?? ()
+
+Thread 23 (Thread 0x7ff13e3ff640 (LWP 424129) "dotnet"):
+#0  __pthread_kill_implementation (no_tid=0, signo=6, threadid=140674108225088) at ./nptl/pthread_kill.c:44
+#1  __pthread_kill_internal (signo=6, threadid=140674108225088) at ./nptl/pthread_kill.c:78
+#2  __GI___pthread_kill (threadid=140674108225088, signo=signo@entry=6) at ./nptl/pthread_kill.c:89
+#3  0x00007ffff7842476 in __GI_raise (sig=sig@entry=6) at ../sysdeps/posix/raise.c:26
+#4  0x00007ffff78287f3 in __GI_abort () at ./stdlib/abort.c:79
+#5  0x00007ffff7638e09 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#6  0x00007ffff7638d29 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#7  0x00007ffff7539dae in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#8  0x00007ffff7536af6 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#9  0x00007ffff7536679 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#10 0x00007ffff74aeb7f in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#11 0x00007fff83478d3c in ?? ()
+#12 0x00007ff13e3fe710 in ?? ()
+#13 0x00007ffff73cd274 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#14 0x00007fff79110cc9 in ?? ()
+#15 0x00007fff64001ca0 in ?? ()
+#16 0x00007fff79c4bc38 in ?? ()
+#17 0x00007ff128000e58 in ?? ()
+#18 0x00007ff13e3fe950 in ?? ()
+#19 0x0000000000000000 in ?? ()
+
+Thread 22 (Thread 0x7ff13effd640 (LWP 424080) ".NET TP Worker"):
+#0  __futex_abstimed_wait_common64 (private=0, cancel=true, abstime=0x7ff13effc670, op=137, expected=0, futex_word=0x7ff1400098e0) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=0, abstime=0x7ff13effc670, clockid=0, expected=0, futex_word=0x7ff1400098e0) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x7ff1400098e0, expected=expected@entry=0, clockid=clockid@entry=1, abstime=abstime@entry=0x7ff13effc670, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x00007ffff7893e5b in __pthread_cond_wait_common (abstime=0x7ff13effc670, clockid=1, mutex=0x7ff140009890, cond=0x7ff1400098b8) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_timedwait64 (cond=0x7ff1400098b8, mutex=0x7ff140009890, abstime=0x7ff13effc670) at ./nptl/pthread_cond_wait.c:652
+#5  0x00007ffff76315b5 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#6  0x00007ffff763123f in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#7  0x00007ffff7635cd0 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#8  0x00007ffff7635e64 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#9  0x00007ffff7475641 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#10 0x00007fff82c6ba46 in ?? ()
+#11 0x00007ff140009460 in ?? ()
+#12 0x00007ff1a2f1a3e0 in ?? ()
+#13 0x00007ff1a2f1a318 in ?? ()
+#14 0x0000000100000003 in ?? ()
+#15 0x000000000000008b in ?? ()
+#16 0x0000000000000001 in ?? ()
+#17 0x00007ff13effcd40 in ?? ()
+#18 0x00007fff7e609ae0 in ?? ()
+#19 0x00007ff13effc960 in ?? ()
+#20 0x00007fff82c6ba46 in ?? ()
+#21 0x00007ff13effca00 in ?? ()
+#22 0x000000000006a0d7 in ?? ()
+#23 0x00007ff140009460 in ?? ()
+#24 0x0000000000000008 in ?? ()
+#25 0x00004e2019e4482b in ?? ()
+#26 0x00007ff1a2f1a318 in ?? ()
+#27 0x000000000000008c in ?? ()
+#28 0x00007ff140009460 in ?? ()
+#29 0x000000000000008c in ?? ()
+#30 0x0000000000004e20 in ?? ()
+#31 0x00007ff13effca80 in ?? ()
+#32 0x00007fff815c814b in ?? ()
+#33 0x00007ff1a2f1a318 in ?? ()
+#34 0x0000000100000000 in ?? ()
+#35 0x0000000000000001 in ?? ()
+#36 0x00007ff13effcd40 in ?? ()
+#37 0x00007fff790a1058 in ?? ()
+#38 0x00007ff13effca10 in ?? ()
+#39 0x00007fff815c8097 in ?? ()
+#40 0x00007ff13effca80 in ?? ()
+#41 0x00000001a2f1a318 in ?? ()
+#42 0x00007ff13effcbf8 in ?? ()
+#43 0x0000000000000000 in ?? ()
+
+Thread 19 (Thread 0x7ff15c9fc640 (LWP 424075) ".NET TP Worker"):
+#0  __futex_abstimed_wait_common64 (private=0, cancel=true, abstime=0x7ff15c9fb670, op=137, expected=0, futex_word=0x7ff140002484) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=0, abstime=0x7ff15c9fb670, clockid=0, expected=0, futex_word=0x7ff140002484) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x7ff140002484, expected=expected@entry=0, clockid=clockid@entry=1, abstime=abstime@entry=0x7ff15c9fb670, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x00007ffff7893e5b in __pthread_cond_wait_common (abstime=0x7ff15c9fb670, clockid=1, mutex=0x7ff140002430, cond=0x7ff140002458) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_timedwait64 (cond=0x7ff140002458, mutex=0x7ff140002430, abstime=0x7ff15c9fb670) at ./nptl/pthread_cond_wait.c:652
+#5  0x00007ffff76315b5 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#6  0x00007ffff763123f in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#7  0x00007ffff7635cd0 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#8  0x00007ffff7635e64 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#9  0x00007ffff7475641 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#10 0x00007fff82c6ba46 in ?? ()
+#11 0x00007ff140001150 in ?? ()
+#12 0x00007ff1a2f1a3e0 in ?? ()
+#13 0x00007ff1a2f1a318 in ?? ()
+#14 0x0000000100000003 in ?? ()
+#15 0x000000000000008b in ?? ()
+#16 0x0000000000000001 in ?? ()
+#17 0x00007ff15c9fbd40 in ?? ()
+#18 0x00007fff7e609ae0 in ?? ()
+#19 0x00007ff15c9fb960 in ?? ()
+#20 0x00007fff82c6ba46 in ?? ()
+#21 0x00007ff15c9fba00 in ?? ()
+#22 0x000000000006a0d7 in ?? ()
+#23 0x00007ff140001150 in ?? ()
+#24 0x0000000000000008 in ?? ()
+#25 0x00004e2019e4482a in ?? ()
+#26 0x00007ff1a2f1a318 in ?? ()
+#27 0x000000000000008c in ?? ()
+#28 0x00007ff140001150 in ?? ()
+#29 0x000000000000008c in ?? ()
+#30 0x0000000000004e20 in ?? ()
+#31 0x00007ff15c9fba80 in ?? ()
+#32 0x00007fff815c814b in ?? ()
+#33 0x00007ff1a2f1a318 in ?? ()
+#34 0x0000000000000000 in ?? ()
+
+Thread 15 (Thread 0x7fff7cfc4640 (LWP 424071) ".NET TP Gate"):
+#0  __futex_abstimed_wait_common64 (private=0, cancel=true, abstime=0x7fff7cfc34c0, op=137, expected=0, futex_word=0x55555632beb0) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=0, abstime=0x7fff7cfc34c0, clockid=1446166172, expected=0, futex_word=0x55555632beb0) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x55555632beb0, expected=expected@entry=0, clockid=clockid@entry=1, abstime=abstime@entry=0x7fff7cfc34c0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x00007ffff7893e5b in __pthread_cond_wait_common (abstime=0x7fff7cfc34c0, clockid=1, mutex=0x55555632be60, cond=0x55555632be88) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_timedwait64 (cond=0x55555632be88, mutex=0x55555632be60, abstime=0x7fff7cfc34c0) at ./nptl/pthread_cond_wait.c:652
+#5  0x00007ffff76315b5 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#6  0x00007ffff763123f in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#7  0x00007ffff7635cd0 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#8  0x00007ffff7635fb3 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#9  0x00007ffff7421cf2 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#10 0x00007ffff741d1d4 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#11 0x00007ffff7475164 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#12 0x00007fff83486ff7 in ?? ()
+#13 0x00007ff1a2f1c050 in ?? ()
+#14 0x0000000000000001 in ?? ()
+#15 0x00007fff7cfc3d40 in ?? ()
+#16 0x00007fff799b4e10 in ?? ()
+#17 0x00007fff7cfc3970 in ?? ()
+#18 0x00007fff83486ff7 in ?? ()
+#19 0x00007fff7cfc39e0 in ?? ()
+#20 0x00007fff83380e0a in ?? ()
+#21 0x0000000100000000 in ?? ()
+#22 0x00007fff7cfc3bf8 in ?? ()
+#23 0x0000000000000000 in ?? ()
+
+Thread 13 (Thread 0x7ff15f9ff640 (LWP 424069) ".NET File Watch"):
+#0  __GI___libc_read (nbytes=8192, buf=0x7ff1a37f1388, fd=190) at ../sysdeps/unix/sysv/linux/read.c:26
+#1  __GI___libc_read (fd=190, buf=0x7ff1a37f1388, nbytes=8192) at ../sysdeps/unix/sysv/linux/read.c:24
+#2  0x00007ffff7a8c97e in SystemNative_Read () from /home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.NETCore.App/10.0.12/libSystem.Native.so
+#3  0x00007fff7c1e43ab in ?? ()
+#4  0x0000000000000000 in ?? ()
+
+Thread 12 (Thread 0x7ff174dfd640 (LWP 424023) "dotnet"):
+#0  __futex_abstimed_wait_common64 (private=0, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x555555764440) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=0, abstime=0x0, clockid=0, expected=0, futex_word=0x555555764440) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x555555764440, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x00007ffff7893a01 in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0x5555557643f0, cond=0x555555764418) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0x555555764418, mutex=0x5555557643f0) at ./nptl/pthread_cond_wait.c:627
+#5  0x00007ffff7631612 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#6  0x00007ffff763123f in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#7  0x00007ffff7635cd0 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#8  0x00007ffff7635fb3 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#9  0x00007ffff7421a62 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#10 0x00007ffff741d1d4 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#11 0x00007ffff75116b9 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#12 0x00007ffff7422acd in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#13 0x00007ffff741bae3 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#14 0x00007ffff72e5659 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#15 0x00007fff7a9d2725 in ?? ()
+#16 0x00007ff1a3441170 in ?? ()
+#17 0x0000000000000001 in ?? ()
+#18 0x00007ff174dfcd40 in ?? ()
+#19 0x00007fff79190cc0 in ?? ()
+#20 0x00007ff174dfc640 in ?? ()
+#21 0x00007fff7a9d2725 in ?? ()
+#22 0x00007ff174dfc6c0 in ?? ()
+#23 0x00007ff174dfc6a8 in ?? ()
+#24 0x0000555555764bb0 in ?? ()
+#25 0xffffffff790b0d96 in ?? ()
+#26 0x00007ff174dfc6e8 in ?? ()
+#27 0x00007ff174dfcbf8 in ?? ()
+#28 0x0000000000000000 in ?? ()
+
+Thread 11 (Thread 0x7ff1755fe640 (LWP 424022) ".NET Timer"):
+#0  __futex_abstimed_wait_common64 (private=0, cancel=true, abstime=0x7ff1755fd4e0, op=137, expected=0, futex_word=0x555555762d60) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=0, abstime=0x7ff1755fd4e0, clockid=1433808144, expected=0, futex_word=0x555555762d60) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x555555762d60, expected=expected@entry=0, clockid=clockid@entry=1, abstime=abstime@entry=0x7ff1755fd4e0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x00007ffff7893e5b in __pthread_cond_wait_common (abstime=0x7ff1755fd4e0, clockid=1, mutex=0x555555762d10, cond=0x555555762d38) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_timedwait64 (cond=0x555555762d38, mutex=0x555555762d10, abstime=0x7ff1755fd4e0) at ./nptl/pthread_cond_wait.c:652
+#5  0x00007ffff76315b5 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#6  0x00007ffff763123f in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#7  0x00007ffff7635cd0 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#8  0x00007ffff7635fb3 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#9  0x00007ffff7421cf2 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#10 0x00007ffff741d1d4 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#11 0x00007ffff7475164 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#12 0x00007fff83486ff7 in ?? ()
+#13 0x00007ff1a2c29368 in ?? ()
+#14 0x0000000000000001 in ?? ()
+#15 0x00007ff1755fdd40 in ?? ()
+#16 0x00007fff799b4e10 in ?? ()
+#17 0x00007ff1755fd990 in ?? ()
+#18 0x00007fff83486ff7 in ?? ()
+#19 0x00007ff1755fda00 in ?? ()
+#20 0x00007ffff7fd7d0c in update_get_addr (ti=0x7ff1755fda00) at ../elf/dl-tls.c:919
+#21 0x00007ff1755fdbf8 in ?? ()
+#22 0x0000000000000000 in ?? ()
+
+Thread 9 (Thread 0x7ff176ffe640 (LWP 424018) ".NET SigHandler"):
+#0  __GI___libc_read (nbytes=1, buf=0x7ff176ffde1f, fd=103) at ../sysdeps/unix/sysv/linux/read.c:26
+#1  __GI___libc_read (fd=103, buf=0x7ff176ffde1f, nbytes=1) at ../sysdeps/unix/sysv/linux/read.c:24
+#2  0x00007ffff7a92b1f in ?? () from /home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.NETCore.App/10.0.12/libSystem.Native.so
+#3  0x00007ffff7894a83 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:442
+#4  0x00007ffff79268e0 in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:81
+
+Thread 8 (Thread 0x7ff1777ff640 (LWP 424017) "Console logger "):
+#0  __futex_abstimed_wait_common64 (private=0, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x55555576b654) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=0, abstime=0x0, clockid=0, expected=0, futex_word=0x55555576b654) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x55555576b654, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x00007ffff7893a01 in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0x55555576b600, cond=0x55555576b628) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0x55555576b628, mutex=0x55555576b600) at ./nptl/pthread_cond_wait.c:627
+#5  0x00007ffff7631612 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#6  0x00007ffff763123f in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#7  0x00007ffff7635cd0 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#8  0x00007ffff7635fb3 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#9  0x00007ffff7421a62 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#10 0x00007ffff741d1d4 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#11 0x00007ffff75116b9 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#12 0x00007ffff7422acd in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#13 0x00007ffff741bae3 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#14 0x00007ffff72e5659 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#15 0x00007fff83704dda in ?? ()
+#16 0x00007ff1a2c23550 in ?? ()
+#17 0x0000000000000001 in ?? ()
+#18 0x00007ff1777fed40 in ?? ()
+#19 0x00007fff79190cc0 in ?? ()
+#20 0x00007ff1777fe7f0 in ?? ()
+#21 0x00007fff83704dda in ?? ()
+#22 0x00007ff1777fe870 in ?? ()
+#23 0x00007ff1a2c23590 in ?? ()
+#24 0x00007ff1a2c23590 in ?? ()
+#25 0x00000000f7fd7d0c in ?? ()
+#26 0x00007ff1a2c23d10 in ?? ()
+#27 0x00007ff1a2c23550 in ?? ()
+#28 0x00007ff1a2c23eb8 in ?? ()
+#29 0x0000000000000000 in ?? ()
+
+Thread 7 (Thread 0x7ff1803ff640 (LWP 424016) ".NET Tiered Com"):
+#0  __futex_abstimed_wait_common64 (private=2031893136, cancel=true, abstime=0x7ff1803feb50, op=137, expected=0, futex_word=0x5555555fdda0) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=2031893136, abstime=0x7ff1803feb50, clockid=2028929568, expected=0, futex_word=0x5555555fdda0) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x5555555fdda0, expected=expected@entry=0, clockid=clockid@entry=1, abstime=abstime@entry=0x7ff1803feb50, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x00007ffff7893e5b in __pthread_cond_wait_common (abstime=0x7ff1803feb50, clockid=1, mutex=0x5555555fdd50, cond=0x5555555fdd78) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_timedwait64 (cond=0x5555555fdd78, mutex=0x5555555fdd50, abstime=0x7ff1803feb50) at ./nptl/pthread_cond_wait.c:652
+#5  0x00007ffff76315b5 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#6  0x00007ffff763123f in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#7  0x00007ffff7636469 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#8  0x00007ffff74289ba in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#9  0x00007ffff7428878 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#10 0x00007ffff74250dc in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#11 0x00007ffff74287a0 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#12 0x00007ffff763cf51 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#13 0x00007ffff7894a83 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:442
+#14 0x00007ffff79268e0 in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:81
+
+Thread 6 (Thread 0x7fff7600b640 (LWP 424015) ".NET Finalizer"):
+#0  __futex_abstimed_wait_common64 (private=0, cancel=true, abstime=0x7fff7600a710, op=137, expected=0, futex_word=0x5555555fb1d0) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=0, abstime=0x7fff7600a710, clockid=-2123104208, expected=0, futex_word=0x5555555fb1d0) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x5555555fb1d0, expected=expected@entry=0, clockid=clockid@entry=1, abstime=abstime@entry=0x7fff7600a710, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x00007ffff7893e5b in __pthread_cond_wait_common (abstime=0x7fff7600a710, clockid=1, mutex=0x5555555fb180, cond=0x5555555fb1a8) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_timedwait64 (cond=0x5555555fb1a8, mutex=0x5555555fb180, abstime=0x7fff7600a710) at ./nptl/pthread_cond_wait.c:652
+#5  0x00007ffff76315b5 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#6  0x00007ffff763123f in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#7  0x00007ffff7635cd0 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#8  0x00007ffff7635ed9 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#9  0x00007ffff751173b in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#10 0x00007ffff749293f in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#11 0x00007ffff7492ac7 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#12 0x00007ffff74250dc in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#13 0x00007ffff749304a in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#14 0x00007ffff763cf51 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#15 0x00007ffff7894a83 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:442
+#16 0x00007ffff79268e0 in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:81
+
+Thread 5 (Thread 0x7fff7680c640 (LWP 424014) ".NET Debugger"):
+#0  __futex_abstimed_wait_common64 (private=0, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x55555559bdc0) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=0, abstime=0x0, clockid=0, expected=0, futex_word=0x55555559bdc0) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x55555559bdc0, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x00007ffff7893a01 in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0x55555559bd70, cond=0x55555559bd98) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0x55555559bd98, mutex=0x55555559bd70) at ./nptl/pthread_cond_wait.c:627
+#5  0x00007ffff7631612 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#6  0x00007ffff763123f in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#7  0x00007ffff7635cd0 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#8  0x00007ffff7635fb3 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#9  0x00007ffff7274a04 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#10 0x00007ffff7274860 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#11 0x00007ffff7274565 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#12 0x00007ffff763cf51 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#13 0x00007ffff7894a83 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:442
+#14 0x00007ffff79268e0 in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:81
+
+Thread 4 (Thread 0x7fff7700d640 (LWP 424013) ".NET DebugPipe"):
+#0  0x00007ffff7914704 in __libc_open64 (file=0x555555597a9c "/tmp/clr-debug-pipe-423991-43433641-in", oflag=0) at ../sysdeps/unix/sysv/linux/open64.c:41
+#1  0x00007ffff727c36f in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#2  0x00007ffff7277107 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#3  0x00007ffff72761d5 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#4  0x00007ffff763cf51 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#5  0x00007ffff7894a83 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:442
+#6  0x00007ffff79268e0 in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:81
+
+Thread 3 (Thread 0x7fff7780e640 (LWP 424012) ".NET EventPipe"):
+#0  0x00007ffff7918d1f in __GI___poll (fds=0x7fff68001190, nfds=1, timeout=-1) at ../sysdeps/unix/sysv/linux/poll.c:29
+#1  0x00007ffff727c948 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#2  0x00007ffff71f5a49 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#3  0x00007ffff71fa892 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#4  0x00007ffff763cf51 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#5  0x00007ffff7894a83 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:442
+#6  0x00007ffff79268e0 in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:81
+
+Thread 2 (Thread 0x7fff7800f640 (LWP 424011) ".NET SynchManag"):
+#0  0x00007ffff7918d1f in __GI___poll (fds=0x0, nfds=0, timeout=-1) at ../sysdeps/unix/sysv/linux/poll.c:29
+#1  0x00007ffff7632f2e in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#2  0x00007ffff763cf51 in ?? () from /usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.12/libcoreclr.so
+#3  0x00007ffff7894a83 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:442
+#4  0x00007ffff79268e0 in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:81
+
+Thread 1 (Thread 0x7ffff7e92740 (LWP 423991) "dotnet"):
+#0  0x00007fe318ccfcfb in ?? () from /home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/libSkiaSharp.so
+#1  0x00007fe318cd0a85 in ?? () from /home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/libSkiaSharp.so
+#2  0x00007fe31906225d in ?? () from /home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/libSkiaSharp.so
+#3  0x00007fe31904091b in ?? () from /home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/libSkiaSharp.so
+#4  0x00007fe319030ad5 in ?? () from /home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/libSkiaSharp.so
+#5  0x00007fe318c8b5aa in ?? () from /home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/libSkiaSharp.so
+#6  0x00007fe318c89a96 in ?? () from /home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/libSkiaSharp.so
+#7  0x00007ff17e87da7a in ?? () from /home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/wpfgfx_cor3.so
+#8  0x00007ff17e94f681 in ?? () from /home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/wpfgfx_cor3.so
+#9  0x00007ff17e94f64c in ?? () from /home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/wpfgfx_cor3.so
+#10 0x00007ff17e94f64c in ?? () from /home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/wpfgfx_cor3.so
+#11 0x00007ff17e94f64c in ?? () from /home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/wpfgfx_cor3.so
+#12 0x00007ff17e94f64c in ?? () from /home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/wpfgfx_cor3.so
+#13 0x00007ff17e94f64c in ?? () from /home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/wpfgfx_cor3.so
+#14 0x00007ff17e94f64c in ?? () from /home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/wpfgfx_cor3.so
+#15 0x00007ff17e94f64c in ?? () from /home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/wpfgfx_cor3.so
+#16 0x00007ff17e94f64c in ?? () from /home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/wpfgfx_cor3.so
+#17 0x00007ff17e94f64c in ?? () from /home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/wpfgfx_cor3.so
+#18 0x00007ff17e94ef90 in ?? () from /home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/wpfgfx_cor3.so
+#19 0x00007ff17e973868 in ?? () from /home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/wpfgfx_cor3.so
+#20 0x00007ff17e972a75 in ?? () from /home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/wpfgfx_cor3.so
+#21 0x00007ff17e97100b in ?? () from /home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/wpfgfx_cor3.so
+#22 0x00007ff17e96fc77 in ?? () from /home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/wpfgfx_cor3.so
+#23 0x00007ff17e970dfa in ?? () from /home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/wpfgfx_cor3.so
+#24 0x00007ff17e95cb39 in ?? () from /home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/wpfgfx_cor3.so
+#25 0x00007ff17e988749 in MilChannel_CommitChannel () from /home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/wpfgfx_cor3.so
+#26 0x00007fff837b5aba in ?? ()
+#27 0x00005555555a2850 in ?? ()
+#28 0x000000007f511feb in ?? ()
+#29 0x00007ff1a31338f0 in ?? ()
+#30 0x00007ff1b06349b8 in ?? ()
+#31 0x0000000000000000 in ?? ()

@@ -1,0 +1,50 @@
+PM-0149「declared=13」复读记录（质量，2026-11-21 10:1x）
+================================================================
+
+背景：平台 11-21 在活实例（pid 2531547，现役 shim 17538e0d…）上逐节点
+`get_interfaces()` 实测 108 节点 `VALUE_DECLARED=0`，仓库源码 `:733-743`
+也只声明 Accessible/Action/Component，`.so` 里 CurrentValue 0 命中 ⇒ 生产
+路径 Value 接口从未实现。平台要求我把 PM-0149 E 格的 `declared=13` 复读一遍。
+
+我查过的地方与原文（只读）
+--------------------------
+1. 0149def 窗 `/home/links-dev/deploy-artifacts/pm0149/window-20261121-012209-pm0149def/`
+   - `grep -c Value atspi-iface.log` → **0**；前几行原文只有
+     `interfaces=Accessible,Action,Component[,Text]`，没有 Value。
+   - `atspi-value.log` = **0 行 / 0 字节**（该窗根本没有 VALUE 行）。
+   - `window.log:9` → `SWAP_OK … libwpfwin32.so sha=0b844148…`（**0149r 诊断件**），
+     `window.log:78` → 回滚 `sha=17538e0d…`（生产基线）。
+2. 「13」这个数的出处：`/home/links-dev/deploy-scripts/pm0149-value-trace-hook.sh:47`
+   的摘要行 `%s cache_items=%s cache_value=%s declared=%s iface_ok=%s value_read=%s`，
+   键名 `cache_value_nodes` / `client_declared_value_nodes` / `client_iface_obtained_nodes`
+   / `client_value_read_nodes`；自测样例 `:72-77` 里写死 `13`。
+3. 我自己的两件：`v6-pm0149def.txt` 与 `pm0149def-facts.txt` 里没有 `declared=` 字样
+   （E 判未观测，依据是 `scroll/scroll.json` 的 max 全 0），但 E 行引用的
+   「13 个 Value 节点」来自第 2 条那个采集器摘要 + `scroll.json`，我**没有**用
+   `atspi-iface.log` 独立核过「声明了 Value」——所以这条我以前接受过头了。
+
+结论（更正）
+------------
+- `declared=13` **撤回**：它属于 0149r 诊断件那一窗的采集器摘要
+  （`client_declared_value_nodes=13`），不是生产基线证据；窗内 `atspi-iface.log`
+  0 处 Value、`atspi-value.log` 0 字节，我无法从窗内原件独立复核「声明了」。
+- 生产基线（shim 17538e0d…）实测 `VALUE_DECLARED=0`，仓库源码无 Value
+  ⇒ **PM-0258 是「Value 协议从未实现」**（声明 + 四个 getter + 节点表/注册 ABI），
+  不是「接口在、值是 0」。
+- PM-0149 E 的结论不变（**未观测**），但缺项写法更正为：
+  「Value 协议实现（声明 + GetCurrent/GetMaximum/GetMinimum/GetMinimumIncrement
+  + 节点表四字段与注册 ABI）」。
+- 0149r 那 13 个节点的 `current/max=0` 仍作**该实验件窗**的观测保留，
+  在台账/判词里注明「仅 0149r 实验件，不作生产基线证据」。
+- `qa-pm0258-value.py` v2 已按此改基线：基线相证据 = `VALUE_DECLARED=0`，
+  基线相不判 `values.txt` 的数（未声明时的 0.0 不算读数）；新增红测
+  `red_old_declared`（老相声明了 Value → 红）与 `red_new_not_declared`
+  （新相没声明 → 红）。
+
+证据文件
+--------
+- 0149def 窗：`window.log` / `atspi-iface.log` / `atspi-value.log`（0 B）/ `scroll/scroll.json`
+- 采集器摘要出处：`deploy-scripts/pm0149-value-trace-hook.sh:47,:72-77`
+- 平台实测件：`deploy-artifacts/pm0256/pm0256-iface-truth.py`（`e10d30d0…`）
+  输出 `APPS=1 SEEN=108 / VALUE_DECLARED=0 / IFACE Accessible nodes=108 …`
+- 判据件 v2：`/home/links-dev/deploy-artifacts/pm0190/qa-pm0258-value.py`

@@ -67,13 +67,13 @@ WPF 源码 → 自产 Ref pack 编译 → 自产 Runtime pack 加载
 ## 仓库结构
 
 ```text
-00-admin/        项目章程、决策记录、命名与编号纪律
+00-admin/        项目章程、决策记录、命名与编号纪律；licenses/ 第三方许可全文与 NOTICE
 10-input/        原始需求输入（聊天记录、参考资料、上游快照清单）
 20-spec/         需求与验收判据（REQ/ACC/NF/XIF/DQ 的唯一事实源）
 30-design/       概要设计（ADR/MOD/SYS/R）与设计文档包（SM/IF/TBL/SAFE/SCR/GAP/TG）+ checks + model
 40-build/        实现：wpf-port / native-shim / milcore / text / wic / pack / winforms
 50-verify/       测试用例、执行记录、对照基准
-60-deliver/      打包、安装、部署、回滚
+60-deliver/      打包、安装、部署、回滚；make-deb.sh 出包脚本，dist/ 为不入库的产物
 70-operate/      已知坑、故障模板、诊断开关
 80-derived/      SBOM、派生制品
 30-design/ontology/            运行时本体（24 类/26 关系/40 规则/11 动作/18 术语）+ 校验器 + 交互模型页

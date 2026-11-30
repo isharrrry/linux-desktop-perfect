@@ -1,4 +1,4 @@
-# `licenses/` —— 第三方许可全文 / 指针索引
+# `00-admin/licenses/` —— 第三方许可全文 / 指针索引
 
 本目录是 `THIRD-PARTY-NOTICE.md` §5 的实现。**除本索引外，每个文件的第一行都是 `SPDX-License-Identifier: <id>`**；本文件是索引，不是许可证，故不带头行。
 
@@ -38,7 +38,7 @@
 
 | 计数 | 值 |
 |---|---:|
-| `licenses/` 文件总数 | 24 |
+| `00-admin/licenses/` 文件总数 | 24 |
 | 其中 `.txt`（全文已落到文件） | 18 |
 | 其中 `.md`（指针） | 5 |
 | 第一行为 `SPDX-License-Identifier:` 的文件 | 23（除本索引） |
@@ -46,4 +46,4 @@
 | SPDX 已核对但正文用标准 MIT、版权行未核对 | 4（mono-cecil / scottplot / dotnet-wpf / dotnet-runtime） |
 | 未核对（`.md` 指针） | 5 |
 
-复算：`ls licenses/ | wc -l`、`head -1 licenses/* | grep -c 'SPDX-License-Identifier'`。
+复算：`ls 00-admin/licenses/ | wc -l`、`head -1 00-admin/licenses/* | grep -c 'SPDX-License-Identifier'`。

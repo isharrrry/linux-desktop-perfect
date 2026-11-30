@@ -28,7 +28,7 @@
 
 | ID | 组件 | 版本 | 许可证(SPDX) | 来源 | 是否随仓分发 | 本仓义务 |
 |---|---|---|---|---|---|---|
-| A1 | Mono.Cecil（含 `.Mdb`/`.Pdb`/`.Rocks` 子程序集） | 0.11.6 | `MIT` | NuGet `mono.cecil` 0.11.6；仓内 `PackageReference` 见 `40-build/appliers/{commit-noconfirm,seticon-ret,dw-fontstrip,gong-dnd,pm0134-abspath,pm0281-prio}/*.csproj`；实测 `ProductVersion 0.11.6.0` | **是**（5 件，见 §2） | 保留版权与 MIT 全文：`licenses/mit-mono-cecil.txt`；随发布物附本文件 |
+| A1 | Mono.Cecil（含 `.Mdb`/`.Pdb`/`.Rocks` 子程序集） | 0.11.6 | `MIT` | NuGet `mono.cecil` 0.11.6；仓内 `PackageReference` 见 `40-build/appliers/{commit-noconfirm,seticon-ret,dw-fontstrip,gong-dnd,pm0134-abspath,pm0281-prio}/*.csproj`；实测 `ProductVersion 0.11.6.0` | **是**（5 件，见 §2） | 保留版权与 MIT 全文：`00-admin/licenses/mit-mono-cecil.txt`；随发布物附本文件 |
 | A2 | 自编 WPF 框架件（`PresentationCore`/`PresentationFramework`/`WindowsBase`/`System.Xaml`） | 10.0.11-wpf-linux（FileVersion 10.0.1126.37416） | `MIT` | 上游 `dotnet/wpf` release/10.0（commit `2565b0112`，构建时取件、不入库，见 §1.5）+ 本仓 MOD 补丁；原入仓 4 件是自编 FX 的旧快照，**已随 M1 移出** | **否**（4 件 / 11,520,000 B **已移出索引**，见 §3 M1） | **已处置（M1）**：移出仓库，改为 `fetch.sh` + sha256 校验；MIT 声明与「修改过的版本」标注见 §3 M1 |
 | A3 | `WindowsBase.injected`（注入后的 WindowsBase） | 10.0.11-wpf-linux | `MIT` | 同上，由 `40-build/appliers/wb-registry` 注入产出（`ProductVersion` 即本仓自编标记） | **是**（1 件 / 1,109,504 B） | 保留 MIT 声明 + 标注「修改过的版本、改动点见 applier 源码」 |
 | A4 | `DirectWrite.Linux.Provider.injected`（注入后的 DWrite 提供者） | 1.0.0（FileVersion 1.0.0.0） | `MIT` | 本仓 `40-build/wpf-port/src/Microsoft.DotNet.Wpf.Linux/src/DirectWrite` 自编后由 `40-build/appliers/dw-fontstrip` 注入 | **是**（1 件 / 103,424 B） | 同上（自有代码 + 注入，非第三方原件） |
@@ -41,43 +41,43 @@
 
 | ID | 组件 | 版本 | 许可证(SPDX) | 来源 | 是否随仓分发 | 本仓义务 |
 |---|---|---|---|---|---|---|
-| B1 | SkiaSharp + SkiaSharp.NativeAssets.Linux（含 `libSkiaSharp.so`） | 2.88.9 | `MIT`；`libSkiaSharp.so` 内**静态含** Skia(`BSD-3-Clause`)、FreeType(`FTL`)、libjpeg-turbo(`IJG`)、libpng、zlib(`Zlib`) 等（见包内 `THIRD-PARTY-NOTICES.txt`） | NuGet；版本锁 `40-build/Directory.Packages.props:10-11`；本机缓存 `~/.nuget/packages/skiasharp/2.88.9` | **否（运行时）**：`libSkiaSharp.so` 随框架根分发（`40-build/milcore-bridge/build-bridge.mjs:42,99-100`），不入仓 | 分发运行时须同时附 `licenses/mit-skiasharp.txt` 与 SkiaSharp 包内第三方声明 |
-| B2 | Dirkster.AvalonDock（+ `Themes.Aero`/`Themes.VS2010`/`Themes.VS2013`） | 4.72.1 | `Ms-PL` | NuGet；实测 `<HOME>/clients/cl-a/pkg/*.deps.json`（`Dirkster.AvalonDock/4.72.1`）；包内 `LICENSE` 为 Ms-PL 全文 | **否（cl-a 部署件）** | 若打包分发客户件，须随附 Ms-PL 全文（`licenses/ms-pl-avalondock.txt`） |
-| B3 | ScottPlot + ScottPlot.WPF | 5.0.55 | `MIT` | NuGet；实测 `<HOME>/clients/cl-a/pkg/*.deps.json`（`ScottPlot/5.0.55`）；nuspec `<license type="expression">MIT</license>` | **否（cl-a 部署件）** | 同上（`licenses/mit-scottplot.txt`） |
-| B4 | GongSolutions.Wpf.DragDrop | 3.1.1-rc.3（FileVersion 3.1.1.3，AssemblyVersion 3.0.0.0） | `BSD-3-Clause` | app-s 部署件（`40-build/deploy-manifest.yaml:216-227`）；上游 `punker76/gong-wpf-dragdrop` | **否（app-s 部署件）** | 同上；BSD-3 要求保留版权/条件/免责声明（`licenses/bsd-3-clause-gongsolutions.md`，全文**未核对**） |
-| B5 | .NET 运行时 + `Microsoft.WindowsDesktop.App`（+ Ref 包） | 10.0.11（SDK 10.0.401） | `MIT` | Microsoft 官方发布 / NuGet | **否（框架根）** | 分发运行时须随附 MIT 声明（`licenses/mit-dotnet-runtime.txt`） |
+| B1 | SkiaSharp + SkiaSharp.NativeAssets.Linux（含 `libSkiaSharp.so`） | 2.88.9 | `MIT`；`libSkiaSharp.so` 内**静态含** Skia(`BSD-3-Clause`)、FreeType(`FTL`)、libjpeg-turbo(`IJG`)、libpng、zlib(`Zlib`) 等（见包内 `THIRD-PARTY-NOTICES.txt`） | NuGet；版本锁 `40-build/Directory.Packages.props:10-11`；本机缓存 `~/.nuget/packages/skiasharp/2.88.9` | **否（运行时）**：`libSkiaSharp.so` 随框架根分发（`40-build/milcore-bridge/build-bridge.mjs:42,99-100`），不入仓 | 分发运行时须同时附 `00-admin/licenses/mit-skiasharp.txt` 与 SkiaSharp 包内第三方声明 |
+| B2 | Dirkster.AvalonDock（+ `Themes.Aero`/`Themes.VS2010`/`Themes.VS2013`） | 4.72.1 | `Ms-PL` | NuGet；实测 `<HOME>/clients/cl-a/pkg/*.deps.json`（`Dirkster.AvalonDock/4.72.1`）；包内 `LICENSE` 为 Ms-PL 全文 | **否（cl-a 部署件）** | 若打包分发客户件，须随附 Ms-PL 全文（`00-admin/licenses/ms-pl-avalondock.txt`） |
+| B3 | ScottPlot + ScottPlot.WPF | 5.0.55 | `MIT` | NuGet；实测 `<HOME>/clients/cl-a/pkg/*.deps.json`（`ScottPlot/5.0.55`）；nuspec `<license type="expression">MIT</license>` | **否（cl-a 部署件）** | 同上（`00-admin/licenses/mit-scottplot.txt`） |
+| B4 | GongSolutions.Wpf.DragDrop | 3.1.1-rc.3（FileVersion 3.1.1.3，AssemblyVersion 3.0.0.0） | `BSD-3-Clause` | app-s 部署件（`40-build/deploy-manifest.yaml:216-227`）；上游 `punker76/gong-wpf-dragdrop` | **否（app-s 部署件）** | 同上；BSD-3 要求保留版权/条件/免责声明（`00-admin/licenses/bsd-3-clause-gongsolutions.md`，全文**未核对**） |
+| B5 | .NET 运行时 + `Microsoft.WindowsDesktop.App`（+ Ref 包） | 10.0.11（SDK 10.0.401） | `MIT` | Microsoft 官方发布 / NuGet | **否（框架根）** | 分发运行时须随附 MIT 声明（`00-admin/licenses/mit-dotnet-runtime.txt`） |
 
 ### 1.3 系统库（不随仓分发，但声明运行期依赖）
 
 | ID | 组件 | 版本（本机实测） | 许可证(SPDX) | 来源 | 是否随仓分发 | 本仓义务 |
 |---|---|---|---|---|---|---|
-| C1 | libX11 / libXext / libXtst | 1.7.5 / 1.3.4 / 1.2.3 | `MIT`（X11 变体） | 系统；`40-build/native-shim/build-shim.sh:34`、`40-build/native-shim/Makefile:27` 动态链接 | 否 | 动态链接系统库：不随仓、不静态分发 ⇒ 无需随附；`licenses/mit-x11.txt` |
-| C2 | libdbus-1 | 1.12.20 | `AFL-2.1`（Debian 记 `GPL-2+ or AFL-2.1`，本机按 AFL 分支） | 系统；AT-SPI/IBus 通道（`40-build/native-shim/src/win32_atspi.c:48`） | 否 | 同上；`licenses/afl-2.1-libdbus.txt` |
-| C3 | AT-SPI2（at-spi2-core） | 2.44.0 | `LGPL-2.1-or-later` | 系统 a11y 总线（本仓直接说 D-Bus 协议，不 link libatspi） | 否 | 同上；`licenses/lgpl-2.1-or-later-at-spi2.md` |
-| C4 | GStreamer（`gst-launch-1.0` / `gst-discoverer-1.0`） | 1.20.3 | `LGPL-2.1-or-later` | 系统；外部 CLI 调用（`40-build/media-bridge/src/media_bridge.c:22,39`） | 否 | 同上；`licenses/lgpl-2.1-or-later-gstreamer.txt` |
-| C5 | HarfBuzz | 2.7.4 | `MIT` | 系统；运行期 `dlopen`（`40-build/text-stack/README.md:26`） | 否 | 同上；`licenses/mit-harfbuzz.txt` |
-| C6 | FreeType | 2.11.1 | `FTL OR GPL-2.0-only` | 系统；运行期 `dlopen`（同上） | 否 | 同上；`licenses/ftl-freetype.txt` |
-| C7 | ICU（`libicui18n`/`libicuuc`） | 70.1 | `Unicode-3.0` | 系统；运行期 `dlopen`（`40-build/text-stack/src/dwlinux.c:130-131`） | 否 | 同上；`licenses/unicode-3.0-icu.md`（原文**未核对**） |
-| C8 | fontconfig | 2.13.1 | `MIT`（fontconfig 自家 MIT 变体） | 系统；`libSkiaSharp.so` 的 `DT_NEEDED`（实测 `readelf -d`） | 否 | 同上；`licenses/mit-fontconfig.txt` |
-| C9 | lcms2 | 2.12 | `MIT` | 系统；`dlopen("liblcms2.so.2")`（`40-build/wic-dwrite/src/mscms.c:65`） | 否 | 同上；`licenses/mit-lcms2.txt` |
-| C10 | libtiff | 4.3.0 | `libtiff` | 系统；`dlopen("libtiff.so.5")`（`40-build/wic-dwrite/src/tiff_decode.c:51-53`） | 否 | 同上；`licenses/libtiff-libtiff.txt` |
-| C11 | libjpeg-turbo | 2.1.2 | `IJG AND BSD-3-Clause AND Zlib` | **无直接调用**：WIC 的基线 JPEG 解码是自写（`40-build/wic-dwrite/src/jpeg_decode.c:1`）；实际只经 `libSkiaSharp.so` 内含 | 否 | 同上；`licenses/ijg-libjpeg-turbo.txt` |
-| C12 | zlib | 1.2.11 | `Zlib` | 系统；`libwpfwin32.so` 链接 `-lz`（`40-build/native-shim/Makefile:27`） | 否 | 同上；`licenses/zlib-zlib.md` |
-| C13 | glibc | 2.35 | `LGPL-2.1-or-later`（含 GCC 运行时例外） | 系统 C 运行时 | 否 | 同上；`licenses/lgpl-2.1-or-later-glibc.md` |
+| C1 | libX11 / libXext / libXtst | 1.7.5 / 1.3.4 / 1.2.3 | `MIT`（X11 变体） | 系统；`40-build/native-shim/build-shim.sh:34`、`40-build/native-shim/Makefile:27` 动态链接 | 否 | 动态链接系统库：不随仓、不静态分发 ⇒ 无需随附；`00-admin/licenses/mit-x11.txt` |
+| C2 | libdbus-1 | 1.12.20 | `AFL-2.1`（Debian 记 `GPL-2+ or AFL-2.1`，本机按 AFL 分支） | 系统；AT-SPI/IBus 通道（`40-build/native-shim/src/win32_atspi.c:48`） | 否 | 同上；`00-admin/licenses/afl-2.1-libdbus.txt` |
+| C3 | AT-SPI2（at-spi2-core） | 2.44.0 | `LGPL-2.1-or-later` | 系统 a11y 总线（本仓直接说 D-Bus 协议，不 link libatspi） | 否 | 同上；`00-admin/licenses/lgpl-2.1-or-later-at-spi2.md` |
+| C4 | GStreamer（`gst-launch-1.0` / `gst-discoverer-1.0`） | 1.20.3 | `LGPL-2.1-or-later` | 系统；外部 CLI 调用（`40-build/media-bridge/src/media_bridge.c:22,39`） | 否 | 同上；`00-admin/licenses/lgpl-2.1-or-later-gstreamer.txt` |
+| C5 | HarfBuzz | 2.7.4 | `MIT` | 系统；运行期 `dlopen`（`40-build/text-stack/README.md:26`） | 否 | 同上；`00-admin/licenses/mit-harfbuzz.txt` |
+| C6 | FreeType | 2.11.1 | `FTL OR GPL-2.0-only` | 系统；运行期 `dlopen`（同上） | 否 | 同上；`00-admin/licenses/ftl-freetype.txt` |
+| C7 | ICU（`libicui18n`/`libicuuc`） | 70.1 | `Unicode-3.0` | 系统；运行期 `dlopen`（`40-build/text-stack/src/dwlinux.c:130-131`） | 否 | 同上；`00-admin/licenses/unicode-3.0-icu.md`（原文**未核对**） |
+| C8 | fontconfig | 2.13.1 | `MIT`（fontconfig 自家 MIT 变体） | 系统；`libSkiaSharp.so` 的 `DT_NEEDED`（实测 `readelf -d`） | 否 | 同上；`00-admin/licenses/mit-fontconfig.txt` |
+| C9 | lcms2 | 2.12 | `MIT` | 系统；`dlopen("liblcms2.so.2")`（`40-build/wic-dwrite/src/mscms.c:65`） | 否 | 同上；`00-admin/licenses/mit-lcms2.txt` |
+| C10 | libtiff | 4.3.0 | `libtiff` | 系统；`dlopen("libtiff.so.5")`（`40-build/wic-dwrite/src/tiff_decode.c:51-53`） | 否 | 同上；`00-admin/licenses/libtiff-libtiff.txt` |
+| C11 | libjpeg-turbo | 2.1.2 | `IJG AND BSD-3-Clause AND Zlib` | **无直接调用**：WIC 的基线 JPEG 解码是自写（`40-build/wic-dwrite/src/jpeg_decode.c:1`）；实际只经 `libSkiaSharp.so` 内含 | 否 | 同上；`00-admin/licenses/ijg-libjpeg-turbo.txt` |
+| C12 | zlib | 1.2.11 | `Zlib` | 系统；`libwpfwin32.so` 链接 `-lz`（`40-build/native-shim/Makefile:27`） | 否 | 同上；`00-admin/licenses/zlib-zlib.md` |
+| C13 | glibc | 2.35 | `LGPL-2.1-or-later`（含 GCC 运行时例外） | 系统 C 运行时 | 否 | 同上；`00-admin/licenses/lgpl-2.1-or-later-glibc.md` |
 
 ### 1.4 字体（不随仓分发，运行期由 fontconfig 解析）
 
 | ID | 组件 | 版本（本机实测） | 许可证(SPDX) | 来源 | 是否随仓分发 | 本仓义务 |
 |---|---|---|---|---|---|---|
-| D1 | Noto Sans CJK SC | 20220127（`fonts-noto-cjk`） | `OFL-1.1` | 系统字体；`70-operate/启动器/profiles/cl-a-default.conf` 的 `WPF_LINUX_UI_FONT` | 否 | 不打包字体 ⇒ 无随附义务；`licenses/ofl-1.1-noto-cjk.txt` |
-| D2 | DejaVu Sans | 2.37（`fonts-dejavu-core`） | `Bitstream-Vera` | 系统字体；本仓默认 UI 字体（`40-build/native-shim/src/win32_misc.c` 的 `WPF_DEFAULT_UI_FONT`） | 否 | 同上；`licenses/bitstream-vera-dejavu.txt` |
-| D3 | Liberation Sans | 2.1.5（`fonts-liberation2`） | `OFL-1.1` | 系统字体；回退链第 3 位（`40-build/wpf-port/.../DirectWrite/Provider/DefaultFontFamily.cs:12,55`）、`ARIAL` 的规范名映射（`40-build/wpf-port/.../PresentationCore/FamilyCollection.Linux.cs:1724`） | 否 | 同上；`licenses/ofl-1.1-liberation.txt` |
+| D1 | Noto Sans CJK SC | 20220127（`fonts-noto-cjk`） | `OFL-1.1` | 系统字体；`70-operate/启动器/profiles/cl-a-default.conf` 的 `WPF_LINUX_UI_FONT` | 否 | 不打包字体 ⇒ 无随附义务；`00-admin/licenses/ofl-1.1-noto-cjk.txt` |
+| D2 | DejaVu Sans | 2.37（`fonts-dejavu-core`） | `Bitstream-Vera` | 系统字体；本仓默认 UI 字体（`40-build/native-shim/src/win32_misc.c` 的 `WPF_DEFAULT_UI_FONT`） | 否 | 同上；`00-admin/licenses/bitstream-vera-dejavu.txt` |
+| D3 | Liberation Sans | 2.1.5（`fonts-liberation2`） | `OFL-1.1` | 系统字体；回退链第 3 位（`40-build/wpf-port/.../DirectWrite/Provider/DefaultFontFamily.cs:12,55`）、`ARIAL` 的规范名映射（`40-build/wpf-port/.../PresentationCore/FamilyCollection.Linux.cs:1724`） | 否 | 同上；`00-admin/licenses/ofl-1.1-liberation.txt` |
 
 ### 1.5 上游 WPF 源码（构建时取件，**不入库**）
 
 | 组件 | 版本/修订 | 许可证(SPDX) | 来源 | 是否随仓分发 | 本仓义务 |
 |---|---|---|---|---|---|
-| dotnet/wpf（上游源码快照） | release/10.0，commit `2565b0112868a77d29992c86a0c695c9d4d6d7fb`（2026-09-24） | `MIT` | 取件说明 `40-build/upstream/wpf/SNAPSHOT.json`（`extract_command` / `fallback_source`）；`.gitignore` 排除 `40-build/upstream/wpf/*`、`40-build/upstream/wpf-10.0.11/`、`40-build/upstream/winforms/` | **否（构建时取件）** | 保留上游 MIT 声明与版权行；本仓对其修改（MOD/派生树）按 MIT 允许，但须在发布物中标明「修改过的版本」；`licenses/mit-dotnet-wpf.txt` |
+| dotnet/wpf（上游源码快照） | release/10.0，commit `2565b0112868a77d29992c86a0c695c9d4d6d7fb`（2026-09-24） | `MIT` | 取件说明 `40-build/upstream/wpf/SNAPSHOT.json`（`extract_command` / `fallback_source`）；`.gitignore` 排除 `40-build/upstream/wpf/*`、`40-build/upstream/wpf-10.0.11/`、`40-build/upstream/winforms/` | **否（构建时取件）** | 保留上游 MIT 声明与版权行；本仓对其修改（MOD/派生树）按 MIT 允许，但须在发布物中标明「修改过的版本」；`00-admin/licenses/mit-dotnet-wpf.txt` |
 
 ---
 
@@ -190,7 +190,7 @@
 | 其中 `.dll` | 26 | `git ls-files \| grep -Ei '\.(dll\|so\|exe)$'` |
 | 其中无扩展名 ELF | 12 | `git ls-files \| xargs -I{} sh -c 'file -b "{}" \| grep -q ELF && echo "{}"'` |
 | NOTICE 命中 | **38 / 38** | `node 50-verify/contract/check-third-party.mjs` |
-| `licenses/` 文件数 | 24（含 1 个索引 `README.md`） | `ls licenses/ \| wc -l` |
+| `00-admin/licenses/` 文件数 | 24（含 1 个索引 `README.md`） | `ls 00-admin/licenses/ \| wc -l` |
 | 需移出（M1） | 4 件 / 11,520,000 B | §3 |
 
 > ELF 口径说明：任务书给的是「11 个无扩展名 ELF」，实测为 **12**。差额 1 件是 `50-verify/tools/xtype`——任务书的 11 只数了 `40-build/` 子树（`app-s-boot` 1 件 + `wic-shim` 探针 10 件）；`xtype` 与 `xtype.c` 同在 `50-verify/tools/`，本次一并纳入（多算不算漏）。
@@ -201,14 +201,14 @@
 cd <仓根>
 node 50-verify/contract/check-third-party.mjs          # 覆盖 + sha256 对拍；rc=0 才算齐
 git ls-files | grep -Ei '\.(dll|so|exe)$' | wc -l      # 26
-ls licenses/ | wc -l                                    # 24
+ls 00-admin/licenses/ | wc -l                                    # 24
 ```
 
 ---
 
 ## 5. 许可证文件索引
 
-见 `licenses/README.md`（组件 ↔ 文件 ↔ SPDX ↔ 官方 URL ↔ 核对状态）。除索引 `licenses/README.md` 外，每个许可文件的**第一行**都是 `SPDX-License-Identifier: <id>`（23/23 实测）。
+见 `00-admin/licenses/README.md`（组件 ↔ 文件 ↔ SPDX ↔ 官方 URL ↔ 核对状态）。除索引 `00-admin/licenses/README.md` 外，每个许可文件的**第一行**都是 `SPDX-License-Identifier: <id>`（23/23 实测）。
 
 ---
 
@@ -231,7 +231,7 @@ ls licenses/ | wc -l                                    # 24
 2. **LGPL-2.1 的边界**：本仓对 GStreamer/AT-SPI2 是「外部 CLI / D-Bus 对端」，对 libdbus/zlib 是「动态链接系统库」，均不随仓分发、不静态链接。按 LGPL §6，这种用法通常不触发「提供源码」义务；但 `40-build/text-stack`、`40-build/wic-dwrite` 用 `dlopen` 调用 FreeType/ICU/lcms2/libtiff——**若将来改为静态链接或打包这些库**，LGPL/FTL/GPL 分支义务立即变化。需确认：交付物是否允许出现这些库的副本。
 3. **Ms-PL（AvalonDock）与商标**：Ms-PL 与 MIT/BSD-3 都不含商标许可。NOTICE 中已避免使用任何第三方产品名作为背书；需确认发布物（含截图、界面文案）里出现的第三方名称是否已获授权（尤其 `app-s`/`cl-a` 的界面截图仍在仓内，见脱敏规则 C6）。
 4. **字体声明方式**：本仓不打包字体，只在文档/配置里按名请求（`Noto Sans CJK SC`/`DejaVu Sans`）。若将来发布 AppImage/deb 并把字体打进包，OFL-1.1 要求随附许可、且不得单独售卖字体——需确认打包策略。
-5. **`licenses/` 的适用范围**：本文件为「随仓分发 + 运行时依赖」两类都放了许可文件，比纯开源仓的最小要求更宽。需确认对外发布时是否整体附带 `licenses/`（建议附带：零成本、且覆盖「用户自己装运行时」的场景）。
+5. **`00-admin/licenses/` 的适用范围**：本文件为「随仓分发 + 运行时依赖」两类都放了许可文件，比纯开源仓的最小要求更宽。需确认对外发布时是否整体附带 `00-admin/licenses/`（建议附带：零成本、且覆盖「用户自己装运行时」的场景）。
 
 ---
 

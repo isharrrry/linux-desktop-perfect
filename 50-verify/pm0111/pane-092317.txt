@@ -1,0 +1,1403 @@
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+dbug: SourceTree.App[0]
+      Starting...
+[UIA-GETOBJ-UI] hwnd=0x400002 在 UI 线程发 WM_GETOBJECT
+[DISPATCH] WM_GETOBJECT hwnd=0x400002 wp=0x0 lp=0xfffffffffffffffc
+[GETOBJ-DISPATCH] hwnd=0x400002 proc=0x7fff7905aa30 sym=(null) wndproc=0x7fff7905aa30 class_wndproc=0x7fff7905aa18 win_found=1
+[DISPATCH] WM_GETOBJECT 返回 0x0
+[G147_WORKAREA] source=net-workarea GetMonitorInfo mon=0,0,1600,1000 work=0,0,1600,1000 prop_present=1 prop_n=16
+[UIA-GETOBJ-UI] hwnd=0x400003 在 UI 线程发 WM_GETOBJECT
+[DISPATCH] WM_GETOBJECT hwnd=0x400003 wp=0x0 lp=0xfffffffffffffffc
+[GETOBJ-DISPATCH] hwnd=0x400003 proc=0x7fff7905ab08 sym=(null) wndproc=0x7fff7905ab08 class_wndproc=0x7fff7905aaf0 win_found=1
+[DISPATCH] WM_GETOBJECT 返回 0x0
+dbug: SourceTree.AppRoot[0]
+      Start AppRoot
+dbug: SourceTree.AppRoot[0]
+      user.config stored in [/home/links-dev/.local/share/Atlassian/Sourcetree_Url_mpgoce0m4310actd2cyih2xuwde3vxob/3.4.15.0/user.config]
+dbug: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/Atlassian.PathTrimmingTextBlock.dll
+dbug: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/SourceTree.Ui.FileList.SingleColumn.Wpf.dll
+dbug: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/SourceTree.Api.Framework.dll
+dbug: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/Sourcetree.Composition.VSMef.Net48.dll
+dbug: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/Sourcetree.Host.GitLab.dll
+dbug: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/SourceTree.Api.CustomActions.dll
+dbug: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/SourceTree.Api.UI.Wpf.dll
+dbug: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/SourceTree.UI.CommitContainer.Wpf.dll
+dbug: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/SourceTree.Host.Bitbucket.Server.dll
+dbug: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/SourceTree.Analytics.dll
+dbug: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/SourceTree.Dvcs.Hg.Ui.Wpf.dll
+dbug: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/Sourcetree.Installer.Squirrel.UI.dll
+dbug: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/SourceTree.UI.Window.Welcome.Wpf.dll
+dbug: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/SourceTree.Api.Dvcs.dll
+dbug: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/SourceTree.Api.Host.dll
+dbug: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/Sourcetree.Api.Account.Pat.dll
+dbug: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/SourceTree.Ui.FileList.MultiColumn.Wpf.dll
+dbug: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/SourceTree.Ui.FileList.TreeView.Wpf.dll
+dbug: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/SourceTree.Host.GitHub.dll
+dbug: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/SourceTree.Api.Benchmark.dll
+dbug: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/SourceTree.Api.Host.Scm.dll
+dbug: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/Sourcetree.Installer.Squirrel.dll
+dbug: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/SourceTree.Api.Account.OAuth.TwoZero.dll
+dbug: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/SourceTree.Localisation.dll
+dbug: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/Atlassian.FastTree.dll
+dbug: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/SourceTree.UI.Theme.Wpf.dll
+dbug: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/SourceTree.Dvcs.None.dll
+dbug: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/SourceTree.Ui.FileListContainer.Split.Wpf.dll
+dbug: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/SourceTree.Api.dll
+dbug: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/SourceTree.Host.Bitbucket.dll
+dbug: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/Atlassian.Utilities.dll
+dbug: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/SourceTree.Host.AtlassianAccount.dll
+dbug: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/SourceTree.Api.Account.dll
+dbug: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/SourceTree.Dvcs.Git.dll
+dbug: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/SourceTree.Dvcs.Hg.dll
+dbug: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/SourceTree.UI.Diff.dll
+dbug: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/Atlassian.AnalyticsService.Client.dll
+dbug: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/SourceTree.Api.Host.Identity.dll
+dbug: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/SourceTree.Dvcs.Git.UI.Wpf.dll
+dbug: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/Atlassian.GutenbergTextView.dll
+dbug: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/SourceTree.Api.Analytics.dll
+dbug: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/Sourcetree.Host.Msft.TeamServices.dll
+dbug: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/SourceTree.Accounts.Windows.dll
+dbug: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/Sourcetree.Analytics.Emau.dll
+dbug: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/SourceTree.UI.FileListContainer.NoStaging.Wpf.dll
+dbug: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /tmp/stpkg/SourceTree/app-3.4.15/SourceTree.Api.Account.Basic.dll
+dbug: SourceTree.Dvcss.Mercurial[0]
+      Git is supported to so use it for SubModules
+dbug: SourceTree.Instances.DefaultInstanceManager[0]
+      Start SingleInstance
+dbug: SourceTree.Instances.SingleInstance[0]
+      Create Mutex for name [SourceTree_{34C68F3E-F159-462E-9B59-F9A23A0F405A}]
+dbug: SourceTree.Instances.SingleInstance[0]
+      Created Mutex. Starting Server
+fail: SourceTree.Instances.SingleInstance[0]
+      Error starting first instance pipe server
+System.PlatformNotSupportedException: Message transmission mode is not supported on this platform.
+   at System.IO.Pipes.NamedPipeServerStream.Create(String pipeName, PipeDirection direction, Int32 maxNumberOfServerInstances, PipeTransmissionMode transmissionMode, PipeOptions options, Int32 inBufferSize, Int32 outBuff
+erSize, HandleInheritability inheritability)
+   at System.IO.Pipes.NamedPipeServerStream..ctor(String pipeName, PipeDirection direction, Int32 maxNumberOfServerInstances, PipeTransmissionMode transmissionMode, PipeOptions options, Int32 inBufferSize, Int32 outBuffe
+rSize, HandleInheritability inheritability)
+   at System.IO.Pipes.NamedPipeServerStream..ctor(String pipeName, PipeDirection direction, Int32 maxNumberOfServerInstances, PipeTransmissionMode transmissionMode, PipeOptions options)
+   at SourceTree.Instances.SingleInstance.StartServer()
+dbug: SourceTree.Bookmarks.BookmarkManager[0]
+      RegisterAsRepositoryUpdatedEventHandler called with null repo
+dbug: SourceTree.Dvcss.Git[0]
+      Requested Handler but no configuration setup.
+dbug: SourceTree.Dvcss.Mercurial[0]
+      Requested Handler but no configuration setup.
+dbug: SourceTree.Dvcss.Git[0]
+      Requested Handler but no configuration setup.
+dbug: SourceTree.Dvcss.Mercurial[0]
+      Requested Handler but no configuration setup.
+fail: SourceTree.Web.UrlMonHelper[0]
+      Unable to read Host UserAgent
+System.DllNotFoundException: Unable to load shared library 'urlmon.dll' or one of its dependencies. In order to help diagnose loading problems, consider using a tool like strace. If you're using glibc, consider setting t
+he LD_DEBUG environment variable:
+/tmp/stpkg/SourceTree/app-3.4.15/urlmon.dll.so: cannot open shared object file: No such file or directory
+/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/urlmon.dll.so: cannot open shared object file: No such file or directory
+/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.NETCore.App/10.0.12/urlmon.dll.so: cannot open shared object file: No such file or directory
+/tmp/stpkg/SourceTree/app-3.4.15/liburlmon.dll.so: cannot open shared object file: No such file or directory
+/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/liburlmon.dll.so: cannot open shared object file: No such file or directory
+/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.NETCore.App/10.0.12/liburlmon.dll.so: cannot open shared object file: No such file or directory
+/tmp/stpkg/SourceTree/app-3.4.15/urlmon.dll: cannot open shared object file: No such file or directory
+/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/urlmon.dll: cannot open shared object file: No such file or directory
+/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.NETCore.App/10.0.12/urlmon.dll: cannot open shared object file: No such file or directory
+/tmp/stpkg/SourceTree/app-3.4.15/liburlmon.dll: cannot open shared object file: No such file or directory
+/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/liburlmon.dll: cannot open shared object file: No such file or directory
+/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.NETCore.App/10.0.12/liburlmon.dll: cannot open shared object file: No such file or directory
+
+   at SourceTree.Web.UrlMonHelper.UrlMkGetSessionOption(Int32 dwOption, StringBuilder pBuffer, Int32 dwBufferLength, Int32& pdwBufferLength, Int32 dwReserved)
+   at SourceTree.Web.UrlMonHelper.GetUserAgent()
+dbug: Sourcetree.Installer.Squirrel.SquirrelApplicationUpdater[0]
+      start EnsureSquirrelExecutionStubIsCopied
+fail: Sourcetree.Installer.Squirrel.SquirrelApplicationUpdater[0]
+      An error occurred while trying to copy the execution stub.
+System.Exception: Update.exe not found, not a Squirrel-installed app?
+   at Squirrel.UpdateManager.getUpdateExe()
+   at Squirrel.UpdateManager.getApplicationName()
+   at Squirrel.UpdateManager..ctor(String urlOrPath, String applicationName, String rootDirectory, IFileDownloader urlDownloader)
+   at Sourcetree.Installer.Squirrel.SquirrelApplicationUpdater.EnsureSquirrelExecutionStubIsCopied()
+dbug: Sourcetree.Installer.Squirrel.SquirrelApplicationUpdater[0]
+      Attempt to set user.config for assembly [Sourcetree.Installer.Squirrel, Version=3.4.15.0, Culture=neutral, PublicKeyToken=null] version [3.4.15.0]
+dbug: Sourcetree.Installer.Squirrel.SquirrelApplicationUpdater[0]
+      Found user.config parent directory /home/links-dev/.local/share/Atlassian/Sourcetree_Url_mpgoce0m4310actd2cyih2xuwde3vxob
+dbug: Sourcetree.Installer.Squirrel.SquirrelApplicationUpdater[0]
+      Found user.config directories 2
+dbug: Sourcetree.Installer.Squirrel.SquirrelApplicationUpdater[0]
+      /home/links-dev/.local/share/Atlassian/Sourcetree_Url_c0lngnqlwilku3eafypdctfjdgs5yolb/3.4.15.0
+dbug: Sourcetree.Installer.Squirrel.SquirrelApplicationUpdater[0]
+      /home/links-dev/.local/share/Atlassian/Sourcetree_Url_mpgoce0m4310actd2cyih2xuwde3vxob/3.4.15.0
+dbug: Sourcetree.Installer.Squirrel.SquirrelApplicationUpdater[0]
+      No previous user.config version found, nothing to do.
+[UIA-GETOBJ-UI] hwnd=0x400005 在 UI 线程发 WM_GETOBJECT
+[DISPATCH] WM_GETOBJECT hwnd=0x400005 wp=0x0 lp=0xfffffffffffffffc
+[GETOBJ-DISPATCH] hwnd=0x400005 proc=0x7fff7905b798 sym=(null) wndproc=0x7fff7905b798 class_wndproc=0x7fff7905b780 win_found=1
+[DISPATCH] WM_GETOBJECT 返回 0x0
+dbug: SourceTree.Configuration.DefaultConfigurationManager[0]
+      Saved settings
+dbug: SourceTree.Dvcss.Git[0]
+      Requested Handler but no configuration setup.
+dbug: SourceTree.Dvcss.AbstractDvcs[0]
+      Unable to enable embedded installation. System installation is selected.
+dbug: SourceTree.Dvcss.AbstractDvcs[0]
+      Can't find directory at path []
+fail: SourceTree.Dvcss.AbstractDvcs[0]
+      Unable to enable installation at System/GitSystemPath configuration is null
+dbug: SourceTree.Dvcss.AbstractDvcs[0]
+      Existing System Settings GitWhichOne and GitSystemPath are invalid.
+dbug: SourceTree.Configuration.DefaultConfigurationManager[0]
+      Saved settings
+dbug: SourceTree.Utils.RepoProcess[0]
+      Initialize localprocess [30516772]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Start localprocess [30516772] [/tmp/>which git] env=[LANGUAGE=zh_CN:zh,TERM_PROGRAM_VERSION=3.2a,WPF_LINUX_WNDPROC_DIAG=1,TERM=screen,XDG_SESSION_ID=1491,DOTNET_ROOT=/home/links-dev/.local/share/ldp/dotnet,WPF_LINU
+X_WIN32_SHIM=/home/links-dev/netTest/GitProj/linux-desktop-perfect/40-build/native-shim/bin/libwpfwin32.so,XAUTHORITY=/home/links-dev/.Xauthority,PWD=/tmp/stpkg/SourceTree/app-3.4.15,TMUX=/tmp/tmux-1000/default,423943,0,
+DISPLAY=:303,OLDPWD=/home/links-dev,LOGNAME=links-dev,HOME=/home/links-dev,SHLVL=3,WPF_LINUX_XSYNC_DIAG=1,DOTNET_ReadyToRun=0,MOTD_SHOWN=pam,SSH_CLIENT=192.168.15.125 9639 22,PATH=/home/links-dev/bin:/usr/local/sbin:/usr
+/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,USER=links-dev,TERM_PROGRAM=tmux,WPF_LINUX_ATSPI=0,XDG_SESSION_CLASS=user,XDG_SESSION_TYPE=tty,X
+DG_RUNTIME_DIR=/run/user/1000,WPF_LINUX_UIA_DIAG=1,LANG=zh_CN.UTF-8,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,COLUMNS=220,TMUX_PANE=%0,LINES=60,SHELL=/bin/bash,SSH_CONNECTION=192.168.15.125 9639 192.168.15.12
+7 22,LD_LIBRARY_PATH=/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PLINK_PROTOCOL=ssh,]
+[Detaching after vfork from child process 424131]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Completed localprocess [30516772] [0] [/home/links-dev/bin/git
+      ] []
+dbug: SourceTree.Utils.RepoProcess[0]
+      Elapsed time  localprocess [30516772] [00:00:00.6520310]
+dbug: SourceTree.Dvcss.AbstractDvcs[0]
+      process output [/home/links-dev/bin/git
+      ]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Initialize localprocess [44806966]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Start localprocess [44806966] [/tmp/>/home/links-dev/bin/git --version] env=[LANGUAGE=zh_CN:zh,TERM_PROGRAM_VERSION=3.2a,WPF_LINUX_WNDPROC_DIAG=1,TERM=screen,XDG_SESSION_ID=1491,DOTNET_ROOT=/home/links-dev/.local/s
+hare/ldp/dotnet,WPF_LINUX_WIN32_SHIM=/home/links-dev/netTest/GitProj/linux-desktop-perfect/40-build/native-shim/bin/libwpfwin32.so,XAUTHORITY=/home/links-dev/.Xauthority,PWD=/tmp/stpkg/SourceTree/app-3.4.15,TMUX=/tmp/tmu
+x-1000/default,423943,0,DISPLAY=:303,OLDPWD=/home/links-dev,LOGNAME=links-dev,HOME=/home/links-dev,SHLVL=3,WPF_LINUX_XSYNC_DIAG=1,DOTNET_ReadyToRun=0,MOTD_SHOWN=pam,SSH_CLIENT=192.168.15.125 9639 22,PATH=/home/links-dev/
+bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,USER=links-dev,TERM_PROGRAM=tmux,WPF_LINUX_ATSPI=0,XDG_SESSION_CLASS=use
+r,XDG_SESSION_TYPE=tty,XDG_RUNTIME_DIR=/run/user/1000,WPF_LINUX_UIA_DIAG=1,LANG=zh_CN.UTF-8,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,COLUMNS=220,TMUX_PANE=%0,LINES=60,SHELL=/bin/bash,SSH_CONNECTION=192.168.1
+5.125 9639 192.168.15.127 22,LD_LIBRARY_PATH=/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:
+,PLINK_PROTOCOL=ssh,]
+[Detaching after vfork from child process 424135]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Completed localprocess [44806966] [0] [git version 2.34.1
+      ] []
+dbug: SourceTree.Utils.RepoProcess[0]
+      Elapsed time  localprocess [44806966] [00:00:00.1172566]
+dbug: SourceTree.Configuration.DefaultConfigurationManager[0]
+      Saved settings
+dbug: SourceTree.Dvcss.Extensions.CustomGcmExtension[0]
+      Version check failed
+dbug: SourceTree.Dvcss.Extensions.CustomGcmExtension[0]
+      Git installation bundles GCMW v0.0.0.0, blacklist is 1.16.1,1.16.2,1.17.0. No need to install and override
+dbug: SourceTree.Utils.RepoProcess[0]
+      Initialize localprocess [52874399]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Start localprocess [52874399] [/tmp/>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false config --global difftool.sourcetree.c
+md "'' "] env=[LANGUAGE=zh_CN:zh,TERM_PROGRAM_VERSION=3.2a,WPF_LINUX_WNDPROC_DIAG=1,TERM=screen,XDG_SESSION_ID=1491,DOTNET_ROOT=/home/links-dev/.local/share/ldp/dotnet,WPF_LINUX_WIN32_SHIM=/home/links-dev/netTest/GitProj
+/linux-desktop-perfect/40-build/native-shim/bin/libwpfwin32.so,XAUTHORITY=/home/links-dev/.Xauthority,PWD=/tmp/stpkg/SourceTree/app-3.4.15,TMUX=/tmp/tmux-1000/default,423943,0,DISPLAY=:303,OLDPWD=/home/links-dev,LOGNAME=
+links-dev,HOME=/home/links-dev,SHLVL=3,WPF_LINUX_XSYNC_DIAG=1,DOTNET_ReadyToRun=0,MOTD_SHOWN=pam,SSH_CLIENT=192.168.15.125 9639 22,PATH=/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/us
+r/games:/usr/local/games:/snap/bin;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,USER=links-dev,TERM_PROGRAM=tmux,WPF_LINUX_ATSPI=0,XDG_SESSION_CLASS=user,XDG_SESSION_TYPE=tty,XDG_RUNTIME_DIR=/run/user/1000,WPF_LINUX_UIA_
+DIAG=1,LANG=zh_CN.UTF-8,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,COLUMNS=220,TMUX_PANE=%0,LINES=60,SHELL=/bin/bash,SSH_CONNECTION=192.168.15.125 9639 192.168.15.127 22,LD_LIBRARY_PATH=/home/links-dev/.local/
+share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/Sour
+ceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/tmp/stpkg/SourceTree/app-3.4.15/tools;/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/
+usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/stpkg/SourceTree/app-3.4.15/tools/putty/plink.exe,]
+[Detaching after vfork from child process 424139]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Completed localprocess [52874399] [0] [] []
+dbug: SourceTree.Utils.RepoProcess[0]
+      Elapsed time  localprocess [52874399] [00:00:00.0186098]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Initialize localprocess [23219884]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Start localprocess [23219884] [/tmp/>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false config --global mergetool.sourcetree.
+cmd "'' "] env=[LANGUAGE=zh_CN:zh,TERM_PROGRAM_VERSION=3.2a,WPF_LINUX_WNDPROC_DIAG=1,TERM=screen,XDG_SESSION_ID=1491,DOTNET_ROOT=/home/links-dev/.local/share/ldp/dotnet,WPF_LINUX_WIN32_SHIM=/home/links-dev/netTest/GitPro
+j/linux-desktop-perfect/40-build/native-shim/bin/libwpfwin32.so,XAUTHORITY=/home/links-dev/.Xauthority,PWD=/tmp/stpkg/SourceTree/app-3.4.15,TMUX=/tmp/tmux-1000/default,423943,0,DISPLAY=:303,OLDPWD=/home/links-dev,LOGNAME
+=links-dev,HOME=/home/links-dev,SHLVL=3,WPF_LINUX_XSYNC_DIAG=1,DOTNET_ReadyToRun=0,MOTD_SHOWN=pam,SSH_CLIENT=192.168.15.125 9639 22,PATH=/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/u
+sr/games:/usr/local/games:/snap/bin;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,USER=links-dev,TERM_PROGRAM=tmux,WPF_LINUX_ATSPI=0,XDG_SESSION_CLASS=user,XDG_SESSION_TYPE=tty,XDG_RUNTIME_DIR=/run/user/1000,WPF_LINUX_UIA
+_DIAG=1,LANG=zh_CN.UTF-8,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,COLUMNS=220,TMUX_PANE=%0,LINES=60,SHELL=/bin/bash,SSH_CONNECTION=192.168.15.125 9639 192.168.15.127 22,LD_LIBRARY_PATH=/home/links-dev/.local
+/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/Sou
+rceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/tmp/stpkg/SourceTree/app-3.4.15/tools;/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:
+/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/stpkg/SourceTree/app-3.4.15/tools/putty/plink.exe,]
+[Detaching after vfork from child process 424140]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Completed localprocess [23219884] [0] [] []
+dbug: SourceTree.Utils.RepoProcess[0]
+      Elapsed time  localprocess [23219884] [00:00:00.0110912]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Initialize localprocess [8539194]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Start localprocess [8539194] [/tmp/>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false config --global mergetool.sourcetree.t
+rustExitCode true] env=[LANGUAGE=zh_CN:zh,TERM_PROGRAM_VERSION=3.2a,WPF_LINUX_WNDPROC_DIAG=1,TERM=screen,XDG_SESSION_ID=1491,DOTNET_ROOT=/home/links-dev/.local/share/ldp/dotnet,WPF_LINUX_WIN32_SHIM=/home/links-dev/netTes
+t/GitProj/linux-desktop-perfect/40-build/native-shim/bin/libwpfwin32.so,XAUTHORITY=/home/links-dev/.Xauthority,PWD=/tmp/stpkg/SourceTree/app-3.4.15,TMUX=/tmp/tmux-1000/default,423943,0,DISPLAY=:303,OLDPWD=/home/links-dev
+,LOGNAME=links-dev,HOME=/home/links-dev,SHLVL=3,WPF_LINUX_XSYNC_DIAG=1,DOTNET_ReadyToRun=0,MOTD_SHOWN=pam,SSH_CLIENT=192.168.15.125 9639 22,PATH=/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin
+:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,USER=links-dev,TERM_PROGRAM=tmux,WPF_LINUX_ATSPI=0,XDG_SESSION_CLASS=user,XDG_SESSION_TYPE=tty,XDG_RUNTIME_DIR=/run/user/1000,WPF_L
+INUX_UIA_DIAG=1,LANG=zh_CN.UTF-8,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,COLUMNS=220,TMUX_PANE=%0,LINES=60,SHELL=/bin/bash,SSH_CONNECTION=192.168.15.125 9639 192.168.15.127 22,LD_LIBRARY_PATH=/home/links-de
+v/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlas
+sian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/tmp/stpkg/SourceTree/app-3.4.15/tools;/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sb
+in:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/stpkg/SourceTree/app-3.4.15/tools/putty/plink.exe,]
+[Detaching after vfork from child process 424141]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Completed localprocess [8539194] [0] [] []
+dbug: SourceTree.Utils.RepoProcess[0]
+      Elapsed time  localprocess [8539194] [00:00:00.0126379]
+dbug: SourceTree.Bookmarks.BookmarkManager[0]
+      RegisterAsRepositoryUpdatedEventHandler called with null repo
+dbug: SourceTree.Utils.RepoProcess[0]
+      Initialize localprocess [39434429]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Start localprocess [39434429] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false config --file /tmp/stgit/.git/co
+nfig --get gitflow.branch.master] env=[LANGUAGE=zh_CN:zh,TERM_PROGRAM_VERSION=3.2a,WPF_LINUX_WNDPROC_DIAG=1,TERM=screen,XDG_SESSION_ID=1491,DOTNET_ROOT=/home/links-dev/.local/share/ldp/dotnet,WPF_LINUX_WIN32_SHIM=/home/l
+inks-dev/netTest/GitProj/linux-desktop-perfect/40-build/native-shim/bin/libwpfwin32.so,XAUTHORITY=/home/links-dev/.Xauthority,PWD=/tmp/stpkg/SourceTree/app-3.4.15,TMUX=/tmp/tmux-1000/default,423943,0,DISPLAY=:303,OLDPWD=
+/home/links-dev,LOGNAME=links-dev,HOME=/home/links-dev,SHLVL=3,WPF_LINUX_XSYNC_DIAG=1,DOTNET_ReadyToRun=0,MOTD_SHOWN=pam,SSH_CLIENT=192.168.15.125 9639 22,PATH=/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin
+:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,USER=links-dev,TERM_PROGRAM=tmux,WPF_LINUX_ATSPI=0,XDG_SESSION_CLASS=user,XDG_SESSION_TYPE=tty,XDG_RUNTIME_DIR=/run/
+user/1000,WPF_LINUX_UIA_DIAG=1,LANG=zh_CN.UTF-8,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,COLUMNS=220,TMUX_PANE=%0,LINES=60,SHELL=/bin/bash,SSH_CONNECTION=192.168.15.125 9639 192.168.15.127 22,LD_LIBRARY_PATH
+=/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PLINK_PROTOCOL=ssh,path=/home/links-dev/.lo
+cal/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/tmp/stpkg/SourceTree/app-3.4.15/tools;/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sb
+in:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/stpkg/SourceTree/app-3.4.15/tools/putty/plink.exe,]
+[Detaching after vfork from child process 424142]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Completed localprocess [39434429] [0] [] []
+dbug: SourceTree.Utils.RepoProcess[0]
+      Elapsed time  localprocess [39434429] [00:00:00.0085129]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Initialize localprocess [24619602]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Start localprocess [24619602] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false config --file /tmp/stgit/.git/co
+nfig --get gitflow.branch.develop] env=[LANGUAGE=zh_CN:zh,TERM_PROGRAM_VERSION=3.2a,WPF_LINUX_WNDPROC_DIAG=1,TERM=screen,XDG_SESSION_ID=1491,DOTNET_ROOT=/home/links-dev/.local/share/ldp/dotnet,WPF_LINUX_WIN32_SHIM=/home/
+links-dev/netTest/GitProj/linux-desktop-perfect/40-build/native-shim/bin/libwpfwin32.so,XAUTHORITY=/home/links-dev/.Xauthority,PWD=/tmp/stpkg/SourceTree/app-3.4.15,TMUX=/tmp/tmux-1000/default,423943,0,DISPLAY=:303,OLDPWD
+=/home/links-dev,LOGNAME=links-dev,HOME=/home/links-dev,SHLVL=3,WPF_LINUX_XSYNC_DIAG=1,DOTNET_ReadyToRun=0,MOTD_SHOWN=pam,SSH_CLIENT=192.168.15.125 9639 22,PATH=/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbi
+n:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,USER=links-dev,TERM_PROGRAM=tmux,WPF_LINUX_ATSPI=0,XDG_SESSION_CLASS=user,XDG_SESSION_TYPE=tty,XDG_RUNTIME_DIR=/run
+/user/1000,WPF_LINUX_UIA_DIAG=1,LANG=zh_CN.UTF-8,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,COLUMNS=220,TMUX_PANE=%0,LINES=60,SHELL=/bin/bash,SSH_CONNECTION=192.168.15.125 9639 192.168.15.127 22,LD_LIBRARY_PAT
+H=/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PLINK_PROTOCOL=ssh,path=/home/links-dev/.l
+ocal/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/tmp/stpkg/SourceTree/app-3.4.15/tools;/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/s
+bin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/stpkg/SourceTree/app-3.4.15/tools/putty/plink.exe,]
+[Detaching after vfork from child process 424143]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Completed localprocess [24619602] [0] [] []
+dbug: SourceTree.Utils.RepoProcess[0]
+      Elapsed time  localprocess [24619602] [00:00:00.0080621]
+dbug: SourceTree.ViewModel.SidebarViewModel[0]
+      Start Instantiate SidebarViewModel
+dbug: SourceTree.ViewModel.SidebarViewModel[0]
+      Start Instantiate SidebarViewModel
+dbug: SourceTree.ViewModel.RepoTabViewModel[0]
+      Activate RepoTabViewModel for [/tmp/stgit] Start
+dbug: SourceTree.ViewModel.ChangeSets.WorkingCopyChangeSetViewModel[0]
+      Activate WorkingCopyChangeSetViewModel for Start
+dbug: SourceTree.ViewModel.ChangeSets.WorkingCopyChangeSetViewModel[0]
+      Activate WorkingCopyChangeSetViewModel for End
+dbug: SourceTree.ViewModel.ChangeSets.WorkingCopyChangeSetViewModel[0]
+      Elapsed time for [00:00:00.0013331]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Initialize localprocess [64964848]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Start localprocess [64964848] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false config user.name] env=[LANGUAGE=
+zh_CN:zh,TERM_PROGRAM_VERSION=3.2a,WPF_LINUX_WNDPROC_DIAG=1,TERM=screen,XDG_SESSION_ID=1491,DOTNET_ROOT=/home/links-dev/.local/share/ldp/dotnet,WPF_LINUX_WIN32_SHIM=/home/links-dev/netTest/GitProj/linux-desktop-perfect/4
+0-build/n[Detaching after vfork from child process 424146]
+ative-shim/bin/libwpfwin32.so,XAUTHORITY=/home/links-dev/.Xauthority,PWD=/tmp/stpkg/SourceTree/app-3.4.15,TMUX=/tmp/tmux-1000/default,423943,0,DISPLAY=:303,OLDPWD=/home/links-dev,LOGNAME=links-dev,HOME=/home/links-dev,SH
+LVL=3,WPF_LINUX_XSYNC_DIAG=1,DOTNET_ReadyToRun=0,MOTD_SHOWN=pam,SSH_CLIENT=192.168.15.125 9639 22,PATH=/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bi
+n;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,USER=links-dev,TERM_PROGRAM=tmux,WPF_LINUX_ATSPI=0,XDG_SESSION_CLASS=user,XDG_SESSION_TYPE=tty,XDG_RUNTIME_DIR=/run/user/1000,WPF_LINUX_UIA_DIAG=1,LANG=zh_CN.UTF-8,DBUS_SESS
+ION_BUS_ADDRESS=unix:path=/run/user/1000/bus,COLUMNS=220,TMUX_PANE=%0,LINES=60,SHELL=/bin/bash,SSH_CONNECTION=192.168.15.125 9639 192.168.15.127 22,LD_LIBRARY_PATH=/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft
+.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-dev
+/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/tmp/stpkg/SourceTree/app-3.4.15/tools;/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/
+bin,git_ssh=/tmp/stpkg/SourceTree/app-3.4.15/tools/putty/plink.exe,]
+dbug: SourceTree.Repo.RepoHandlerGitOld[0]
+      Start for [/tmp/stgit]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Completed localprocess [64964848] [0] [T
+      ] []
+dbug: SourceTree.Utils.RepoProcess[0]
+      Elapsed time  localprocess [64964848] [00:00:00.0115936]
+dbug: SourceTree.Repo.RepoHandlerGitOld[0]
+      Start for [/tmp/stgit]
+[Detaching after vfork from child process 424147]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Initialize localprocess [25975757]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Start localprocess [25975757] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false config user.email] env=[LANGUAGE
+=zh_CN:zh,TERM_PROGRAM_VERSION=3.2a,WPF_LINUX_WNDPROC_DIAG=1,TERM=screen,XDG_SESSION_ID=1491,DOTNET_ROOT=/home/links-dev/.local/share/ldp/dotnet,WPF_LINUX_WIN32_SHIM=/home/links-dev/netTest/GitProj/linux-desktop-perfect/
+40-build/native-shim/bin/libwpfwin32.so,XAUTHORITY=/home/links-dev/.Xauthority,PWD=/tmp/stpkg/SourceTree/app-3.4.15,TMUX=/tmp/tmux-1000/default,423943,0,DISPLAY=:303,OLDPWD=/home/links-dev,LOGNAME=links-dev,HOME=/home/li
+nks-dev,SHLVL=3,WPF_LINUX_XSYNC_DIAG=1,DOTNET_ReadyToRun=0,MOTD_SHOWN=pam,SSH_CLIENT=192.168.15.125 9639 22,PATH=/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/game
+s:/snap/bin;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,USER=links-dev,TERM_PROGRAM=tmux,WPF_LINUX_ATSPI=0,XDG_SESSION_CLASS=user,XDG_SESSION_TYPE=tty,XDG_RUNTIME_DIR=/run/user/1000,WPF_LINUX_UIA_DIAG=1,LANG=zh_CN.UTF-8
+,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,COLUMNS=220,TMUX_PANE=%0,LINES=60,SHELL=/bin/bash,SSH_CONNECTION=192.168.15.125 9639 192.168.15.127 22,LD_LIBRARY_PATH=/home/links-dev/.local/share/ldp/dotnet/shared
+/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home
+/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/tmp/stpkg/SourceTree/app-3.4.15/tools;/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/ga
+mes:/snap/bin,git_ssh=/tmp/stpkg/SourceTree/app-3.4.15/tools/putty/plink.exe,]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Completed localprocess [25975757] [0] [t@t
+      ] []
+dbug: SourceTree.Utils.RepoProcess[0]
+      Elapsed time  localprocess [25975757] [00:00:00.0102818]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Initialize localprocess [38637442]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Start localprocess [38637442] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false config --local --get core.gvfs]
+env=[LANGUAGE=zh_CN:zh,TERM_PROGRAM_VERSION=3.2a,WPF_LINUX_WNDPROC_DIAG=1,TERM=screen,XDG_SESSION_ID=1491,DOTNET_ROOT=/home/links-dev/.local/share/ldp/dotnet,WPF_LINUX_WIN32_SHIM=/home/links-dev/netTest/GitProj/linux-des
+ktop-perfect/40-build/native-shim/bin/libwpfwin32.so,XAUTHORITY=/home/links-dev/.Xauthority,PWD=/tmp/stpkg/SourceTree/app-3.4.15,TMUX=/tmp/tmux-1000/default,423943,0,DISPLAY=:303,OLDPWD=/home/links-dev,LOGNAME=links-dev,
+HOME=/home/links-dev,SHLVL=3,WPF_LINUX_XSYNC_DIAG=1,DOTNET_ReadyToRun=0,MOTD_SHOWN=pam,SSH_CLIENT=192.168.15.125 9639 22,PATH=/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/u
+sr/local/games:/snap/bin;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,USER=links-dev,TERM_PROGRAM=tmux,WPF_LINUX_ATSPI=0,XDG_SESSION_CLASS=user,XDG_SESSION_TYPE=tty,XDG_RUNTIME_DIR=/run/user/1000,WPF_LINUX_UIA_DIAG=1,LAN
+G=zh_CN.UTF-8,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,COLUMNS=220,TMUX_PANE=%0,LINES=60,SHELL=/bin/bash,SSH_CONNECTION=192.168.15.125 9639 192.168.15.127 22,LD_LIBRARY_PATH=/home/links-dev/.local/share/ldp/
+dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git
+_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/tmp/stpkg/SourceTree/app-3.4.15/tools;/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:
+/usr/local/games:/snap/bin,git_ssh=/tmp/stpkg/SourceTree/app-3.4.15/tools/putty/plink.exe,]
+[Detaching after vfork from child process 424148]
+dbug: SourceTree.ViewModel.CommitAndFileStatusViewModel[0]
+      Checkbox PushImmediatelyEnabled updating by RefreshCommit
+dbug: SourceTree.Utils.RepoProcess[0]
+      Completed localprocess [38637442] [0] [] []
+dbug: SourceTree.ViewModel.RepoTabViewModel[0]
+      CustomSettings. Saving config...
+dbug: SourceTree.Utils.RepoProcess[0]
+      Elapsed time  localprocess [38637442] [00:00:00.0108868]
+dbug: SourceTree.Repo.RepoHandlerGitOld[0]
+      Start for [/tmp/stgit]
+dbug: SourceTree.ViewModel.ChangeSets.WorkingCopyChangeSetViewModel[0]
+      Activate WorkingCopyChangeSetViewModel for Start
+dbug: SourceTree.ViewModel.ChangeSets.WorkingCopyChangeSetViewModel[0]
+      Activate WorkingCopyChangeSetViewModel for End
+dbug: SourceTree.ViewModel.ChangeSets.WorkingCopyChangeSetViewModel[0]
+      Elapsed time for [00:00:00.0000003]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Initialize localprocess [23832771]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Initialize localprocess [35930465]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Start localprocess [23832771] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false status --porcelain --ignore-subm
+odules=dirty --untracked-files=all] env=[LANGUAGE=zh_CN:zh,TERM_PROGRAM_VERSION=3.2a,WPF_LINUX_WNDPROC_DIAG=1,TERM=screen,XDG_SESSION_ID=1491,DOTNET_ROOT=/home/links-dev/.local/share/ldp/dotnet,WPF_LINUX_WIN32_SHIM=/home
+/links-dev/netTest/GitProj/linux-desktop-perfect/40-build/native-shim/bin/libwpfwin32.so,XAUTHORITY=/home/links-dev/.Xauthority,PWD=/tmp/stpkg/SourceTree/app-3.4.15,TMUX=/tmp/tmux-1000/default,423943,0,DISPLAY=:303,OLDPW
+D=/home/links-dev,LOGNAME=links-dev,HOME=/home/links-dev,SHLVL=3,WPF_LINUX_XSYNC_DIAG=1,DOTNET_ReadyToRun=0,MOTD_SHOWN=pam,SSH_CLIENT=192.168.15.125 9639 22,PATH=/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sb
+in:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,USER=links-dev,TERM_PROGRAM=tmux,WPF_LINUX_ATSPI=0,XDG_SESSION_CLASS=user,XDG_SESSION_TYPE=tty,XDG_RUNTIME_DIR=/ru
+n/user/1000,WPF_LINUX_UIA_DIAG=1,LANG=zh_CN.UTF-8,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,COLUMNS=220,TMUX_PANE=%0,LINES=60,SHELL=/bin/bash,SSH_CONNECTION=192.168.15.125 9639 192.168.15.127 22,LD_LIBRARY_PA
+TH=/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PLINK_PROTOCOL=ssh,path=/home/links-dev/.
+local/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/tmp/stpkg/SourceTree/app-3.4.15/tools;/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/
+sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/stpkg/SourceTree/app-3.4.15/tools/putty/plink.exe,]
+[Detaching after vfork from child process 424149]
+dbug: SourceTree.ViewModel.RepoTabViewModel[0]
+      Activate RepoTabViewModel for [/tmp/stgit] End
+dbug: SourceTree.ViewModel.RepoTabViewModel[0]
+      Elapsed time for [/tmp/stgit] [00:00:00.2257244]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Start localprocess [35930465] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false remote -v] env=[LANGUAGE=zh_CN:z
+h,TERM_PROGRAM_VERSION=3.2a,WPF_LINUX_WNDPROC_DIAG=1,TERM=screen,XDG_SESSION_ID=1491,DOTNET_ROOT=/home/links-dev/.local/share/ldp/dotnet,WPF_LINUX_WIN32_SHIM=/home/links-dev/netTest/GitProj/linux-desktop-perfect/40-build
+/native-shim/bin/libwpfwin32.so,XAUTHORITY=/home/links-dev/.Xauthority,PWD=/tmp/stpkg/SourceTree/app-3.4.15,TMUX=/tmp/tmux-1000/default,423943,0,DISPLAY=:303,OLDPWD=/home/links-dev,LOGNAME=links-dev,HOME=/home/links-dev,
+SHLVL=3,WPF_LINUX_XSYNC_DIAG=1,DOTNET_ReadyToRun=0,MOTD_SHOWN=pam,SSH_CLIENT=192.168.15.125 9639 22,PATH=/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/
+bin;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,USER=links-dev,TERM_PROGRAM=tmux,WPF_LINUX_ATSPI=0,XDG_SESSION_CLASS=user,XDG_SESSION_TYPE=tty,XDG_RUNTIME_DIR=/run/user/1000,WPF_LINUX_UIA_DIAG=1,LANG=zh_CN.UTF-8,DBUS_SE
+SSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,COLUMNS=220,TMUX_PANE=%0,LINES=60,SHELL=/bin/bash,SSH_CONNECTION=192.168.15.125 9639 192.168.15.127 22,LD_LIBRARY_PATH=/home/links-dev/.local/share/ldp/dotnet/shared/Microso
+ft.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-d
+ev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/tmp/stpkg/SourceTree/app-3.4.15/tools;/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/sna
+p/bin,git_ssh=/tmp/stpkg/SourceTree/app-3.4.15/tools/putty/plink.exe,]
+[Detaching after vfork from child process 424150]
+dbug: SourceTree.Repo.RepoHandlerGitOld[0]
+      Start for [/tmp/stgit]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Initialize localprocess [2298077]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Start localprocess [2298077] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false remote -v] env=[LANGUAGE=zh_CN:zh
+,TERM_PROGRAM_VERSION=3.2a,WPF_LINUX_WNDPROC_DIAG=1,TERM=screen,XDG_SESSION_ID=1491,DOTNET_ROOT=/home/links-dev/.local/share/ldp/dotnet,WPF_LINUX_WIN32_SHIM=/home/links-dev/netTest/GitProj/linux-desktop-perfect/40-build/
+native-shim/bin/libwpfwin32.so,XAUTHORITY=/home/links-dev/.Xauthority,PWD=/tmp/stpkg/SourceTree/app-3.4.15,TMUX=/tmp/tmux-1000/default,423943,0,DISPLAY=:303,OLDPWD=/home/links-dev,LOGNAME=links-dev,HOME=/home/links-dev,S
+HLVL=3,WPF_LINUX_XSYNC_DIAG=1,DOTNET_ReadyToRun=0,MOTD_SHOWN=pam,SSH_CLIENT=192.168.15.125 9639 22,PATH=/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/b
+in;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,USER=links-dev,TERM_PROGRAM=tmux,WPF_LINUX_ATSPI=0,XDG_SESSION_CLASS=user,XDG_SESSION_TYPE=tty,XDG_RUNTIME_DIR=/run/user/1000,WPF_LINUX_UIA_DIAG=1,LANG=zh_CN.UTF-8,DBUS_SES
+SION_BUS_ADDRESS=unix:path=/run/user/1000/bus,COLUMNS=220,TMUX_PANE=%0,LINES=60,SHELL=/bin/bash,SSH_CONNECTION=192.168.15.125 9639 192.168.15.127 22,LD_LIBRARY_PATH=/home/links-dev/.local/share/ldp/dotnet/shared/Microsof
+t.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-de
+v/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/tmp/stpkg/SourceTree/app-3.4.15/tools;/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap
+/bin,git_ssh=/tmp/stpkg/SourceTree/app-3.4.15/tools/putty/plink.exe,]
+dbug: SourceTree.Model.Repository[0]
+      Called Checksummary for [/tmp/stgit]
+[Detaching after vfork from child process 424151]
+dbug: SourceTree.Repo.RepoHandlerGitOld[0]
+      Start for [/tmp/stgit]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Initialize localprocess [28137373]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Start localprocess [28137373] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false rev-parse HEAD] env=[LANGUAGE=zh
+_CN:zh,TERM_PROGRAM_VERSION=3.2a,WPF_LINUX_WNDPROC_DIAG=1,TERM=screen,XDG_SESSION_ID=1491,DOTNET_ROOT=/home/links-dev/.local/share/ldp/dotnet,WPF_LINUX_WIN32_SHIM=/home/links-dev/netTest/GitProj/linux-desktop-perfect/40-
+build/native-shim/bin/libwpfwin32.so,XAUTHORITY=/home/links-dev/.Xauthority,PWD=/tmp/stpkg/SourceTree/app-3.4.15,TMUX=/tmp/tmux-1000/default,423943,0,DISPLAY=:303,OLDPWD=/home/links-dev,LOGNAME=links-dev,HOME=/home/links
+-dev,SHLVL=3,WPF_LINUX_XSYNC_DIAG=1,DOTNET_ReadyToRun=0,MOTD_SHOWN=pam,SSH_CLIENT=192.168.15.125 9639 22,PATH=/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/
+snap/bin;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,USER=links-dev,TERM_PROGRAM=tmux,WPF_LINUX_ATSPI=0,XDG_SESSION_CLASS=user,XDG_SESSION_TYPE=tty,XDG_RUNTIME_DIR=/run/user/1000,WPF_LINUX_UIA_DIAG=1,LANG=zh_CN.UTF-8,DB
+US_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,COLUMNS=220,TMUX_PANE=%0,LINES=60,SHELL=/bin/bash,SSH_CONNECTION=192.168.15.125 9639 192.168.15.127 22,LD_LIBRARY_PATH=/home/links-dev/.local/share/ldp/dotnet/shared/Mi
+crosoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/li
+nks-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/tmp/stpkg/SourceTree/app-3.4.15/tools;/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games
+:/snap/bin,git_ssh=/tmp/stpkg/SourceTree/app-3.4.15/tools/putty/plink.exe,]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Completed localprocess [23832771] [0] [?? README.md
+      ?? difftest.txt
+      ] []
+dbug: SourceTree.Utils.RepoProcess[0]
+      Completed localprocess [35930465] [0] [] []
+dbug: SourceTree.Utils.RepoProcess[0]
+      Completed localprocess [2298077] [0] [] []
+dbug: SourceTree.Utils.RepoProcess[0]
+      Elapsed time  localprocess [35930465] [00:00:00.0235564]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Elapsed time  localprocess [2298077] [00:00:00.0135974]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Elapsed time  localprocess [23832771] [00:00:00.0239463]
+[Detaching after vfork from child process 424152]
+dbug: SourceTree.Model.Repository[0]
+      Called Checksummary for [/tmp/stgit]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Completed localprocess [28137373] [0] [83d4fa4fdf18a2062c8d6e5f02b563110af2f6e1
+      ] []
+dbug: SourceTree.Utils.RepoProcess[0]
+      Elapsed time  localprocess [28137373] [00:00:00.0098977]
+dbug: SourceTree.Repo.RepoHandlerGitOld[0]
+      Start for [/tmp/stgit]
+dbug: SourceTree.ViewModel.SidebarViewModel[0]
+      Start FetchBranchesTagsRemotes
+dbug: SourceTree.Analytics.Services.AnalyticsService[0]
+      Launch MAU service [SourceTree.Analytics.Emau.EMauSubmissionService]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Initialize localprocess [53154844]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Start localprocess [53154844] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false rev-parse --abbrev-ref HEAD] env
+=[LANGUAGE=zh_CN:zh,TERM_PROGRAM_VERSION=3.2a,WPF_LINUX_WNDPROC_DIAG=1,TERM=screen,XDG_SESSION_ID=1491,DOTNET_ROOT=/home/links-dev/.local/share/ldp/dotnet,WPF_LINUX_WIN32_SHIM=/home/links-dev/netTest/GitProj/linux-deskto
+p-perfect/40-build/native-shim/bin/libwpfwin32.so,XAUTHORITY=/home/links-dev/.Xauthority,PWD=/tmp/stpkg/SourceTree/app-3.4.15,TMUX=/tmp/tmux-1000/default,423943,0,DISPLAY=:303,OLDPWD=/home/links-dev,LOGNAME=links-dev,HOM
+E=/home/links-dev,SHLVL=3,WPF_LINUX_XSYNC_DIAG=1,DOTNET_ReadyToRun=0,MOTD_SHOWN=pam,SSH_CLIENT=192.168.15.125 9639 22,PATH=/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/
+local/games:/snap/bin;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,USER=links-dev,TERM_PROGRAM=tmux,WPF_LINUX_ATSPI=0,XDG_SESSION_CLASS=user,XDG_SESSION_TYPE=tty,XDG_RUNTIME_DIR=/run/user/1000,WPF_LINUX_UIA_DIAG=1,LANG=z
+h_CN.UTF-8,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,COLUMNS=220,TMUX_PANE=%0,LINES=60,SHELL=/bin/bash,SSH_CONNECTION=192.168.15.125 9639 192.168.15.127 22,LD_LIBRARY_PATH=/home/links-dev/.local/share/ldp/dot
+net/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_ex
+tras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/tmp/stpkg/SourceTree/app-3.4.15/tools;/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/us
+r/local/games:/snap/bin,git_ssh=/tmp/stpkg/SourceTree/app-3.4.15/tools/putty/plink.exe,]
+dbug: SourceTree.Repo.RepoHandlerGitOld[0]
+      Start for [/tmp/stgit]
+[Detaching after vfork from child process 424154]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Initialize localprocess [36386200]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Start localprocess [36386200] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false rev-parse --abbrev-ref HEAD] env
+=[LANGUAGE=zh_CN:zh,TERM_PROGRAM_VERSION=3.2a,WPF_LINUX_WNDPROC_DIAG=1,TERM=screen,XDG_SESSION_ID=1491,DOTNET_ROOT=/home/links-dev/.local/share/ldp/dotnet,WPF_LINUX_WIN32_SHIM=/home/links-dev/netTest/GitProj/linux-deskto
+p-perfect/40-build/native-shim/bin/libwpfwin32.so,XAUTHORITY=/home/links-dev/.Xauthority,PWD=/tmp/stpkg/SourceTree/app-3.4.15,TMUX=/tmp/tmux-1000/default,423943,0,DISPLAY=:303,OLDPWD=/home/links-dev,LOGNAME=links-dev,HOM
+E=/home/links-dev,SHLVL=3,WPF_LINUX_XSYNC_DIAG=1,DOTNET_ReadyToRun=0,MOTD_SHOWN=pam,SSH_CLIENT=192.168.15.125 9639 22,PATH=/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/
+local/games:/snap/bin;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,USER=links-dev,TERM_PROGRAM=tmux,WPF_LINUX_ATSPI=0,XDG_SESSION_CLASS=user,XDG_SESSION_TYPE=tty,XDG_RUNTIME_DIR=/run/user/1000,WPF_LINUX_UIA_DIAG=1,LANG=z
+h_CN.UTF-8,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,COLUMNS=220,TMUX_PANE=%0,LINES=60,SHELL=/bin/bash,SSH_CONNECTION=192.168.15.125 9639 192.168.15.127 22,LD_LIBRARY_PATH=/home/links-dev/.local/share/ldp/dot
+net/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_ex
+tras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/tmp/stpkg/SourceTree/app-3.4.15/tools;/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/us
+r/local/games:/snap/bin,git_ssh=/tmp/stpkg/SourceTree/app-3.4.15/tools/putty/plink.exe,]
+[Detaching after vfork from child process 424156]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Completed localprocess [53154844] [0] [main
+      ] []
+dbug: SourceTree.Utils.RepoProcess[0]
+      Elapsed time  localprocess [53154844] [00:00:00.0337826]
+dbug: SourceTree.Model.Repository[0]
+      Called Checksummary for [/tmp/stgit]
+dbug: SourceTree.Repo.RepoHandlerGitOld[0]
+      Start for [/tmp/stgit]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Completed localprocess [36386200] [0] [main
+      ] []
+dbug: SourceTree.Utils.RepoProcess[0]
+      Elapsed time  localprocess [36386200] [00:00:00.0176339]
+dbug: SourceTree.Repo.RepoHandlerGitOld[0]
+      Start for [/tmp/stgit]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Initialize localprocess [28913585]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Start localprocess [28913585] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false rev-parse HEAD] env=[LANGUAGE=zh
+_CN:zh,TERM_PROGRAM_VERSION=3.2a,WPF_LINUX_WNDPROC_DIAG=1,TERM=screen,XDG_SESSION_ID=1491,DOTNET_ROOT=/home/links-dev/.local/share/ldp/dotnet,WPF_LINUX_WIN32_SHIM=/home/links-dev/netTest/GitProj/linux-desktop-perfect/40-
+build/native-shim/bin/libwpfwin32.so,XAUTHORITY=/home/links-dev/.Xauthority,PWD=/tmp/stpkg/SourceTree/app-3.4.15,TMUX=/tmp/tmux-1000/default,423943,0,DISPLAY=:303,OLDPWD=/home/links-dev,LOGNAME=links-dev,HOME=/home/links
+-dev,SHLVL=3,WPF_LINUX_XSYNC_DIAG=1,DOTNET_ReadyToRun=0,MOTD_SHOWN=pam,SSH_CLIENT=192.168.15.125 9639 22,PATH=/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/
+snap/bin;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,USER=links-dev,TERM_PROGRAM=tmux,WPF_LINUX_ATSPI=0,XDG_SESSION_CLASS=user,XDG_SESSION_TYPE=tty,XDG_RUNTIME_DIR=/run/user/1000,WPF_LINUX_UIA_DIAG=1,LANG=zh_CN.UTF-8,DB
+US_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,COLUMNS=220,TMUX_PANE=%0,LINES=60,SHELL=/bin/bash,SSH_CONNECTION=192.168.15.125 9639 192.168.15.127 22,LD_LIBRARY_PATH=/home/links-dev/.local/share/ldp/dotnet/shared/Mi
+crosoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/li
+nks-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/tmp/stpkg/SourceTree/app-3.4.15/tools;/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games
+:/snap/bin,git_ssh=/tmp/stpkg/SourceTree/app-3.4.15/tools/putty/plink.exe,]
+[Detaching after vfork from child process 424160]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Initialize localprocess [21870853]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Start localprocess [21870853] [/tmp/stgit>bin\git.exe flow version] env=[LANGUAGE=zh_CN:zh,TERM_PROGRAM_VERSION=3.2a,WPF_LINUX_WNDPROC_DIAG=1,TERM=screen,XDG_SESSION_ID=1491,DOTNET_ROOT=/home/links-dev/.local/share
+/ldp/dotnet,WPF_LINUX_WIN32_SHIM=/home/links-dev/netTest/GitProj/linux-desktop-perfect/40-build/native-shim/bin/libwpfwin32.so,XAUTHORITY=/home/links-dev/.Xauthority,PWD=/tmp/stpkg/SourceTree/app-3.4.15,TMUX=/tmp/tmux-10
+00/default,423943,0,DISPLAY=:303,OLDPWD=/home/links-dev,LOGNAME=links-dev,HOME=/home/links-dev,SHLVL=3,WPF_LINUX_XSYNC_DIAG=1,DOTNET_ReadyToRun=0,MOTD_SHOWN=pam,SSH_CLIENT=192.168.15.125 9639 22,PATH=/home/links-dev/bin:
+/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,USER=links-dev,TERM_PROGRAM=tmux,WPF_LINUX_ATSPI=0,XDG_SESSION_CLASS=user,XD
+G_SESSION_TYPE=tty,XDG_RUNTIME_DIR=/run/user/1000,WPF_LINUX_UIA_DIAG=1,LANG=zh_CN.UTF-8,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,COLUMNS=220,TMUX_PANE=%0,LINES=60,SHELL=/bin/bash,SSH_CONNECTION=192.168.15.12
+5 9639 192.168.15.127 22,LD_LIBRARY_PATH=/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PLI
+NK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/tmp/stpkg/SourceTree/app-3.4.15/tools;/home/links-dev/bi
+n:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/stpkg/SourceTree/app-3.4.15/tools/putty/plink.exe,]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Initialize localprocess [24848522]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Start localprocess [24848522] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false rev-parse HEAD] env=[LANGUAGE=zh
+_CN:zh,TERM_PROGRAM_VERSION=3.2a,WPF_LINUX_WNDPROC_DIAG=1,TERM=screen,XDG_SESSION_ID=1491,DOTNET_ROOT=/home/links-dev/.local/share/ldp/dotnet,WPF_LINUX_WIN32_SHIM=/home/links-dev/netTest/GitProj/linux-desktop-perfect/40-
+build/native-shim/bin/libwpfwin32.so,XAUTHORITY=/home/links-dev/.Xauthority,PWD=/tmp/stpkg/SourceTree/app-3.4.15,TMUX=/tmp/tmux-1000/default,423943,0,DISPLAY=:303,OLDPWD=/home/links-dev,LOGNAME=links-dev,HOME=/home/links
+-dev,SHLVL=3,WPF_LINUX_XSYNC_DIAG=1,DOTNET_ReadyToRun=0,MOTD_SHOWN=pam,SSH_CLIENT=192.168.15.125 9639 22,PATH=/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/
+snap/bin;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,USER=links-dev,TERM_PROGRAM=tmux,WPF_LINUX_ATSPI=0,XDG_SESSION_CLASS=user,XDG_SESSION_TYPE=tty,XDG_RUNTIME_DIR=/run/user/1000,WPF_LINUX_UIA_DIAG=1,LANG=zh_CN.UTF-8,DB
+US_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,COLUMNS=220,TMUX_PANE=%0,LINES=60,SHELL=/bin/bash,SSH_CONNECTION=192.168.15.125 9639 192.168.15.127 22,LD_LIBRARY_PATH=/home/links-dev/.local/share/ldp/dotnet/shared/Mi
+crosoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/li
+nks-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/tmp/stpkg/SourceTree/app-3.4.15/tools;/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games
+:/snap/bin,git_ssh=/tmp/stpkg/SourceTree/app-3.4.15/tools/putty/plink.exe,]
+[Detaching after vfork from child process 424161]
+[Detaching after vfork from child process 424162]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Completed localprocess [24848522] [0] [83d4fa4fdf18a2062c8d6e5f02b563110af2f6e1
+      ] []
+dbug: SourceTree.Utils.RepoProcess[0]
+      Elapsed time  localprocess [24848522] [00:00:00.0138544]
+dbug: SourceTree.Repo.RepoHandlerGitOld[0]
+      Start for [/tmp/stgit]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Completed localprocess [28913585] [0] [83d4fa4fdf18a2062c8d6e5f02b563110af2f6e1
+      ] []
+dbug: SourceTree.Utils.RepoProcess[0]
+      Elapsed time  localprocess [28913585] [00:00:00.0247171]
+dbug: SourceTree.Repo.RepoHandlerGitOld[0]
+      Start for [/tmp/stgit]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Initialize localprocess [60728571]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Start localprocess [60728571] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false remote -v] env=[LANGUAGE=zh_CN:z
+h,TERM_PROGRAM_VERSION=3.2a,WPF_LINUX_WNDPROC_DIAG=1,TERM=screen,XDG_SESSION_ID=1491,DOTNET_ROOT=/home/links-dev/.local/share/ldp/dotnet,WPF_LINUX_WIN32_SHIM=/home/links-dev/netTest/GitProj/linux-desktop-perfect/40-build
+/native-shim/bin/libwpfwin32.so,XAUTHORITY=/home/links-dev/.Xauthority,PWD=/tmp/stpkg/SourceTree/app-3.4.15,TMUX=/tmp/tmux-1000/default,423943,0,DISPLAY=:303,OLDPWD=/home/links-dev,LOGNAME=links-dev,HOME=/home/links-dev,
+SHLVL=3,WPF_LINUX_XSYNC_DIAG=1,DOTNET_ReadyToRun=0,MOTD_SHOWN=pam,SSH_CLIENT=192.168.15.125 9639 22,PATH=/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/
+bin;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,USER=links-dev,TERM_PROGRAM=tmux,WPF_LINUX_ATSPI=0,XDG_SESSION_CLASS=user,XDG_SESSION_TYPE=tty,XDG_RUNTIME_DIR=/run/user/1000,WPF_LINUX_UIA_DIAG=1,LANG=zh_CN.UTF-8,DBUS_SE
+SSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,COLUMNS=220,TMUX_PANE=%0,LINES=60,SHELL=/bin/bash,SSH_CONNECTION=192.168.15.125 9639 192.168.15.127 22,LD_LIBRARY_PATH=/home/links-dev/.local/share/ldp/dotnet/shared/Microso
+ft.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-d
+ev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/tmp/stpkg/SourceTree/app-3.4.15/tools;/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/sna
+p/bin,git_ssh=/tmp/stpkg/SourceTree/app-3.4.15/tools/putty/plink.exe,]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Initialize localprocess [54861376]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Start localprocess [54861376] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false rev-parse --abbrev-ref HEAD] env
+=[LANGUAGE=zh_CN:zh,TERM_PROGRAM_VERSION=3.2a,WPF_LINUX_WNDPROC_DIAG=1,TERM=screen,XDG_SESSION_ID=1491,DOTNET_ROOT=/home/links-dev/.local/share/ldp/dotnet,WPF_LINUX_WIN32_SHIM=/home/links-dev/netTest/GitProj/linux-deskto
+p-perfect/40-build/native-shim/bin/libwpfwin32.so,XAUTHORITY=/home/links-dev/.Xauthority,PWD=/tmp/stpkg/SourceTree/app-3.4.15,TMUX=/tmp/tmux-1000/default,423943,0,DISPLAY=:303,OLDPWD=/home/links-dev,LOGNAME=links-dev,HOM
+E=/home/links-dev,SHLVL=3,WPF_LINUX_XSYNC_DIAG=1,DOTNET_ReadyToRun=0,MOTD_SHOWN=pam,SSH_CLIENT=192.168.15.125 9639 22,PATH=/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/
+local/games:/snap/bin;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,USER=links-dev,TERM_PROGRAM=tmux,WPF_LINUX_ATSPI=0,XDG_SESSION_CLASS=user,XDG_SESSION_TYPE=tty,XDG_RUNTIME_DIR=/run/user/1000,WPF_LINUX_UIA_DIAG=1,LANG=z
+h_CN.UTF-8,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,COLUMNS=220,TMUX_PANE=%0,LINES=60,SHELL=/bin/bash,SSH_CONNECTION=192.168.15.125 9639 192.168.15.127 22,LD_LIBRARY_PATH=/home/links-dev/.local/share/ldp/dot
+net/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_ex
+tras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/tmp/stpkg/SourceTree/app-3.4.15/tools;/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/us
+r/local/games:/snap/bin,git_ssh=/tmp/stpkg/SourceTree/app-3.4.15/tools/putty/plink.exe,]
+dbug: SourceTree.Accounts.DefaultAccountPersistenceService[0]
+      Load Accounts from [/home/links-dev/.config/Atlassian/SourceTree/accounts.json]
+dbug: SourceTree.Accounts.DefaultAccountPersistenceService[0]
+      File [/home/links-dev/.config/Atlassian/SourceTree/accounts.json] does not exist.
+dbug: SourceTree.Accounts.AccountManager[0]
+      Loaded [0] accounts from [SourceTree.Accounts.DefaultAccountPersistenceService]
+[Detaching after vfork from child process 424165]
+[Detaching after vfork from child process 424166]
+dbug: SourceTree.Accounts.LegacyAccountPersistenceService[0]
+      Load Accounts from [/home/links-dev/.local/share/Atlassian/SourceTree/hostedaccounts.xml]
+dbug: SourceTree.Accounts.LegacyAccountPersistenceService[0]
+      File [/home/links-dev/.local/share/Atlassian/SourceTree/hostedaccounts.xml] does not exist.
+dbug: SourceTree.Accounts.AccountManager[0]
+      Loaded [0] accounts from [SourceTree.Accounts.LegacyAccountPersistenceService]
+[UIA-GETOBJ-UI] hwnd=0x400006 在 UI 线程发 WM_GETOBJECT
+[DISPATCH] WM_GETOBJECT hwnd=0x400006 wp=0x0 lp=0xfffffffffffffffc
+[GETOBJ-DISPATCH] hwnd=0x400006 proc=0x7fff7fe12f88 sym=(null) wndproc=0x7fff7fe12f88 class_wndproc=0x7fff7fe12f70 win_found=1
+[DISPATCH] WM_GETOBJECT 返回 0x0
+dbug: SourceTree.Utils.RepoProcess[0]
+      Completed localprocess [60728571] [0] [] []
+dbug: SourceTree.Utils.RepoProcess[0]
+      Elapsed time  localprocess [60728571] [00:00:00.0253755]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Completed localprocess [54861376] [0] [main
+      ] []
+dbug: SourceTree.Utils.RepoProcess[0]
+      Elapsed time  localprocess [54861376] [00:00:00.0258155]
+dbug: SourceTree.Model.Repository[0]
+      Calling Summary for [/tmp/stgit]
+dbug: SourceTree.Repo.RepoHandlerGitOld[0]
+      Start for [/tmp/stgit]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Initialize localprocess [37784329]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Start localprocess [37784329] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false config --local --get core.gvfs]
+env=[LANGUAGE=zh_CN:zh,TERM_PROGRAM_VERSION=3.2a,WPF_LINUX_WNDPROC_DIAG=1,TERM=screen,XDG_SESSION_ID=1491,DOTNET_ROOT=/home/links-dev/.local/share/ldp/dotnet,WPF_LINUX_WIN32_SHIM=/home/links-dev/netTest/GitProj/linux-des
+ktop-perfect/40-build/native-shim/bin/libwpfwin32.so,XAUTHORITY=/home/links-dev/.Xauthority,PWD=/tmp/stpkg/SourceTree/app-3.4.15,TMUX=/tmp/tmux-1000/default,423943,0,DISPLAY=:303,OLDPWD=/home/links-dev,LOGNAME=links-dev,
+HOME=/home/links-dev,SHLVL=3,WPF_LINUX_XSYNC_DIAG=1,DOTNET_ReadyToRun=0,MOTD_SHOWN=pam,SSH_CLIENT=192.168.15.125 9639 22,PATH=/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/u
+sr/local/games:/snap/bin;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,USER=links-dev,TERM_PROGRAM=tmux,WPF_LINUX_ATSPI=0,XDG_SESSION_CLASS=user,XDG_SESSION_TYPE=tty,XDG_RUNTIME_DIR=/run/user/1000,WPF_LINUX_UIA_DIAG=1,LAN
+G=zh_CN.UTF-8,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,COLUMNS=220,TMUX_PANE=%0,LINES=60,SHELL=/bin/bash,SSH_CONNECTION=192.168.15.125 9639 192.168.15.127 22,LD_LIBRARY_PATH=/home/links-dev/.local/share/ldp/
+dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git
+_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/tmp/stpkg/SourceTree/app-3.4.15/tools;/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:
+/usr/local/games:/snap/bin,git_ssh=/tmp/stpkg/SourceTree/app-3.4.15/tools/putty/plink.exe,]
+[Detaching after vfork from child process 424178]
+[UIA-GETOBJ-UI] hwnd=0x400007 在 UI 线程发 WM_GETOBJECT
+[DISPATCH] WM_GETOBJECT hwnd=0x400007 wp=0x0 lp=0xfffffffffffffffc
+[GETOBJ-DISPATCH] hwnd=0x400007 proc=0x7fff7fe13048 sym=(null) wndproc=0x7fff7fe13048 class_wndproc=0x7fff7fe13030 win_found=1
+[DISPATCH] WM_GETOBJECT 返回 0x0
+dbug: SourceTree.Utils.RepoProcess[0]
+      Completed localprocess [37784329] [0] [] []
+dbug: SourceTree.Utils.RepoProcess[0]
+      Elapsed time  localprocess [37784329] [00:00:00.0148380]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Initialize localprocess [18092939]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Initialize localprocess [19138891]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Start localprocess [18092939] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false branch -v --no-abbrev] env=[LANG
+UAGE=zh_CN:zh,TERM_PROGRAM_VERSION=3.2a,WPF_LINUX_WNDPROC_DIAG=1,TERM=screen,XDG_SESSION_ID=1491,DOTNET_ROOT=/home/links-dev/.local/share/ldp/dotnet,WPF_LINUX_WIN32_SHIM=/home/links-dev/netTest/GitProj/linux-desktop-perf
+ect/40-build/native-shim/bin/libwpfwin32.so,XAUTHORITY=/home/links-dev/.Xauthority,PWD=/tmp/stpkg/SourceTree/app-3.4.15,TMUX=/tmp/tmux-1000/default,423943,0,DISPLAY=:303,OLDPWD=/home/links-dev,LOGNAME=links-dev,HOME=/hom
+e/links-dev,SHLVL=3,WPF_LINUX_XSYNC_DIAG=1,DOTNET_ReadyToRun=0,MOTD_SHOWN=pam,SSH_CLIENT=192.168.15.125 9639 22,PATH=/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/
+games:/snap/bin;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,USER=links-dev,TERM_PROGRAM=tmux,WPF_LINUX_ATSPI=0,XDG_SESSION_CLASS=user,XDG_SESSION_TYPE=tty,XDG_RUNTIME_DIR=/run/user/1000,WPF_LINUX_UIA_DIAG=1,LANG=zh_CN.U
+TF-8,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,COLUMNS=220,TMUX_PANE=%0,LINES=60,SHELL=/bin/bash,SSH_CONNECTION=192.168.15.125 9639 192.168.15.127 22,LD_LIBRARY_PATH=/home/links-dev/.local/share/ldp/dotnet/sh
+ared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PLINK_PROTOCOL=ssh,[Detaching after vfork from child process 424187]
+path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/tmp/stpkg/SourceTree/app-3.4.15/tools;/home/links-dev/bin:/usr/local/sbi
+n:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/stpkg/SourceTree/app-3.4.15/tools/putty/plink.exe,]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Start localprocess [19138891] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false config --local --get core.gvfs]
+env=[LANGUAGE=zh_CN:zh,TERM_PROGRAM_VERSION=3.2a,WPF_LINUX_WNDPROC_DIAG=1,TERM=screen,XDG_SESSION_ID=1491,DOTNET_ROOT=/home/links-dev/.local/share/ldp/dotnet,WPF_LINUX_WIN32_SHIM=/home/links-dev/netTest/GitProj/linux-des
+ktop-perfect/40-build/native-shim/bin/libwpfwin32.so,XAUTHORITY=/home/links-dev/.Xauthority,PWD=/tmp/stpkg/SourceTree/app-3.4.15,TMUX=/tmp/tmux-1000/default,423943,0,DISPLAY=:303,OLDPWD=/home/links-dev,LOGNAME=links-dev,
+HOME=/home/links-dev,SHLVL=3,WPF_LINUX_XSYNC_DIAG=1,DOTNET_ReadyToRun=0,MOTD_SHOWN=pam,SSH_CLIENT=192.168.15.125 9639 22,PATH=/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/u
+sr/local/games:/snap/bin;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,USER=links-dev,TERM_PROGRAM=tmux,WPF_LINUX_ATSPI=0,XDG_SESSION_CLASS=user,XDG_SESSION_TYPE=tty,XDG_RUNTIME_DIR=/run/user/1000,WPF_LINUX_UIA_DIAG=1,LAN
+G=zh_CN.UTF-8,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,COLUMNS=220,TMUX_PANE=%0,LINES=60,SHELL=/bin/bash,SSH_CONNECTION=192.168.15.125 9639 192.168.15.127 22,LD_LIBRARY_PATH=/home/links-dev/.local/share/ldp/
+dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git
+_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/tmp/stpkg/SourceTree/app-3.4.15/tools;/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:
+/usr/local/games:/snap/bin,git_ssh=/tmp/stpkg/SourceTree/app-3.4.15/tools/putty/plink.exe,]
+[Detaching after vfork from child process 424192]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Completed localprocess [19138891] [0] [] []
+dbug: SourceTree.Utils.RepoProcess[0]
+      Elapsed time  localprocess [19138891] [00:00:00.0233567]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Initialize localprocess [41686088]
+[Detaching after vfork from child process 424199]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Repo Process Error: git：'flow' 不是一个 git 命令。参见 'git --help'。
+dbug: SourceTree.Utils.RepoProcess[0]
+      Repo Process Error:
+dbug: SourceTree.Utils.RepoProcess[0]
+      Start localprocess [41686088] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false status --porcelain --ignore-subm
+odules=dirty --untracked-files=all] env=[LANGUAGE=zh_CN:zh,TERM_PROGRAM_VERSION=3.2a,WPF_LINUX_WNDPROC_DIAG=1,TERM=screen,XDG_SESSION_ID=1491,DOTNET_ROOT=/home/links-dev/.local/share/ldp/dotnet,WPF_LINUX_WIN32_SHIM=/home
+/links-dev/netTest/GitProj/linux-desktop-perfect/40-build/native-shim/bin/libwpfwin32.so,XAUTHORITY=/home/links-dev/.Xauthority,PWD=/tmp/stpkg/SourceTree/app-3.4.15,TMUX=/tmp/tmux-1000/default,423943,0,DISPLAY=:303,OLDPW
+D=/home/links-dev,LOGNAME=links-dev,HOME=/home/links-dev,SHLVL=3,WPF_LINUX_XSYNC_DIAG=1,DOTNET_ReadyToRun=0,MOTD_SHOWN=pam,SSH_CLIENT=192.168.15.125 9639 22,PATH=/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sb
+in:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,USER=links-dev,TERM_PROGRAM=tmux,WPF_LINUX_ATSPI=0,XDG_SESSION_CLASS=user,XDG_SESSION_TYPE=tty,XDG_RUNTIME_DIR=/ru
+n/user/1000,WPF_LINUX_UIA_DIAG=1,LANG=zh_CN.UTF-8,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,COLUMNS=220,TMUX_PANE=%0,LINES=60,SHELL=/bin/bash,SSH_CONNECTION=192.168.15.125 9639 192.168.15.127 22,LD_LIBRARY_PA
+TH=/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PLINK_PROTOCOL=ssh,path=/home/links-dev/.
+local/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/tmp/stpkg/SourceTree/app-3.4.15/tools;/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/
+sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/stpkg/SourceTree/app-3.4.15/tools/putty/plink.exe,]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Repo Process Error: 最相似的命令是
+dbug: SourceTree.Utils.RepoProcess[0]
+      Repo Process Error:       cola
+dbug: SourceTree.Utils.RepoProcess[0]
+      Repo Process Error:       reflog
+dbug: SourceTree.Utils.RepoProcess[0]
+      Repo Process Error:       show
+dbug: SourceTree.Utils.RepoProcess[0]
+      Completed localprocess [21870853] [0] [] [git：'flow' 不是一个 git 命令。参见 'git --help'。
+
+      最相似的命令是
+        cola
+        reflog
+        show
+      ]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Elapsed time  localprocess [21870853] [00:00:00.0766142]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Completed localprocess [18092939] [0] [  feature-x a7bbb0dc40abc3f61a45424d8c31de0d380e5d5b first
+      * main      83d4fa4fdf18a2062c8d6e5f02b563110af2f6e1 probe-commit from ops-check
+      ] []
+dbug: SourceTree.Utils.RepoProcess[0]
+      Elapsed time  localprocess [18092939] [00:00:00.0224689]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Completed localprocess [41686088] [0] [?? README.md
+      ?? difftest.txt
+      ] []
+dbug: SourceTree.Utils.RepoProcess[0]
+      Elapsed time  localprocess [41686088] [00:00:00.0178922]
+dbug: SourceTree.Repo.RepoHandlerGitOld[0]
+      Bad string of version:
+dbug: SourceTree.Repo.RepoHandlerGitOld[0]
+      Unable to parse Git-Flow version {output}
+dbug: SourceTree.Repo.RepoHandlerGitOld[0]
+      Start for [/tmp/stgit]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Initialize localprocess [9834303]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Start localprocess [9834303] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false rev-parse HEAD] env=[LANGUAGE=zh_
+CN:zh,TERM_PROGRAM_VERSION=3.2a,WPF_LINUX_WNDPROC_DIAG=1,TERM=screen,XDG_SESSION_ID=1491,DOTNET_ROOT=/home/links-dev/.local/share/ldp/dotnet,WPF_LINUX_WIN32_SHIM=/home/links-dev/netTest/GitProj/linux-desktop-perfect/40-b
+uild/native-shim/bin/libwpfwin32.so,XAUTHORITY=/home/links-dev/.Xauthority,PWD=/tmp/stpkg/SourceTree/app-3.4.15,TMUX=/tmp/tmux-1000/default,423943,0,DISPLAY=:303,OLDPWD=/home/links-dev,LOGNAME=links-dev,HOME=/home/links-
+dev,SHLVL=3,WPF_LINUX_XSYNC_DIAG=1,DOTNET_ReadyToRun=0,MOTD_SHOWN=pam,SSH_CLIENT=192.168.15.125 9639 22,PATH=/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/s
+nap/bin;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,USER=links-dev,TERM_PROGRAM=tmux,WPF_LINUX_ATSPI=0,XDG_SESSION_CLASS=user,XDG_SESSION_TYPE=tty,XDG_RUNTIME_DIR=/run/user/1000,WPF_LINUX_UIA_DIAG=1,LANG=zh_CN.UTF-8,DBU
+S_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,COLUMNS=220,TMUX_PANE=%0,LINES=60,SHELL=/bin/bash,SSH_CONNECTION=192.168.15.125 9639 192.168.15.127 22,LD_LIBRARY_PATH=/home/links-dev/.local/share/ldp/dotnet/shared/Mic
+rosoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/lin
+ks-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/tmp/stpkg/SourceTree/app-3.4.15/tools;/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:
+/snap/bin,git_ssh=/tmp/stpkg/SourceTree/app-3.4.15/tools/putty/plink.exe,]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Initialize localprocess [8018808]
+dbug: SourceTree.Model.Repository[0]
+      Called Checksummary for [/tmp/stgit]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Start localprocess [8018808] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false branch -vv] env=[LANGUAGE=zh_CN:z
+h,TERM_PROGRAM_VERSION=3.2a,WPF_LINUX_WNDPROC_DIAG=1,TERM=screen,XDG_SESSION_ID=1491,DOTNET_ROOT=/home/links-dev/.local/share/ldp/dotnet,WPF_LINUX_WIN32_SHIM=/home/links-dev/netTest/GitProj/linux-desktop-perfect/40-build
+/native-shim/bin/libwpfwin32.so,XAUTHORITY=/home/links-dev/.Xauthority,PWD=/tmp/stpkg/SourceTree/app-3.4.15,TMUX=/tmp/tmux-1000/default,423943,0,DISPLAY=:303,OLDPWD=/home/links-dev,LOGNAME=links-dev,HOME=/home/links-dev,
+SHLVL=3,WPF_LINUX_XSYNC_DIAG=1,DOTNET_ReadyToRun=0,MOTD_SHOWN=pam,SSH_CLIENT=192.168.15.125 9639 22,PATH=/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/
+bin;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,USER=links-dev,TERM_PROGRAM=tmux,WPF_LINUX_ATSPI=0,XDG_SESSION_CLASS=user,XDG_SESSION_TYPE=tty,XDG_RUNTIME_DIR=/run/user/1000,WPF_LINUX_UIA_DIAG=1,LANG=zh_CN.UTF-8,DBUS_SE
+SSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,COLUMNS=220,TMUX_PANE=%0,LINES=60,SHELL=/bin/bash,SSH_CONNECTION=192.168.15.125 9639 192.168.15.127 22,LD_LIBRARY_PATH=/home/links-dev/.local/share/ldp/dotnet/shared/Microso
+ft.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-d
+ev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/tmp/stpkg/SourceTree/app-3.4.15/tools;/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/sna
+p/bin,git_ssh=/tmp/stpkg/SourceTree/app-3.4.15/tools/putty/plink.exe,]
+[Detaching after vfork from child process 424205]
+[Detaching after vfork from child process 424206]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Completed localprocess [9834303] [0] [83d4fa4fdf18a2062c8d6e5f02b563110af2f6e1
+      ] []
+dbug: SourceTree.Utils.RepoProcess[0]
+      Elapsed time  localprocess [9834303] [00:00:00.0099308]
+dbug: SourceTree.Repo.RepoHandlerGitOld[0]
+      Start for [/tmp/stgit]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Initialize localprocess [13452656]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Start localprocess [13452656] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false rev-parse --abbrev-ref HEAD] env
+=[LANGUAGE=zh_CN:zh,TERM_PROGRAM_VERSION=3.2a,WPF_LINUX_WNDPROC_DIAG=1,TERM=screen,XDG_SESSION_ID=1491,DOTNET_ROOT=/home/links-dev/.local/share/ldp/dotnet,WPF_LINUX_WIN32_SHIM=/home/links-dev/netTest/GitProj/linux-deskto
+p-perfect/40-build/native-shim/bin/libwpfwin32.so,XAUTHORITY=/home/links-dev/.Xauthority,PWD=/tmp/stpkg/SourceTree/app-3.4.15,TMUX=/tmp/tmux-1000/default,423943,0,DISPLAY=:303,OLDPWD=/home/links-dev,LOGNAME=links-dev,HOM
+E=/home/links-dev,SHLVL=3,WPF_LINUX_XSYNC_DIAG=1,DOTNET_ReadyToRun=0,MOTD_SHOWN=pam,SSH_CLIENT=192.168.15.125 9639 22,PATH=/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/
+local/games:/snap/bin;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,USER=links-dev,TERM_PROGRAM=tmux,WPF_LINUX_ATSPI=0,XDG_SESSION_CLASS=user,XDG_SESSION_TYPE=tty,XDG_RUNTIME_DIR=/run/user/1000,WPF_LINUX_UIA_DIAG=1,LANG=z
+h_CN.UTF-8,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,COLUMNS=220,TMUX_PANE=%0,LINES=60,SHELL=/bin/bash,SSH_CONNECTION=192.168.15.125 9639 192.168.15.127 22,LD_LIBRARY_PATH=/home/links-dev/.local/share/ldp/dot
+net/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_ex
+tras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/tmp/stpkg/SourceTree/app-3.4.15/tools;/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/us
+r/local/games:/snap/bin,git_ssh=/tmp/stpkg/SourceTree/app-3.4.15/tools/putty/plink.exe,]
+[Detaching after vfork from child process 424211]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Completed localprocess [8018808] [0] [  feature-x a7bbb0d first
+      * main      83d4fa4 probe-commit from ops-check
+      ] []
+dbug: SourceTree.Utils.RepoProcess[0]
+      Elapsed time  localprocess [8018808] [00:00:00.0294073]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Completed localprocess [13452656] [0] [main
+      ] []
+dbug: SourceTree.Utils.RepoProcess[0]
+      Elapsed time  localprocess [13452656] [00:00:00.0225428]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Initialize localprocess [41413147]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Start localprocess [41413147] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false config --file /tmp/stgit/.git/co
+nfig --get gitflow.branch.master] env=[LANGUAGE=zh_CN:zh,TERM_PROGRAM_VERSION=3.2a,WPF_LINUX_WNDPROC_DIAG=1,TERM=screen,XDG_SESSION_ID=1491,DOTNET_ROOT=/home/links-dev/.local/share/ldp/dotnet,WPF_LINUX_WIN32_SHIM=/home/l
+inks-dev/netTest/GitProj/linux-desktop-perfect/40-build/native-shim/bin/libwpfwin32.so,XAUTHORITY=/home/links-dev/.Xauthority,PWD=/tmp/stpkg/SourceTree/app-3.4.15,TMUX=/tmp/tmux-1000/default,423943,0,DISPLAY=:303,OLDPWD=
+/home/links-dev,LOGNAME=links-dev,HOME=/home/links-dev,SHLVL=3,WPF_LINUX_XSYNC_DIAG=1,DOTNET_ReadyToRun=0,MOTD_SHOWN=pam,SSH_CLIENT=192.168.15.125 9639 22,PATH=/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin
+:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,USER=links-dev,TERM_PROGRAM=tmux,WPF_LINUX_ATSPI=0,XDG_SESSION_CLASS=user,XDG_SESSION_TYPE=tty,XDG_RUNTIME_DIR=/run/
+user/1000,WPF_LINUX_UIA_DIAG=1,LANG=zh_CN.UTF-8,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,COLUMNS=220,TMUX_PANE=%0,LINES=60,SHELL=/bin/bash,SSH_CONNECTION=192.168.15.125 9639 192.168.15.127 22,LD_LIBRARY_PATH
+=/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PLINK_PROTOCOL=ssh,path=/home/links-dev/.lo
+cal/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/tmp/stpkg/SourceTree/app-3.4.15/tools;/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sb
+in:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/stpkg/SourceTree/app-3.4.15/tools/putty/plink.exe,]
+[Detaching after vfork from child process 424212]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Completed localprocess [41413147] [0] [] []
+dbug: SourceTree.Utils.RepoProcess[0]
+      Elapsed time  localprocess [41413147] [00:00:00.0145361]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Initialize localprocess [24385663]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Start localprocess [24385663] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false config --file /tmp/stgit/.git/co
+nfig --get gitflow.branch.develop] env=[LANGUAGE=zh_CN:zh,TERM_PROGRAM_VERSION=3.2a,WPF_LINUX_WNDPROC_DIAG=1,TERM=screen,XDG_SESSION_ID=1491,DOTNET_ROOT=/home/links-dev/.local/share/ldp/dotnet,WPF_LINUX_WIN32_SHIM=/home/
+links-dev/netTest/GitProj/linux-desktop-perfect/40-build/native-shim/bin/libwpfwin32.so,XAUTHORITY=/home/links-dev/.Xauthority,PWD=/tmp/stpkg/SourceTree/app-3.4.15,TMUX=/tmp/tmux-1000/default,423943,0,DISPLAY=:303,OLDPWD
+=/home/links-dev,LOGNAME=links-dev,HOME=/home/links-dev,SHLVL=3,WPF_LINUX_XSYNC_DIAG=1,DOTNET_ReadyToRun=0,MOTD_SHOWN=pam,SSH_CLIENT=192.168.15.125 9639 22,PATH=/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbi
+n:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,USER=links-dev,TERM_PROGRAM=tmux,WPF_LINUX_ATSPI=0,XDG_SESSION_CLASS=user,XDG_SESSION_TYPE=tty,XDG_RUNTIME_DIR=/run
+/user/1000,WPF_LINUX_UIA_DIAG=1,LANG=zh_CN.UTF-8,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,COLUMNS=220,TMUX_PANE=%0,LINES=60,SHELL=/bin/bash,SSH_CONNECTION=192.168.15.125 9639 192.168.15.127 22,LD_LIBRARY_PAT
+H=/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PLINK_PROTOCOL=ssh,path=/home/links-dev/.l
+ocal/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/tmp/stpkg/SourceTree/app-3.4.15/tools;/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/s
+bin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/stpkg/SourceTree/app-3.4.15/tools/putty/plink.exe,]
+[Detaching after vfork from child process 424213]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Completed localprocess [24385663] [0] [] []
+dbug: SourceTree.Utils.RepoProcess[0]
+      Elapsed time  localprocess [24385663] [00:00:00.0176478]
+dbug: SourceTree.Model.Repository[0]
+      UncommittedChanges
+      IsClean:True
+      NumFilesUnknown:2
+      NumFilesMissing:0
+      IsNewBranch:False
+
+dbug: SourceTree.Model.Repository[0]
+      Called Checksummary for [/tmp/stgit]
+dbug: SourceTree.Model.Repository[0]
+      Called Checksummary for [/tmp/stgit]
+dbug: SourceTree.Model.Repository[0]
+      Called Checksummary for [/tmp/stgit]
+dbug: SourceTree.Model.Repository[0]
+      Called Checksummary for [/tmp/stgit]
+dbug: SourceTree.Model.Repository[0]
+      Called Checksummary for [/tmp/stgit]
+dbug: SourceTree.Model.Repository[0]
+      Called Checksummary for [/tmp/stgit]
+dbug: SourceTree.ViewModel.CommitAndFileStatusViewModel[0]
+      Checkbox PushImmediatelyEnabled updating by SummaryUpdated
+dbug: SourceTree.Utils.RepoProcess[0]
+      Initialize localprocess [3330163]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Start localprocess [3330163] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false branch -r] env=[LANGUAGE=zh_CN:zh
+,TERM_PROGRAM_VERSION=3.2a,WPF_LINUX_WNDPROC_DIAG=1,TERM=screen,XDG_SESSION_ID=1491,DOTNET_ROOT=/home/links-dev/.local/share/ldp/dotnet,WPF_LINUX_WIN32_SHIM=/home/links-dev/netTest/GitProj/linux-desktop-perfect/40-build/
+native-shim/bin/libwpfwin32.so,XAUTHORITY=/home/links-dev/.Xauthority,PWD=/tmp/stpkg/SourceTree/app-3.4.15,TMUX=/tmp/tmux-1000/default,423943,0,DISPLAY=:303,OLDPWD=/home/links-dev,LOGNAME=links-dev,HOME=/home/links-dev,S
+HLVL=3,WPF_LINUX_XSYNC_DIAG=1,DOTNET_ReadyToRun=0,MOTD_SHOWN=pam,SSH_CLIENT=192.168.15.125 9639 22,PATH=/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/b
+in;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,USER=links-dev,TERM_PROGRAM=tmux,WPF_LINUX_ATSPI=0,XDG_SESSION_CLASS=user,XDG_SESSION_TYPE=tty,XDG_RUNTIME_DIR=/run/user/1000,WPF_LINUX_UIA_DIAG=1,LANG=zh_CN.UTF-8,DBUS_SES
+SION_BUS_ADDRESS=unix:path=/run/user/1000/bus,COLUMNS=220,TMUX_PANE=%0,LINES=60,SHELL=/bin/bash,SSH_CONNECTION=192.168.15.125 9639 192.168.15.127 22,LD_LIBRARY_PATH=/home/links-dev/.local/share/ldp/dotnet/shared/Microsof
+t.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-de
+v/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/tmp/stpkg/SourceTree/app-3.4.15/tools;/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap
+/bin,git_ssh=/tmp/stpkg/SourceTree/app-3.4.15/tools/putty/plink.exe,]
+[Detaching after vfork from child process 424216]
+dbug: SourceTree.Repo.RepoHandlerGitOld[0]
+      Start for [/tmp/stgit]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Initialize localprocess [11727494]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Start localprocess [11727494] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false branch -vv] env=[LANGUAGE=zh_CN:
+zh,TERM_PROGRAM_VERSION=3.2a,WPF_LINUX_WNDPROC_DIAG=1,TERM=screen,XDG_SESSION_ID=1491,DOTNET_ROOT=/home/links-dev/.local/share/ldp/dotnet,WPF_LINUX_WIN32_SHIM=/home/links-dev/netTest/GitProj/linux-desktop-perfect/40-buil
+d/native-shim/bin/libwpfwin32.so,XAUTHORITY=/home/links-dev/.Xauthority,PWD=/tmp/stpkg/SourceTree/app-3.4.15,TMUX=/tmp/tmux-1000/default,423943,0,DISPLAY=:303,OLDPWD=/home/links-dev,LOGNAME=links-dev,HOME=/home/links-dev
+,SHLVL=3,WPF_LINUX_XSYNC_DIAG=1,DOTNET_ReadyToRun=0,MOTD_SHOWN=pam,SSH_CLIENT=192.168.15.125 9639 22,PATH=/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap
+/bin;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,USER=links-dev,TERM_PROGRAM=tmux,WPF_LINUX_ATSPI=0,XDG_SESSION_CLASS=user,XDG_SESSION_TYPE=tty,XDG_RUNTIME_DIR=/run/user/1000,WPF_LINUX_UIA_DIAG=1,LANG=zh_CN.UTF-8,DBUS_S
+ESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,COLUMNS=220,TMUX_PANE=%0,LINES=60,SHELL=/bin/bash,SSH_CONNECTION=192.168.15.125 9639 192.168.15.127 22,LD_LIBRARY_PATH=/home/links-dev/.local/share/ldp/dotnet/shared/Micros
+oft.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-
+dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/tmp/stpkg/SourceTree/app-3.4.15/tools;/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/sn
+ap/bin,git_ssh=/tmp/stpkg/SourceTree/app-3.4.15/tools/putty/plink.exe,]
+[Detaching after vfork from child process 424217]
+dbug: SourceTree.Repo.RepoHandlerGitOld[0]
+      Start for [/tmp/stgit]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Completed localprocess [3330163] [0] [] []
+dbug: SourceTree.Utils.RepoProcess[0]
+      Elapsed time  localprocess [3330163] [00:00:00.0239265]
+[Detaching after vfork from child process 424220]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Initialize localprocess [35299850]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Start localprocess [35299850] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false remote -v] env=[LANGUAGE=zh_CN:z
+h,TERM_PROGRAM_VERSION=3.2a,WPF_LINUX_WNDPROC_DIAG=1,TERM=screen,XDG_SESSION_ID=1491,DOTNET_ROOT=/home/links-dev/.local/share/ldp/dotnet,WPF_LINUX_WIN32_SHIM=/home/links-dev/netTest/GitProj/linux-desktop-perfect/40-build
+/native-shim/bin/libwpfwin32.so,XAUTHORITY=/home/links-dev/.Xauthority,PWD=/tmp/stpkg/SourceTree/app-3.4.15,TMUX=/tmp/tmux-1000/default,423943,0,DISPLAY=:303,OLDPWD=/home/links-dev,LOGNAME=links-dev,HOME=/home/links-dev,
+SHLVL=3,WPF_LINUX_XSYNC_DIAG=1,DOTNET_ReadyToRun=0,MOTD_SHOWN=pam,SSH_CLIENT=192.168.15.125 9639 22,PATH=/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/
+bin;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,USER=links-dev,TERM_PROGRAM=tmux,WPF_LINUX_ATSPI=0,XDG_SESSION_CLASS=user,XDG_SESSION_TYPE=tty,XDG_RUNTIME_DIR=/run/user/1000,WPF_LINUX_UIA_DIAG=1,LANG=zh_CN.UTF-8,DBUS_SE
+SSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,COLUMNS=220,TMUX_PANE=%0,LINES=60,SHELL=/bin/bash,SSH_CONNECTION=192.168.15.125 9639 192.168.15.127 22,LD_LIBRARY_PATH=/home/links-dev/.local/share/ldp/dotnet/shared/Microso
+ft.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-d
+ev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/tmp/stpkg/SourceTree/app-3.4.15/tools;/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/sna
+p/bin,git_ssh=/tmp/stpkg/SourceTree/app-3.4.15/tools/putty/plink.exe,]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Completed localprocess [11727494] [0] [  feature-x a7bbb0d first
+      * main      83d4fa4 probe-commit from ops-check
+      ] []
+dbug: SourceTree.Utils.RepoProcess[0]
+      Elapsed time  localprocess [11727494] [00:00:00.0237046]
+dbug: SourceTree.Model.Repository[0]
+      Called Checksummary for [/tmp/stgit]
+dbug: SourceTree.ViewModel.SidebarViewModel[0]
+      Time elapsed [739936.09:22:24.4343048]
+dbug: SourceTree.ViewModel.SidebarViewModel[0]
+      Sidebar Refresh: Spinner stopped
+dbug: SourceTree.ViewModel.SidebarViewModel[0]
+      Sidebar Refresh: Recurse submodules start
+dbug: SourceTree.Utils.RepoProcess[0]
+      Completed localprocess [35299850] [999] [] [System.ComponentModel.Win32Exception: Unable to retrieve the specified information about the process or thread.  It may have exited or may be privileged.
+      ]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Elapsed time  localprocess [35299850] [739936.09:22:24.4419326]
+dbug: SourceTree.Model.Repository[0]
+      Called Checksummary for [/tmp/stgit]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Initialize localprocess [13306180]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Start localprocess [13306180] [/tmp/>bin\git.exe lfs version] env=[LANGUAGE=zh_CN:zh,TERM_PROGRAM_VERSION=3.2a,WPF_LINUX_WNDPROC_DIAG=1,TERM=screen,XDG_SESSION_ID=1491,DOTNET_ROOT=/home/links-dev/.local/share/ldp/d
+otnet,WPF_LINUX_WIN32_SHIM=/home/links-dev/netTest/GitProj/linux-desktop-perfect/40-build/native-shim/bin/libwpfwin32.so,XAUTHORITY=/home/links-dev/.Xauthority,PWD=/tmp/stpkg/SourceTree/app-3.4.15,TMUX=/tmp/tmux-1000/def
+ault,423943,0,DISPLAY=:303,OLDPWD=/home/links-dev,LOGNAME=links-dev,HOME=/home/links-dev,SHLVL=3,WPF_LINUX_XSYNC_DIAG=1,DOTNET_ReadyToRun=0,MOTD_SHOWN=pam,SSH_CLIENT=192.168.15.125 9639 22,PATH=/home/links-dev/bin:/usr/l
+ocal/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,USER=links-dev,TERM_PROGRAM=tmux,WPF_LINUX_ATSPI=0,XDG_SESSION_CLASS=user,XDG_SESS
+ION_TYPE=tty,XDG_RUNTIME_DIR=/run/user/1000,WPF_LINUX_UIA_DIAG=1,LANG=zh_CN.UTF-8,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,COLUMNS=220,TMUX_PANE=%0,LINES=60,SHELL=/bin/bash,SSH_CONNECTION=192.168.15.125 9639
+ 192.168.15.127 22,LD_LIBRARY_PATH=/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PLINK_PRO
+TOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/tmp/stpkg/SourceTree/app-3.4.15/tools;/home/links-dev/bin:/usr
+/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/stpkg/SourceTree/app-3.4.15/tools/putty/plink.exe,]
+dbug: SourceTree.Model.Repository[0]
+      Called Checksummary for [/tmp/stgit]
+[Detaching after vfork from child process 424224]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Repo Process Error: git：'lfs' 不是一个 git 命令。参见 'git --help'。
+dbug: SourceTree.Utils.RepoProcess[0]
+      Repo Process Error:
+dbug: SourceTree.Utils.RepoProcess[0]
+      Repo Process Error: 最相似的命令是
+dbug: SourceTree.Utils.RepoProcess[0]
+      Repo Process Error:       log
+dbug: SourceTree.Utils.RepoProcess[0]
+      Completed localprocess [13306180] [0] [] [git：'lfs' 不是一个 git 命令。参见 'git --help'。
+
+      最相似的命令是
+        log
+      ]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Elapsed time  localprocess [13306180] [00:00:00.0242752]
+dbug: SourceTree.Repo.RepoHandlerGitOld[0]
+      Unable to parse Git-Lfs version {output}
+dbug: SourceTree.Repo.RepoHandlerGitOld[0]
+      Start for [/tmp/stgit]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Initialize localprocess [28458685]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Start localprocess [28458685] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false rev-parse --abbrev-ref HEAD] env
+=[LANGUAGE=zh_CN:zh,TERM_PROGRAM_VERSION=3.2a,WPF_LINUX_WNDPROC_DIAG=1,TERM=screen,XDG_SESSION_ID=1491,DOTNET_ROOT=/home/links-dev/.local/share/ldp/dotnet,WPF_LINUX_WIN32_SHIM=/home/links-dev/netTest/GitProj/linux-deskto
+p-perfect/40-build/native-shim/bin/libwpfwin32.so,XAUTHORITY=/home/links-dev/.Xauthority,PWD=/tmp/stpkg/SourceTree/app-3.4.15,TMUX=/tmp/tmux-1000/default,423943,0,DISPLAY=:303,OLDPWD=/home/links-dev,LOGNAME=links-dev,HOM
+E=/home/links-dev,SHLVL=3,WPF_LINUX_XSYNC_DIAG=1,DOTNET_ReadyToRun=0,MOTD_SHOWN=pam,SSH_CLIENT=192.168.15.125 9639 22,PATH=/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/
+local/games:/snap/bin;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,USER=links-dev,TERM_PROGRAM=tmux,WPF_LINUX_ATSPI=0,XDG_SESSION_CLASS=user,XDG_SESSION_TYPE=tty,XDG_RUNTIME_DIR=/run/user/1000,WPF_LINUX_UIA_DIAG=1,LANG=z
+h_CN.UTF-8,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,COLUMNS=220,TMUX_PANE=%0,LINES=60,SHELL=/bin/bash,SSH_CONNECTION=192.168.15.125 9639 192.168.15.127 22,LD_LIBRARY_PATH=/home/links-dev/.local/share/ldp/dot
+net/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_ex
+tras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/tmp/stpkg/SourceTree/app-3.4.15/tools;/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/us
+r/local/games:/snap/bin,git_ssh=/tmp/stpkg/SourceTree/app-3.4.15/tools/putty/plink.exe,]
+[Detaching after vfork from child process 424227]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Completed localprocess [28458685] [0] [main
+      ] []
+dbug: SourceTree.Utils.RepoProcess[0]
+      Elapsed time  localprocess [28458685] [00:00:00.0088292]
+dbug: SourceTree.Analytics.Services.AnalyticsService[0]
+      POST Interaction submission: {"batch":[{"messageId":"d08a7c5d-f483-4589-8008-48b416dc65f3","anonymousId":"d03e90dc-391b-44f6-a53e-0fd253280f43","userId":"00000000-0000-0000-0000-000000000000","timestamp":"2026-11-1
+7T09:22:24.2574849+08:00","type":"track","event":"repository opened","properties":{"userIdType":"UUID","tenantIdType":"none","eventType":"track","env":"prod","product":"sourcetree","origin":"desktop","version":"3.4.15.0"
+,"source":"repositoryScreen","actionSubject":"repository","action":"opened","platform":"windows","attributes":{"scmProvider":"Others"}}}],"sentAt":"2026-11-17T09:22:24.3793543+08:00","context":{"library":{"name":"analyti
+cs-sourcetree-net","version":"3.4.15"},"userAgent":" SourcetreeForWindows/3.4.15","locale":"zh-CN","timezone":null}}
+dbug: SourceTree.Analytics.Services.AnalyticsService[0]
+      POST Interaction submission success
+[FONT_FALLBACK] requested=DEJAVU SANS fallback=no resolved=DEJAVU SANS
+[FONT_FALLBACK] requested=NOTO SANS CJK JP fallback=no resolved=NOTO SANS CJK JP
+[FONT_ALIAS] from=MARLETT to=DejaVu Sans
+[FONT_FALLBACK] requested=DejaVu Sans fallback=no resolved=DejaVu Sans
+[FONT_FALLBACK] requested=DEJAVU SANS fallback=no resolved=DEJAVU SANS
+[FONT_ALIAS] from=SEGOE UI SEMIBOLD to=Noto Sans CJK SC
+[FONT_FALLBACK] requested=Noto Sans CJK SC fallback=no resolved=Noto Sans CJK SC
+[FONT_FALLBACK] requested=DEJAVU SANS fallback=no resolved=DEJAVU SANS
+[FONT_ALIAS] from=ARIAL to=Liberation Sans
+[FONT_FALLBACK] requested=Liberation Sans fallback=no resolved=Liberation Sans
+dbug: SourceTree.View.CommitAndFileStatusView[0]
+      Attempt to load Custom Dictionary
+dbug: SourceTree.Utils.SpellChecker[0]
+      Attempt to get [/home/links-dev/.local/share/Atlassian/SourceTree/dictionary.lex]
+dbug: SourceTree.Utils.SpellChecker[0]
+      Got [/home/links-dev/.local/share/Atlassian/SourceTree/dictionary.lex]
+dbug: SourceTree.View.CommitAndFileStatusView[0]
+      Loaded Custom Dictionary [/home/links-dev/.local/share/Atlassian/SourceTree/dictionary.lex]
+dbug: SourceTree.View.CommitAndFileStatusView[0]
+      Attempt to add Custom Dictionary [/home/links-dev/.local/share/Atlassian/SourceTree/dictionary.lex]
+dbug: SourceTree.View.CommitAndFileStatusView[0]
+      Added Custom Dictionary [/home/links-dev/.local/share/Atlassian/SourceTree/dictionary.lex]
+[FONT_ALIAS] from=SEGOE UI SEMIBOLD to=Noto Sans CJK SC
+[FONT_FALLBACK] requested=Noto Sans CJK SC fallback=no resolved=Noto Sans CJK SC
+[FONT_FALLBACK] requested=NOTO SERIF CJK JP fallback=no resolved=NOTO SERIF CJK JP
+[UIA-GETOBJ-RUNTIME] hwnd=0x400006 msg=0x18 -> 发 WM_GETOBJECT
+[DISPATCH] WM_GETOBJECT hwnd=0x400006 wp=0x0 lp=0xfffffffffffffffc
+[GETOBJ-DISPATCH] hwnd=0x400006 proc=0x7fff7fe12f88 sym=(null) wndproc=0x7fff7fe12f88 class_wndproc=0x7fff7fe12f70 win_found=1
+[DISPATCH] WM_GETOBJECT 返回 0xffffffff80131535
+[G147_WORKAREA] source=net-workarea GetMonitorInfo mon=0,0,1600,1000 work=0,0,1600,1000 prop_present=1 prop_n=16
+[UIA-GETOBJ-UI] hwnd=0x600001 在 UI 线程发 WM_GETOBJECT
+[DISPATCH] WM_GETOBJECT hwnd=0x600001 wp=0x0 lp=0xfffffffffffffffc
+[GETOBJ-DISPATCH] hwnd=0x600001 proc=0x7fff811837c8 sym=(null) wndproc=0x7fff811837c8 class_wndproc=0x7fff811837c8 win_found=1
+[DISPATCH] WM_GETOBJECT 返回 0x0
+[XSYNC] entry tid=140737352640320 t0=434354623
+[XSYNC] GetProperty rc=0 atom=present type=33 fmt=32 n=1 found=1 dt=1ms
+[XSYNC] GetAttrs st=1 d_attrs=0ms d_sync=0ms wm_win=0x2000ae xerr=0 dt=1ms
+[XSYNC] exit found=1 xerr=0 prop_n=1 wm_win=0x2000ae dt=1ms（写缓存）
+[XSYNC] entry tid=140737352640320 t0=434355294
+[XSYNC] cache hit found=1 age=670ms（不取 XLOCK、不发 X 请求）
+dbug: SourceTree.Analytics.Emau.EMauSubmissionService[0]
+      Launch submission service?
+dbug: SourceTree.Analytics.Emau.EMauSubmissionService[0]
+      Launching submission service
+dbug: SourceTree.Repo.RepoHandlerGitOld[0]
+      Start for [/tmp/stgit]
+dbug: SourceTree.Repo.RepoHandlerGitOld[0]
+      Start for [/tmp/stgit]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Initialize localprocess [27487090]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Start localprocess [27487090] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false config --local --get core.gvfs]
+env=[LANGUAGE=zh_CN:zh,TERM_PROGRAM_VERSION=3.2a,WPF_LINUX_WNDPROC_DIAG=1,TERM=screen,XDG_SESSION_ID=1491,DOTNET_ROOT=/home/links-dev/.local/share/ldp/dotnet,WPF_LINUX_WIN32_SHIM=/home/links-dev/netTest/GitProj/linux-des
+ktop-perfect/40-build/native-shim/bin/libwpfwin32.so,XAUTHORITY=/home/links-dev/.Xauthority,PWD=/tmp/stpkg/SourceTree/app-3.4.15,TMUX=/tmp/tmux-1000/default,423943,0,DISPLAY=:303,OLDPWD=/home/links-dev,LOGNAME=links-dev,
+HOME=/home/links-dev,SHLVL=3,WPF_LINUX_XSYNC_DIAG=1,DOTNET_ReadyToRun=0,MOTD_SHOWN=pam,SSH_CLIENT=192.168.15.125 9639 22,PATH=/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/u
+sr/local/games:/snap/bin;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,USER=links-dev,TERM_PROGRAM=tmux,WPF_LINUX_ATSPI=0,XDG_SESSION_CLASS=user,XDG_SESSION_TYPE=tty,XDG_RUNTIME_DIR=/run/user/1000,WPF_LINUX_UIA_DIAG=1,LAN
+G=zh_CN.UTF-8,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,COLUMNS=220,TMUX_PANE=%0,LINES=60,SHELL=/bin/bash,SSH_CONNECTION=192.168.15.125 9639 192.168.15.127 22,LD_LIBRARY_PATH=/home/links-dev/.local/share/ldp/
+dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git
+_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/tmp/stpkg/SourceTree/app-3.4.15/tools;/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:
+/usr/local/games:/snap/bin,git_ssh=/tmp/stpkg/SourceTree/app-3.4.15/tools/putty/plink.exe,]
+[Detaching after vfork from child process 424566]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Completed localprocess [27487090] [0] [] []
+dbug: SourceTree.Utils.RepoProcess[0]
+      Elapsed time  localprocess [27487090] [00:00:00.0152315]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Initialize localprocess [10857921]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Start localprocess [10857921] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false status --porcelain --ignore-subm
+odules=dirty --untracked-files=all] env=[LANGUAGE=zh_CN:zh,TERM_PROGRAM_VERSION=3.2a,WPF_LINUX_WNDPROC_DIAG=1,TERM=screen,XDG_SESSION_ID=1491,DOTNET_ROOT=/home/links-dev/.local/share/ldp/dotnet,WPF_LINUX_WIN32_SHIM=/home
+/links-de[Detaching after vfork from child process 424567]
+v/netTest/GitProj/linux-desktop-perfect/40-build/native-shim/bin/libwpfwin32.so,XAUTHORITY=/home/links-dev/.Xauthority,PWD=/tmp/stpkg/SourceTree/app-3.4.15,TMUX=/tmp/tmux-1000/default,423943,0,DISPLAY=:303,OLDPWD=/home/l
+inks-dev,LOGNAME=links-dev,HOME=/home/links-dev,SHLVL=3,WPF_LINUX_XSYNC_DIAG=1,DOTNET_ReadyToRun=0,MOTD_SHOWN=pam,SSH_CLIENT=192.168.15.125 9639 22,PATH=/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/b
+in:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin;/tmp/stpkg/SourceTree/app-3.4.15/tools/putty,USER=links-dev,TERM_PROGRAM=tmux,WPF_LINUX_ATSPI=0,XDG_SESSION_CLASS=user,XDG_SESSION_TYPE=tty,XDG_RUNTIME_DIR=/run/user/10
+00,WPF_LINUX_UIA_DIAG=1,LANG=zh_CN.UTF-8,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,COLUMNS=220,TMUX_PANE=%0,LINES=60,SHELL=/bin/bash,SSH_CONNECTION=192.168.15.125 9639 192.168.15.127 22,LD_LIBRARY_PATH=/home/
+links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/sha
+re/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/tmp/stpkg/SourceTree/app-3.4.15/tools;/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr
+/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin,git_ssh=/tmp/stpkg/SourceTree/app-3.4.15/tools/putty/plink.exe,]
+dbug: SourceTree.Utils.RepoProcess[0]
+      Completed localprocess [10857921] [0] [?? README.md
+      ?? difftest.txt
+      ] []
+dbug: SourceTree.Utils.RepoProcess[0]
+      Elapsed time  localprocess [10857921] [00:00:00.0326327]
+dbug: SourceTree.Analytics.Emau.EMauSubmissionService[0]
+      Skipping MAU time actual interval = [-00:35:31.0870970] against required interval [01:00:00]
+dbug: SourceTree.Analytics.Emau.EMauSubmissionService[0]
+      Rescheduled MAU submission check for [00:00:02] from now
+dbug: SourceTree.Configuration.DefaultConfigurationManager[0]
+      Saved settings
+slf4net: Error initializing LoggerFactory.  Defaulting to no-operation (NOP) logger implementation.
+
+Application information:
+    Application domain: Sourcetree
+    Application path: /tmp/stpkg/SourceTree/app-3.4.15/
+    Machine name: linksdev-VirtualBox
+
+Exception information:
+    Exception type: MissingMethodException
+    Exception message: Method not found: 'System.String System.AppDomainSetup.get_ConfigurationFile()'.
+
+   at slf4net.log4net.XmlConfiguratorHelper.Configure()
+   at slf4net.log4net.Log4netLoggerFactory.Init(String factoryData)
+   at slf4net.Resolvers.AppConfigFactoryResolver.CreateFactoryInstance(FactoryConfigurationElement factoryConfiguration)
+   at slf4net.Resolvers.AppConfigFactoryResolver.ReadConfiguration(SlfConfigurationSection configSection)
+   at slf4net.Resolvers.AppConfigFactoryResolver.LoadConfiguration()
+   at slf4net.Resolvers.AppConfigFactoryResolver..ctor(String sectionName)
+   at slf4net.Resolvers.AppConfigFactoryResolver..ctor()
+   at slf4net.LoggerFactory.PerformInitialization()
+dbug: SourceTree.Model.Repository[0]
+      Called Checksummary for [/tmp/stgit]
+dbug: SourceTree.Analytics.Emau.EMauSubmissionService[0]
+      Skipping MAU time actual interval = [-00:35:29.0840391] against required interval [01:00:00]
+dbug: SourceTree.Analytics.Emau.EMauSubmissionService[0]
+      Rescheduled MAU submission check for [00:00:02] from now
+dbug: SourceTree.Configuration.DefaultConfigurationManager[0]
+      Saved settings
+dbug: SourceTree.Repo.RepoHandlerBase[0]
+      Ignoring file changes to [.git/]
+dbug: SourceTree.Utils.RepoWatcher[0]
+      RepoMonitor: ignoring '/tmp/stgit/.git/index.lock'
+dbug: SourceTree.Utils.RepoWatcher[0]
+      RepoMonitor: ignoring '/tmp/stgit/.git/index.lock'
+dbug: SourceTree.Utils.RepoWatcher[0]
+      RepoMonitor: ignoring '/tmp/stgit/.git/index.lock'
+dbug: SourceTree.Utils.RepoWatcher[0]
+      RepoMonitor: ignoring '/tmp/stgit/.git/index.lock'
+dbug: SourceTree.Analytics.Emau.EMauSubmissionService[0]
+      Skipping MAU time actual interval = [-00:35:27.0822009] against required interval [01:00:00]
+dbug: SourceTree.Analytics.Emau.EMauSubmissionService[0]
+      Rescheduled MAU submission check for [00:00:02] from now
+dbug: SourceTree.Configuration.DefaultConfigurationManager[0]
+      Saved settings
+fail: Sourcetree.Installer.Squirrel.Utils.UpdateHelper[0]
+      Unable to locate [/tmp/stpkg/SourceTree/app-3.4.15/tools/Squirrel.exe]
+dbug: SourceTree.Analytics.Emau.EMauSubmissionService[0]
+      Skipping MAU time actual interval = [-00:35:25.0822408] against required interval [01:00:00]
+dbug: SourceTree.Analytics.Emau.EMauSubmissionService[0]
+      Rescheduled MAU submission check for [00:00:02] from now
+dbug: SourceTree.Configuration.DefaultConfigurationManager[0]
+      Saved settings
+dbug: SourceTree.Analytics.Emau.EMauSubmissionService[0]
+      Skipping MAU time actual interval = [-00:35:23.0819569] against required interval [01:00:00]
+dbug: SourceTree.Analytics.Emau.EMauSubmissionService[0]
+      Rescheduled MAU submission check for [00:00:02] from now
+dbug: SourceTree.Configuration.DefaultConfigurationManager[0]
+      Saved settings
+dbug: SourceTree.Analytics.Emau.EMauSubmissionService[0]
+      Skipping MAU time actual interval = [-00:35:21.0807754] against required interval [01:00:00]
+dbug: SourceTree.Analytics.Emau.EMauSubmissionService[0]
+      Rescheduled MAU submission check for [00:00:02] from now
+dbug: SourceTree.Configuration.DefaultConfigurationManager[0]
+      Saved settings
+dbug: SourceTree.Analytics.Emau.EMauSubmissionService[0]
+      Skipping MAU time actual interval = [-00:35:19.0797293] against required interval [01:00:00]
+dbug: SourceTree.Analytics.Emau.EMauSubmissionService[0]
+      Rescheduled MAU submission check for [00:00:02] from now
+dbug: SourceTree.Configuration.DefaultConfigurationManager[0]
+      Saved settings
+dbug: SourceTree.Analytics.Emau.EMauSubmissionService[0]
+      Skipping MAU time actual interval = [-00:35:17.0766804] against required interval [01:00:00]
+dbug: SourceTree.Analytics.Emau.EMauSubmissionService[0]
+      Rescheduled MAU submission check for [00:00:02] from now
+dbug: SourceTree.Configuration.DefaultConfigurationManager[0]
+      Saved settings
+dbug: SourceTree.Utils.RepoWatcher[0]
+      RepoMonitor: ignoring '/tmp/stgit/.git/index.lock'
+dbug: SourceTree.Utils.RepoWatcher[0]
+      RepoMonitor: ignoring '/tmp/stgit/.git/index.lock'
+dbug: SourceTree.Analytics.Emau.EMauSubmissionService[0]
+      Skipping MAU time actual interval = [-00:35:15.0763658] against required interval [01:00:00]
+dbug: SourceTree.Analytics.Emau.EMauSubmissionService[0]
+      Rescheduled MAU submission check for [00:00:02] from now
+dbug: SourceTree.Configuration.DefaultConfigurationManager[0]
+      Saved settings
+dbug: SourceTree.Analytics.Emau.EMauSubmissionService[0]
+      Skipping MAU time actual interval = [-00:35:13.0750897] against required interval [01:00:00]
+dbug: SourceTree.Analytics.Emau.EMauSubmissionService[0]
+      Rescheduled MAU submission check for [00:00:02] from now
+dbug: SourceTree.Configuration.DefaultConfigurationManager[0]
+      Saved settings
+dbug: SourceTree.Analytics.Emau.EMauSubmissionService[0]
+      Skipping MAU time actual interval = [-00:35:11.0745957] against required interval [01:00:00]
+dbug: SourceTree.Analytics.Emau.EMauSubmissionService[0]
+      Rescheduled MAU submission check for [00:00:02] from now
+dbug: SourceTree.Configuration.DefaultConfigurationManager[0]
+      Saved settings
+dbug: SourceTree.Analytics.Emau.EMauSubmissionService[0]
+      Skipping MAU time actual interval = [-00:35:09.0741266] against required interval [01:00:00]
+dbug: SourceTree.Analytics.Emau.EMauSubmissionService[0]
+      Rescheduled MAU submission check for [00:00:02] from now
+dbug: SourceTree.Configuration.DefaultConfigurationManager[0]
+      Saved settings
+dbug: SourceTree.Analytics.Emau.EMauSubmissionService[0]
+      Skipping MAU time actual interval = [-00:35:07.0731791] against required interval [01:00:00]
+dbug: SourceTree.Analytics.Emau.EMauSubmissionService[0]
+      Rescheduled MAU submission check for [00:00:02] from now
+dbug: SourceTree.Configuration.DefaultConfigurationManager[0]
+      Saved settings
+[UIA-GETOBJ-UI] hwnd=0x40002c 在 UI 线程发 WM_GETOBJECT
+[DISPATCH] WM_GETOBJECT hwnd=0x40002c wp=0x0 lp=0xfffffffffffffffc
+[GETOBJ-DISPATCH] hwnd=0x40002c proc=0x7fff81183b10 sym=(null) wndproc=0x7fff81183b10 class_wndproc=0x7fff81183af8 win_found=1
+[DISPATCH] WM_GETOBJECT 返回 0x0
+[XSYNC] entry tid=140737352640320 t0=434383176
+[XSYNC] GetProperty rc=0 atom=present type=33 fmt=32 n=1 found=1 dt=0ms
+[XSYNC] GetAttrs st=1 d_attrs=1ms d_sync=0ms wm_win=0x2000ae xerr=0 dt=1ms
+[XSYNC] exit found=1 xerr=0 prop_n=1 wm_win=0x2000ae dt=1ms（写缓存）
+[XSYNC] entry tid=140737352640320 t0=434383430
+[XSYNC] cache hit found=1 age=253ms（不取 XLOCK、不发 X 请求）
+[UIA-GETOBJ-RUNTIME] hwnd=0x40002c msg=0x18 -> 发 WM_GETOBJECT
+[DISPATCH] WM_GETOBJECT hwnd=0x40002c wp=0x0 lp=0xfffffffffffffffc
+[GETOBJ-DISPATCH] hwnd=0x40002c proc=0x7fff81183b10 sym=(null) wndproc=0x7fff81183b10 class_wndproc=0x7fff81183af8 win_found=1
+[DISPATCH] WM_GETOBJECT 返回 0xffffffff80131535
+[UIA-GETOBJ-UI] hwnd=0x40002f 在 UI 线程发 WM_GETOBJECT
+[DISPATCH] WM_GETOBJECT hwnd=0x40002f wp=0x0 lp=0xfffffffffffffffc
+[GETOBJ-DISPATCH] hwnd=0x40002f proc=0x7fff81183c00 sym=(null) wndproc=0x7fff81183c00 class_wndproc=0x7fff81183be8 win_found=1
+[DISPATCH] WM_GETOBJECT 返回 0x0
+[XSYNC] entry tid=140737352640320 t0=434383937
+[XSYNC] cache hit found=1 age=760ms（不取 XLOCK、不发 X 请求）
+[UIA-GETOBJ-RUNTIME] hwnd=0x40002f msg=0x18 -> 发 WM_GETOBJECT
+[DISPATCH] WM_GETOBJECT hwnd=0x40002f wp=0x0 lp=0xfffffffffffffffc
+[GETOBJ-DISPATCH] hwnd=0x40002f proc=0x7fff81183c00 sym=(null) wndproc=0x7fff81183c00 class_wndproc=0x7fff81183be8 win_found=1
+[DISPATCH] WM_GETOBJECT 返回 0xffffffff80131535
+[UIA-GETOBJ-UI] hwnd=0x400032 在 UI 线程发 WM_GETOBJECT
+[DISPATCH] WM_GETOBJECT hwnd=0x400032 wp=0x0 lp=0xfffffffffffffffc
+[GETOBJ-DISPATCH] hwnd=0x400032 proc=0x7fff81183c90 sym=(null) wndproc=0x7fff81183c90 class_wndproc=0x7fff81183c78 win_found=1
+[DISPATCH] WM_GETOBJECT 返回 0x0
+[XSYNC] entry tid=140737352640320 t0=434384434
+[XSYNC] cache hit found=1 age=1257ms（不取 XLOCK、不发 X 请求）
+[UIA-GETOBJ-RUNTIME] hwnd=0x400032 msg=0x18 -> 发 WM_GETOBJECT
+[DISPATCH] WM_GETOBJECT hwnd=0x400032 wp=0x0 lp=0xfffffffffffffffc
+[GETOBJ-DISPATCH] hwnd=0x400032 proc=0x7fff81183c90 sym=(null) wndproc=0x7fff81183c90 class_wndproc=0x7fff81183c78 win_found=1
+[DISPATCH] WM_GETOBJECT 返回 0xffffffff80131535
+[UIA-GETOBJ-UI] hwnd=0x400035 在 UI 线程发 WM_GETOBJECT
+[DISPATCH] WM_GETOBJECT hwnd=0x400035 wp=0x0 lp=0xfffffffffffffffc
+[GETOBJ-DISPATCH] hwnd=0x400035 proc=0x7fff81183d20 sym=(null) wndproc=0x7fff81183d20 class_wndproc=0x7fff81183d08 win_found=1
+[DISPATCH] WM_GETOBJECT 返回 0x0
+[XSYNC] entry tid=140737352640320 t0=434384963
+[XSYNC] cache hit found=1 age=1787ms（不取 XLOCK、不发 X 请求）
+dbug: SourceTree.Analytics.Emau.EMauSubmissionService[0]
+      Skipping MAU time actual interval = [-00:35:05.0714480] against required interval [01:00:00]
+dbug: SourceTree.Analytics.Emau.EMauSubmissionService[0]
+      Rescheduled MAU submission check for [00:00:02] from now
+dbug: SourceTree.Configuration.DefaultConfigurationManager[0]
+      Saved settings
+[UIA-GETOBJ-RUNTIME] hwnd=0x400035 msg=0x18 -> 发 WM_GETOBJECT
+[DISPATCH] WM_GETOBJECT hwnd=0x400035 wp=0x0 lp=0xfffffffffffffffc
+[GETOBJ-DISPATCH] hwnd=0x400035 proc=0x7fff81183d20 sym=(null) wndproc=0x7fff81183d20 class_wndproc=0x7fff81183d08 win_found=1
+[DISPATCH] WM_GETOBJECT 返回 0xffffffff80131535
+[UIA-GETOBJ-UI] hwnd=0x400038 在 UI 线程发 WM_GETOBJECT
+[DISPATCH] WM_GETOBJECT hwnd=0x400038 wp=0x0 lp=0xfffffffffffffffc
+[GETOBJ-DISPATCH] hwnd=0x400038 proc=0x7fff81183d68 sym=(null) wndproc=0x7fff81183d68 class_wndproc=0x7fff81183d50 win_found=1
+[DISPATCH] WM_GETOBJECT 返回 0x0
+[XSYNC] entry tid=140737352640320 t0=434385515
+[XSYNC] cache hit found=1 age=2338ms（不取 XLOCK、不发 X 请求）
+[UIA-GETOBJ-RUNTIME] hwnd=0x400038 msg=0x18 -> 发 WM_GETOBJECT
+[DISPATCH] WM_GETOBJECT hwnd=0x400038 wp=0x0 lp=0xfffffffffffffffc
+[GETOBJ-DISPATCH] hwnd=0x400038 proc=0x7fff81183d68 sym=(null) wndproc=0x7fff81183d68 class_wndproc=0x7fff81183d50 win_found=1
+[DISPATCH] WM_GETOBJECT 返回 0xffffffff80131535
+[SETWNDLONG-SHADOW] hwnd=(nil) GWL_WNDPROC -> 0x7fff81183dc8 (影子表)
+[WNDPROC-SET] hwnd=(nil) -> 0x7fff81183dc8
+[UIA-GETOBJ-UI] hwnd=0x40003b 在 UI 线程发 WM_GETOBJECT
+[DISPATCH] WM_GETOBJECT hwnd=0x40003b wp=0x0 lp=0xfffffffffffffffc
+[GETOBJ-DISPATCH] hwnd=0x40003b proc=0x7fff81183db0 sym=(null) wndproc=0x7fff81183db0 class_wndproc=0x7fff81183d98 win_found=1
+[DISPATCH] WM_GETOBJECT 返回 0x0
+[XSYNC] entry tid=140737352640320 t0=434386018
+[XSYNC] cache hit found=1 age=2841ms（不取 XLOCK、不发 X 请求）
+[UIA-GETOBJ-RUNTIME] hwnd=0x40003b msg=0x18 -> 发 WM_GETOBJECT
+[DISPATCH] WM_GETOBJECT hwnd=0x40003b wp=0x0 lp=0xfffffffffffffffc
+[GETOBJ-DISPATCH] hwnd=0x40003b proc=0x7fff81183db0 sym=(null) wndproc=0x7fff81183db0 class_wndproc=0x7fff81183d98 win_found=1
+[DISPATCH] WM_GETOBJECT 返回 0xffffffff80131535
+[UIA-GETOBJ-UI] hwnd=0x40003e 在 UI 线程发 WM_GETOBJECT
+[DISPATCH] WM_GETOBJECT hwnd=0x40003e wp=0x0 lp=0xfffffffffffffffc
+[GETOBJ-DISPATCH] hwnd=0x40003e proc=0x7fff81183df8 sym=(null) wndproc=0x7fff81183df8 class_wndproc=0x7fff81183de0 win_found=1
+[DISPATCH] WM_GETOBJECT 返回 0x0
+[XSYNC] entry tid=140737352640320 t0=434386538
+[XSYNC] cache hit found=1 age=3361ms（不取 XLOCK、不发 X 请求）
+[UIA-GETOBJ-RUNTIME] hwnd=0x40003e msg=0x18 -> 发 WM_GETOBJECT
+[DISPATCH] WM_GETOBJECT hwnd=0x40003e wp=0x0 lp=0xfffffffffffffffc
+[GETOBJ-DISPATCH] hwnd=0x40003e proc=0x7fff81183df8 sym=(null) wndproc=0x7fff81183df8 class_wndproc=0x7fff81183de0 win_found=1
+[DISPATCH] WM_GETOBJECT 返回 0xffffffff80131535
+[SETWNDLONG-SHADOW] hwnd=(nil) GWL_WNDPROC -> 0x7fff81183e28 (影子表)
+[WNDPROC-SET] hwnd=(nil) -> 0x7fff81183e28
+[UIA-GETOBJ-UI] hwnd=0x400041 在 UI 线程发 WM_GETOBJECT
+[DISPATCH] WM_GETOBJECT hwnd=0x400041 wp=0x0 lp=0xfffffffffffffffc
+[GETOBJ-DISPATCH] hwnd=0x400041 proc=0x7fff81183e10 sym=(null) wndproc=0x7fff81183e10 class_wndproc=0x7fff81183e10 win_found=1
+[DISPATCH] WM_GETOBJECT 返回 0x0
+[XSYNC] entry tid=140737352640320 t0=434387009
+[XSYNC] cache hit found=1 age=3832ms（不取 XLOCK、不发 X 请求）
+dbug: SourceTree.Analytics.Emau.EMauSubmissionService[0]
+      Skipping MAU time actual interval = [-00:35:03.0707915] against required interval [01:00:00]
+dbug: SourceTree.Analytics.Emau.EMauSubmissionService[0]
+      Rescheduled MAU submission check for [00:00:02] from now
+dbug: SourceTree.Configuration.DefaultConfigurationManager[0]
+      Saved settings
+[UIA-GETOBJ-RUNTIME] hwnd=0x400041 msg=0x18 -> 发 WM_GETOBJECT
+[DISPATCH] WM_GETOBJECT hwnd=0x400041 wp=0x0 lp=0xfffffffffffffffc
+[GETOBJ-DISPATCH] hwnd=0x400041 proc=0x7fff81183e10 sym=(null) wndproc=0x7fff81183e10 class_wndproc=0x7fff81183e10 win_found=1
+[DISPATCH] WM_GETOBJECT 返回 0xffffffff80131535
+[SETWNDLONG-SHADOW] hwnd=(nil) GWL_WNDPROC -> 0x7fff79053ee8 (影子表)
+[WNDPROC-SET] hwnd=(nil) -> 0x7fff79053ee8
+[UIA-GETOBJ-UI] hwnd=0x400044 在 UI 线程发 WM_GETOBJECT
+[DISPATCH] WM_GETOBJECT hwnd=0x400044 wp=0x0 lp=0xfffffffffffffffc
+[GETOBJ-DISPATCH] hwnd=0x400044 proc=0x7fff81183e70 sym=(null) wndproc=0x7fff81183e70 class_wndproc=0x7fff81183e58 win_found=1
+[DISPATCH] WM_GETOBJECT 返回 0x0
+[XSYNC] entry tid=140737352640320 t0=434387564
+[XSYNC] cache hit found=1 age=4387ms（不取 XLOCK、不发 X 请求）
+[UIA-GETOBJ-RUNTIME] hwnd=0x400044 msg=0x18 -> 发 WM_GETOBJECT
+[DISPATCH] WM_GETOBJECT hwnd=0x400044 wp=0x0 lp=0xfffffffffffffffc
+[GETOBJ-DISPATCH] hwnd=0x400044 proc=0x7fff81183e70 sym=(null) wndproc=0x7fff81183e70 class_wndproc=0x7fff81183e58 win_found=1
+[DISPATCH] WM_GETOBJECT 返回 0xffffffff80131535
+[UIA-GETOBJ-UI] hwnd=0x400047 在 UI 线程发 WM_GETOBJECT
+[DISPATCH] WM_GETOBJECT hwnd=0x400047 wp=0x0 lp=0xfffffffffffffffc
+[GETOBJ-DISPATCH] hwnd=0x400047 proc=0x7fff81183eb8 sym=(null) wndproc=0x7fff81183eb8 class_wndproc=0x7fff81183ea0 win_found=1
+[DISPATCH] WM_GETOBJECT 返回 0x0
+[XSYNC] entry tid=140737352640320 t0=434388115
+[XSYNC] cache hit found=1 age=4938ms（不取 XLOCK、不发 X 请求）
+[UIA-GETOBJ-RUNTIME] hwnd=0x400047 msg=0x18 -> 发 WM_GETOBJECT
+[DISPATCH] WM_GETOBJECT hwnd=0x400047 wp=0x0 lp=0xfffffffffffffffc
+[GETOBJ-DISPATCH] hwnd=0x400047 proc=0x7fff81183eb8 sym=(null) wndproc=0x7fff81183eb8 class_wndproc=0x7fff81183ea0 win_found=1
+[DISPATCH] WM_GETOBJECT 返回 0xffffffff80131535
+[UIA-GETOBJ-UI] hwnd=0x40004a 在 UI 线程发 WM_GETOBJECT
+[DISPATCH] WM_GETOBJECT hwnd=0x40004a wp=0x0 lp=0xfffffffffffffffc
+[GETOBJ-DISPATCH] hwnd=0x40004a proc=0x7fff81183ee8 sym=(null) wndproc=0x7fff81183ee8 class_wndproc=0x7fff81183ed0 win_found=1
+[DISPATCH] WM_GETOBJECT 返回 0x0
+[XSYNC] entry tid=140737352640320 t0=434388609
+[XSYNC] GetProperty rc=0 atom=present type=33 fmt=32 n=1 found=1 dt=0ms
+[XSYNC] GetAttrs st=1 d_attrs=0ms d_sync=0ms wm_win=0x2000ae xerr=0 dt=1ms
+[XSYNC] exit found=1 xerr=0 prop_n=1 wm_win=0x2000ae dt=1ms（写缓存）
+[UIA-GETOBJ-RUNTIME] hwnd=0x40004a msg=0x18 -> 发 WM_GETOBJECT
+[DISPATCH] WM_GETOBJECT hwnd=0x40004a wp=0x0 lp=0xfffffffffffffffc
+[GETOBJ-DISPATCH] hwnd=0x40004a proc=0x7fff81183ee8 sym=(null) wndproc=0x7fff81183ee8 class_wndproc=0x7fff81183ed0 win_found=1
+[DISPATCH] WM_GETOBJECT 返回 0xffffffff80131535
+[UIA-GETOBJ-UI] hwnd=0x40004d 在 UI 线程发 WM_GETOBJECT
+[DISPATCH] WM_GETOBJECT hwnd=0x40004d wp=0x0 lp=0xfffffffffffffffc
+[GETOBJ-DISPATCH] hwnd=0x40004d proc=0x7fff81183f18 sym=(null) wndproc=0x7fff81183f18 class_wndproc=0x7fff81183f00 win_found=1
+[DISPATCH] WM_GETOBJECT 返回 0x0
+[XSYNC] entry tid=140737352640320 t0=434389064
+[XSYNC] cache hit found=1 age=454ms（不取 XLOCK、不发 X 请求）
+dbug: SourceTree.Analytics.Emau.EMauSubmissionService[0]
+      Skipping MAU time actual interval = [-00:35:01.0691525] against required interval [01:00:00]
+dbug: SourceTree.Analytics.Emau.EMauSubmissionService[0]
+      Rescheduled MAU submission check for [00:00:02] from now
+dbug: SourceTree.Configuration.DefaultConfigurationManager[0]
+      Saved settings
+[UIA-GETOBJ-RUNTIME] hwnd=0x40004d msg=0x18 -> 发 WM_GETOBJECT
+[DISPATCH] WM_GETOBJECT hwnd=0x40004d wp=0x0 lp=0xfffffffffffffffc
+[GETOBJ-DISPATCH] hwnd=0x40004d proc=0x7fff81183f18 sym=(null) wndproc=0x7fff81183f18 class_wndproc=0x7fff81183f00 win_found=1
+[DISPATCH] WM_GETOBJECT 返回 0xffffffff80131535
+[UIA-GETOBJ-UI] hwnd=0x400050 在 UI 线程发 WM_GETOBJECT
+[DISPATCH] WM_GETOBJECT hwnd=0x400050 wp=0x0 lp=0xfffffffffffffffc
+[GETOBJ-DISPATCH] hwnd=0x400050 proc=0x7fff81183f48 sym=(null) wndproc=0x7fff81183f48 class_wndproc=0x7fff81183f30 win_found=1
+[DISPATCH] WM_GETOBJECT 返回 0x0
+[XSYNC] entry tid=140737352640320 t0=434389510
+[XSYNC] cache hit found=1 age=900ms（不取 XLOCK、不发 X 请求）
+[UIA-GETOBJ-RUNTIME] hwnd=0x400050 msg=0x18 -> 发 WM_GETOBJECT
+[DISPATCH] WM_GETOBJECT hwnd=0x400050 wp=0x0 lp=0xfffffffffffffffc
+[GETOBJ-DISPATCH] hwnd=0x400050 proc=0x7fff81183f48 sym=(null) wndproc=0x7fff81183f48 class_wndproc=0x7fff81183f30 win_found=1
+[DISPATCH] WM_GETOBJECT 返回 0xffffffff80131535
+[UIA-GETOBJ-UI] hwnd=0x400053 在 UI 线程发 WM_GETOBJECT
+[DISPATCH] WM_GETOBJECT hwnd=0x400053 wp=0x0 lp=0xfffffffffffffffc
+[GETOBJ-DISPATCH] hwnd=0x400053 proc=0x7fff81183f90 sym=(null) wndproc=0x7fff81183f90 class_wndproc=0x7fff81183f78 win_found=1
+[DISPATCH] WM_GETOBJECT 返回 0x0
+[XSYNC] entry tid=140737352640320 t0=434389993
+[XSYNC] cache hit found=1 age=1383ms（不取 XLOCK、不发 X 请求）
+[UIA-GETOBJ-RUNTIME] hwnd=0x400053 msg=0x18 -> 发 WM_GETOBJECT
+[DISPATCH] WM_GETOBJECT hwnd=0x400053 wp=0x0 lp=0xfffffffffffffffc
+[GETOBJ-DISPATCH] hwnd=0x400053 proc=0x7fff81183f90 sym=(null) wndproc=0x7fff81183f90 class_wndproc=0x7fff81183f78 win_found=1
+[DISPATCH] WM_GETOBJECT 返回 0xffffffff80131535
+[SETWNDLONG-SHADOW] hwnd=(nil) GWL_WNDPROC -> 0x7fff81183fc0 (影子表)
+[WNDPROC-SET] hwnd=(nil) -> 0x7fff81183fc0
+[UIA-GETOBJ-UI] hwnd=0x400056 在 UI 线程发 WM_GETOBJECT
+[DISPATCH] WM_GETOBJECT hwnd=0x400056 wp=0x0 lp=0xfffffffffffffffc
+[GETOBJ-DISPATCH] hwnd=0x400056 proc=0x7fff81183fd8 sym=(null) wndproc=0x7fff81183fd8 class_wndproc=0x7fff81183fa8 win_found=1
+[DISPATCH] WM_GETOBJECT 返回 0x0
+[XSYNC] entry tid=140737352640320 t0=434390479
+[XSYNC] cache hit found=1 age=1869ms（不取 XLOCK、不发 X 请求）
+[UIA-GETOBJ-RUNTIME] hwnd=0x400056 msg=0x18 -> 发 WM_GETOBJECT
+[DISPATCH] WM_GETOBJECT hwnd=0x400056 wp=0x0 lp=0xfffffffffffffffc
+[GETOBJ-DISPATCH] hwnd=0x400056 proc=0x7fff81183fd8 sym=(null) wndproc=0x7fff81183fd8 class_wndproc=0x7fff81183fa8 win_found=1
+[DISPATCH] WM_GETOBJECT 返回 0xffffffff80131535
+[UIA-GETOBJ-UI] hwnd=0x400059 在 UI 线程发 WM_GETOBJECT
+[DISPATCH] WM_GETOBJECT hwnd=0x400059 wp=0x0 lp=0xfffffffffffffffc
+[GETOBJ-DISPATCH] hwnd=0x400059 proc=0x7fff81188018 sym=(null) wndproc=0x7fff81188018 class_wndproc=0x7fff81188000 win_found=1
+[DISPATCH] WM_GETOBJECT 返回 0x0
+[XSYNC] entry tid=140737352640320 t0=434391018
+[XSYNC] cache hit found=1 age=2408ms（不取 XLOCK、不发 X 请求）
+dbug: SourceTree.Analytics.Emau.EMauSubmissionService[0]
+      Skipping MAU time actual interval = [-00:34:59.0673611] against required interval [01:00:00]
+dbug: SourceTree.Analytics.Emau.EMauSubmissionService[0]
+      Rescheduled MAU submission check for [00:00:02] from now
+dbug: SourceTree.Configuration.DefaultConfigurationManager[0]
+      Saved settings
+[UIA-GETOBJ-RUNTIME] hwnd=0x400059 msg=0x18 -> 发 WM_GETOBJECT
+[DISPATCH] WM_GETOBJECT hwnd=0x400059 wp=0x0 lp=0xfffffffffffffffc
+[GETOBJ-DISPATCH] hwnd=0x400059 proc=0x7fff81188018 sym=(null) wndproc=0x7fff81188018 class_wndproc=0x7fff81188000 win_found=1
+[DISPATCH] WM_GETOBJECT 返回 0xffffffff80131535
+[UIA-GETOBJ-UI] hwnd=0x40005c 在 UI 线程发 WM_GETOBJECT
+[DISPATCH] WM_GETOBJECT hwnd=0x40005c wp=0x0 lp=0xfffffffffffffffc
+[GETOBJ-DISPATCH] hwnd=0x40005c proc=0x7fff81188060 sym=(null) wndproc=0x7fff81188060 class_wndproc=0x7fff81188048 win_found=1
+[DISPATCH] WM_GETOBJECT 返回 0x0
+fail: SourceTree.App[0]
+      Operation is not valid due to the current state of the object. The application is terminating.
+System.InvalidOperationException: Operation is not valid due to the current state of the object.
+   at MS.Win32.HwndSubclass.SubclassWndProc(IntPtr hwnd, Int32 msg, IntPtr wParam, IntPtr lParam)
+Unhandled exception. System.InvalidOperationException: Operation is not valid due to the current state of the object.
+   at MS.Win32.HwndSubclass.SubclassWndProc(IntPtr hwnd, Int32 msg, IntPtr wParam, IntPtr lParam)
+[XSYNC] entry tid=140737352640320 t0=434391550
+[XSYNC] cache hit found=1 age=2940ms（不取 XLOCK、不发 X 请求）
+
+Thread 23 "dotnet" received signal SIGABRT, Aborted.
+[Switching to Thread 0x7ff13e3ff640 (LWP 424129)]
+__pthread_kill_implementation (no_tid=0, signo=6, threadid=140674108225088) at ./nptl/pthread_kill.c:44
+44      ./nptl/pthread_kill.c: 没有那个文件或目录.
+(gdb) thread23
+Undefined command: "thread23".  Try "help".
+(gdb)

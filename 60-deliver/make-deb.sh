@@ -2,17 +2,17 @@
 # 发行包制作：框架层 deb（第 2 层）+ 示例应用 deb（第 1 层）+ SHA256SUMS +（可选）AppImage 组树
 #
 # 用法：
-#   bash 40-build/dist/make-deb.sh                    # 全量：组树 → 写 DEBIAN/* → dpkg-deb --build
-#   bash 40-build/dist/make-deb.sh --skip-build       # 复用 dist/.publish 里已有的样本发布产物
-#   bash 40-build/dist/make-deb.sh --only framework   # 只出框架包
-#   bash 40-build/dist/make-deb.sh --only sample      # 只出示例包
+#   bash 60-deliver/make-deb.sh                    # 全量：组树 → 写 DEBIAN/* → dpkg-deb --build
+#   bash 60-deliver/make-deb.sh --skip-build       # 复用 60-deliver/dist/.publish 里已有的样本发布产物
+#   bash 60-deliver/make-deb.sh --only framework   # 只出框架包
+#   bash 60-deliver/make-deb.sh --only sample      # 只出示例包
 #
-# 产物（全部落在 dist/，dist/ 已 gitignore；脚本可重跑、幂等）：
-#   dist/ldp-windowsdesktop-framework_10.0.11-preview1_amd64.deb
-#   dist/ldp-sample-firstwindow_10.0.11-preview1_amd64.deb
-#   dist/SHA256SUMS
-#   dist/self-contained-attempt.log                   # self-contained 可行性尝试的原始输出（失败原文）
-#   dist/appimage/LdpSampleFirstWindow.AppDir/        # 仅在 appimagetool 不可得时给组树 + 说明
+# 产物（全部落在 60-deliver/dist/，60-deliver/dist/ 已 gitignore；脚本可重跑、幂等）：
+#   60-deliver/dist/ldp-windowsdesktop-framework_10.0.11-preview1_amd64.deb
+#   60-deliver/dist/ldp-sample-firstwindow_10.0.11-preview1_amd64.deb
+#   60-deliver/dist/SHA256SUMS
+#   60-deliver/dist/self-contained-attempt.log                   # self-contained 可行性尝试的原始输出（失败原文）
+#   60-deliver/dist/appimage/LdpSampleFirstWindow.AppDir/        # 仅在 appimagetool 不可得时给组树 + 说明
 #
 # 依赖：dpkg-deb、node（跑 install-runtime.mjs）、unzip、dotnet（发样本）、ImageMagick convert（自产图标）
 # 不联网、不 push、不提交；不写私有绝对路径（日志与打包树在做完路径归一后落地）。
@@ -58,7 +58,7 @@ need_file() { [ -s "$1" ] || die "缺文件 $1（$2）"; }
 
 # ── 组树工具 ───────────────────────────────────────────────────────────────────
 ROOT=''
-new_root() { # <包名>：清掉并重建 dist/pkgroot/<包名>
+new_root() { # <包名>：清掉并重建 60-deliver/dist/pkgroot/<包名>
   ROOT="$PKGROOT/$1"
   case "$ROOT" in "$PKGROOT"/*) ;; *) die "组树路径越界：$ROOT" ;; esac
   rm -rf "$ROOT"
@@ -383,7 +383,7 @@ write_sc_override_targets() {
 XML
 }
 
-attempt_self_contained() { # 返回 0 = 出包；否则把两次尝试的原文写进 dist/self-contained-attempt.log
+attempt_self_contained() { # 返回 0 = 出包；否则把两次尝试的原文写进 60-deliver/dist/self-contained-attempt.log
   local out="$SAMPLE_PUBLISH_SC" raw="$ASSETS/sc-attempt.raw" rc=0
   local log="$DIST/self-contained-attempt.log"
   mkdir -p "$ASSETS" "$CACHE"
@@ -402,7 +402,7 @@ attempt_self_contained() { # 返回 0 = 出包；否则把两次尝试的原文�
         -p:CustomAfterMicrosoftCommonTargets="$ASSETS/sc-override.targets" -o "$out" ) >>"$raw" 2>&1 || rc=$?
     [ "$rc" -eq 0 ] || printf '\n## 尝试 2 退出码 %d\n' "$rc" >>"$raw"
   fi
-  # 日志脱敏：不把构建机的绝对路径写进 dist/
+  # 日志脱敏：不把构建机的绝对路径写进 60-deliver/dist/
   sed "s|$REPO_ROOT|<repo>|g; s|$HOME|<home>|g; s|$out|<publish>|g" "$raw" > "$log"
   rm -f "$raw"
   if [ "$rc" -eq 0 ] && [ -f "$out/WpfFirstWindow.dll" ]; then
@@ -410,7 +410,7 @@ attempt_self_contained() { # 返回 0 = 出包；否则把两次尝试的原文�
     return 0
   fi
   printf 'framework-dependent\n' > "$CACHE/mode"
-  say "  self-contained 不可得（原始输出：dist/$(basename "$log")）；回落 framework-dependent"
+  say "  self-contained 不可得（原始输出：60-deliver/dist/$(basename "$log")）；回落 framework-dependent"
   return 1
 }
 
@@ -627,7 +627,7 @@ EOF
   install_text "$DIST/appimage/README.md" 0644 <<'MD'
 # AppImage 组树（未出包：本机没有 appimagetool）
 
-本目录的 `LdpSampleFirstWindow.AppDir/` 是 `bash 40-build/dist/make-deb.sh` 生成的组树，
+本目录的 `LdpSampleFirstWindow.AppDir/` 是 `bash 60-deliver/make-deb.sh` 生成的组树，
 只差封装。`appimagetool` 不可得时脚本不安装任何软件，只留组树与说明。
 
 ## 出包步骤（在有 appimagetool 的机器上）
@@ -639,23 +639,23 @@ EOF
 2. 复核入口：`<AppDir>/AppRun` 可执行、`ldp-sample-firstwindow.desktop` 里 `Exec=ldp-sample-firstwindow`、
    `Icon=ldp-sample-firstwindow` 且图标在 `<AppDir>/ldp-sample-firstwindow.png`。
 3. 出包：
-   `appimagetool dist/appimage/LdpSampleFirstWindow.AppDir`
-   产物：`dist/appimage/LdpSampleFirstWindow-x86_64.AppImage`。
+   `appimagetool 60-deliver/dist/appimage/LdpSampleFirstWindow.AppDir`
+   产物：`60-deliver/dist/appimage/LdpSampleFirstWindow-x86_64.AppImage`。
 4. 校验：`./LdpSampleFirstWindow-x86_64.AppImage --appimage-extract-and-run`（需 X11 会话）。
 
 ## 口径
 
 - 组树里的启动脚本不写死安装前缀：先找 AppDir 内自包含应用，再退回系统已安装的 `/usr/bin/ldp-sample-firstwindow`。
-- 图标是自产几何图（`dist/.assets/ldp-sample-firstwindow.png`，ImageMagick 生成），不含任何第三方 logo。
+- 图标是自产几何图（`60-deliver/dist/.assets/ldp-sample-firstwindow.png`，ImageMagick 生成），不含任何第三方 logo。
 MD
 
   if command -v appimagetool >/dev/null 2>&1; then
     say "  发现 appimagetool：尝试出包"
     ( cd "$DIST/appimage" && appimagetool LdpSampleFirstWindow.AppDir "LdpSampleFirstWindow-${LDP_VERSION}-x86_64.AppImage" ) \
-      || say "  appimagetool 失败（组树保留在 dist/appimage/）"
+      || say "  appimagetool 失败（组树保留在 60-deliver/dist/appimage/）"
   else
-    say "  appimagetool 不可得 ⇒ 跳过出包（不安装软件）；组树：dist/appimage/LdpSampleFirstWindow.AppDir"
-    say "  出包说明：dist/appimage/README.md"
+    say "  appimagetool 不可得 ⇒ 跳过出包（不安装软件）；组树：60-deliver/dist/appimage/LdpSampleFirstWindow.AppDir"
+    say "  出包说明：60-deliver/dist/appimage/README.md"
   fi
 }
 
@@ -664,9 +664,9 @@ write_sha256sums() {
   step "SHA256SUMS"
   (
     cd "$REPO_ROOT"
-    sha256sum dist/*.deb > dist/SHA256SUMS
+    sha256sum 60-deliver/dist/*.deb > 60-deliver/dist/SHA256SUMS
   )
-  say "  $(wc -l < "$DIST/SHA256SUMS") 行 → dist/SHA256SUMS"
+  say "  $(wc -l < "$DIST/SHA256SUMS") 行 → 60-deliver/dist/SHA256SUMS"
   cat "$DIST/SHA256SUMS" | sed 's/^/  /'
 }
 
@@ -690,7 +690,7 @@ cd "$REPO_ROOT"
 step "前置检查"
 preflight_common
 say "  仓库根：$REPO_ROOT"
-say "  产物目录：dist/（已 gitignore）"
+say "  产物目录：60-deliver/dist/（已 gitignore）"
 say "  版本：$LDP_VERSION（上游 pack $LDP_UPSTREAM_VERSION，架构 $LDP_ARCH）"
 
 [ "$ONLY" = 'sample' ] || build_framework
@@ -700,4 +700,4 @@ write_sha256sums
 
 step "完成"
 ls -l "$DIST"/*.deb | awk '{printf "  %-70s %s 字节\n", $9, $5}'
-say "  复算：sha256sum -c dist/SHA256SUMS"
+say "  复算：sha256sum -c 60-deliver/dist/SHA256SUMS"

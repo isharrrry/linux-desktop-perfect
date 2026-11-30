@@ -85,7 +85,7 @@ namespace LinuxDesktopPerfect.Samples.WpfMediaInk
         private static string DefaultMedia()
         {
             string dir = AppDomain.CurrentDomain.BaseDirectory;
-            for (int i = 0; i < 6 && dir != null; ++i)
+            for (int i = 0; i < 8 && dir != null; ++i)
             {
                 string p = System.IO.Path.Combine(dir, "40-build", "media-bridge", "testdata", "red-32x24.mp4");
                 if (System.IO.File.Exists(p)) return p;

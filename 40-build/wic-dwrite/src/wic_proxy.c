@@ -219,8 +219,79 @@ static int wic_ptr_readable(const void *p)
     return 1;
 }
 
+// ── IWICFormatConverter（ACC-023 / K-475）───────────────────────────────────
+// 【为什么必须实现】
+//   上游 `PenCursorManager.GetPixels`（PresentationFramework `MS/Internal/Ink/PenCursorManager.cs:302-311`）
+//   把 `RenderTargetBitmap`（格式 PBGRA）经 `FormatConvertedBitmap` 转成 `Bgra32` 再 `CopyPixels`，
+//   用来造笔刷光标。本 shim 原先 `CreateFormatConverter` 是 `WIC_STUB`（E_NOTIMPL）、
+//   `Initialize` 是 `WIC_PROXY_NOSTUB`（E_NOINTERFACE）⇒ 第一步就 `HRESULT.Check` 抛
+//   `NotImplementedException` ⇒ **鼠标一进 InkCanvas 进程就死**（ACC-023 实测：
+//   `FormatConvertedBitmap.FinalizeCreation` → `PenCursorManager.GetPixels`）。
+// 【口径】
+//   只做**32bpp BGRA 家族内部**的转换（`32bppBGRA` ↔ `32bppPBGRA`，即 unpremultiply /
+//   premultiply；同格式直接直通）。其它目标格式明确返回 `E_NOTIMPL`，**不编像素**。
+//   源一律按整幅读；子矩形与源不支持的情形原样把源的 HRESULT 交回去。
+#define WIC_CONV_MAGIC 0x57494356u   /* 'WICV' */
+
+typedef struct {
+    wic_object hdr;      // 必须是第一个字段（WicShim_OwnsHandle / WicShim_Release 认它）
+    void *source;        // 源对象（可以是解码器 / 色彩转换 / 另一个转换器 / MIL 外来源句柄）
+    uint8_t dstFmt[16];  // Initialize 指定的目标像素格式
+} wic_conv;
+
+static const uint8_t GUID_WIC32BGRA_[16] = {
+    0x24, 0xc3, 0xdd, 0x6f, 0x03, 0x4e, 0xfe, 0x4b,
+    0xb1, 0x85, 0x3d, 0x77, 0x76, 0x8d, 0xc9, 0x0f
+};
+static const uint8_t GUID_WIC32PBGRA_[16] = {
+    0x24, 0xc3, 0xdd, 0x6f, 0x03, 0x4e, 0xfe, 0x4b,
+    0xb1, 0x85, 0x3d, 0x77, 0x76, 0x8d, 0xc9, 0x10
+};
+
+// 取转换器对象（不是转换器 ⇒ NULL；MIL 句柄不是可解引用指针，先排除）
+static wic_conv *wic_conv_of(const void *p)
+{
+    if (!p || wic_is_mil_handle(p) || !wic_ptr_readable(p)) return NULL;
+    wic_conv *c = (wic_conv *)p;
+    return (c->hdr.magic == WIC_CONV_MAGIC) ? c : NULL;
+}
+
+static int wic_is_32bpp_family(const uint8_t f[16])
+{
+    return memcmp(f, GUID_WIC32BGRA_, 16) == 0 || memcmp(f, GUID_WIC32PBGRA_, 16) == 0;
+}
+
+// one row 就地转换：n = 有效字节数（= 宽 × 4）
+static void wic_unpremultiply_row(uint8_t *p, size_t n)
+{
+    for (size_t i = 0; i + 3 < n; i += 4) {
+        uint32_t a = p[i + 3];
+        if (a == 0) { p[i] = p[i + 1] = p[i + 2] = 0; continue; }
+        if (a == 255) continue;
+        for (int k = 0; k < 3; ++k) {
+            uint32_t v = (p[i + k] * 255u + a / 2u) / a;
+            p[i + k] = (uint8_t)(v > 255u ? 255u : v);
+        }
+    }
+}
+
+static void wic_premultiply_row(uint8_t *p, size_t n)
+{
+    for (size_t i = 0; i + 3 < n; i += 4) {
+        uint32_t a = p[i + 3];
+        if (a == 255) continue;
+        for (int k = 0; k < 3; ++k)
+            p[i + k] = (uint8_t)((p[i + k] * a + 127u) / 255u);
+    }
+}
+
 int32_t IWICBitmapSource_GetSize_Proxy(void *source, uint32_t *w, uint32_t *h)
 {
+    // 转换器：尺寸/格式/像素都透传给源（转换不改变尺寸）
+    {
+        wic_conv *cv = wic_conv_of(source);
+        if (cv) return IWICBitmapSource_GetSize_Proxy(cv->source, w, h);
+    }
     // cl-a 性能-14/15：外来源（MIL 后缓冲）先答登记的真尺寸；MIL 句柄 1x1 仅作兜底。
     {
         uint8_t f_fmt[16]; uint32_t f_w = 0, f_h = 0, f_stride = 0;
@@ -260,6 +331,14 @@ int32_t IWICBitmapSource_GetSize_Proxy(void *source, uint32_t *w, uint32_t *h)
 
 int32_t IWICBitmapSource_GetPixelFormat_Proxy(void *source, void *guid)
 {
+    // 转换器：答 Initialize 指定的**目标**格式
+    {
+        wic_conv *cv = wic_conv_of(source);
+        if (cv) {
+            if (guid) memcpy(guid, cv->dstFmt, 16);
+            return S_OK_;
+        }
+    }
     // cl-a 性能-14/15：外来源先答登记时写明的像素格式；MIL 默认 PBGRA 只作兜底。
     {
         uint8_t f_fmt[16]; uint32_t f_w = 0, f_h = 0, f_stride = 0;
@@ -303,6 +382,32 @@ int32_t IWICBitmapSource_GetPixelFormat_Proxy(void *source, void *guid)
 int32_t IWICBitmapSource_CopyPixels_Proxy(void *source, const void *rect, uint32_t stride,
                                           uint32_t bufferSize, uint8_t *buffer)
 {
+    // 转换器：先按**源**格式整幅拷进调用方缓冲，再就地做 premultiply/unpremultiply。
+    {
+        wic_conv *cv = wic_conv_of(source);
+        if (cv) {
+            if (!buffer) return 0x80070057;
+            uint8_t srcFmt[16];
+            int32_t gpf = IWICBitmapSource_GetPixelFormat_Proxy(cv->source, srcFmt);
+            if (gpf != S_OK_) return gpf;
+            if (!wic_is_32bpp_family(srcFmt) || !wic_is_32bpp_family(cv->dstFmt)) return E_NOTIMPL_;
+            uint32_t w = 0, h = 0;
+            int32_t gsz = IWICBitmapSource_GetSize_Proxy(cv->source, &w, &h);
+            if (gsz != S_OK_) return gsz;
+            if (w == 0 || h == 0 || stride < (size_t)w * 4) return 0x80070057;
+            int32_t cp = IWICBitmapSource_CopyPixels_Proxy(cv->source, rect, stride, bufferSize, buffer);
+            if (cp != S_OK_) return cp;
+            int srcPremul = memcmp(srcFmt, GUID_WIC32PBGRA_, 16) == 0;
+            int dstPremul = memcmp(cv->dstFmt, GUID_WIC32PBGRA_, 16) == 0;
+            if (srcPremul == dstPremul) return S_OK_;
+            for (uint32_t y = 0; y < h; ++y) {
+                uint8_t *row = buffer + (size_t)y * stride;
+                if (dstPremul) wic_premultiply_row(row, (size_t)w * 4);
+                else wic_unpremultiply_row(row, (size_t)w * 4);
+            }
+            return S_OK_;
+        }
+    }
     // cl-a 性能-14/15：外来源有借用像素 ⇒ 真拷（只支持整幅；子矩形诚实拒绝）。
     {
         uint8_t f_fmt[16]; uint32_t f_w = 0, f_h = 0, f_stride = 0;
@@ -952,6 +1057,11 @@ int32_t IWICBitmapFrameDecode_GetThumbnail_Proxy(void *decoder, void **thumb)
 // ── 分辨率（UpdateCachedSettings 会问；PNG 没存 DPI 时按 WIC 的默认 96）────────────
 int32_t IWICBitmapSource_GetResolution_Proxy(void *source, double *dpiX, double *dpiY)
 {
+    // 转换器：DPI 透传给源
+    {
+        wic_conv *cv = wic_conv_of(source);
+        if (cv) return IWICBitmapSource_GetResolution_Proxy(cv->source, dpiX, dpiY);
+    }
     // 【K-427】MIL handle ⇒ 96 DPI 默认值
     if (wic_is_mil_handle(source)) {
         if (dpiX) *dpiX = 96.0;
@@ -989,7 +1099,6 @@ WIC_STUB(IWICImagingFactory_CreateEncoder_Proxy)
 WIC_STUB(IWICImagingFactory_CreateComponentInfo_Proxy)
 WIC_STUB(IWICImagingFactory_CreateBitmap_Proxy)
 WIC_STUB(IWICImagingFactory_CreateBitmapFromHICON_Proxy)
-WIC_STUB(IWICImagingFactory_CreateFormatConverter_Proxy)
 WIC_STUB(IWICBitmapFrameDecode_GetMetadataQueryReader_Proxy)
 WIC_STUB(IWICMetadataQueryReader_GetMetadataByName_Proxy)
 WIC_STUB(IWICMetadataQueryReader_GetEnumerator_Proxy)
@@ -997,6 +1106,35 @@ WIC_STUB(IEnumString_Next_WIC_Proxy)
 WIC_STUB(IPropertyBag2_Write_Proxy)
 WIC_STUB(IPropertyBag2_Read_Proxy)
 WIC_STUB(CheckBitmapBits)
+
+// ── IWICFormatConverter：工厂入口 + Initialize（见本文件 IWICFormatConverter 段注释）──
+int32_t IWICImagingFactory_CreateFormatConverter_Proxy(void *factory, void **ppFormatConverter)
+{
+    if (!ppFormatConverter) return 0x80070057;
+    *ppFormatConverter = NULL;
+    if (!wpf_wic_factory_valid(factory)) return 0x80070057;
+    wic_conv *c = (wic_conv *)calloc(1, sizeof(wic_conv));
+    if (!c) return 0x8007000Eu;                  /* E_OUTOFMEMORY */
+    c->hdr.magic = WIC_CONV_MAGIC;
+    wic_track_add(c);
+    *ppFormatConverter = c;
+    return S_OK_;
+}
+
+int32_t IWICFormatConverter_Initialize_Proxy(void *converter, void *source, void *dstFormat,
+                                            int32_t dither, void *bitmapPalette,
+                                            double alphaThreshold, int32_t paletteTranslate)
+{
+    (void)dither; (void)bitmapPalette; (void)alphaThreshold; (void)paletteTranslate;
+    wic_conv *c = wic_conv_of(converter);
+    if (!c) return 0x80070057;
+    if (!source || !dstFormat) return 0x80070057;
+    // 目标格式限定在 32bpp BGRA 家族（本实现的能力边界，见段注释；不编像素）
+    if (!wic_is_32bpp_family((const uint8_t *)dstFormat)) return E_NOTIMPL_;
+    c->source = source;
+    memcpy(c->dstFmt, dstFormat, 16);
+    return S_OK_;
+}
 
 // 对外暴露的 bridge 符号查找（mscms.c 的 IWICColorTransform_Initialize 要用 bridge 的 GetProfileBytes）
 void *wic_bridge_lookup(const char *name) { return wic_color_context_bridge(name); }

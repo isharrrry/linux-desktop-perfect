@@ -142,6 +142,45 @@ namespace WpfGfx.Linux.Interop
             new Guid(0x00000120, 0xa8f2, 0x4877, 0xba, 0x0a, 0xfd, 0x2b, 0x66, 0x45, 0xfb, 0x94);
 
         /// <summary>
+        /// IID_IMILRenderTargetBitmap = {00000201-a8f2-4877-ba0a-fd2b6645fb94}。
+        ///
+        /// **取值来源**：上游 `WpfGfx/include/wgx_render.h:66` 的 `DEFINE_GUID`
+        /// （`Common/Graphics/wgx_exports.cs:264` 是同一份副本）。取值与
+        /// <see cref="IID_IWICBitmapSource"/> 同一套体例：逐字抄写，由测试机械核对。
+        ///
+        /// 【为什么必须放行它】
+        ///   `RenderTargetBitmap.Render`（上游 `PresentationCore/…/Imaging/BitmapVisualManager.cs:110-114`）
+        ///   先对**渲染目标句柄**调 `QueryInterface(IID_IMILRenderTargetBitmap)`，再把它交给
+        ///   `Renderer.Render` → `DUCE.CompositionTarget.PrintInitialize`。Windows 上这一步是
+        ///   对象自己的 QI 应答；本后端的渲染目标句柄（`MilDeviceObjectKind.BitmapRenderTarget`）
+        ///   原先只答 `IID_IUnknown` ⇒ `E_NOINTERFACE` ⇒ `HRESULT.Check` 抛
+        ///   `InvalidCastException`。实测现场：鼠标一进 `InkCanvas`，`PenCursorManager.GetPenCursor`
+        ///   要把笔刷光标画成位图（`RenderVisualToBitmap`）⇒ 进程未处理异常退出、窗口消失
+        ///   （ACC-023 的「画面被打空」就是这么来的）。
+        ///   ⇒ 渲染目标对象额外答这一个 IID，语义与 `IID_IUnknown` 相同（返回同一句柄 + AddRef）。
+        ///   **不放宽成"什么 IID 都答"**：非渲染目标对象、以及此处未登记的 IID 仍返回 E_NOINTERFACE。
+        /// </summary>
+        public static readonly Guid IID_IMILRenderTargetBitmap =
+            new Guid(0x00000201, 0xa8f2, 0x4877, 0xba, 0x0a, 0xfd, 0x2b, 0x66, 0x45, 0xfb, 0x94);
+
+        /// <summary>
+        /// QueryInterface 的逐次诊断（`WPF_LINUX_QI_TRACE=1` 时把每次问答打到 stderr）。
+        /// 为什么需要：判"到底哪些 IID 被问到"只能靠实测，不能靠猜。
+        /// </summary>
+        private static int s_qiTrace = -1;
+
+        private static void TraceQi(IntPtr handle, MilDeviceObject obj, Guid guid, int hr)
+        {
+            if (s_qiTrace < 0)
+                s_qiTrace = Environment.GetEnvironmentVariable("WPF_LINUX_QI_TRACE") == "1" ? 1 : 0;
+            if (s_qiTrace == 0) return;
+            Console.Error.WriteLine(
+                $"[MILQI] h=0x{handle.ToInt64():x} kind={(obj == null ? "external/unknown" : obj.Kind.ToString())} " +
+                $"iid={guid:D} hr=0x{hr:x8}");
+            Console.Error.Flush();
+        }
+
+        /// <summary>
         /// QueryInterface。
         ///
         /// 【两类句柄，两种语义】
@@ -149,8 +188,12 @@ namespace WpfGfx.Linux.Interop
         /// ① **MIL 自己下发的对象**（`MilDeviceObjectTable` 里登记过的）：
         ///    本后端的这些对象不实现任何 COM 接口，所以
         ///      · `IID_IUnknown` → 返回同一句柄并 AddRef（COM 标准行为）
+        ///      · `IID_IWICBitmapSource` → **仅** `WicBitmapSource` 类对象（M7c 轨道 B）
+        ///      · `IID_IMILRenderTargetBitmap` → **仅** `BitmapRenderTarget` 类对象
+        ///        （ACC-023：`BitmapVisualManager.Render` 的那一跳，见
+        ///         <see cref="IID_IMILRenderTargetBitmap"/> 的说明）
         ///      · 其它 IID       → E_NOINTERFACE
-        ///    （这段语义自 M7a 起未变。）
+        ///    （除上述两条按 IID + 对象类别定向放行外，这段语义自 M7a 起未变。）
         ///
         /// ③ **MIL 下发的"可作为位图源"的不透明令牌**（M7c 轨道 B）：后台缓冲句柄
         ///    （`MILSwDoubleBufferedBitmapGetBackBuffer` 的产物）在设备对象表里查不到，
@@ -196,19 +239,29 @@ namespace WpfGfx.Linux.Interop
             }
             if (obj != null)
             {
-                // 只有"可作为位图源"的对象才答 IWICBitmapSource；其余仍严格地只答 IUnknown
+                // 只有"可作为位图源"的对象才答 IWICBitmapSource；只有渲染目标才答
+                // IMILRenderTargetBitmap；其余仍严格地只答 IUnknown
                 // （M7a 那条语义不能被放宽成"什么 IID 都答"）。
                 bool wicOk = guid == IID_IWICBitmapSource &&
                              obj.Kind == MilDeviceObjectKind.WicBitmapSource;
-                if (guid != IID_IUnknown && !wicOk) return HResult.E_NOINTERFACE;
+                bool rtbOk = guid == IID_IMILRenderTargetBitmap &&
+                             obj.Kind == MilDeviceObjectKind.BitmapRenderTarget;
+                if (guid != IID_IUnknown && !wicOk && !rtbOk)
+                {
+                    TraceQi(pIUnknown, obj, guid, HResult.E_NOINTERFACE);
+                    return HResult.E_NOINTERFACE;
+                }
 
                 MilDeviceObjectTable.AddRef(resolved);
                 ppvObject = pIUnknown;    // COM 语义：返回**同一个对象**的接口指针
+                TraceQi(pIUnknown, obj, guid, HResult.S_OK);
                 return HResult.S_OK;
             }
 
             // ---- ② 外部句柄（WIC）：问它的所有者 ----
-            return MilExternalHandleBridge.QueryInterface(pIUnknown, ref guid, out ppvObject);
+            int extHr = MilExternalHandleBridge.QueryInterface(pIUnknown, ref guid, out ppvObject);
+            TraceQi(pIUnknown, null, guid, extHr);
+            return extHr;
         }
 
         // ==================================================================

@@ -107,9 +107,9 @@ node_modules/
 # --- M1 移出的框架件副本（不入库；由 40-build/appliers/pm0138-fx/fetch.sh 取件校验）---
 40-build/appliers/*/out-moved/
 
-# --- 发行包产物（不入库；由 bash 40-build/dist/make-deb.sh 重跑生成） ---
-# dist/ 下是 .deb、SHA256SUMS、打包树与 AppImage 组树：全部可重算，故不入库。
-/dist/
+# --- 发行包产物（不入库；由 bash 60-deliver/make-deb.sh 重跑生成） ---
+# 60-deliver/dist/ 下是 .deb、SHA256SUMS、打包树与 AppImage 组树：全部可重算，故不入库。
+/60-deliver/dist/
 
 # 历史判读记录与内部读数（不含实名/私有路径，不随公开仓）；由 2026-11-30 清理移出索引
 30-design/JUDGE-*.txt

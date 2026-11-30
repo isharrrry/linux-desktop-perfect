@@ -1,0 +1,15 @@
+{
+  "kind": "diff-burst",
+  "a": "/home/links-dev/netTest/GitProj/linux-desktop-perfect/50-verify/perf/readings/present-before-burst-20261116-225640/a",
+  "b": "/home/links-dev/netTest/GitProj/linux-desktop-perfect/50-verify/perf/readings/present-before-burst-20261116-225640/b",
+  "mask_px": 30,
+  "max_mask_px": 500,
+  "best_pair": {
+    "i": 0,
+    "j": 0
+  },
+  "masked_min_changed_px": 0,
+  "raw_min_changed_px": 0,
+  "verdict": "PASS",
+  "note": "masked_min 为 A×B 最优配对在动态掩码外的差异像素；raw_min 为未掩码最优值"
+}
