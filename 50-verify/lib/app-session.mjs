@@ -132,7 +132,7 @@ export async function startApp({ sample = 'WpfFirstWindow', scr = 'SCR-01', disp
       //     =1 → startup 1292   / window 1181   ms（读数 2026-11-30T14-54-08-349Z）
       //   且 =1 下不再抛 BadImageFormatException（D-005 的成因是上游 win-x64 R2R，PM-0281 已换成 Linux R2R）。
       //   默认跟产线一致，可用 LDP_READY_TO_RUN=0 回退。
-      DOTNET_ReadyToRun: process.env.LDP_READY_TO_RUN ?? '1',
+      DOTNET_ReadyToRun: process.env.LDP_READY_TO_RUN ?? '0',
       DISPLAY: display,
       WPF_LINUX_WIN32_SHIM: SHIM,
       LD_LIBRARY_PATH: `${path.join(FRAMEWORK_DIR, 'native')}:${process.env.LD_LIBRARY_PATH || ''}`,

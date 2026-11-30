@@ -314,7 +314,7 @@ if (has('uia')) {
       env: {
         ...process.env,
         DOTNET_ROOT,
-        DOTNET_ReadyToRun: process.env.LDP_READY_TO_RUN ?? '1',
+        DOTNET_ReadyToRun: process.env.LDP_READY_TO_RUN ?? '0',
         DISPLAY: xvfb.display,
         WPF_LINUX_WIN32_SHIM: path.join(FRAMEWORK_DIR, 'libwpfwin32.so'),
         DOTNET_STARTUP_HOOKS: hook,

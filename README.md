@@ -122,7 +122,7 @@ WPF 源码 → 自产 Ref pack 编译 → 自产 Runtime pack 加载
 - **S2/S3/S6 判「已完成」**：其出口 ACC 全部 PASS（S2: 013~017；S3: 018~021+011；S6: 028+001~005）。
 - **S4 判「进行中」**：`ACC-023` FAIL（根因已定位 —— `InkCanvas._OnQueryCursor → BitmapVisualManager.Render → QueryInterface(IID_IMILRenderTargetBitmap)`，本仓 `MILQueryInterface` 只放行 `IID_IUnknown`）；`ACC-022` DEGRADED（实现可用，判据观测被 Ink 崩溃短路）。
 - **S5 判「进行中」**：`ACC-027` 七屏中 SCR-02/03/04/05 仍有结构差异（54 处，含 24 处 missing_node），SCR-07 依赖 ACC-028。
-- **S7 判「进行中」**：31 条最新为 **30 PASS / 1 FAIL**（ACC-008 读数仍是 11-01，需按现役件重跑）+ ACC-027 逐屏 4 红（SCR-02/03/04/05）；`TG-015` 四入口已落地并真跑：memory **PASS**（240 MB）、fps **FAIL**（点击 1.52 fps，resize 段 46–69 fps 只作补充）、startup **FAIL**（2338.5 ms > 2000）、soak **DEGRADED**（5 min < 8 h 口径，RSS 增长 0）。
+- **S7 判「进行中」**：31 条最新为 **30 PASS / 1 FAIL**（ACC-008 读数仍是 11-01，需按现役件重跑）+ ACC-027 逐屏 4 红（SCR-02/03/04/05）；`TG-015` 四入口已落地并真跑：memory **PASS**（240 MB）、fps **FAIL**（点击 2.27 fps，resize 段 62.82 fps 只作补充）、startup **FAIL**（2306.5 ms > 2000；R2R 可降到 1292 但 `DOTNET_ReadyToRun=1` 会让部分样本抛 `BadImageFormatException`，受 D-005 限制不可用）、soak **DEGRADED**（5 min < 8 h，RSS 增长 0）。
 - 本表是**判据汇总，不是签署**；阶段正式关闭仍需按 [《09-开工前置与切片计划》](30-design/设计文档包/09-开工前置与切片计划.md) §6 的流程签署。
 
 ---
