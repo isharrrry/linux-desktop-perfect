@@ -76,9 +76,9 @@ WIC_PROXY_NOSTUB(IWICBitmapFrameEncode_SetResolution_Proxy)
 WIC_PROXY_NOSTUB(IWICBitmapFrameEncode_SetSize_Proxy)
 WIC_PROXY_NOSTUB(IWICBitmapFrameEncode_SetThumbnail_Proxy)
 WIC_PROXY_NOSTUB(IWICBitmapFrameEncode_WriteSource_Proxy)
-WIC_PROXY_NOSTUB(IWICBitmapLock_GetDataPointer_STA_Proxy)
-WIC_PROXY_NOSTUB(IWICBitmapLock_GetStride_Proxy)
-WIC_PROXY_NOSTUB(IWICBitmap_Lock_Proxy)
+/* IWICBitmap_Lock_Proxy / IWICBitmapLock_GetDataPointer_STA_Proxy / GetStride_Proxy
+ * 已由 wic_foreign.c 提供真实现（cl-a 性能-14/15：WriteableBitmap.TryLock 是实际调用点，
+ * 不能再走这里的 E_NOINTERFACE 统一桩）。 */
 WIC_PROXY_NOSTUB(IWICBitmapScaler_Initialize_Proxy)
 WIC_PROXY_NOSTUB(IWICBitmap_SetPalette_Proxy)
 WIC_PROXY_NOSTUB(IWICBitmap_SetResolution_Proxy)

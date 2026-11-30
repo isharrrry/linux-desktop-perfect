@@ -39,6 +39,11 @@ int32_t ldp_ico_decode(const uint8_t *data, size_t len, ldp_png_image *out, char
 int ldp_is_ico(const uint8_t *data, size_t len);
 #define COLOR_TRANSFORM_MAGIC_ 0x4c445433u   /* LDT3，与 mscms.c 一致 */
 
+// cl-a 性能-14/15：登记过的 WIC 外来源（MIL 后缓冲句柄）查询；见 wic_foreign.c。
+// 返回 1 = 命中，0 = 未登记。命中时源代理答真尺寸/格式/像素，而不是 MIL 默认值。
+extern int WicShim_ForeignQuery(intptr_t ext, uint8_t fmt[16], uint32_t *w, uint32_t *h,
+                                const uint8_t **pixels, uint32_t *rowBytes, int32_t *isOpaque);
+
 static int32_t wic_decode_any(const uint8_t *buf, size_t len, ldp_png_image *img, char *err, size_t cap)
 {
     if (ldp_is_ico(buf, len)) return ldp_ico_decode(buf, len, img, err, cap);
@@ -216,6 +221,16 @@ static int wic_ptr_readable(const void *p)
 
 int32_t IWICBitmapSource_GetSize_Proxy(void *source, uint32_t *w, uint32_t *h)
 {
+    // cl-a 性能-14/15：外来源（MIL 后缓冲）先答登记的真尺寸；MIL 句柄 1x1 仅作兜底。
+    {
+        uint8_t f_fmt[16]; uint32_t f_w = 0, f_h = 0, f_stride = 0;
+        const uint8_t *f_pix = NULL; int32_t f_op = 0;
+        if (WicShim_ForeignQuery((intptr_t)source, f_fmt, &f_w, &f_h, &f_pix, &f_stride, &f_op)) {
+            if (w) *w = f_w;
+            if (h) *h = f_h;
+            return S_OK_;
+        }
+    }
     // 【K-427】MIL handle ⇒ 返回 1x1 默认尺寸（让上层能继续，而不是 E_INVALIDARG）
     if (wic_is_mil_handle(source)) {
         // 【K-434 结论】`E_NOTIMPL` 会**倒退**（WPF 直接抛 NotImplementedException，
@@ -245,6 +260,15 @@ int32_t IWICBitmapSource_GetSize_Proxy(void *source, uint32_t *w, uint32_t *h)
 
 int32_t IWICBitmapSource_GetPixelFormat_Proxy(void *source, void *guid)
 {
+    // cl-a 性能-14/15：外来源先答登记时写明的像素格式；MIL 默认 PBGRA 只作兜底。
+    {
+        uint8_t f_fmt[16]; uint32_t f_w = 0, f_h = 0, f_stride = 0;
+        const uint8_t *f_pix = NULL; int32_t f_op = 0;
+        if (WicShim_ForeignQuery((intptr_t)source, f_fmt, &f_w, &f_h, &f_pix, &f_stride, &f_op)) {
+            if (guid) memcpy(guid, f_fmt, 16);
+            return S_OK_;
+        }
+    }
     // 【K-426】MIL handle ⇒ 返回 WPF 期望的 32bppBGRA（而不是 E_INVALIDARG）
     //   让 `PixelFormat.GetPixelFormat` 能通过，从而 `RenderTargetBitmap` 能继续。
     //   这不是"修好"，而是"让类型不匹配的句柄走一条合理的默认路径"。
@@ -279,6 +303,25 @@ int32_t IWICBitmapSource_GetPixelFormat_Proxy(void *source, void *guid)
 int32_t IWICBitmapSource_CopyPixels_Proxy(void *source, const void *rect, uint32_t stride,
                                           uint32_t bufferSize, uint8_t *buffer)
 {
+    // cl-a 性能-14/15：外来源有借用像素 ⇒ 真拷（只支持整幅；子矩形诚实拒绝）。
+    {
+        uint8_t f_fmt[16]; uint32_t f_w = 0, f_h = 0, f_stride = 0;
+        const uint8_t *f_pix = NULL; int32_t f_op = 0;
+        if (WicShim_ForeignQuery((intptr_t)source, f_fmt, &f_w, &f_h, &f_pix, &f_stride, &f_op)) {
+            if (!f_pix || !buffer) return 0x80070057;
+            if (rect != NULL) {
+                const int32_t *r = (const int32_t *)rect;
+                if (r[0] != 0 || r[1] != 0 || (r[2] != 0 && (uint32_t)r[2] != f_w) ||
+                    (r[3] != 0 && (uint32_t)r[3] != f_h)) return E_NOTIMPL_;
+            }
+            size_t row = (size_t)f_w * 4;
+            if (f_stride < row) row = f_stride;
+            if (stride < row || bufferSize < row * f_h) return 0x80070057;
+            for (uint32_t y = 0; y < f_h; ++y)
+                memcpy(buffer + (size_t)y * stride, f_pix + (size_t)y * f_stride, row);
+            return S_OK_;
+        }
+    }
     // 【K-427】MIL handle ⇒ 把目标缓冲填零并返回 S_OK（避免上层崩）
     if (wic_is_mil_handle(source)) {
         if (getenv("LDP_WIC_TRACE")) { fprintf(stderr, "[WIC-CPX] MIL handle %p -> 填零 (default)\n", source); fflush(stderr); }
