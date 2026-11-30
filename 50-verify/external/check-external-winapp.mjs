@@ -90,7 +90,7 @@ try {
                 HOME: process.env.HOME,
                 DISPLAY: xvfb.display,
                 DOTNET_ROOT: DOTNET_ROOT_ABS,
-                DOTNET_ReadyToRun: '0',
+                DOTNET_ReadyToRun: process.env.LDP_READY_TO_RUN ?? '1',
                 LD_LIBRARY_PATH: `${path.join(FRAMEWORK_DIR, 'native')}:`,
                 WPF_LINUX_WIN32_SHIM: SHIM,
                 DOTNET_STARTUP_HOOKS: path.join(FRAMEWORK_DIR, 'LdpA11y.dll'),
