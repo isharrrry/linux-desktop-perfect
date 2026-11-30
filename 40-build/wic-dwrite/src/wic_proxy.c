@@ -219,7 +219,7 @@ static int wic_ptr_readable(const void *p)
     return 1;
 }
 
-// ── IWICFormatConverter（ACC-023 / K-475）───────────────────────────────────
+// ── IWICFormatConverter（ACC-023）───────────────────────────────────
 // 【为什么必须实现】
 //   上游 `PenCursorManager.GetPixels`（PresentationFramework `MS/Internal/Ink/PenCursorManager.cs:302-311`）
 //   把 `RenderTargetBitmap`（格式 PBGRA）经 `FormatConvertedBitmap` 转成 `Bgra32` 再 `CopyPixels`，
