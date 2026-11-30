@@ -99,15 +99,20 @@ internal class OleServicesContext
         int allowedEffects,
         int[] finalEffect)
     {
-        // ── WPF-on-Linux M7c 补丁 K ──────────────────────────────────────────
-        // Linux 上线程永远不是 STA，而且 OLE 拖放**本身不存在**。
-        // 抛 PlatformNotSupportedException（而不是 ThreadStateException）：后者会
-        // 误导成"调用方线程用错了"，而真相是"这台机器上没有 OLE" ——
-        // 与 M4 对 OLE 公开 API 的裁决同一口径（见 src/Microsoft.DotNet.Wpf.Linux/src/shims/PresentationCore.OleApi.Stubs.cs）。
+        // ── cl-a OLE-1（2026-11-30）受控降级 ────────────────────────────────
+        // 原实现（M7c 补丁 K）在 Linux 上直接抛 PlatformNotSupportedException，
+        // 客户「面板 OLE 拖放」由此报异常。Linux 没有 OLE 拖放循环，且
+        // IComDataObject/IOleDropSource 无法跨托管/原生封送（实测直接调
+        // UnsafeNativeMethods.DoDragDrop 会抛 MarshalDirectiveException）——
+        // 因此调无参垫片打一行可见日志，并明确返回 DROPEFFECT_NONE。
+        // 调用方得到 DragDropEffects.None —— 与 Windows 上「用户取消拖拽」同语义，
+        // 不抛异常、不静默失败。
         if (!System.OperatingSystem.IsWindows())
         {
-            throw new System.PlatformNotSupportedException(
-                "WPF-on-Linux: OLE 拖放（DoDragDrop）在 Linux 上不可用（U13）。");
+            try { OleDragDropDisabled(); } catch (System.Exception) { /* 日志垫片缺失也不能让拖放崩 */ }
+            if (finalEffect != null && finalEffect.Length > 0)
+                finalEffect[0] = 0;   // DROPEFFECT_NONE
+            return;
         }
 
         InputManager inputManager = (InputManager)Dispatcher.CurrentDispatcher.InputManager;
@@ -122,6 +127,12 @@ internal class OleServicesContext
             inputManager?.InDragDrop = false;
         }
     }
+
+    // 无参垫片：仅 Linux 受控降级路径调用。用 user32.dll（Win32 组 → libwpfwin32.so）；
+    // ole32.dll 按主控 2026-09 裁定归 WIC 组（libwpfwic.so），不含这个导出。
+    [System.Runtime.InteropServices.DllImport("user32.dll",
+        EntryPoint = "WpfLinux_OleDragDropDisabled", ExactSpelling = true)]
+    private static extern int OleDragDropDisabled();
 
     /// <summary>
     ///  Call OLE Interop RegisterDragDrop()

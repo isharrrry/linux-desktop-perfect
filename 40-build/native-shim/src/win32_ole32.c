@@ -19,6 +19,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <stdint.h>
+#include <stdio.h>    // fprintf(stderr) —— OLE 拖放受控降级的可见日志
 #include <malloc.h>   // malloc_usable_size
 
 // ── 基础类型（win32_abi.h 没有的部分）───────────────────────────────────────
@@ -584,26 +585,48 @@ HRESULT OleIsCurrentClipboard(void *pDataObj)
 }
 
 // ══════════════════════════════════════════════════════════════════════════
-// 7) 拖放三件套 —— **有意降级**：Linux 上的拖放走 XDND（见 win32_x11.c），
-//    这里只保证 P/Invoke 不抛 EntryPointNotFoundException
+// 7) 拖放三件套 —— **受控降级**：Linux 没有 OLE 拖放循环。
+//    口径：不再返回永久失败桩（0x80040100），而是「成功登记 + 明确禁用拖放」
+//    （S_OK / DROPEFFECT_NONE），并在日志打一行可见说明（不静默失败）。
+//    调用方按 Windows 上「用户取消拖拽」处理，不会因 HRESULT 失败而抛 COMException。
 // ══════════════════════════════════════════════════════════════════════════
 HRESULT RegisterDragDrop(HWND hwnd, void *pDropTarget)
 {
-    (void)hwnd; (void)pDropTarget;
-    return DRAGDROP_E_NOTREGISTERED;   // 未注册 ⇒ 调用方不会尝试 OleDragEnter
+    (void)pDropTarget;                 // 不注册 IDropTarget：没有事件源可投递
+    static int logged = 0;
+    if (!logged) {
+        logged = 1;
+        fprintf(stderr, "[OLE-DRAGDROP] 受控降级：RegisterDragDrop(hwnd=%p) → S_OK；"
+                        "Linux 无 OLE 拖放，drop target 不注册（效果恒 DROPEFFECT_NONE）\n",
+                hwnd);
+    }
+    return S_OK;
 }
 
 HRESULT RevokeDragDrop(HWND hwnd)
 {
     (void)hwnd;
-    return S_OK;                       // 幂等
+    return S_OK;                       // 幂等（未注册也可撤销）
 }
 
 HRESULT DoDragDrop(void *pDataObj, void *pDropSource, DWORD dwOKEffects, DWORD *pdwEffect)
 {
     (void)pDataObj; (void)pDropSource; (void)dwOKEffects;
     if (pdwEffect) *pdwEffect = 0;     // DROPEFFECT_NONE
-    return DRAGDROP_S_CANCEL;          // 用户取消：最安全的中性结果
+    fprintf(stderr, "[OLE-DRAGDROP] 受控降级：DoDragDrop → S_OK, *pdwEffect=DROPEFFECT_NONE"
+                    "（Linux 无 OLE 拖放实现；不抛异常、不静默失败）\n");
+    return S_OK;
+}
+
+// 托管侧（PresentationCore.OleServicesContext）在 Linux 上的无参入口：
+// COM 接口指针无法跨托管/原生封送（MarshalDirectiveException），所以不能从
+// 托管直接调上面的 DoDragDrop。这个无参函数只负责打同一行可见日志并返回 S_OK，
+// 由托管侧把最终效果置 DROPEFFECT_NONE —— 受控降级，不静默失败。
+HRESULT WpfLinux_OleDragDropDisabled(void)
+{
+    fprintf(stderr, "[OLE-DRAGDROP] 受控降级：DoDragDrop 在 Linux 上禁用 → S_OK, "
+                    "DROPEFFECT_NONE（COM 接口无法封送；不抛异常、不静默失败）\n");
+    return S_OK;
 }
 
 // ══════════════════════════════════════════════════════════════════════════
