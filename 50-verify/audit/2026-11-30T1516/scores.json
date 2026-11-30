@@ -1,0 +1,40 @@
+{
+  "linux-desktop-perfect": {
+    "score": 78.1,
+    "completion": 0.9,
+    "effective_weight": 100.0,
+    "layers": {
+      "completion": {
+        "score": 28.5,
+        "max": 30.0,
+        "pct": 94.9
+      },
+      "quality": {
+        "score": 19.6,
+        "max": 40.0,
+        "pct": 49.0
+      },
+      "shell": {
+        "score": 30.0,
+        "max": 30.0,
+        "pct": 100.0
+      }
+    },
+    "scores100": {
+      "weighted_completion": 90.0,
+      "gated_line_ratio": 96.6,
+      "build_registry_ratio": 100.0,
+      "defect_density": 96.9,
+      "fix_closure_rate": 10.6,
+      "reopen_proxy": 7.7,
+      "regression_proxy": 100.0,
+      "test_strength": 5.6,
+      "release_ready": 100.0,
+      "doc_completeness": 100.0,
+      "contribution_path": 100.0,
+      "silence_days": 100.0,
+      "bus_factor": 100.0
+    },
+    "triggers": []
+  }
+}
