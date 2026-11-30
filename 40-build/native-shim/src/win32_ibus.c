@@ -224,6 +224,27 @@ int wpf_ibus_init(void)
 // 【ACC-017 / K-091】ibus 把最终上屏的字符串通过 `CommitText(STRING)` 发给我们。
 //   这是**唯一**需要监听的方法 —— 预编辑（PreeditText/PreeditShowTable）可以先不管，
 //   因为候选窗由 ibus 自己画（XIM 那条路已经证明它画得出来）。
+// 【cl-a 缺陷-1 B】`UpdatePreeditText` 的实参是 variant{IBusText}（struct[2]=文本）。
+//   空串表示**没有组词**：xkb 等非转换引擎对每个键都广播一条空 UpdatePreeditText，
+//   旧实现无条件 `g_composing=1` ⇒ 此后所有 WM_CHAR 被永久压掉（实测 :10 xkb:us::eng、
+//   ProcessKeyEvent 一律 handled=0、CommitText 0 条，输入框 0 像素变化）。
+static const char *ibus_preedit_text(DBusMessage *msg)
+{
+    DBusMessageIter it, f, v;
+    const char *s = NULL;
+    if (!dbus_message_iter_init(msg, &it)) return NULL;
+    if (dbus_message_iter_get_arg_type(&it) == DBUS_TYPE_VARIANT) {
+        dbus_message_iter_recurse(&it, &v);
+        if (dbus_message_iter_get_arg_type(&v) != DBUS_TYPE_STRUCT) return NULL;
+        it = v;
+    }
+    if (dbus_message_iter_get_arg_type(&it) != DBUS_TYPE_STRUCT) return NULL;
+    dbus_message_iter_recurse(&it, &f);
+    if (dbus_message_iter_next(&f) && dbus_message_iter_next(&f) &&
+        dbus_message_iter_get_arg_type(&f) == DBUS_TYPE_STRING) dbus_message_iter_get_basic(&f, &s);
+    return s;
+}
+
 static DBusHandlerResult ibus_filter(DBusConnection *conn, DBusMessage *msg, void *ud)
 {
     (void)conn; (void)ud;
@@ -235,7 +256,10 @@ static DBusHandlerResult ibus_filter(DBusConnection *conn, DBusMessage *msg, voi
         if (member) { fprintf(stderr, "[IBUS] recv %s.%s\n", iface ? iface : "?", member); fflush(stderr); }
     }
 
-    if (dbus_message_is_signal(msg, IBUS_IC_IFACE, "UpdatePreeditText")) { g_composing = 1; }
+    if (dbus_message_is_signal(msg, IBUS_IC_IFACE, "UpdatePreeditText")) {
+        const char *pt = ibus_preedit_text(msg);
+        g_composing = (pt && pt[0]) ? 1 : 0;   /* 空 preedit ≠ 组词（cl-a 缺陷-1 B） */
+    }
     if (dbus_message_is_signal(msg, IBUS_IC_IFACE, "ShowPreeditText"))   { g_composing = 1; }
     if (dbus_message_is_signal(msg, IBUS_IC_IFACE, "HidePreeditText"))   { g_composing = 0; }
 
