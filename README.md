@@ -123,7 +123,7 @@ WPF 源码 → 自产 Ref pack 编译 → 自产 Runtime pack 加载
 - **S4 判「进行中」**：`ACC-023` FAIL（根因已定位 —— `InkCanvas._OnQueryCursor → BitmapVisualManager.Render → QueryInterface(IID_IMILRenderTargetBitmap)`，本仓 `MILQueryInterface` 只放行 `IID_IUnknown`）；`ACC-022` DEGRADED（实现可用，判据观测被 Ink 崩溃短路）。
 - **S5 判「进行中」**：`ACC-027` 七屏中 SCR-02/03/04/05 仍有结构差异（54 处，含 24 处 missing_node），SCR-07 依赖 ACC-028。
 - **S7 判「进行中」**：31 条读数已齐，但有 2 红 1 降级 + ACC-027 四屏红；且 `TG-015` 要求的 `startup/memory/fps/soak` 四个性能入口**尚未实现**。
-- 本表是**判据汇总，不是签署**；阶段正式关闭仍需按 [《09》](30-design/设计文档包/09-开工前置与切片计划.md) §6 的流程签署。
+- 本表是**判据汇总，不是签署**；阶段正式关闭仍需按 [《09-开工前置与切片计划》](30-design/设计文档包/09-开工前置与切片计划.md) §6 的流程签署。
 
 ---
 
