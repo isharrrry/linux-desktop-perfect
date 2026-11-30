@@ -873,8 +873,12 @@ LRESULT wpf_dispatch_to_window(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
                 w ? (void *)w->wndproc : NULL, w ? (void *)w->class_wndproc : NULL, w ? 1 : 0);
         fflush(stderr);
     }
-    /* 【K-898】运行期首次 `WM_SHOWWINDOW`/`WM_PAINT` 时补发 `WM_GETOBJECT`（UI 线程有 Dispatcher） */
-    if ((msg == 0x0018 || msg == 0x000F) && hwnd && !uia_already_sent(hwnd)) {
+    /* 【K-898】运行期首次 `WM_SHOWWINDOW`/`WM_PAINT` 时补发 `WM_GETOBJECT`（UI 线程有 Dispatcher）
+       【ACC-008 SCR-07】WinForms 窗口跳过：自发消息会进 `Control.WmGetObject` 建
+       `AccessibleObject`，而 `OLEAUT32!LoadRegTypeLib` 本 shim 没实现 ⇒ 未处理异常弹模态框
+       ⇒ 主窗永远停在 IsUnMapped（判据与证据见 `wpf_core_is_winforms_hwnd` 的注释）。 */
+    if ((msg == 0x0018 || msg == 0x000F) && hwnd && !uia_already_sent(hwnd)
+        && !wpf_core_is_winforms_hwnd(hwnd)) {
         uia_mark_sent(hwnd);
         if (getenv("WPF_LINUX_UIA_DIAG"))
             fprintf(stderr, "[UIA-GETOBJ-RUNTIME] hwnd=%p msg=0x%x -> 发 WM_GETOBJECT\n", (void *)hwnd, msg);

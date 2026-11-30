@@ -717,6 +717,33 @@ int wpf_core_custom_chrome(HWND hwnd)
     return v;
 }
 
+// ── 窗口是否属于 WinForms（类名含 "WindowsForms"）─────────────────────────────
+// 【ACC-008 SCR-07】自发 `WM_GETOBJECT` 必须跳过 WinForms 窗口。
+//   证据链（2026-12-01 :32 实测）：默认环境（不设 WPF_LINUX_KEY_DIAG）起
+//   WinFormsBasics，主窗停在 `Map State: IsUnMapped`，`xwininfo -root -tree` 里
+//   多出一个模态窗 "Microsoft .NET"（按钮 &Quit/&Continue/&Details），
+//   `wmctrl -l` 只列它；把该窗按 Enter 关掉后主窗直接销毁（默认钮是 Quit）。
+//   ⇒ 建窗时自发的那条 `WM_GETOBJECT(OBJID_CLIENT)` 进了 WinForms 的
+//   `Control.WmGetObject` → `new AccessibleObject()` → `AccessibleDispatch` 静态构造
+//   → `ComHelpers.GetRegisteredTypeInfo` → `OLEAUT32!LoadRegTypeLib`（本 shim 没有这个导出，
+//   本仓也没有 MSAA typelib）⇒ `TypeInitializationException` ⇒ WinForms 默认把未处理异常
+//   弹成模态框；此时 `CreateWindowExW` 还没返回，主窗从未走到 `ShowWindow` ⇒ 永远不 map。
+//   真实 Win32 里 `WM_GETOBJECT` 是 a11y 客户端**按需**发的；这里是 shim 自发（K-896/K-898，
+//   目标是 WPF 的 UIA provider），WinForms 没有 provider 可建，MSAA 的 AT-SPI 侧也不走这条路
+//   （`wpf_atspi_register_window` 独立登记窗口节点）⇒ 跳过不丢已实现的无障碍面。
+int wpf_core_is_winforms_hwnd(HWND hwnd)
+{
+    int v = 0;
+    wpf_lock();
+    wpf_window *w = wpf_window_find(hwnd);
+    if (w) {
+        wpf_class *c = wpf_class_find_atom(w->class_atom);
+        if (c && c->name && strstr(c->name, "WindowsForms")) v = 1;
+    }
+    pthread_mutex_unlock(&g_wpf.lock);
+    return v;
+}
+
 // ── 发 `WM_NCHITTEST` 问窗口过程"这一点算什么" ─────────────────────────────────
 // 【返回码从哪来】`WindowChromeWorker._HandleNCHitTest`（自绘 chrome：标题栏 → `HT.CAPTION`、
 //   缩放边 → `HTTOPLEFT/HTBOTTOMRIGHT/…`、声明了 `IsHitTestVisibleInChrome` 的元素 →
@@ -1201,7 +1228,7 @@ static HWND create_window_utf8(uint32_t dwExStyle, const char *cls,
      *   之前是 AT-SPI 泵线程用 `SendMessageW` 发（K-667）⇒ 那个线程**没有 Dispatcher**
      *   ⇒ hooks 链永远不走 ⇒ `WM_GETOBJECT` 到不了 `HwndTarget`（K-895）。
      *   这里在**窗口创建所在的 UI 线程**发一次。 */
-    if (!w->is_message_only) {
+    if (!w->is_message_only && !wpf_core_is_winforms_hwnd(w->hwnd)) {
         if (getenv("WPF_LINUX_UIA_DIAG"))
             fprintf(stderr, "[UIA-GETOBJ-UI] hwnd=0x%llx 在 UI 线程发 WM_GETOBJECT\n",
                     (unsigned long long)(uintptr_t)w->hwnd);

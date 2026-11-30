@@ -701,6 +701,9 @@ int      wpf_core_nc_hit_test(HWND hwnd, int x_root, int y_root);
 //   "应用自己画窗框"的 sticky 判定（依据与理由见 win32_core.c 的 SetWindowPos 注释）。
 void     wpf_core_note_framechanged(HWND hwnd);
 int      wpf_core_custom_chrome(HWND hwnd);
+//   该窗口是否属于 WinForms（类名含 "WindowsForms"）；自发的 WM_GETOBJECT 必须跳过，
+//   否则 WinForms 的 AccessibleObject 会因缺 `OLEAUT32!LoadRegTypeLib` 抛未处理异常并弹框。
+int      wpf_core_is_winforms_hwnd(HWND hwnd);
 
 // 窗口表（win32_core.c）
 wpf_window *wpf_window_find(HWND hwnd);        // 调用者需持锁

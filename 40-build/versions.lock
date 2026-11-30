@@ -355,12 +355,12 @@ entries:
   - name: libwpfwin32.so
     kind: deployed-binary
     version: "pack 10.0.11 + make -C 40-build/native-shim 产物"
-    sha256: "64b6941799054eb08d2c718980e9fd061cfb0f094462fd454e145b67c3d31709"
+    sha256: "84a4890225ebc4a298653c066f8cfb4670670782a6e404dfb8e0c0ad7a07c773"
     source_url: "file:${LDP_FX}/libwpfwin32.so"
     license: MIT
     pinned_by: "40-build/native-shim/Makefile:16-18,27（CC/CSTD/OPT/DEFS/LDLIBS）"
     measured_at: "2026-11-30"
-    note: "853,832 B；current 快照成员 shim.native 同 sha；构建参数变了必须换 sha"
+    note: "853,520 B；2026-12-01 重建（自发 WM_GETOBJECT 跳过 WinForms 窗口，修 SCR-07 顶层窗不 map）；构建参数变了必须换 sha"
   - name: libwpfwic.so
     kind: deployed-binary
     version: "pack 10.0.11 + WIC 原生面自建件"
