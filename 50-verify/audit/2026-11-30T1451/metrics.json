@@ -1,0 +1,586 @@
+{
+  "commits": 2001,
+  "first": 1793356460,
+  "last": 1796050281,
+  "silence_days": 0,
+  "tags": [
+    "v10.0.11-preview1",
+    "v10.0.11-preview2"
+  ],
+  "branches": [
+    "b15s4au-fontbridge",
+    "backup-before-daterewrite",
+    "main",
+    "pm-atspi-action-20261124",
+    "pm0143-b1-win32atspi-20261121",
+    "sys/pm-0252-mnemonic-modscope-20261121",
+    "origin/main",
+    "origin/sys/pm-0252-mnemonic-modscope-20261121"
+  ],
+  "src_lines": 327286,
+  "test_lines": 31090,
+  "tests": 947,
+  "fix_total": 199,
+  "fix_prod": 132,
+  "fix_by_how": {
+    "prefix": 198,
+    "subject": 1,
+    "issue-ref": 0
+  },
+  "fix_closure": 0.1061,
+  "reopen_l1": 0.9697,
+  "regression_l1": 0.0,
+  "file_events": 221,
+  "reopen_l2_cross": 0.5204,
+  "guard_ratio": 0.1025,
+  "guard_commits": 78,
+  "touch_commits": 761,
+  "authors": {
+    "the50w": 1927,
+    "system": 18,
+    "links-dev": 12,
+    "platform": 10,
+    "系统与底层开发程序员": 4,
+    "运维": 4,
+    "Claude Code": 4,
+    "PM-0281": 4,
+    "lead": 3,
+    "ops": 3,
+    "sys-layer": 2,
+    "platform-lead": 2,
+    "sysdev": 2,
+    "sys-dev": 2,
+    "DotNET": 1,
+    "ldp": 1,
+    "sys-bot": 1,
+    "script-bot": 1
+  },
+  "recent_authors": [
+    "Claude Code",
+    "DotNET",
+    "PM-0281",
+    "ldp",
+    "lead",
+    "links-dev",
+    "ops",
+    "platform",
+    "platform-lead",
+    "script-bot",
+    "sys-bot",
+    "sys-dev",
+    "sys-layer",
+    "sysdev",
+    "system",
+    "the50w",
+    "系统与底层开发程序员",
+    "运维"
+  ],
+  "author_merged": {
+    "top_domain": "foxmail.com",
+    "top_share": 0.963,
+    "domains": 6
+  },
+  "doc_present": {
+    "README": true,
+    "LICENSE": true,
+    "CONTRIBUTING": true,
+    "ISSUE_TEMPLATE": true,
+    "CHANGELOG": true,
+    ".gitignore": true
+  },
+  "doc_hits": 6,
+  "tracked_commits": 2001,
+  "szz_lines": 196,
+  "szz_defective": 16,
+  "defective_fix_rate": 0.0816,
+  "szz_age_median": 0.1,
+  "szz_age_p90": 0.4,
+  "szz_pairs": [
+    {
+      "intro": 1793369163,
+      "fix": 1793377209,
+      "defective": false
+    },
+    {
+      "intro": 1793376518,
+      "fix": 1793377209,
+      "defective": false
+    },
+    {
+      "intro": 1793374424,
+      "fix": 1793377209,
+      "defective": false
+    },
+    {
+      "intro": 1793376926,
+      "fix": 1793377209,
+      "defective": false
+    },
+    {
+      "intro": 1793369163,
+      "fix": 1793377488,
+      "defective": false
+    },
+    {
+      "intro": 1793377209,
+      "fix": 1793377488,
+      "defective": true
+    },
+    {
+      "intro": 1793374424,
+      "fix": 1793377488,
+      "defective": false
+    },
+    {
+      "intro": 1793369163,
+      "fix": 1793377740,
+      "defective": false
+    },
+    {
+      "intro": 1793377488,
+      "fix": 1793377740,
+      "defective": true
+    },
+    {
+      "intro": 1793374424,
+      "fix": 1793377740,
+      "defective": false
+    },
+    {
+      "intro": 1793377740,
+      "fix": 1793377994,
+      "defective": true
+    },
+    {
+      "intro": 1793374424,
+      "fix": 1793377994,
+      "defective": false
+    },
+    {
+      "intro": 1793369163,
+      "fix": 1793378222,
+      "defective": false
+    },
+    {
+      "intro": 1793377994,
+      "fix": 1793378222,
+      "defective": true
+    },
+    {
+      "intro": 1793379191,
+      "fix": 1793379336,
+      "defective": false
+    },
+    {
+      "intro": 1793379191,
+      "fix": 1793379493,
+      "defective": false
+    },
+    {
+      "intro": 1793379336,
+      "fix": 1793379493,
+      "defective": true
+    },
+    {
+      "intro": 1793369163,
+      "fix": 1793380847,
+      "defective": false
+    },
+    {
+      "intro": 1793380228,
+      "fix": 1793380847,
+      "defective": false
+    },
+    {
+      "intro": 1793369163,
+      "fix": 1793381161,
+      "defective": false
+    },
+    {
+      "intro": 1793380847,
+      "fix": 1793381161,
+      "defective": true
+    },
+    {
+      "intro": 1793369163,
+      "fix": 1793382499,
+      "defective": false
+    },
+    {
+      "intro": 1793383788,
+      "fix": 1793384063,
+      "defective": false
+    },
+    {
+      "intro": 1793369163,
+      "fix": 1793384063,
+      "defective": false
+    },
+    {
+      "intro": 1793382598,
+      "fix": 1793384394,
+      "defective": false
+    },
+    {
+      "intro": 1793384201,
+      "fix": 1793384394,
+      "defective": false
+    },
+    {
+      "intro": 1793385173,
+      "fix": 1793385301,
+      "defective": false
+    },
+    {
+      "intro": 1793384743,
+      "fix": 1793385301,
+      "defective": false
+    },
+    {
+      "intro": 1793369163,
+      "fix": 1793390828,
+      "defective": false
+    },
+    {
+      "intro": 1793390656,
+      "fix": 1793390828,
+      "defective": false
+    },
+    {
+      "intro": 1793369163,
+      "fix": 1793391529,
+      "defective": false
+    },
+    {
+      "intro": 1793391348,
+      "fix": 1793391529,
+      "defective": false
+    },
+    {
+      "intro": 1793391956,
+      "fix": 1793392181,
+      "defective": false
+    },
+    {
+      "intro": 1793392091,
+      "fix": 1793392181,
+      "defective": false
+    },
+    {
+      "intro": 1793394550,
+      "fix": 1793395000,
+      "defective": false
+    },
+    {
+      "intro": 1793394662,
+      "fix": 1793395000,
+      "defective": false
+    },
+    {
+      "intro": 1793375635,
+      "fix": 1793396811,
+      "defective": false
+    },
+    {
+      "intro": 1793396695,
+      "fix": 1793396811,
+      "defective": true
+    },
+    {
+      "intro": 1793381427,
+      "fix": 1793406542,
+      "defective": false
+    },
+    {
+      "intro": 1793392726,
+      "fix": 1793406542,
+      "defective": false
+    },
+    {
+      "intro": 1793395504,
+      "fix": 1793406542,
+      "defective": false
+    },
+    {
+      "intro": 1793369163,
+      "fix": 1793406542,
+      "defective": false
+    },
+    {
+      "intro": 1793397786,
+      "fix": 1793406542,
+      "defective": false
+    },
+    {
+      "intro": 1793369163,
+      "fix": 1793407438,
+      "defective": false
+    },
+    {
+      "intro": 1793369163,
+      "fix": 1793407781,
+      "defective": false
+    },
+    {
+      "intro": 1793369163,
+      "fix": 1793408700,
+      "defective": false
+    },
+    {
+      "intro": 1793369163,
+      "fix": 1793408915,
+      "defective": false
+    },
+    {
+      "intro": 1793369163,
+      "fix": 1793409793,
+      "defective": false
+    },
+    {
+      "intro": 1793369163,
+      "fix": 1793413730,
+      "defective": false
+    },
+    {
+      "intro": 1793369163,
+      "fix": 1793414227,
+      "defective": false
+    },
+    {
+      "intro": 1793387378,
+      "fix": 1793414227,
+      "defective": true
+    },
+    {
+      "intro": 1793372524,
+      "fix": 1793414227,
+      "defective": false
+    },
+    {
+      "intro": 1793386937,
+      "fix": 1793414227,
+      "defective": false
+    },
+    {
+      "intro": 1793387135,
+      "fix": 1793414227,
+      "defective": false
+    },
+    {
+      "intro": 1793369163,
+      "fix": 1793414354,
+      "defective": false
+    },
+    {
+      "intro": 1793414227,
+      "fix": 1793414354,
+      "defective": true
+    },
+    {
+      "intro": 1793372524,
+      "fix": 1793414354,
+      "defective": false
+    },
+    {
+      "intro": 1793415064,
+      "fix": 1793415897,
+      "defective": true
+    },
+    {
+      "intro": 1793416212,
+      "fix": 1793416359,
+      "defective": false
+    },
+    {
+      "intro": 1793375635,
+      "fix": 1793423426,
+      "defective": false
+    },
+    {
+      "intro": 1793369163,
+      "fix": 1793426379,
+      "defective": false
+    },
+    {
+      "intro": 1793442694,
+      "fix": 1793443306,
+      "defective": false
+    },
+    {
+      "intro": 1793443201,
+      "fix": 1793443441,
+      "defective": false
+    },
+    {
+      "intro": 1793444413,
+      "fix": 1793444508,
+      "defective": false
+    },
+    {
+      "intro": 1793445272,
+      "fix": 1793445362,
+      "defective": false
+    },
+    {
+      "intro": 1793380228,
+      "fix": 1793445362,
+      "defective": false
+    },
+    {
+      "intro": 1793430953,
+      "fix": 1793449791,
+      "defective": false
+    },
+    {
+      "intro": 1793369163,
+      "fix": 1793449791,
+      "defective": false
+    }
+  ],
+  "cfr": 0.002,
+  "monthly": {
+    "2026-10": {
+      "commits": 370,
+      "fixes": 77
+    },
+    "2026-11": {
+      "commits": 1631,
+      "fixes": 122
+    }
+  },
+  "build_registry_ratio": 1.0,
+  "gated_line_ratio": 0.9662,
+  "gated_prefixes": [
+    "CycleStub",
+    "DirectWrite",
+    "FallbackCriteria",
+    "FontEntryClosedLoop",
+    "MilBridge",
+    "PresentationBuildTasks",
+    "PresentationCore",
+    "PresentationFramework",
+    "Probe",
+    "Provider",
+    "ReachFramework",
+    "System",
+    "SystemPrinting",
+    "UIAutomation",
+    "WicClosedLoop",
+    "WicSeamProbe",
+    "WicWriteClosedLoop",
+    "WindowsBase",
+    "WiringSmoke",
+    "WpfGfx",
+    "a11y",
+    "milcore",
+    "system"
+  ],
+  "release_ready": 1.0,
+  "contribution_path": 1.0,
+  "version": "10.0.11-preview2",
+  "latest_tag": "v10.0.11-preview2",
+  "changelog_aligned": true,
+  "tag_version_aligned": true,
+  "severity_distribution": {
+    "3": 3,
+    "2": 187,
+    "1": 9
+  },
+  "weighted_closed": 392,
+  "net_quality_delta": 58.4,
+  "net_quality_delta_30d": 49.4,
+  "defect_curve": [
+    {
+      "month": "2026-10",
+      "introduced": 68,
+      "fixed": 68,
+      "gap": 0
+    }
+  ],
+  "poisson": {
+    "lambda": 10.771,
+    "k_observed": 16,
+    "p_value": 0.0809
+  },
+  "hotspots": [
+    {
+      "group": "40-build·system-drawing-common（散件）",
+      "path": "system-drawing-common/src",
+      "fan_in": 0,
+      "churn": 0,
+      "cases": 3,
+      "lines": 31,
+      "score": 0.0
+    },
+    {
+      "group": "system-drawing-common·CommonInterop",
+      "path": "system-drawing-common/src",
+      "fan_in": 0,
+      "churn": 0,
+      "cases": 3,
+      "lines": 613,
+      "score": 0.0
+    },
+    {
+      "group": "System·Drawing（散件）",
+      "path": "system-drawing-common/src",
+      "fan_in": 0,
+      "churn": 0,
+      "cases": 3,
+      "lines": 24228,
+      "score": 0.0
+    },
+    {
+      "group": "Drawing·Design",
+      "path": "system-drawing-common/src",
+      "fan_in": 0,
+      "churn": 0,
+      "cases": 3,
+      "lines": 48,
+      "score": 0.0
+    },
+    {
+      "group": "Drawing·Drawing2D",
+      "path": "system-drawing-common/src",
+      "fan_in": 0,
+      "churn": 0,
+      "cases": 3,
+      "lines": 4128,
+      "score": 0.0
+    },
+    {
+      "group": "Drawing·Imaging",
+      "path": "system-drawing-common/src",
+      "fan_in": 0,
+      "churn": 0,
+      "cases": 3,
+      "lines": 5541,
+      "score": 0.0
+    },
+    {
+      "group": "Drawing·Internal",
+      "path": "system-drawing-common/src",
+      "fan_in": 0,
+      "churn": 0,
+      "cases": 3,
+      "lines": 413,
+      "score": 0.0
+    },
+    {
+      "group": "Drawing·Printing",
+      "path": "system-drawing-common/src",
+      "fan_in": 0,
+      "churn": 0,
+      "cases": 3,
+      "lines": 7904,
+      "score": 0.0
+    }
+  ],
+  "escape_rate": 0.0151,
+  "dre": 0.9849,
+  "coverage": {
+    "files": 0,
+    "avg_line_rate": null
+  },
+  "rtm_three_way": 1.0
+}
