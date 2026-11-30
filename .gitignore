@@ -83,3 +83,30 @@ node_modules/
 # 上游源码快照：体积大（161 MB / 7370 个文件），不入库。
 # 复现方式见 40-build/upstream/wpf-10.0.11 的来源命令（gitee v10.0.11 tag，浅 clone）。
 40-build/upstream/wpf-10.0.11/
+
+# ============================================================================
+# 发布清理补漏（2026-11-30）：以下产物此前被误入库，现一律不入库
+# 原则同上：可复算的产物一律不入库
+# ============================================================================
+
+# 构建产物（appliers / 探针）
+40-build/appliers/*/out/
+40-build/wpf-port/**/wic-shim/probe_*
+50-verify/tools/xtype
+# 清单备份
+40-build/deploy-manifest.yaml.*{bak,pre}*
+40-build/**/*.pre-*
+
+# --- 上面 probe_* 一行会连 C 源码一起命中，而 C 源码是「代码」不是「产物」：显式放行 ---
+!40-build/wpf-port/**/wic-shim/probe_*.c
+
+# --- gitignore 不支持花括号展开：上面 `.*{bak,pre}*` 那行按原文保留，实际生效用下面两行 ---
+40-build/deploy-manifest.yaml.*bak*
+40-build/deploy-manifest.yaml.*pre*
+
+# --- M1 移出的框架件副本（不入库；由 40-build/appliers/pm0138-fx/fetch.sh 取件校验）---
+40-build/appliers/*/out-moved/
+
+# --- 发行包产物（不入库；由 bash 40-build/dist/make-deb.sh 重跑生成） ---
+# dist/ 下是 .deb、SHA256SUMS、打包树与 AppImage 组树：全部可重算，故不入库。
+/dist/
