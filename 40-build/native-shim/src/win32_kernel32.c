@@ -573,8 +573,15 @@ DWORD FormatMessageW(DWORD dwFlags, LPCVOID lpSource, DWORD dwMessageId,
 // 上游只对 `dwMilliseconds == 0` 做"非阻塞探测"，此时按 Win32 语义返回
 // `WAIT_TIMEOUT`（对象未 signaling）是**安全且诚实**的；
 // 其它情况返回 `WAIT_FAILED` + `ERROR_INVALID_HANDLE`，让调用方走错误分支而不是死等。
+// cl-a 性能-16：本 shim 自管的事件（CreateEventW）走真等待；其它句柄保持原降级。
+extern int WpfEventTryWait(HANDLE h, DWORD ms, DWORD *out);
+
 DWORD WaitForSingleObject(HANDLE hHandle, DWORD dwMilliseconds)
 {
+    {
+        DWORD handled = 0;
+        if (WpfEventTryWait(hHandle, dwMilliseconds, &handled)) return handled;
+    }
     if (!hHandle || (uintptr_t)hHandle == (uintptr_t)-1 || (uintptr_t)hHandle == (uintptr_t)-2) {
         // 伪句柄（当前进程/线程）在 Windows 上也不会因为"等待自己"而 signaling。
         if (dwMilliseconds == 0) return WPF_WAIT_TIMEOUT;

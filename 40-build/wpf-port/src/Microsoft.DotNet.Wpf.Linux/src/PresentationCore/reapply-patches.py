@@ -245,6 +245,20 @@ PATCH_G = '''  <!-- ============================================================
 '''
 
 
+PATCH_H = '''  <!-- ============================================================================
+       WPF-on-Linux 补丁 H：cl-a 性能-16 · CopyForward 完成事件托管桥
+       0x3c 的 CopyCompletedEvent 是 .NET WaitSubsystem 句柄（不是 fd），milcore
+       （NativeAOT）无法直接置位。本补丁把 CopyForwardBridge.Linux.cs 编进
+       PresentationCore：模块初始化时向 libwpfwin32.so 注册反向回调，shim 的
+       SetEvent(托管代理) 时回调这里，用 SafeWaitHandle 别名 Set 原事件。
+       只新增一个文件，不改任何上游源。
+       ============================================================================ -->
+  <ItemGroup>
+    <Compile Include="$(WpfLinuxRoot)src/Microsoft.DotNet.Wpf.Linux/src/PresentationCore/CopyForwardBridge.Linux.cs" />
+  </ItemGroup>
+'''
+
+
 def main():
     with open(CSPROJ, encoding="utf-8") as f:
         text = f.read()
@@ -266,7 +280,7 @@ def main():
     #   元数据 → 空键重复 → `MSB4018 ArgumentException: An item with the same key has already been added. Key: `。
     #   故此处只注入 B（签名）、D（DirectWriteForwarder 引用）、F（T2 的 Provider 引用）
     #   与 G（T2 的 Linux 版 Factory + 令牌桥）。
-    block = BEGIN + "\n" + PATCH_B + "\n" + PATCH_D + "\n" + PATCH_F + "\n" + PATCH_G + END + "\n"
+    block = BEGIN + "\n" + PATCH_B + "\n" + PATCH_D + "\n" + PATCH_F + "\n" + PATCH_G + "\n" + PATCH_H + END + "\n"
     text = text.replace(MARKER, block + MARKER)
     with open(CSPROJ, "w", encoding="utf-8") as f:
         f.write(text)

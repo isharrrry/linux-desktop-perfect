@@ -148,6 +148,32 @@ namespace WpfGfx.Linux.Commands
                     return MilBitmapSourceTable.ProcessInvalidate(res, s.UseDirtyRect != 0, s.DirtyRect);
                 }
 
+                // ---------------- 双缓冲位图 (0x3b, 0x3c) ----------------
+                // cl-a 性能-16：0x3b 把设备对象绑到通道资源；0x3c 拷脏区 + 置位完成事件。
+                // 资源是 TYPE_DOUBLEBUFFEREDBITMAP 的 MilOpaqueResource（见 MilResourceTable 工厂）。
+                case MilCmd.MilCmdDoubleBufferedBitmap:
+                {
+                    int hr = Require3D(ch, c, DUCE.ResourceType.TYPE_DOUBLEBUFFEREDBITMAP, out MilResource res);
+                    if (HResult.Failed(hr)) return hr;
+
+                    S.MILCMD_DOUBLEBUFFEREDBITMAP s = MilCommandDecoder.ReadFixed<S.MILCMD_DOUBLEBUFFEREDBITMAP>(c);
+                    return MilCopyForwardBridge.Bind(res, s.SwDoubleBufferedBitmap, s.UseBackBuffer != 0);
+                }
+
+                case MilCmd.MilCmdDoubleBufferedBitmapCopyForward:
+                {
+                    S.MILCMD_DOUBLEBUFFEREDBITMAP_COPYFORWARD s =
+                        MilCommandDecoder.ReadFixed<S.MILCMD_DOUBLEBUFFEREDBITMAP_COPYFORWARD>(c);
+
+                    // 失败口径：即使资源查不到（例如 0x3b 还没到）也**必须**置位完成事件，
+                    // 否则 UI 线程在 AcquireBackBuffer 永久等待 —— 拷不拷贝是画面问题，
+                    // 置不置位是死锁问题。
+                    int hr = Require3D(ch, c, DUCE.ResourceType.TYPE_DOUBLEBUFFEREDBITMAP, out MilResource res);
+                    if (HResult.Failed(hr))
+                        return MilCopyForwardBridge.SignalOnly(s.CopyCompletedEvent, hr);
+                    return MilCopyForwardBridge.CopyForward(res, s.CopyCompletedEvent);
+                }
+
                 // ---------------- Visual ----------------
                 case MilCmd.MilCmdVisualCreate:
                     return Require<MilVisualResource>(ch, c, out _);

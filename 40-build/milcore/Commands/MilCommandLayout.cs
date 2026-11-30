@@ -44,6 +44,12 @@ namespace WpfGfx.Linux.Commands
             // 0x0d 见 C# 版 wgx_commands.cs:62：Type(4)+Handle(4)+BOOL(4)+RECT(16) = 28
             MilCmd.MilCmdBitmapSource => 16,
             MilCmd.MilCmdBitmapInvalidate => 28,
+            // cl-a 性能-16：双缓冲位图（0x3b）/ 拷贝完成（0x3c）。
+            //   0x3b = Type(4)+Handle(4)+SwDoubleBufferedBitmap(8)+UseBackBuffer(4) = 20
+            //   0x3c = Type(4)+Handle(4)+CopyCompletedEvent(8)                = 16
+            // 结构体见 MilCommandStructs.cs（逐字段照 wgx_commands.cs:410-423）。
+            MilCmd.MilCmdDoubleBufferedBitmap => 20,
+            MilCmd.MilCmdDoubleBufferedBitmapCopyForward => 16,
 
             // ---- 标量资源 ----
             MilCmd.MilCmdDoubleResource => 16,
@@ -240,9 +246,9 @@ namespace WpfGfx.Linux.Commands
             // C 类：D3D / 硬件加速（handoff 决策 4）
             MilCmd.MilCmdD3DImage,
             MilCmd.MilCmdD3DImagePresent,
-            // C 类：载荷是 Windows 事件句柄 / 原生 C++ 对象指针（Linux 无对应概念）
-            MilCmd.MilCmdDoubleBufferedBitmap,
-            MilCmd.MilCmdDoubleBufferedBitmapCopyForward,
+            // 【cl-a 性能-16 移出】0x3b/0x3c 双缓冲位图：已实现（Interop/CopyForwardBridge.cs）。
+            //   DuplicateHandle 改为 shim 真实现（托管代理 + 反向回调），CopyForward 拷贝脏区
+            //   后经 libwpfwin32.so 的 SetEvent 置位，UI 线程不再死等 AcquireBackBuffer。
             // 【2026-10-31 移出】0x17 媒体播放器：K-005 修好后，MILFactoryCreateMediaPlayer /
             //   MILMediaOpen / 13 个 media 方法已实现，这条命令不再需要短路成 E_NOTIMPL。
             //   注意口径：这里只是"**收得下**"，不做真正的视频渲染（见 DispatchCore 的 case 留痕）。

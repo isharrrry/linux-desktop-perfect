@@ -113,6 +113,33 @@ namespace WpfGfx.Linux.Commands
             [FieldOffset(12)] public MilRectI DirtyRect;
         }
 
+        /// <summary>
+        /// cl-a 性能-16：0x3b。上游 C# 版 wgx_commands.cs:410-416 逐字段：
+        ///   MILCMD Type; HMIL_RESOURCE Handle; UInt64 SwDoubleBufferedBitmap; BOOL UseBackBuffer;
+        /// 4+4+8+4 = 20 字节，Pack=1。
+        /// </summary>
+        [StructLayout(LayoutKind.Explicit, Pack = 1)]
+        internal struct MILCMD_DOUBLEBUFFEREDBITMAP
+        {
+            [FieldOffset(0)] public MilCmd Type;
+            [FieldOffset(4)] public DUCE.ResourceHandle Handle;
+            [FieldOffset(8)] public ulong SwDoubleBufferedBitmap;
+            [FieldOffset(16)] public uint UseBackBuffer;
+        }
+
+        /// <summary>
+        /// cl-a 性能-16：0x3c。上游 wgx_commands.cs:418-423：
+        ///   MILCMD Type; HMIL_RESOURCE Handle; UInt64 CopyCompletedEvent;
+        /// 4+4+8 = 16 字节，Pack=1。
+        /// </summary>
+        [StructLayout(LayoutKind.Explicit, Pack = 1)]
+        internal struct MILCMD_DOUBLEBUFFEREDBITMAP_COPYFORWARD
+        {
+            [FieldOffset(0)] public MilCmd Type;
+            [FieldOffset(4)] public DUCE.ResourceHandle Handle;
+            [FieldOffset(8)] public ulong CopyCompletedEvent;
+        }
+
         // ---------- 标量资源 (0x0e–0x16, 0x19) ----------
 
         [StructLayout(LayoutKind.Explicit, Pack = 1)]

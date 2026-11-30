@@ -854,40 +854,36 @@ BOOL IsDebuggerPresent(void)
     fclose(f);
     return traced ? 1 : 0;
 }
-BOOL CloseHandle(HANDLE h) { (void)h; return 1; }
-
-// [失败] 内核对象（事件/进程/文件映射）在 Linux 上没有同名可映射物，
-// 不伪造句柄。
-HANDLE CreateEventW(void *sa, BOOL manual, BOOL initial, const uint16_t *name)
-{ (void)sa; (void)manual; (void)initial; (void)name; wpf_set_last_error(50); return NULL; }
-HANDLE CreateEventA(void *sa, BOOL manual, BOOL initial, const char *name)
-{ return CreateEventW(sa, manual, initial, NULL); }
-HANDLE CreateEvent(void *sa, BOOL m, BOOL i, const char *n) { return CreateEventA(sa, m, i, n); }
-BOOL SetEvent(HANDLE h) { (void)h; wpf_set_last_error(50); return 0; }
-BOOL ResetEvent(HANDLE h) { (void)h; wpf_set_last_error(50); return 0; }
-// [降级] 本 shim 不伪造内核对象（CreateEventW 返回 NULL），因此这里没有可等的
-// 句柄。早期的「直接失败」会让上层（如 NonPumpingSynchronizationContext.Wait）
-// 抛 Win32Exception(50) 并 abort 进程（K-1428/K-1441）。改为「按超时语义返回」：
-//   ms==0  -> 立即 WAIT_TIMEOUT（轮询语义）
-//   ms>0   -> 最多睡 50ms 后 WAIT_TIMEOUT（不无限阻塞，也不报错）
-// 若某路径把 WAIT_TIMEOUT 当「事件未发生」继续循环，会表现为轮询而非崩溃。
+// 内核事件对象（CreateEventW/SetEvent/ResetEvent/DuplicateHandle/CloseHandle）
+// 已移到 src/win32_events_linux.c 做**真实现**（cl-a 性能-16）。
+// 这里保留 WaitForMultipleObjectsEx，并把本表事件接进来轮询；
+// 非本表句柄仍按原「按超时语义返回」降级（不无限阻塞、不报错）。
+extern int WpfEventTryWait(HANDLE h, DWORD ms, DWORD *out);
 DWORD WaitForMultipleObjectsEx(DWORD n, const HANDLE *h, BOOL all, DWORD ms, BOOL alertable)
 {
-    (void)n; (void)h; (void)all; (void)alertable;
-    if (ms > 0) {
-        DWORD sleep_ms = ms > 50 ? 50 : ms;
-        usleep((useconds_t)sleep_ms * 1000u);
+    (void)all; (void)alertable;
+    DWORD start = 0;
+    if (ms != 0xFFFFFFFFu) {
+        struct timespec ts; clock_gettime(CLOCK_MONOTONIC, &ts);
+        start = (DWORD)((ts.tv_sec * 1000u) + (ts.tv_nsec / 1000000u));
     }
-    return WAIT_TIMEOUT;
+    for (;;) {
+        for (DWORD i = 0; i < n; i++) {
+            DWORD r = 0;
+            if (WpfEventTryWait(h[i], 0, &r) && r == 0u) return i;   // WAIT_OBJECT_0 + i
+        }
+        if (ms != 0xFFFFFFFFu) {
+            struct timespec ts; clock_gettime(CLOCK_MONOTONIC, &ts);
+            DWORD now = (DWORD)((ts.tv_sec * 1000u) + (ts.tv_nsec / 1000000u));
+            if (now - start >= ms) return WAIT_TIMEOUT;
+        }
+        if (ms > 0 || ms == 0xFFFFFFFFu) usleep(1000);
+        else return WAIT_TIMEOUT;
+    }
 }
 HANDLE OpenProcess(DWORD access, BOOL inherit, DWORD pid)
 { (void)access; (void)inherit; (void)pid; wpf_set_last_error(5); return NULL; }
-BOOL DuplicateHandle(HANDLE src, HANDLE sh, HANDLE dst, HANDLE *out, DWORD access,
-                     BOOL inherit, DWORD options)
-{ (void)src; (void)sh; (void)dst; (void)access; (void)inherit; (void)options;
-  if (out) *out = NULL;
-  wpf_set_last_error(50);
-  return 0; }
+// DuplicateHandle 已移到 src/win32_events_linux.c 做真实现（cl-a 性能-16）。
 BOOL ProcessIdToSessionId(DWORD pid, DWORD *session)
 { (void)pid; if (session) *session = 0; return 1; }   // Linux 无会话概念 → 0（默认）是真话
 

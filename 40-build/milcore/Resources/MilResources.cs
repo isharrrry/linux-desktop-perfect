@@ -21,6 +21,9 @@ namespace WpfGfx.Linux.Resources
 
         /// <summary>最近一次设置该资源的命令字（调试用）。</summary>
         public MilCmd LastCommand;
+
+        /// <summary>cl-a 性能-16：0x3b 把 SwDoubleBufferedBitmap 状态挂在这里，0x3c 取用。</summary>
+        internal object Tag;
     }
 
     /// <summary>未知 / 暂未建模的资源类型。解码器对其只记命令字，不解释负载。</summary>
