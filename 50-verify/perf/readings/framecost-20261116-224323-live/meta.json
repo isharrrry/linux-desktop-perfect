@@ -1,0 +1,93 @@
+{
+  "tool": "frame-cost-bench.py",
+  "version": "1.0",
+  "pid": 386103,
+  "display": ":303",
+  "window_id": 4194310,
+  "window_geometry": {
+    "WINDOW": 4194310,
+    "X": 42,
+    "Y": 42,
+    "WIDTH": 1250,
+    "HEIGHT": 833,
+    "SCREEN": 0
+  },
+  "label": "live",
+  "seconds": 5.01,
+  "interval_s": 1.0,
+  "main_thread_tid": 386103,
+  "main_cpu_pct": 95.48,
+  "total_cpu_pct": 95.83,
+  "frames": 0,
+  "frame_mode": "capture",
+  "fps": 0.0,
+  "main_cpu_ms_per_frame": null,
+  "process_syscr_s": 29.6,
+  "process_syscw_s": 136.6,
+  "ctxt_s": 84.2,
+  "threads_top": [
+    {
+      "tid": 386103,
+      "comm": "dotnet",
+      "wchan": "0",
+      "cpu_pct": 95.48,
+      "syscr_s": 8.8
+    },
+    {
+      "tid": 386126,
+      "comm": ".NET TP Worker",
+      "wchan": "futex_wait_queue",
+      "cpu_pct": 0.08,
+      "syscr_s": 0.0
+    },
+    {
+      "tid": 386135,
+      "comm": ".NET Finalizer",
+      "wchan": "futex_wait_queue",
+      "cpu_pct": 0.07,
+      "syscr_s": 0.0
+    },
+    {
+      "tid": 386133,
+      "comm": "dotnet",
+      "wchan": "do_poll.constprop.0",
+      "cpu_pct": 0.05,
+      "syscr_s": 13.4
+    },
+    {
+      "tid": 386111,
+      "comm": ".NET Tiered Com",
+      "wchan": "futex_wait_queue",
+      "cpu_pct": 0.04,
+      "syscr_s": 0.0
+    },
+    {
+      "tid": 386197,
+      "comm": ".NET System Eve",
+      "wchan": "do_poll.constprop.0",
+      "cpu_pct": 0.04,
+      "syscr_s": 7.4
+    },
+    {
+      "tid": 386115,
+      "comm": "Console logger",
+      "wchan": "futex_wait_queue",
+      "cpu_pct": 0.03,
+      "syscr_s": 0.0
+    },
+    {
+      "tid": 386211,
+      "comm": ".NET TP Worker",
+      "wchan": "futex_wait_queue",
+      "cpu_pct": 0.02,
+      "syscr_s": 0.0
+    }
+  ],
+  "stack": null,
+  "notes": [
+    "离屏测量，不是 :10 RDP 验收",
+    "fps = 窗口可见变化率（截屏差分），不是 DUCE commit 次数",
+    "main_cpu_ms_per_frame = 主线程 CPU% × 1000 / fps；含事件循环+渲染，不是 Commit 单独耗时",
+    "per-frame Commit 成本 = 上式 × 渲染路径栈命中率（见 stack 字段），属估算"
+  ]
+}

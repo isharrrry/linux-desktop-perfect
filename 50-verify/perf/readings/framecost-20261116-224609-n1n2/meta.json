@@ -1,0 +1,107 @@
+{
+  "tool": "frame-cost-bench.py",
+  "version": "1.0",
+  "pid": 388284,
+  "display": ":405",
+  "window_id": 2097158,
+  "window_geometry": {
+    "WINDOW": 2097158,
+    "X": 42,
+    "Y": 42,
+    "WIDTH": 1250,
+    "HEIGHT": 833,
+    "SCREEN": 0
+  },
+  "label": "n1n2",
+  "seconds": 6.02,
+  "interval_s": 1.0,
+  "main_thread_tid": 388284,
+  "main_cpu_pct": 96.67,
+  "total_cpu_pct": 96.88,
+  "frames": 0,
+  "frame_mode": "capture",
+  "fps": 51.47,
+  "fps_source": "syscw/2.45写每帧（推断）",
+  "visible_fps": 0.0,
+  "main_cpu_ms_per_frame": 18.78,
+  "rendering_log": null,
+  "app_dir_input": "/tmp/stpkg/SourceTree/app-dn105",
+  "app_cwd": "/tmp/stpkg/SourceTree/app-dn105",
+  "writes_per_frame": 2.45,
+  "process_syscr_s": 15.7,
+  "process_syscw_s": 126.1,
+  "wchar_s": 12498730.9,
+  "ctxt_s": 65.6,
+  "threads_top": [
+    {
+      "tid": 388284,
+      "comm": "dotnet",
+      "wchan": "0",
+      "cpu_pct": 96.67,
+      "syscr_s": 9.7
+    },
+    {
+      "tid": 388322,
+      "comm": ".NET TP Worker",
+      "wchan": "futex_wait_queue",
+      "cpu_pct": 0.05,
+      "syscr_s": 0.0
+    },
+    {
+      "tid": 388344,
+      "comm": ".NET Finalizer",
+      "wchan": "futex_wait_queue",
+      "cpu_pct": 0.05,
+      "syscr_s": 0.0
+    },
+    {
+      "tid": 388460,
+      "comm": ".NET System Eve",
+      "wchan": "do_poll.constprop.0",
+      "cpu_pct": 0.03,
+      "syscr_s": 5.7
+    },
+    {
+      "tid": 388301,
+      "comm": "Console logger",
+      "wchan": "futex_wait_queue",
+      "cpu_pct": 0.02,
+      "syscr_s": 0.0
+    },
+    {
+      "tid": 388319,
+      "comm": ".NET TP Gate",
+      "wchan": "futex_wait_queue",
+      "cpu_pct": 0.02,
+      "syscr_s": 0.0
+    },
+    {
+      "tid": 388303,
+      "comm": ".NET Timer",
+      "wchan": "futex_wait_queue",
+      "cpu_pct": 0.01,
+      "syscr_s": 0.0
+    },
+    {
+      "tid": 388318,
+      "comm": ".NET TP Worker",
+      "wchan": "futex_wait_queue",
+      "cpu_pct": 0.01,
+      "syscr_s": 0.0
+    }
+  ],
+  "stack": {
+    "samples": 2,
+    "pattern": "CommitChannel",
+    "hits": 2,
+    "hit_rate": 1.0,
+    "commit_ms_per_frame_est": 18.78
+  },
+  "notes": [
+    "离屏测量，不是 :10 RDP 验收",
+    "fps 来源见 fps_source：probe=CompositionTarget.Rendering 直测（N1）；syscw=架构口径推断；capture-visible=辅助可见变化率",
+    "main_cpu_ms_per_frame = 主线程 CPU% × 1000 / fps；含事件循环+渲染，不是 Commit 单独耗时（N2 基数）",
+    "commit_ms_per_frame_est = 上式 × CommitChannel 栈命中率（采样近似 inclusive 占比，非 instrumentation）"
+  ],
+  "commit_ms_per_frame_est": 18.78
+}

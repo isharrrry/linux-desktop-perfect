@@ -1,0 +1,9 @@
+== rdp-lag-bench check ==
+display=:99  window_name='RdpLagFixture'
+PASS display dimensions:    1280x800
+PASS window id=2097155 900x600+190+100
+PASS master pointer=2 keyboard=3
+PASS xinput /usr/bin/xinput
+PASS grab 8.8 ms/帧（全屏抓取后裁剪，Pillow XCB）
+PASS inotify watches used~69 / 65536（instances max=128，占用 0.1%）
+RESULT PASS

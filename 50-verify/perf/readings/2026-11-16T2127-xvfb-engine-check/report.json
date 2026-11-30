@@ -1,0 +1,15 @@
+{
+  "verdict": "不可用",
+  "runs": 3,
+  "steps": [],
+  "totals": [
+    null,
+    null,
+    null
+  ],
+  "total_median": null,
+  "total_grade": "未测",
+  "spikes": [],
+  "criteria_version": "v1-proposed-2026-11-16",
+  "scenario": "rdp-8-step"
+}

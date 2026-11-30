@@ -1,0 +1,38 @@
+{
+  "tool": "frame-cost-bench.py",
+  "mode": "p0",
+  "pid": "392093",
+  "display": ":303",
+  "small_size": "600x518",
+  "big": {
+    "geometry": {
+      "WINDOW": 4194310,
+      "X": 42,
+      "Y": 42,
+      "WIDTH": 1250,
+      "HEIGHT": 833,
+      "SCREEN": 0
+    },
+    "fps": 2.81,
+    "fps_source": "wchar/(窗口面积×4)（每帧整窗上传假设）",
+    "main_cpu_pct": 96.22,
+    "ms_per_frame": 342.42
+  },
+  "small": {
+    "geometry": {
+      "WINDOW": 4194310,
+      "X": 42,
+      "Y": 42,
+      "WIDTH": 625,
+      "HEIGHT": 540,
+      "SCREEN": 0
+    },
+    "fps": 9.01,
+    "fps_source": "wchar/(窗口面积×4)（每帧整窗上传假设）",
+    "main_cpu_pct": 87.45,
+    "ms_per_frame": 97.06
+  },
+  "area_ratio": 3.085,
+  "fps_ratio": 3.206,
+  "verdict": "PASS（面积正比：3.21× vs 面积 3.08×，容差 ±20%）"
+}

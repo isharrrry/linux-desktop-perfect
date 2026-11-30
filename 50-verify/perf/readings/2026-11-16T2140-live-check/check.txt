@@ -1,0 +1,9 @@
+== rdp-lag-bench check ==
+display=:10  window_name='Sourcetree'
+PASS display dimensions:    1920x1080
+PASS window id=52428808 1090x733+384+120
+PASS master pointer=2 keyboard=3
+PASS xinput /usr/bin/xinput
+PASS grab 18.2 ms/帧（全屏抓取后裁剪，Pillow XCB）
+PASS inotify instances used~68 / 128（53.1%；watches max=65536）
+RESULT PASS

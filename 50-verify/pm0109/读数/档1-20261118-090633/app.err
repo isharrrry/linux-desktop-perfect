@@ -1,0 +1,3 @@
+[G147_WORKAREA] source=net-workarea GetMonitorInfo mon=0,0,1600,1000 work=0,0,1600,1000 prop_present=1 prop_n=16
+[ATSPI-ACTION] injected click hwnd=0x400002 at 20,20
+[SHADOW-NULL] hwnd=(nil) GWL_WNDPROC -> 0x728ea4763078 rejected（不写入影子表，PM-0111）

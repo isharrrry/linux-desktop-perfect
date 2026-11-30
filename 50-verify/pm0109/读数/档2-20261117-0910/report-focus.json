@@ -1,0 +1,828 @@
+{
+  "env": {
+    "display": ":405",
+    "bus": "unix:path=/run/user/1000/at-spi/bus",
+    "app": "org.a11y.atspi.SourceTree",
+    "shim": "/home/links-dev/netTest/GitProj/linux-desktop-perfect/40-build/native-shim/bin/libwpfwin32.so",
+    "shim_sha256": "e412afb7bf0ef14c2e264d778a3bdb9a71a1f881c9effa4f5ea979f0007578bf",
+    "app_dir": "/tmp/stpkg/SourceTree/app-3.4.15",
+    "repo": null,
+    "fakeclick": null,
+    "atspi_xy": "300,200",
+    "time": "2026-11-17T09:09:23+0800",
+    "pid": 409726
+  },
+  "stages": {
+    "enumerate": {
+      "ok": true,
+      "registry_entries": 36,
+      "app_entries": 1,
+      "app_name": "org.a11y.atspi.SourceTree",
+      "roots": [
+        {
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/root"
+        }
+      ],
+      "nodes": [
+        {
+          "depth": 1,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400001",
+          "name": "SourceTree",
+          "role": 23,
+          "role_name": "23",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 1,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400002",
+          "name": "SystemResourceNotifyWindow",
+          "role": 23,
+          "role_name": "23",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 1,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400003",
+          "name": "SourceTree",
+          "role": 23,
+          "role_name": "23",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        }
+      ],
+      "node_count": 3,
+      "action_nodes": [
+        {
+          "depth": 1,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400001",
+          "name": "SourceTree",
+          "role": 23,
+          "role_name": "23",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 1,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400002",
+          "name": "SystemResourceNotifyWindow",
+          "role": 23,
+          "role_name": "23",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 1,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400003",
+          "name": "SourceTree",
+          "role": 23,
+          "role_name": "23",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        }
+      ],
+      "control_nodes": [],
+      "role_hist": {
+        "23": 3
+      }
+    },
+    "pyatspi": {
+      "import": true,
+      "apps": [
+        {
+          "i": 0,
+          "name": "gnome-shell",
+          "childCount": 1,
+          "kids": [
+            {
+              "role": "window",
+              "name": "",
+              "nActions": null
+            }
+          ]
+        },
+        {
+          "i": 1,
+          "name": "gsd-keyboard",
+          "childCount": 0
+        },
+        {
+          "i": 2,
+          "name": "gsd-color",
+          "childCount": 0
+        },
+        {
+          "i": 3,
+          "name": "gsd-wacom",
+          "childCount": 0
+        },
+        {
+          "i": 4,
+          "name": "Thunar",
+          "childCount": 0
+        },
+        {
+          "i": 5,
+          "name": "gsd-media-keys",
+          "childCount": 0
+        },
+        {
+          "i": 6,
+          "name": "gsd-power",
+          "childCount": 0
+        },
+        {
+          "i": 7,
+          "name": "ibus-extension-gtk3",
+          "childCount": 0
+        },
+        {
+          "i": 8,
+          "name": "evolution-alarm-notify",
+          "childCount": 0
+        },
+        {
+          "i": 9,
+          "name": "thunar-volman",
+          "childCount": 0
+        },
+        {
+          "i": 10,
+          "name": "gsd-xsettings",
+          "childCount": 0
+        },
+        {
+          "i": 11,
+          "name": "ibus-x11",
+          "childCount": 0
+        },
+        {
+          "i": 12,
+          "name": "xdg-desktop-portal-gtk",
+          "childCount": 0
+        },
+        {
+          "i": 13,
+          "name": "update-notifier",
+          "childCount": 0
+        },
+        {
+          "i": 14,
+          "name": "update-manager",
+          "childCount": 1,
+          "kids": [
+            {
+              "role": "frame",
+              "name": "软件更新器",
+              "nActions": null
+            }
+          ]
+        },
+        {
+          "i": 15,
+          "name": "SourceTree",
+          "childCount": 3,
+          "kids": [
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            }
+          ]
+        },
+        {
+          "i": 16,
+          "name": "SourceTree",
+          "childCount": 3,
+          "kids": [
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            }
+          ]
+        },
+        {
+          "i": 17,
+          "name": "SourceTree",
+          "childCount": 3,
+          "kids": [
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            }
+          ]
+        },
+        {
+          "i": 18,
+          "name": "SourceTree",
+          "childCount": 3,
+          "kids": [
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            }
+          ]
+        },
+        {
+          "i": 19,
+          "name": "SourceTree",
+          "childCount": 3,
+          "kids": [
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            }
+          ]
+        },
+        {
+          "i": 20,
+          "name": "SourceTree",
+          "childCount": 3,
+          "kids": [
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            }
+          ]
+        },
+        {
+          "i": 21,
+          "name": "SourceTree",
+          "childCount": 3,
+          "kids": [
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            }
+          ]
+        },
+        {
+          "i": 22,
+          "name": "SourceTree",
+          "childCount": 3,
+          "kids": [
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            }
+          ]
+        },
+        {
+          "i": 23,
+          "name": "SourceTree",
+          "childCount": 3,
+          "kids": [
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            }
+          ]
+        },
+        {
+          "i": 24,
+          "name": "SourceTree",
+          "childCount": 3,
+          "kids": [
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            }
+          ]
+        },
+        {
+          "i": 25,
+          "name": "SourceTree",
+          "childCount": 3,
+          "kids": [
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            }
+          ]
+        },
+        {
+          "i": 26,
+          "name": "xfwm4",
+          "childCount": 1,
+          "kids": [
+            {
+              "role": "window",
+              "name": "",
+              "nActions": null
+            }
+          ]
+        },
+        {
+          "i": 27,
+          "name": "SourceTree",
+          "childCount": 3,
+          "kids": [
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            }
+          ]
+        },
+        {
+          "i": 28,
+          "name": "SourceTree",
+          "childCount": 3,
+          "kids": [
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            }
+          ]
+        },
+        {
+          "i": 29,
+          "name": "SourceTree",
+          "childCount": 3,
+          "kids": [
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            }
+          ]
+        },
+        {
+          "i": 30,
+          "name": "SourceTree",
+          "childCount": 3,
+          "kids": [
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            }
+          ]
+        },
+        {
+          "i": 31,
+          "name": "SourceTree",
+          "childCount": 3,
+          "kids": [
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            }
+          ]
+        },
+        {
+          "i": 32,
+          "name": "SourceTree",
+          "childCount": 3,
+          "kids": [
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            }
+          ]
+        },
+        {
+          "i": 33,
+          "name": "SourceTree",
+          "childCount": 3,
+          "kids": [
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            }
+          ]
+        },
+        {
+          "i": 34,
+          "name": "SourceTree",
+          "childCount": 3,
+          "kids": [
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            }
+          ]
+        },
+        {
+          "i": 35,
+          "name": "SourceTree",
+          "childCount": 3,
+          "kids": [
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            }
+          ]
+        }
+      ],
+      "error": null,
+      "desktop_children": 36,
+      "rc": 0,
+      "stderr_tail": "",
+      "sourcetree_seen": 20,
+      "empty_childcount_minus1": 0
+    },
+    "noise": {
+      "pairs": [
+        {
+          "pair": [
+            "shot_n1.png",
+            "shot_n2.png"
+          ],
+          "changed_px": 0,
+          "bbox": null
+        },
+        {
+          "pair": [
+            "shot_n2.png",
+            "shot_n3.png"
+          ],
+          "changed_px": 0,
+          "bbox": null
+        },
+        {
+          "pair": [
+            "shot_n1.png",
+            "shot_n3.png"
+          ],
+          "changed_px": 0,
+          "bbox": null
+        }
+      ],
+      "max_changed_px": 0,
+      "shots": [
+        {
+          "tag": "n1",
+          "file": "/tmp/pm0109-drive/shot_n1.png",
+          "ok": true
+        },
+        {
+          "tag": "n2",
+          "file": "/tmp/pm0109-drive/shot_n2.png",
+          "ok": true
+        },
+        {
+          "tag": "n3",
+          "file": "/tmp/pm0109-drive/shot_n3.png",
+          "ok": true
+        }
+      ]
+    },
+    "negative_n1": {
+      "tested": null,
+      "do_action_return": null,
+      "changed_px": null,
+      "bbox": null,
+      "verdict": "SKIP（树里所有节点都有 action，找不到无 action 的对照节点）"
+    },
+    "drive": {
+      "attempts": [
+        {
+          "path": "/org/a11y/atspi/accessible/wpf/win_400001",
+          "name": "SourceTree",
+          "role": "23",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "action_kinds": [
+            "window_activate"
+          ],
+          "do_action_return": "(true,)",
+          "changed_px": 0,
+          "bbox": null,
+          "gate": 200,
+          "pixel_exceeds_gate": false
+        },
+        {
+          "path": "/org/a11y/atspi/accessible/wpf/win_400002",
+          "name": "SystemResourceNotifyWindow",
+          "role": "23",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "action_kinds": [
+            "window_activate"
+          ],
+          "do_action_return": "(true,)",
+          "changed_px": 0,
+          "bbox": null,
+          "gate": 200,
+          "pixel_exceeds_gate": false
+        },
+        {
+          "path": "/org/a11y/atspi/accessible/wpf/win_400003",
+          "name": "SourceTree",
+          "role": "23",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "action_kinds": [
+            "window_activate"
+          ],
+          "do_action_return": "(true,)",
+          "changed_px": 0,
+          "bbox": null,
+          "gate": 200,
+          "pixel_exceeds_gate": false
+        }
+      ],
+      "injected_log_lines": [],
+      "injected_xy": [],
+      "verdict": "BLOCKED",
+      "reason": "树中 3 个节点全是 23 级，唯一 action 是「激活窗口/Activate this window」，没有任何控件级 action（button/menu/list/table 等）。对它们 DoAction 返回 ['(true,)', '(true,)', '(true,)']，像素变化 [0, 0, 0]（门限 200）——返回值 true 不等于进了 WPF 输入管线。档2『点某个控件』缺寻址对象。",
+      "zero_pixel_but_true": 3
+    }
+  },
+  "result": "BLOCKED",
+  "reason": "树中 3 个节点全是 23 级，唯一 action 是「激活窗口/Activate this window」，没有任何控件级 action（button/menu/list/table 等）。对它们 DoAction 返回 ['(true,)', '(true,)', '(true,)']，像素变化 [0, 0, 0]（门限 200）——返回值 true 不等于进了 WPF 输入管线。档2『点某个控件』缺寻址对象。"
+}

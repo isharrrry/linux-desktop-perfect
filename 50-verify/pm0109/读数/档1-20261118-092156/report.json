@@ -1,0 +1,4882 @@
+{
+  "env": {
+    "display": ":482",
+    "bus": "unix:path=/run/user/1000/at-spi/bus",
+    "app": "org.a11y.atspi.SourceTree",
+    "shim": "/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/libwpfwin32.so",
+    "shim_sha256": "ae956c622593f6d58a5359fa8fe8b31f92c79f5147db2b62ac96c472e5e4657d",
+    "app_dir": "/home/links-dev/uia-testapp",
+    "repo": "/tmp/stgit",
+    "fakeclick": null,
+    "atspi_xy": null,
+    "time": "2026-11-18T09:21:59+0800",
+    "pid": 29420
+  },
+  "stages": {
+    "enumerate": {
+      "ok": true,
+      "registry_entries": 32,
+      "app_entries": 1,
+      "app_name": "org.a11y.atspi.SourceTree",
+      "roots": [
+        {
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/root"
+        }
+      ],
+      "nodes": [
+        {
+          "depth": 1,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400001",
+          "name": "SourceTree",
+          "role": 23,
+          "role_name": "frame",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 1,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400002",
+          "name": "SystemResourceNotifyWindow",
+          "role": 23,
+          "role_name": "frame",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 1,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400003",
+          "name": "SourceTree",
+          "role": 23,
+          "role_name": "frame",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 1,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400004",
+          "name": "SourceTree",
+          "role": 23,
+          "role_name": "frame",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 1,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400005",
+          "name": "MediaContextNotificationWindow",
+          "role": 23,
+          "role_name": "frame",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 1,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006",
+          "name": "Sourcetree",
+          "role": 23,
+          "role_name": "frame",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_1",
+          "name": "Sourcetree",
+          "role": 23,
+          "role_name": "frame",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_2",
+          "name": "文件(F)",
+          "role": 35,
+          "role_name": "menu item",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_3",
+          "name": "文件(_F)",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_4",
+          "name": "编辑(E)",
+          "role": 35,
+          "role_name": "menu item",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_5",
+          "name": "编辑(_E)",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_6",
+          "name": "查看(V)",
+          "role": 35,
+          "role_name": "menu item",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_7",
+          "name": "查看(_V)",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_8",
+          "name": "仓库(R)",
+          "role": 35,
+          "role_name": "menu item",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_9",
+          "name": "仓库(_R)",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_10",
+          "name": "操作(A)",
+          "role": 35,
+          "role_name": "menu item",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_11",
+          "name": "操作(_A)",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_12",
+          "name": "工具(T)",
+          "role": 35,
+          "role_name": "menu item",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_13",
+          "name": "工具(_T)",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_14",
+          "name": "帮助(H)",
+          "role": 35,
+          "role_name": "menu item",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_15",
+          "name": "帮助(_H)",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_16",
+          "name": "MainToolbar",
+          "role": 53,
+          "role_name": "split pane",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_17",
+          "name": "提交",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_18",
+          "name": "0",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_19",
+          "name": "拉取",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_20",
+          "name": "0",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_21",
+          "name": "推送",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_22",
+          "name": "0",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_23",
+          "name": "获取",
+          "role": 43,
+          "role_name": "push button",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_24",
+          "name": "获取",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_25",
+          "name": "分支",
+          "role": 43,
+          "role_name": "push button",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_26",
+          "name": "分支",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_27",
+          "name": "合并",
+          "role": 43,
+          "role_name": "push button",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_28",
+          "name": "合并",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_29",
+          "name": "贮藏",
+          "role": 43,
+          "role_name": "push button",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_30",
+          "name": "贮藏",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_31",
+          "name": "丢弃",
+          "role": 43,
+          "role_name": "push button",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_32",
+          "name": "丢弃",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_33",
+          "name": "标签",
+          "role": 43,
+          "role_name": "push button",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_34",
+          "name": "标签",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_35",
+          "name": "Git工作流",
+          "role": 43,
+          "role_name": "push button",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_36",
+          "name": "Git工作流",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_37",
+          "name": "远端",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_38",
+          "name": "命令行模式",
+          "role": 43,
+          "role_name": "push button",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_39",
+          "name": "命令行模式",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_40",
+          "name": "资源管理器",
+          "role": 43,
+          "role_name": "push button",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_41",
+          "name": "资源管理器",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_42",
+          "name": "设置",
+          "role": 43,
+          "role_name": "push button",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_43",
+          "name": "设置",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_44",
+          "name": "WORKSPACE",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_45",
+          "name": "文件状态",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_46",
+          "name": "History",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_47",
+          "name": "Search",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_48",
+          "name": "Atlassian.FastTree.TreeNode",
+          "role": 32,
+          "role_name": "list item",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_49",
+          "name": "分支",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_50",
+          "name": "Atlassian.FastTree.TreeNode",
+          "role": 32,
+          "role_name": "list item",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_51",
+          "name": "标签",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_52",
+          "name": "Atlassian.FastTree.TreeNode",
+          "role": 32,
+          "role_name": "list item",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_53",
+          "name": "远程",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_54",
+          "name": "Atlassian.FastTree.TreeNode",
+          "role": 32,
+          "role_name": "list item",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_55",
+          "name": "贮藏",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_56",
+          "name": "待定的文件, 已依照文件状态排序",
+          "role": 11,
+          "role_name": "combo box",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_57",
+          "name": "待定的文件, 已依照文件状态排序",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_58",
+          "name": "搜索",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_59",
+          "name": "搜索",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_60",
+          "name": "已暂存文件",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_61",
+          "name": "取消所有暂存",
+          "role": 43,
+          "role_name": "push button",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_62",
+          "name": "取消所有暂存",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_63",
+          "name": "取消选定暂存",
+          "role": 43,
+          "role_name": "push button",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_64",
+          "name": "取消选定暂存",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_65",
+          "name": "未暂存文件",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_66",
+          "name": "暂存所有",
+          "role": 43,
+          "role_name": "push button",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_67",
+          "name": "暂存所有",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_68",
+          "name": "暂存所选",
+          "role": 43,
+          "role_name": "push button",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_69",
+          "name": "暂存所选",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_70",
+          "name": "Select a file to view the diff",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_71",
+          "name": "没什么可提交的",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_72",
+          "name": "在文件资源管理器中打开",
+          "role": 43,
+          "role_name": "push button",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_73",
+          "name": "在文件资源管理器中打开",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_74",
+          "name": "立即推送变更到 -",
+          "role": 7,
+          "role_name": "check box",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_75",
+          "name": "立即推送变更到 -",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_76",
+          "name": "修改最后一次提交",
+          "role": 7,
+          "role_name": "check box",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_77",
+          "name": "修改最后一次提交",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_78",
+          "name": "提交",
+          "role": 43,
+          "role_name": "push button",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_79",
+          "name": "提交",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_80",
+          "name": "u",
+          "role": 43,
+          "role_name": "push button",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_81",
+          "name": "u",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_82",
+          "name": "stgit",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_83",
+          "name": "0  ",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_84",
+          "name": "0  ",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_85",
+          "name": "3",
+          "role": 43,
+          "role_name": "push button",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_86",
+          "name": "3",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_87",
+          "name": "4",
+          "role": 43,
+          "role_name": "push button",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_88",
+          "name": "4",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 1,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400007",
+          "name": "SourceTree",
+          "role": 23,
+          "role_name": "frame",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 1,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400008",
+          "name": "SourceTree",
+          "role": 23,
+          "role_name": "frame",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 1,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_40000b",
+          "name": "Hidden Window",
+          "role": 23,
+          "role_name": "frame",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 1,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_40000c",
+          "name": "有错误发生",
+          "role": 23,
+          "role_name": "frame",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 1,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_40000f",
+          "name": ".NET-BroadcastEventWindow.1286acb.0",
+          "role": 23,
+          "role_name": "frame",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        }
+      ],
+      "node_count": 99,
+      "action_nodes": [
+        {
+          "depth": 1,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400001",
+          "name": "SourceTree",
+          "role": 23,
+          "role_name": "frame",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 1,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400002",
+          "name": "SystemResourceNotifyWindow",
+          "role": 23,
+          "role_name": "frame",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 1,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400003",
+          "name": "SourceTree",
+          "role": 23,
+          "role_name": "frame",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 1,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400004",
+          "name": "SourceTree",
+          "role": 23,
+          "role_name": "frame",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 1,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400005",
+          "name": "MediaContextNotificationWindow",
+          "role": 23,
+          "role_name": "frame",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 1,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006",
+          "name": "Sourcetree",
+          "role": 23,
+          "role_name": "frame",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_1",
+          "name": "Sourcetree",
+          "role": 23,
+          "role_name": "frame",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_2",
+          "name": "文件(F)",
+          "role": 35,
+          "role_name": "menu item",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_3",
+          "name": "文件(_F)",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_4",
+          "name": "编辑(E)",
+          "role": 35,
+          "role_name": "menu item",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_5",
+          "name": "编辑(_E)",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_6",
+          "name": "查看(V)",
+          "role": 35,
+          "role_name": "menu item",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_7",
+          "name": "查看(_V)",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_8",
+          "name": "仓库(R)",
+          "role": 35,
+          "role_name": "menu item",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_9",
+          "name": "仓库(_R)",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_10",
+          "name": "操作(A)",
+          "role": 35,
+          "role_name": "menu item",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_11",
+          "name": "操作(_A)",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_12",
+          "name": "工具(T)",
+          "role": 35,
+          "role_name": "menu item",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_13",
+          "name": "工具(_T)",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_14",
+          "name": "帮助(H)",
+          "role": 35,
+          "role_name": "menu item",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_15",
+          "name": "帮助(_H)",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_16",
+          "name": "MainToolbar",
+          "role": 53,
+          "role_name": "split pane",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_17",
+          "name": "提交",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_18",
+          "name": "0",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_19",
+          "name": "拉取",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_20",
+          "name": "0",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_21",
+          "name": "推送",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_22",
+          "name": "0",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_23",
+          "name": "获取",
+          "role": 43,
+          "role_name": "push button",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_24",
+          "name": "获取",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_25",
+          "name": "分支",
+          "role": 43,
+          "role_name": "push button",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_26",
+          "name": "分支",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_27",
+          "name": "合并",
+          "role": 43,
+          "role_name": "push button",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_28",
+          "name": "合并",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_29",
+          "name": "贮藏",
+          "role": 43,
+          "role_name": "push button",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_30",
+          "name": "贮藏",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_31",
+          "name": "丢弃",
+          "role": 43,
+          "role_name": "push button",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_32",
+          "name": "丢弃",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_33",
+          "name": "标签",
+          "role": 43,
+          "role_name": "push button",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_34",
+          "name": "标签",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_35",
+          "name": "Git工作流",
+          "role": 43,
+          "role_name": "push button",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_36",
+          "name": "Git工作流",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_37",
+          "name": "远端",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_38",
+          "name": "命令行模式",
+          "role": 43,
+          "role_name": "push button",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_39",
+          "name": "命令行模式",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_40",
+          "name": "资源管理器",
+          "role": 43,
+          "role_name": "push button",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_41",
+          "name": "资源管理器",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_42",
+          "name": "设置",
+          "role": 43,
+          "role_name": "push button",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_43",
+          "name": "设置",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_44",
+          "name": "WORKSPACE",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_45",
+          "name": "文件状态",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_46",
+          "name": "History",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_47",
+          "name": "Search",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_48",
+          "name": "Atlassian.FastTree.TreeNode",
+          "role": 32,
+          "role_name": "list item",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_49",
+          "name": "分支",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_50",
+          "name": "Atlassian.FastTree.TreeNode",
+          "role": 32,
+          "role_name": "list item",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_51",
+          "name": "标签",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_52",
+          "name": "Atlassian.FastTree.TreeNode",
+          "role": 32,
+          "role_name": "list item",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_53",
+          "name": "远程",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_54",
+          "name": "Atlassian.FastTree.TreeNode",
+          "role": 32,
+          "role_name": "list item",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_55",
+          "name": "贮藏",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_56",
+          "name": "待定的文件, 已依照文件状态排序",
+          "role": 11,
+          "role_name": "combo box",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_57",
+          "name": "待定的文件, 已依照文件状态排序",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_58",
+          "name": "搜索",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_59",
+          "name": "搜索",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_60",
+          "name": "已暂存文件",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_61",
+          "name": "取消所有暂存",
+          "role": 43,
+          "role_name": "push button",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_62",
+          "name": "取消所有暂存",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_63",
+          "name": "取消选定暂存",
+          "role": 43,
+          "role_name": "push button",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_64",
+          "name": "取消选定暂存",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_65",
+          "name": "未暂存文件",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_66",
+          "name": "暂存所有",
+          "role": 43,
+          "role_name": "push button",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_67",
+          "name": "暂存所有",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_68",
+          "name": "暂存所选",
+          "role": 43,
+          "role_name": "push button",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_69",
+          "name": "暂存所选",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_70",
+          "name": "Select a file to view the diff",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_71",
+          "name": "没什么可提交的",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_72",
+          "name": "在文件资源管理器中打开",
+          "role": 43,
+          "role_name": "push button",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_73",
+          "name": "在文件资源管理器中打开",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_74",
+          "name": "立即推送变更到 -",
+          "role": 7,
+          "role_name": "check box",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_75",
+          "name": "立即推送变更到 -",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_76",
+          "name": "修改最后一次提交",
+          "role": 7,
+          "role_name": "check box",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_77",
+          "name": "修改最后一次提交",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_78",
+          "name": "提交",
+          "role": 43,
+          "role_name": "push button",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_79",
+          "name": "提交",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_80",
+          "name": "u",
+          "role": 43,
+          "role_name": "push button",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_81",
+          "name": "u",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_82",
+          "name": "stgit",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_83",
+          "name": "0  ",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_84",
+          "name": "0  ",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_85",
+          "name": "3",
+          "role": 43,
+          "role_name": "push button",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_86",
+          "name": "3",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_87",
+          "name": "4",
+          "role": 43,
+          "role_name": "push button",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 2,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400006/ctl_88",
+          "name": "4",
+          "role": 61,
+          "role_name": "text",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 1,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400007",
+          "name": "SourceTree",
+          "role": 23,
+          "role_name": "frame",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 1,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_400008",
+          "name": "SourceTree",
+          "role": 23,
+          "role_name": "frame",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 1,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_40000b",
+          "name": "Hidden Window",
+          "role": 23,
+          "role_name": "frame",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 1,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_40000c",
+          "name": "有错误发生",
+          "role": 23,
+          "role_name": "frame",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        },
+        {
+          "depth": 1,
+          "dest": "org.a11y.atspi.SourceTree",
+          "path": "/org/a11y/atspi/accessible/wpf/win_40000f",
+          "name": ".NET-BroadcastEventWindow.1286acb.0",
+          "role": 23,
+          "role_name": "frame",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "n_actions_source": "GetActions 长度（Properties.Get NActions 读不到）",
+          "action_kinds": [
+            "window_activate"
+          ]
+        }
+      ],
+      "control_nodes": [],
+      "role_hist": {
+        "frame": 12,
+        "menu item": 7,
+        "text": 53,
+        "split pane": 1,
+        "push button": 19,
+        "list item": 4,
+        "combo box": 1,
+        "check box": 2
+      }
+    },
+    "pyatspi": {
+      "import": true,
+      "apps": [
+        {
+          "i": 0,
+          "name": "gnome-shell",
+          "childCount": 1,
+          "kids": [
+            {
+              "role": "window",
+              "name": "",
+              "nActions": null
+            }
+          ]
+        },
+        {
+          "i": 1,
+          "name": "gsd-power",
+          "childCount": 0
+        },
+        {
+          "i": 2,
+          "name": "ibus-extension-gtk3",
+          "childCount": 0
+        },
+        {
+          "i": 3,
+          "name": "evolution-alarm-notify",
+          "childCount": 0
+        },
+        {
+          "i": 4,
+          "name": "gsd-keyboard",
+          "childCount": 0
+        },
+        {
+          "i": 5,
+          "name": "gsd-wacom",
+          "childCount": 0
+        },
+        {
+          "i": 6,
+          "name": "gsd-media-keys",
+          "childCount": 0
+        },
+        {
+          "i": 7,
+          "name": "Thunar",
+          "childCount": 0
+        },
+        {
+          "i": 8,
+          "name": "gsd-color",
+          "childCount": 0
+        },
+        {
+          "i": 9,
+          "name": "thunar-volman",
+          "childCount": 0
+        },
+        {
+          "i": 10,
+          "name": "xdg-desktop-portal-gtk",
+          "childCount": 0
+        },
+        {
+          "i": 11,
+          "name": "gsd-xsettings",
+          "childCount": 0
+        },
+        {
+          "i": 12,
+          "name": "ibus-x11",
+          "childCount": 0
+        },
+        {
+          "i": 13,
+          "name": "update-notifier",
+          "childCount": 0
+        },
+        {
+          "i": 14,
+          "name": "update-manager",
+          "childCount": 1,
+          "kids": [
+            {
+              "role": "frame",
+              "name": "软件更新器",
+              "nActions": null
+            }
+          ]
+        },
+        {
+          "i": 15,
+          "name": "SourceTree",
+          "childCount": 99,
+          "kids": [
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            }
+          ]
+        },
+        {
+          "i": 16,
+          "name": "SourceTree",
+          "childCount": 99,
+          "kids": [
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            }
+          ]
+        },
+        {
+          "i": 17,
+          "name": "SourceTree",
+          "childCount": 99,
+          "kids": [
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            }
+          ]
+        },
+        {
+          "i": 18,
+          "name": "SourceTree",
+          "childCount": 99,
+          "kids": [
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            }
+          ]
+        },
+        {
+          "i": 19,
+          "name": "SourceTree",
+          "childCount": 99,
+          "kids": [
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            }
+          ]
+        },
+        {
+          "i": 20,
+          "name": "SourceTree",
+          "childCount": 99,
+          "kids": [
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            }
+          ]
+        },
+        {
+          "i": 21,
+          "name": "SourceTree",
+          "childCount": 99,
+          "kids": [
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            }
+          ]
+        },
+        {
+          "i": 22,
+          "name": "SourceTree",
+          "childCount": 99,
+          "kids": [
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            }
+          ]
+        },
+        {
+          "i": 23,
+          "name": "SourceTree",
+          "childCount": 99,
+          "kids": [
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            }
+          ]
+        },
+        {
+          "i": 24,
+          "name": "SourceTree",
+          "childCount": 99,
+          "kids": [
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            }
+          ]
+        },
+        {
+          "i": 25,
+          "name": "SourceTree",
+          "childCount": 99,
+          "kids": [
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            }
+          ]
+        },
+        {
+          "i": 26,
+          "name": "SourceTree",
+          "childCount": 99,
+          "kids": [
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            }
+          ]
+        },
+        {
+          "i": 27,
+          "name": "SourceTree",
+          "childCount": 99,
+          "kids": [
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            }
+          ]
+        },
+        {
+          "i": 28,
+          "name": "SourceTree",
+          "childCount": 99,
+          "kids": [
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            }
+          ]
+        },
+        {
+          "i": 29,
+          "name": "SourceTree",
+          "childCount": 99,
+          "kids": [
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            }
+          ]
+        },
+        {
+          "i": 30,
+          "name": "SourceTree",
+          "childCount": 99,
+          "kids": [
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            }
+          ]
+        },
+        {
+          "i": 31,
+          "name": "SourceTree",
+          "childCount": 99,
+          "kids": [
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            },
+            {
+              "role": "frame",
+              "name": "SourceTree",
+              "nActions": null
+            }
+          ]
+        }
+      ],
+      "error": null,
+      "desktop_children": 32,
+      "rc": 0,
+      "stderr_tail": "",
+      "sourcetree_seen": 17,
+      "empty_childcount_minus1": 0
+    },
+    "noise": {
+      "pairs": [
+        {
+          "pair": [
+            "shot_n1.png",
+            "shot_n2.png"
+          ],
+          "changed_px": 0,
+          "bbox": null
+        },
+        {
+          "pair": [
+            "shot_n2.png",
+            "shot_n3.png"
+          ],
+          "changed_px": 0,
+          "bbox": null
+        },
+        {
+          "pair": [
+            "shot_n1.png",
+            "shot_n3.png"
+          ],
+          "changed_px": 0,
+          "bbox": null
+        }
+      ],
+      "max_changed_px": 0,
+      "shots": [
+        {
+          "tag": "n1",
+          "file": "/home/links-dev/netTest/GitProj/linux-desktop-perfect/50-verify/pm0109/读数/档1-20261118-092156/shot_n1.png",
+          "ok": true
+        },
+        {
+          "tag": "n2",
+          "file": "/home/links-dev/netTest/GitProj/linux-desktop-perfect/50-verify/pm0109/读数/档1-20261118-092156/shot_n2.png",
+          "ok": true
+        },
+        {
+          "tag": "n3",
+          "file": "/home/links-dev/netTest/GitProj/linux-desktop-perfect/50-verify/pm0109/读数/档1-20261118-092156/shot_n3.png",
+          "ok": true
+        }
+      ]
+    },
+    "negative_n1": {
+      "tested": null,
+      "do_action_return": null,
+      "changed_px": null,
+      "bbox": null,
+      "verdict": "SKIP（树里所有节点都有 action，找不到无 action 的对照节点）"
+    },
+    "drive": {
+      "attempts": [
+        {
+          "path": "/org/a11y/atspi/accessible/wpf/win_400001",
+          "name": "SourceTree",
+          "role": "frame",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "action_kinds": [
+            "window_activate"
+          ],
+          "do_action_return": "(true,)",
+          "changed_px": 0,
+          "bbox": null,
+          "gate": 200,
+          "pixel_exceeds_gate": false
+        },
+        {
+          "path": "/org/a11y/atspi/accessible/wpf/win_400002",
+          "name": "SystemResourceNotifyWindow",
+          "role": "frame",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "action_kinds": [
+            "window_activate"
+          ],
+          "do_action_return": "(true,)",
+          "changed_px": 24706,
+          "bbox": [
+            43,
+            84,
+            1291,
+            859
+          ],
+          "gate": 200,
+          "pixel_exceeds_gate": true
+        },
+        {
+          "path": "/org/a11y/atspi/accessible/wpf/win_400003",
+          "name": "SourceTree",
+          "role": "frame",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "action_kinds": [
+            "window_activate"
+          ],
+          "do_action_return": "(true,)",
+          "changed_px": 0,
+          "bbox": null,
+          "gate": 200,
+          "pixel_exceeds_gate": false
+        },
+        {
+          "path": "/org/a11y/atspi/accessible/wpf/win_400004",
+          "name": "SourceTree",
+          "role": "frame",
+          "n_actions": 1,
+          "actions": [
+            [
+              "激活窗口",
+              "Activate this window"
+            ]
+          ],
+          "action_kinds": [
+            "window_activate"
+          ],
+          "do_action_return": "(true,)",
+          "changed_px": 5777,
+          "bbox": [
+            62,
+            53,
+            1278,
+            155
+          ],
+          "gate": 200,
+          "pixel_exceeds_gate": true
+        }
+      ],
+      "injected_log_lines": [
+        "[ATSPI-ACTION] injected click hwnd=0x400001 at 20,20",
+        "[ATSPI-ACTION] injected click hwnd=0x400002 at 20,20",
+        "[ATSPI-ACTION] injected click hwnd=0x400003 at 20,20",
+        "[ATSPI-ACTION] injected click hwnd=0x400004 at 20,20"
+      ],
+      "injected_xy": [
+        [
+          "20",
+          "20"
+        ],
+        [
+          "20",
+          "20"
+        ],
+        [
+          "20",
+          "20"
+        ],
+        [
+          "20",
+          "20"
+        ]
+      ],
+      "verdict": "BLOCKED",
+      "reason": "树中 99 个节点全是 check box,combo box,frame,list item,menu item,push button,split pane,text 级，唯一 action 是「激活窗口/Activate this window」，没有任何控件级 action（button/menu/list/table 等）。对它们 DoAction 返回 ['(true,)', '(true,)', '(true,)', '(true,)']，像素变化 [0, 24706, 0, 5777]（门限 200）——返回值 true 不等于进了 WPF 输入管线。档2『点某个控件』缺寻址对象。",
+      "zero_pixel_but_true": 2
+    }
+  },
+  "result": "BLOCKED",
+  "reason": "树中 99 个节点全是 check box,combo box,frame,list item,menu item,push button,split pane,text 级，唯一 action 是「激活窗口/Activate this window」，没有任何控件级 action（button/menu/list/table 等）。对它们 DoAction 返回 ['(true,)', '(true,)', '(true,)', '(true,)']，像素变化 [0, 24706, 0, 5777]（门限 200）——返回值 true 不等于进了 WPF 输入管线。档2『点某个控件』缺寻址对象。"
+}

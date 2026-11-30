@@ -1,0 +1,63 @@
+[G147_WORKAREA] source=net-workarea GetMonitorInfo mon=0,0,1600,1000 work=0,0,1600,1000 prop_present=1 prop_n=16
+[FONT_FALLBACK] requested=NOTO SANS CJK SC fallback=no resolved=NOTO SANS CJK SC
+[FONT_FALLBACK] requested=GARGI fallback=no resolved=GARGI
+[FONT_ALIAS] from=MARLETT to=DejaVu Sans
+[FONT_FALLBACK] requested=DejaVu Sans fallback=no resolved=DejaVu Sans
+[FONT_FALLBACK] requested=NOTO SANS CJK SC fallback=no resolved=NOTO SANS CJK SC
+[FONT_ALIAS] from=SEGOE UI SEMIBOLD to=Noto Sans CJK SC
+[FONT_FALLBACK] requested=Noto Sans CJK SC fallback=no resolved=Noto Sans CJK SC
+[FONT_FALLBACK] requested=NOTO SANS CJK SC fallback=no resolved=NOTO SANS CJK SC
+[FONT_ALIAS] from=ARIAL to=Liberation Sans
+[FONT_FALLBACK] requested=Liberation Sans fallback=no resolved=Liberation Sans
+[FONT_ALIAS] from=SEGOE UI SEMIBOLD to=Noto Sans CJK SC
+[FONT_FALLBACK] requested=Noto Sans CJK SC fallback=no resolved=Noto Sans CJK SC
+[SHADOW-NULL] hwnd=(nil) GWL_WNDPROC -> 0x77403d003108 rejected（不写入影子表，PM-0111）
+[FONT_FALLBACK] requested=MITRA fallback=no resolved=none
+[FONT_ALIAS] from=GLOBAL USER INTERFACE to=Noto Sans CJK SC
+[FONT_FALLBACK] requested=Noto Sans CJK SC fallback=no resolved=Noto Sans CJK SC
+[UIA] register hwnd=0x400006 controls=0
+Process terminated.
+A callback was made on a garbage collected delegate of type 'WindowsBase!MS.Win32.NativeMethods+WndProc::Invoke'.
+   at MS.Win32.UnsafeNativeMethods.SetWindowPos(System.Runtime.InteropServices.HandleRef, System.Runtime.InteropServices.HandleRef, Int32, Int32, Int32, Int32, Int32)
+   at System.Windows.Window.SetRootVisualAndUpdateSTC()
+   at System.Windows.Window.SetupInitialState(Double, Double, Double, Double)
+   at System.Windows.Window.CreateSourceWindow(Boolean)
+   at System.Windows.Window.CreateSourceWindowDuringShow()
+   at System.Windows.Window.SafeCreateWindowDuringShow()
+   at System.Windows.Window.ShowHelper(System.Object)
+   at System.Windows.Window.Show()
+   at System.Windows.Window.ShowDialog()
+   at System.Windows.WpfLinuxMessageBox.ShowModal(IntPtr, System.String, System.String, System.Windows.MessageBoxButton, System.Windows.MessageBoxImage, Int32)
+   at System.Windows.WpfLinuxMessageBox.Show(IntPtr, System.String, System.String, Int32)
+   at System.Windows.MessageBox.ShowCore(IntPtr, System.String, System.String, System.Windows.MessageBoxButton, System.Windows.MessageBoxImage, System.Windows.MessageBoxResult, System.Windows.MessageBoxOptions)
+   at System.Windows.MessageBox.Show(System.String, System.String, System.Windows.MessageBoxButton, System.Windows.MessageBoxImage)
+   at SourceTree.Diagnostics.FailureHandler+<>c__DisplayClass6_0.<HandleGeneralTaskFailure>b__0()
+   at System.Windows.Threading.DispatcherOperation.InvokeDelegateCore()
+   at System.Windows.Threading.DispatcherOperation.InvokeImpl()
+   at System.Windows.Threading.DispatcherOperation.InvokeInSecurityContext(System.Object)
+   at MS.Internal.CulturePreservingExecutionContext.CallbackWrapper(System.Object)
+   at System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object)
+   at System.Threading.ExecutionContext.Run(System.Threading.ExecutionContext, System.Threading.ContextCallback, System.Object)
+   at MS.Internal.CulturePreservingExecutionContext.Run(MS.Internal.CulturePreservingExecutionContext, System.Threading.ContextCallback, System.Object)
+   at System.Windows.Threading.DispatcherOperation.Invoke()
+   at System.Windows.Threading.Dispatcher.ProcessQueue()
+   at System.Windows.Threading.Dispatcher.WndProcHook(IntPtr, Int32, IntPtr, IntPtr, Boolean ByRef)
+   at MS.Win32.HwndWrapper.WndProc(IntPtr, Int32, IntPtr, IntPtr, Boolean ByRef)
+   at MS.Win32.HwndSubclass.DispatcherCallbackOperation(System.Object)
+   at System.Windows.Threading.ExceptionWrapper.InternalRealCall(System.Delegate, System.Object, Int32)
+   at System.Windows.Threading.ExceptionWrapper.TryCatchWhen(System.Object, System.Delegate, System.Object, Int32, System.Delegate)
+   at System.Windows.Threading.Dispatcher.WrappedInvoke(System.Delegate, System.Object, Int32, System.Delegate)
+   at System.Windows.Threading.Dispatcher.LegacyInvokeImpl(System.Windows.Threading.DispatcherPriority, System.TimeSpan, System.Delegate, System.Object, Int32)
+   at System.Windows.Threading.Dispatcher.Invoke(System.Windows.Threading.DispatcherPriority, System.Delegate, System.Object)
+   at MS.Win32.HwndSubclass.SubclassWndProc(IntPtr, Int32, IntPtr, IntPtr)
+   at MS.Win32.UnsafeNativeMethods.DispatchMessage(System.Windows.Interop.MSG ByRef)
+   at MS.Win32.UnsafeNativeMethods.DispatchMessage(System.Windows.Interop.MSG ByRef)
+   at System.Windows.Threading.Dispatcher.TranslateAndDispatchMessage(System.Windows.Interop.MSG ByRef)
+   at System.Windows.Threading.Dispatcher.PushFrameImpl(System.Windows.Threading.DispatcherFrame)
+   at System.Windows.Threading.Dispatcher.PushFrame(System.Windows.Threading.DispatcherFrame)
+   at System.Windows.Threading.Dispatcher.Run()
+   at System.Windows.Application.RunDispatcher(System.Object)
+   at System.Windows.Application.RunInternal(System.Windows.Window)
+   at System.Windows.Application.Run(System.Windows.Window)
+   at System.Windows.Application.Run()
+   at SourceTree.App.Main()

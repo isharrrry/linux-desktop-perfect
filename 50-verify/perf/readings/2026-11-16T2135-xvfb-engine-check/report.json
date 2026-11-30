@@ -1,0 +1,112 @@
+{
+  "verdict": "可接受",
+  "runs": 3,
+  "steps": [
+    {
+      "idx": 1,
+      "name": "全屏",
+      "class": "ui",
+      "values": [
+        9.0,
+        9.9,
+        1.5
+      ],
+      "median": 9.0,
+      "grade": "可接受"
+    },
+    {
+      "idx": 2,
+      "name": "进入项目 tab",
+      "class": "ui",
+      "values": [
+        2.0,
+        1.2,
+        10.3
+      ],
+      "median": 2.0,
+      "grade": "可接受"
+    },
+    {
+      "idx": 3,
+      "name": "进入 history",
+      "class": "ui",
+      "values": [
+        6.1,
+        10.3,
+        14.5
+      ],
+      "median": 10.3,
+      "grade": "可接受"
+    },
+    {
+      "idx": 4,
+      "name": "进入 commit",
+      "class": "ui",
+      "values": [
+        10.1,
+        1.0,
+        10.9
+      ],
+      "median": 10.1,
+      "grade": "可接受"
+    },
+    {
+      "idx": 5,
+      "name": "暂存所有",
+      "class": "data",
+      "values": [
+        9.9,
+        9.6,
+        25.5
+      ],
+      "median": 9.9,
+      "grade": "可接受"
+    },
+    {
+      "idx": 6,
+      "name": "点第一个暂存项",
+      "class": "ui",
+      "values": [
+        9.9,
+        9.9,
+        6.2
+      ],
+      "median": 9.9,
+      "grade": "可接受"
+    },
+    {
+      "idx": 7,
+      "name": "取消所有暂存",
+      "class": "data",
+      "values": [
+        3.5,
+        10.5,
+        13.3
+      ],
+      "median": 10.5,
+      "grade": "可接受"
+    },
+    {
+      "idx": 8,
+      "name": "关窗口",
+      "class": "ui",
+      "values": [
+        10.7,
+        20.6,
+        10.0
+      ],
+      "median": 10.7,
+      "grade": "可接受"
+    }
+  ],
+  "totals": [
+    61.2,
+    73.0,
+    92.2
+  ],
+  "total_median": 73.0,
+  "total_grade": "可接受",
+  "spikes": [],
+  "criteria_version": "v1-proposed-2026-11-16",
+  "scenario": "rdp-8-step"
+}

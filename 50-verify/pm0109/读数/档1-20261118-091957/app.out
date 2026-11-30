@@ -1,0 +1,780 @@
+[40m[37mdbug[39m[22m[49m: SourceTree.App[0]
+      Starting...
+[40m[37mdbug[39m[22m[49m: SourceTree.AppRoot[0]
+      Start AppRoot
+[40m[37mdbug[39m[22m[49m: SourceTree.AppRoot[0]
+      user.config stored in [/home/links-dev/.local/share/Atlassian/Sourcetree_Url_3nhhclr0dbhlutufcanrz2fqiywj11xq/3.4.15.0/user.config]
+[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /home/links-dev/uia-testapp/Atlassian.PathTrimmingTextBlock.dll
+[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /home/links-dev/uia-testapp/SourceTree.Ui.FileList.SingleColumn.Wpf.dll
+[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /home/links-dev/uia-testapp/SourceTree.Api.Framework.dll
+[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /home/links-dev/uia-testapp/Sourcetree.Composition.VSMef.Net48.dll
+[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /home/links-dev/uia-testapp/Sourcetree.Host.GitLab.dll
+[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /home/links-dev/uia-testapp/SourceTree.Api.CustomActions.dll
+[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /home/links-dev/uia-testapp/SourceTree.Api.UI.Wpf.dll
+[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /home/links-dev/uia-testapp/SourceTree.UI.CommitContainer.Wpf.dll
+[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /home/links-dev/uia-testapp/SourceTree.Host.Bitbucket.Server.dll
+[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /home/links-dev/uia-testapp/SourceTree.Analytics.dll
+[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /home/links-dev/uia-testapp/SourceTree.Dvcs.Hg.Ui.Wpf.dll
+[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /home/links-dev/uia-testapp/Sourcetree.Installer.Squirrel.UI.dll
+[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /home/links-dev/uia-testapp/SourceTree.UI.Window.Welcome.Wpf.dll
+[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /home/links-dev/uia-testapp/SourceTree.Api.Dvcs.dll
+[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /home/links-dev/uia-testapp/SourceTree.Api.Host.dll
+[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /home/links-dev/uia-testapp/Sourcetree.Api.Account.Pat.dll
+[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /home/links-dev/uia-testapp/SourceTree.Ui.FileList.MultiColumn.Wpf.dll
+[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /home/links-dev/uia-testapp/SourceTree.Ui.FileList.TreeView.Wpf.dll
+[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /home/links-dev/uia-testapp/SourceTree.Host.GitHub.dll
+[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /home/links-dev/uia-testapp/SourceTree.Api.Benchmark.dll
+[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /home/links-dev/uia-testapp/SourceTree.Api.Host.Scm.dll
+[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /home/links-dev/uia-testapp/Sourcetree.Installer.Squirrel.dll
+[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /home/links-dev/uia-testapp/SourceTree.Api.Account.OAuth.TwoZero.dll
+[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /home/links-dev/uia-testapp/SourceTree.Localisation.dll
+[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /home/links-dev/uia-testapp/Atlassian.FastTree.dll
+[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /home/links-dev/uia-testapp/SourceTree.UI.Theme.Wpf.dll
+[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /home/links-dev/uia-testapp/SourceTree.Dvcs.None.dll
+[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /home/links-dev/uia-testapp/SourceTree.Ui.FileListContainer.Split.Wpf.dll
+[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /home/links-dev/uia-testapp/SourceTree.Api.dll
+[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /home/links-dev/uia-testapp/SourceTree.Host.Bitbucket.dll
+[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /home/links-dev/uia-testapp/Atlassian.Utilities.dll
+[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /home/links-dev/uia-testapp/SourceTree.Host.AtlassianAccount.dll
+[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /home/links-dev/uia-testapp/SourceTree.Api.Account.dll
+[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /home/links-dev/uia-testapp/SourceTree.Dvcs.Git.dll
+[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /home/links-dev/uia-testapp/SourceTree.Dvcs.Hg.dll
+[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /home/links-dev/uia-testapp/SourceTree.UI.Diff.dll
+[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /home/links-dev/uia-testapp/Atlassian.AnalyticsService.Client.dll
+[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /home/links-dev/uia-testapp/SourceTree.Api.Host.Identity.dll
+[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /home/links-dev/uia-testapp/SourceTree.Dvcs.Git.UI.Wpf.dll
+[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /home/links-dev/uia-testapp/Atlassian.GutenbergTextView.dll
+[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /home/links-dev/uia-testapp/SourceTree.Api.Analytics.dll
+[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /home/links-dev/uia-testapp/Sourcetree.Host.Msft.TeamServices.dll
+[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /home/links-dev/uia-testapp/SourceTree.Accounts.Windows.dll
+[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /home/links-dev/uia-testapp/Sourcetree.Analytics.Emau.dll
+[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /home/links-dev/uia-testapp/SourceTree.UI.FileListContainer.NoStaging.Wpf.dll
+[40m[37mdbug[39m[22m[49m: Sourcetree.Composition.VSMef.Net48.VSMefCompositionManager[0]
+      Compose add assembly /home/links-dev/uia-testapp/SourceTree.Api.Account.Basic.dll
+[40m[37mdbug[39m[22m[49m: SourceTree.Dvcss.Mercurial[0]
+      Git is supported to so use it for SubModules
+[40m[37mdbug[39m[22m[49m: SourceTree.Instances.DefaultInstanceManager[0]
+      Start SingleInstance
+[40m[37mdbug[39m[22m[49m: SourceTree.Instances.SingleInstance[0]
+      Create Mutex for name [SourceTree_{34C68F3E-F159-462E-9B59-F9A23A0F405A}]
+[40m[37mdbug[39m[22m[49m: SourceTree.Instances.SingleInstance[0]
+      Created Mutex. Starting Server
+[41m[30mfail[39m[22m[49m: SourceTree.Instances.SingleInstance[0]
+      Error starting first instance pipe server
+System.PlatformNotSupportedException: Message transmission mode is not supported on this platform.
+   at System.IO.Pipes.NamedPipeServerStream.Create(String pipeName, PipeDirection direction, Int32 maxNumberOfServerInstances, PipeTransmissionMode transmissionMode, PipeOptions options, Int32 inBufferSize, Int32 outBufferSize, HandleInheritability inheritability)
+   at System.IO.Pipes.NamedPipeServerStream..ctor(String pipeName, PipeDirection direction, Int32 maxNumberOfServerInstances, PipeTransmissionMode transmissionMode, PipeOptions options, Int32 inBufferSize, Int32 outBufferSize, HandleInheritability inheritability)
+   at System.IO.Pipes.NamedPipeServerStream..ctor(String pipeName, PipeDirection direction, Int32 maxNumberOfServerInstances, PipeTransmissionMode transmissionMode, PipeOptions options)
+   at SourceTree.Instances.SingleInstance.StartServer()
+[40m[37mdbug[39m[22m[49m: SourceTree.Bookmarks.BookmarkManager[0]
+      RegisterAsRepositoryUpdatedEventHandler called with null repo
+[40m[37mdbug[39m[22m[49m: SourceTree.Dvcss.Git[0]
+      Requested Handler but no configuration setup.
+[40m[37mdbug[39m[22m[49m: SourceTree.Dvcss.Mercurial[0]
+      Requested Handler but no configuration setup.
+[40m[37mdbug[39m[22m[49m: SourceTree.Dvcss.Git[0]
+      Requested Handler but no configuration setup.
+[40m[37mdbug[39m[22m[49m: SourceTree.Dvcss.Mercurial[0]
+      Requested Handler but no configuration setup.
+[41m[30mfail[39m[22m[49m: SourceTree.Web.UrlMonHelper[0]
+      Unable to read Host UserAgent
+System.DllNotFoundException: Unable to load shared library 'urlmon.dll' or one of its dependencies. In order to help diagnose loading problems, consider using a tool like strace. If you're using glibc, consider setting the LD_DEBUG environment variable: 
+/home/links-dev/uia-testapp/urlmon.dll.so: cannot open shared object file: No such file or directory
+/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/urlmon.dll.so: cannot open shared object file: No such file or directory
+/home/links-dev/fx-private/dotnet/shared/Microsoft.NETCore.App/10.0.12/urlmon.dll.so: cannot open shared object file: No such file or directory
+/home/links-dev/uia-testapp/liburlmon.dll.so: cannot open shared object file: No such file or directory
+/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/liburlmon.dll.so: cannot open shared object file: No such file or directory
+/home/links-dev/fx-private/dotnet/shared/Microsoft.NETCore.App/10.0.12/liburlmon.dll.so: cannot open shared object file: No such file or directory
+/home/links-dev/uia-testapp/urlmon.dll: cannot open shared object file: No such file or directory
+/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/urlmon.dll: cannot open shared object file: No such file or directory
+/home/links-dev/fx-private/dotnet/shared/Microsoft.NETCore.App/10.0.12/urlmon.dll: cannot open shared object file: No such file or directory
+/home/links-dev/uia-testapp/liburlmon.dll: cannot open shared object file: No such file or directory
+/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/liburlmon.dll: cannot open shared object file: No such file or directory
+/home/links-dev/fx-private/dotnet/shared/Microsoft.NETCore.App/10.0.12/liburlmon.dll: cannot open shared object file: No such file or directory
+
+   at SourceTree.Web.UrlMonHelper.UrlMkGetSessionOption(Int32 dwOption, StringBuilder pBuffer, Int32 dwBufferLength, Int32& pdwBufferLength, Int32 dwReserved)
+   at SourceTree.Web.UrlMonHelper.GetUserAgent()
+[40m[37mdbug[39m[22m[49m: Sourcetree.Installer.Squirrel.SquirrelApplicationUpdater[0]
+      start EnsureSquirrelExecutionStubIsCopied
+[41m[30mfail[39m[22m[49m: Sourcetree.Installer.Squirrel.SquirrelApplicationUpdater[0]
+      An error occurred while trying to copy the execution stub.
+System.Exception: Update.exe not found, not a Squirrel-installed app?
+   at Squirrel.UpdateManager.getUpdateExe()
+   at Squirrel.UpdateManager.getApplicationName()
+   at Squirrel.UpdateManager..ctor(String urlOrPath, String applicationName, String rootDirectory, IFileDownloader urlDownloader)
+   at Sourcetree.Installer.Squirrel.SquirrelApplicationUpdater.EnsureSquirrelExecutionStubIsCopied()
+[40m[37mdbug[39m[22m[49m: Sourcetree.Installer.Squirrel.SquirrelApplicationUpdater[0]
+      Attempt to set user.config for assembly [Sourcetree.Installer.Squirrel, Version=3.4.15.0, Culture=neutral, PublicKeyToken=null] version [3.4.15.0]
+[40m[37mdbug[39m[22m[49m: Sourcetree.Installer.Squirrel.SquirrelApplicationUpdater[0]
+      Found user.config parent directory /home/links-dev/.local/share/Atlassian/Sourcetree_Url_3nhhclr0dbhlutufcanrz2fqiywj11xq
+[40m[37mdbug[39m[22m[49m: Sourcetree.Installer.Squirrel.SquirrelApplicationUpdater[0]
+      Found user.config directories 20
+[40m[37mdbug[39m[22m[49m: Sourcetree.Installer.Squirrel.SquirrelApplicationUpdater[0]
+      /home/links-dev/.local/share/Atlassian/Sourcetree_Url_fz2xssqfelyrj4kfahmazajnjzo5cjfn/3.4.15.0
+[40m[37mdbug[39m[22m[49m: Sourcetree.Installer.Squirrel.SquirrelApplicationUpdater[0]
+      /home/links-dev/.local/share/Atlassian/Sourcetree_Url_nr3uzxi3coa0w1ulgvjwf3iuccr3cimw/3.4.15.0
+[40m[37mdbug[39m[22m[49m: Sourcetree.Installer.Squirrel.SquirrelApplicationUpdater[0]
+      /home/links-dev/.local/share/Atlassian/Sourcetree_Url_rxzcuqbsgsmcqtlvxff21ykkt1uh5t3q/3.4.15.0
+[40m[37mdbug[39m[22m[49m: Sourcetree.Installer.Squirrel.SquirrelApplicationUpdater[0]
+      /home/links-dev/.local/share/Atlassian/Sourcetree_Url_toyvxlbxsqfuh24wggxj3mv3j4uivlvm/3.4.15.0
+[40m[37mdbug[39m[22m[49m: Sourcetree.Installer.Squirrel.SquirrelApplicationUpdater[0]
+      /home/links-dev/.local/share/Atlassian/Sourcetree_Url_jcjlkucqrtofducgw0kyvggsjhofetys/3.4.15.0
+[40m[37mdbug[39m[22m[49m: Sourcetree.Installer.Squirrel.SquirrelApplicationUpdater[0]
+      /home/links-dev/.local/share/Atlassian/Sourcetree_Url_c0lngnqlwilku3eafypdctfjdgs5yolb/3.4.15.0
+[40m[37mdbug[39m[22m[49m: Sourcetree.Installer.Squirrel.SquirrelApplicationUpdater[0]
+      /home/links-dev/.local/share/Atlassian/Sourcetree_Url_0n210itp3utm4rzcdk3m4mehcbmeipky/3.4.15.0
+[40m[37mdbug[39m[22m[49m: Sourcetree.Installer.Squirrel.SquirrelApplicationUpdater[0]
+      /home/links-dev/.local/share/Atlassian/Sourcetree_Url_vbhw2u0ickdvblw10k2hq45mwsqraim4/3.4.15.0
+[40m[37mdbug[39m[22m[49m: Sourcetree.Installer.Squirrel.SquirrelApplicationUpdater[0]
+      /home/links-dev/.local/share/Atlassian/Sourcetree_Url_3nhhclr0dbhlutufcanrz2fqiywj11xq/3.4.15.0
+[40m[37mdbug[39m[22m[49m: Sourcetree.Installer.Squirrel.SquirrelApplicationUpdater[0]
+      /home/links-dev/.local/share/Atlassian/Sourcetree_Url_mpgoce0m4310actd2cyih2xuwde3vxob/3.4.15.0
+[40m[37mdbug[39m[22m[49m: Sourcetree.Installer.Squirrel.SquirrelApplicationUpdater[0]
+      /home/links-dev/.local/share/Atlassian/Sourcetree_Url_0clnkubqyszsrl3yimetg0uffi511dau/3.4.15.0
+[40m[37mdbug[39m[22m[49m: Sourcetree.Installer.Squirrel.SquirrelApplicationUpdater[0]
+      /home/links-dev/.local/share/Atlassian/Sourcetree_Url_o0yxmowfcchgpvtfsxhl2ergafvjus5c/3.4.15.0
+[40m[37mdbug[39m[22m[49m: Sourcetree.Installer.Squirrel.SquirrelApplicationUpdater[0]
+      /home/links-dev/.local/share/Atlassian/Sourcetree_Url_wvpcseyfwbxymys5ak5nmeryiuqcfokd/3.4.15.0
+[40m[37mdbug[39m[22m[49m: Sourcetree.Installer.Squirrel.SquirrelApplicationUpdater[0]
+      /home/links-dev/.local/share/Atlassian/Sourcetree_Url_o0rgbqecruywujnijrckw2lkbwd3c10f/3.4.15.0
+[40m[37mdbug[39m[22m[49m: Sourcetree.Installer.Squirrel.SquirrelApplicationUpdater[0]
+      /home/links-dev/.local/share/Atlassian/Sourcetree_Url_2zyhtplskhdkxj0nygwkyo0pgylaavwq/3.4.15.0
+[40m[37mdbug[39m[22m[49m: Sourcetree.Installer.Squirrel.SquirrelApplicationUpdater[0]
+      /home/links-dev/.local/share/Atlassian/Sourcetree_Url_sm1lwf3hqodg1sdytb4vqs2q4bhygn5d/3.4.15.0
+[40m[37mdbug[39m[22m[49m: Sourcetree.Installer.Squirrel.SquirrelApplicationUpdater[0]
+      /home/links-dev/.local/share/Atlassian/Sourcetree_Url_axnpye0cwpmqgkhxc05nx4v1mnmlxpo1/3.4.15.0
+[40m[37mdbug[39m[22m[49m: Sourcetree.Installer.Squirrel.SquirrelApplicationUpdater[0]
+      /home/links-dev/.local/share/Atlassian/Sourcetree_Url_ipjsr30km544pxwqkck2h31l0qokbhx3/3.4.15.0
+[40m[37mdbug[39m[22m[49m: Sourcetree.Installer.Squirrel.SquirrelApplicationUpdater[0]
+      /home/links-dev/.local/share/Atlassian/Sourcetree_Url_2typen11iyrmcmrerzv5dtv4tbwzkdcg/3.4.15.0
+[40m[37mdbug[39m[22m[49m: Sourcetree.Installer.Squirrel.SquirrelApplicationUpdater[0]
+      /home/links-dev/.local/share/Atlassian/Sourcetree_Url_pom2a15muzs1agv4bl5jpmrdmmxgllpx/3.4.15.0
+[40m[37mdbug[39m[22m[49m: Sourcetree.Installer.Squirrel.SquirrelApplicationUpdater[0]
+      No previous user.config version found, nothing to do.
+[40m[37mdbug[39m[22m[49m: SourceTree.Dvcss.AbstractDvcs[0]
+      Unable to enable embedded installation. System installation is selected.
+[40m[37mdbug[39m[22m[49m: SourceTree.Dvcss.AbstractDvcs[0]
+      Can't find directory at path []
+[41m[30mfail[39m[22m[49m: SourceTree.Dvcss.AbstractDvcs[0]
+      Unable to enable installation at System/GitSystemPath configuration is null
+[40m[37mdbug[39m[22m[49m: SourceTree.Dvcss.AbstractDvcs[0]
+      Existing System Settings GitWhichOne and GitSystemPath are invalid.
+[40m[37mdbug[39m[22m[49m: SourceTree.Configuration.DefaultConfigurationManager[0]
+      Saved settings
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Initialize localprocess [56261663]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Start localprocess [56261663] [/tmp/>which git] env=[LD_LIBRARY_PATH=/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,XDG_RUNTIME_DIR=/run/user/1000,WPF_LINUX_ATSPI=1,WPF_LINUX_UI_FONT=Noto Sans CJK SC,WPF_LINUX_WIN32_SHIM=/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/libwpfwin32.so,DISPLAY=:481,PATH=/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin;/home/links-dev/uia-testapp/tools/putty,DOTNET_ReadyToRun=0,DOTNET_ROOT=/home/links-dev/fx-private/dotnet,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,HOME=/home/links-dev,LANG=zh_CN.UTF-8,AT_SPI_BUS_ADDRESS=unix:path=/run/user/1000/at-spi/bus,PLINK_PROTOCOL=ssh,]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Completed localprocess [56261663] [0] [/home/links-dev/bin/git
+      ] []
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Elapsed time  localprocess [56261663] [00:00:00.6158320]
+[40m[37mdbug[39m[22m[49m: SourceTree.Dvcss.AbstractDvcs[0]
+      process output [/home/links-dev/bin/git
+      ]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Initialize localprocess [37736068]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Start localprocess [37736068] [/tmp/>/home/links-dev/bin/git --version] env=[LD_LIBRARY_PATH=/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,XDG_RUNTIME_DIR=/run/user/1000,WPF_LINUX_ATSPI=1,WPF_LINUX_UI_FONT=Noto Sans CJK SC,WPF_LINUX_WIN32_SHIM=/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/libwpfwin32.so,DISPLAY=:481,PATH=/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin;/home/links-dev/uia-testapp/tools/putty,DOTNET_ReadyToRun=0,DOTNET_ROOT=/home/links-dev/fx-private/dotnet,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,HOME=/home/links-dev,LANG=zh_CN.UTF-8,AT_SPI_BUS_ADDRESS=unix:path=/run/user/1000/at-spi/bus,PLINK_PROTOCOL=ssh,]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Completed localprocess [37736068] [0] [git version 2.34.1
+      ] []
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Elapsed time  localprocess [37736068] [00:00:00.1172732]
+[40m[37mdbug[39m[22m[49m: SourceTree.Configuration.DefaultConfigurationManager[0]
+      Saved settings
+[40m[37mdbug[39m[22m[49m: SourceTree.Dvcss.Extensions.CustomGcmExtension[0]
+      Version check failed
+[40m[37mdbug[39m[22m[49m: SourceTree.Dvcss.Extensions.CustomGcmExtension[0]
+      Git installation bundles GCMW v0.0.0.0, blacklist is 1.16.1,1.16.2,1.17.0. No need to install and override
+[40m[37mdbug[39m[22m[49m: SourceTree.Configuration.DefaultConfigurationManager[0]
+      Saved settings
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Initialize localprocess [59165662]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Start localprocess [59165662] [/tmp/>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false config --global difftool.sourcetree.cmd "'' "] env=[LD_LIBRARY_PATH=/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,XDG_RUNTIME_DIR=/run/user/1000,WPF_LINUX_ATSPI=1,WPF_LINUX_UI_FONT=Noto Sans CJK SC,WPF_LINUX_WIN32_SHIM=/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/libwpfwin32.so,DISPLAY=:481,PATH=/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin;/home/links-dev/uia-testapp/tools/putty,DOTNET_ReadyToRun=0,DOTNET_ROOT=/home/links-dev/fx-private/dotnet,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,HOME=/home/links-dev,LANG=zh_CN.UTF-8,AT_SPI_BUS_ADDRESS=unix:path=/run/user/1000/at-spi/bus,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/home/links-dev/uia-testapp/tools;/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin,git_ssh=/home/links-dev/uia-testapp/tools/putty/plink.exe,]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Completed localprocess [59165662] [999] [] [System.ComponentModel.Win32Exception: An error occurred trying to start process 'bin\git.exe' with working directory '/tmp/'. No such file or directory
+      ]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Elapsed time  localprocess [59165662] [739937.09:20:03.3931523]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Initialize localprocess [28244554]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Start localprocess [28244554] [/tmp/>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false config --global mergetool.sourcetree.cmd "'' "] env=[LD_LIBRARY_PATH=/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,XDG_RUNTIME_DIR=/run/user/1000,WPF_LINUX_ATSPI=1,WPF_LINUX_UI_FONT=Noto Sans CJK SC,WPF_LINUX_WIN32_SHIM=/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/libwpfwin32.so,DISPLAY=:481,PATH=/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin;/home/links-dev/uia-testapp/tools/putty,DOTNET_ReadyToRun=0,DOTNET_ROOT=/home/links-dev/fx-private/dotnet,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,HOME=/home/links-dev,LANG=zh_CN.UTF-8,AT_SPI_BUS_ADDRESS=unix:path=/run/user/1000/at-spi/bus,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/home/links-dev/uia-testapp/tools;/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin,git_ssh=/home/links-dev/uia-testapp/tools/putty/plink.exe,]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Completed localprocess [28244554] [999] [] [System.ComponentModel.Win32Exception: An error occurred trying to start process 'bin\git.exe' with working directory '/tmp/'. No such file or directory
+      ]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Elapsed time  localprocess [28244554] [739937.09:20:03.3943559]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Initialize localprocess [24949608]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Start localprocess [24949608] [/tmp/>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false config --global mergetool.sourcetree.trustExitCode true] env=[LD_LIBRARY_PATH=/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,XDG_RUNTIME_DIR=/run/user/1000,WPF_LINUX_ATSPI=1,WPF_LINUX_UI_FONT=Noto Sans CJK SC,WPF_LINUX_WIN32_SHIM=/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/libwpfwin32.so,DISPLAY=:481,PATH=/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin;/home/links-dev/uia-testapp/tools/putty,DOTNET_ReadyToRun=0,DOTNET_ROOT=/home/links-dev/fx-private/dotnet,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,HOME=/home/links-dev,LANG=zh_CN.UTF-8,AT_SPI_BUS_ADDRESS=unix:path=/run/user/1000/at-spi/bus,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/home/links-dev/uia-testapp/tools;/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin,git_ssh=/home/links-dev/uia-testapp/tools/putty/plink.exe,]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Completed localprocess [24949608] [999] [] [System.ComponentModel.Win32Exception: An error occurred trying to start process 'bin\git.exe' with working directory '/tmp/'. No such file or directory
+      ]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Elapsed time  localprocess [24949608] [739937.09:20:03.3952019]
+[40m[37mdbug[39m[22m[49m: SourceTree.Bookmarks.BookmarkManager[0]
+      RegisterAsRepositoryUpdatedEventHandler called with null repo
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Initialize localprocess [50670335]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Start localprocess [50670335] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false config --file /tmp/stgit/.git/config --get gitflow.branch.master] env=[LD_LIBRARY_PATH=/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,XDG_RUNTIME_DIR=/run/user/1000,WPF_LINUX_ATSPI=1,WPF_LINUX_UI_FONT=Noto Sans CJK SC,WPF_LINUX_WIN32_SHIM=/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/libwpfwin32.so,DISPLAY=:481,PATH=/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin;/home/links-dev/uia-testapp/tools/putty,DOTNET_ReadyToRun=0,DOTNET_ROOT=/home/links-dev/fx-private/dotnet,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,HOME=/home/links-dev,LANG=zh_CN.UTF-8,AT_SPI_BUS_ADDRESS=unix:path=/run/user/1000/at-spi/bus,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/home/links-dev/uia-testapp/tools;/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin,git_ssh=/home/links-dev/uia-testapp/tools/putty/plink.exe,]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Completed localprocess [50670335] [999] [] [System.ComponentModel.Win32Exception: An error occurred trying to start process 'bin\git.exe' with working directory '/tmp/stgit'. No such file or directory
+      ]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Elapsed time  localprocess [50670335] [739937.09:20:03.5470587]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Initialize localprocess [57870399]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Start localprocess [57870399] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false config --file /tmp/stgit/.git/config --get gitflow.branch.develop] env=[LD_LIBRARY_PATH=/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,XDG_RUNTIME_DIR=/run/user/1000,WPF_LINUX_ATSPI=1,WPF_LINUX_UI_FONT=Noto Sans CJK SC,WPF_LINUX_WIN32_SHIM=/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/libwpfwin32.so,DISPLAY=:481,PATH=/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin;/home/links-dev/uia-testapp/tools/putty,DOTNET_ReadyToRun=0,DOTNET_ROOT=/home/links-dev/fx-private/dotnet,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,HOME=/home/links-dev,LANG=zh_CN.UTF-8,AT_SPI_BUS_ADDRESS=unix:path=/run/user/1000/at-spi/bus,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/home/links-dev/uia-testapp/tools;/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin,git_ssh=/home/links-dev/uia-testapp/tools/putty/plink.exe,]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Completed localprocess [57870399] [999] [] [System.ComponentModel.Win32Exception: An error occurred trying to start process 'bin\git.exe' with working directory '/tmp/stgit'. No such file or directory
+      ]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Elapsed time  localprocess [57870399] [739937.09:20:03.5483947]
+[40m[37mdbug[39m[22m[49m: SourceTree.ViewModel.SidebarViewModel[0]
+      Start Instantiate SidebarViewModel
+[40m[37mdbug[39m[22m[49m: SourceTree.ViewModel.SidebarViewModel[0]
+      Start Instantiate SidebarViewModel
+[40m[37mdbug[39m[22m[49m: SourceTree.ViewModel.RepoTabViewModel[0]
+      Activate RepoTabViewModel for [/tmp/stgit] Start
+[40m[37mdbug[39m[22m[49m: SourceTree.ViewModel.ChangeSets.WorkingCopyChangeSetViewModel[0]
+      Activate WorkingCopyChangeSetViewModel for Start
+[40m[37mdbug[39m[22m[49m: SourceTree.ViewModel.ChangeSets.WorkingCopyChangeSetViewModel[0]
+      Activate WorkingCopyChangeSetViewModel for End
+[40m[37mdbug[39m[22m[49m: SourceTree.ViewModel.ChangeSets.WorkingCopyChangeSetViewModel[0]
+      Elapsed time for [00:00:00.0003438]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Initialize localprocess [2298077]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Start localprocess [2298077] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false config user.name] env=[LD_LIBRARY_PATH=/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,XDG_RUNTIME_DIR=/run/user/1000,WPF_LINUX_ATSPI=1,WPF_LINUX_UI_FONT=Noto Sans CJK SC,WPF_LINUX_WIN32_SHIM=/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/libwpfwin32.so,DISPLAY=:481,PATH=/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin;/home/links-dev/uia-testapp/tools/putty,DOTNET_ReadyToRun=0,DOTNET_ROOT=/home/links-dev/fx-private/dotnet,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,HOME=/home/links-dev,LANG=zh_CN.UTF-8,AT_SPI_BUS_ADDRESS=unix:path=/run/user/1000/at-spi/bus,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/home/links-dev/uia-testapp/tools;/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin,git_ssh=/home/links-dev/uia-testapp/tools/putty/plink.exe,]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Completed localprocess [2298077] [999] [] [System.ComponentModel.Win32Exception: An error occurred trying to start process 'bin\git.exe' with working directory '/tmp/stgit'. No such file or directory
+      ]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Elapsed time  localprocess [2298077] [739937.09:20:03.6778088]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Initialize localprocess [45298596]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Start localprocess [45298596] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false config user.email] env=[LD_LIBRARY_PATH=/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,XDG_RUNTIME_DIR=/run/user/1000,WPF_LINUX_ATSPI=1,WPF_LINUX_UI_FONT=Noto Sans CJK SC,WPF_LINUX_WIN32_SHIM=/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/libwpfwin32.so,DISPLAY=:481,PATH=/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin;/home/links-dev/uia-testapp/tools/putty,DOTNET_ReadyToRun=0,DOTNET_ROOT=/home/links-dev/fx-private/dotnet,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,HOME=/home/links-dev,LANG=zh_CN.UTF-8,AT_SPI_BUS_ADDRESS=unix:path=/run/user/1000/at-spi/bus,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/home/links-dev/uia-testapp/tools;/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin,git_ssh=/home/links-dev/uia-testapp/tools/putty/plink.exe,]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Completed localprocess [45298596] [999] [] [System.ComponentModel.Win32Exception: An error occurred trying to start process 'bin\git.exe' with working directory '/tmp/stgit'. No such file or directory
+      ]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Elapsed time  localprocess [45298596] [739937.09:20:03.6791686]
+[40m[37mdbug[39m[22m[49m: SourceTree.Repo.RepoHandlerGitOld[0]
+      Start for [/tmp/stgit]
+[40m[37mdbug[39m[22m[49m: SourceTree.ViewModel.CommitAndFileStatusViewModel[0]
+      Checkbox PushImmediatelyEnabled updating by RefreshCommit
+[40m[37mdbug[39m[22m[49m: SourceTree.Repo.RepoHandlerGitOld[0]
+      Start for [/tmp/stgit]
+[40m[37mdbug[39m[22m[49m: SourceTree.ViewModel.RepoTabViewModel[0]
+      CustomSettings. Saving config...
+[40m[37mdbug[39m[22m[49m: SourceTree.Repo.RepoHandlerGitOld[0]
+      Start for [/tmp/stgit]
+[40m[37mdbug[39m[22m[49m: SourceTree.ViewModel.ChangeSets.WorkingCopyChangeSetViewModel[0]
+      Activate WorkingCopyChangeSetViewModel for Start
+[40m[37mdbug[39m[22m[49m: SourceTree.ViewModel.ChangeSets.WorkingCopyChangeSetViewModel[0]
+      Activate WorkingCopyChangeSetViewModel for End
+[40m[37mdbug[39m[22m[49m: SourceTree.ViewModel.ChangeSets.WorkingCopyChangeSetViewModel[0]
+      Elapsed time for [00:00:00.0001057]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Initialize localprocess [27333845]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Start localprocess [27333845] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false remote -v] env=[LD_LIBRARY_PATH=/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,XDG_RUNTIME_DIR=/run/user/1000,WPF_LINUX_ATSPI=1,WPF_LINUX_UI_FONT=Noto Sans CJK SC,WPF_LINUX_WIN32_SHIM=/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/libwpfwin32.so,DISPLAY=:481,PATH=/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin;/home/links-dev/uia-testapp/tools/putty,DOTNET_ReadyToRun=0,DOTNET_ROOT=/home/links-dev/fx-private/dotnet,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,HOME=/home/links-dev,LANG=zh_CN.UTF-8,AT_SPI_BUS_ADDRESS=unix:path=/run/user/1000/at-spi/bus,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/home/links-dev/uia-testapp/tools;/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin,git_ssh=/home/links-dev/uia-testapp/tools/putty/plink.exe,]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Completed localprocess [27333845] [999] [] [System.ComponentModel.Win32Exception: An error occurred trying to start process 'bin\git.exe' with working directory '/tmp/stgit'. No such file or directory
+      ]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Elapsed time  localprocess [27333845] [739937.09:20:03.6906864]
+[40m[37mdbug[39m[22m[49m: SourceTree.ViewModel.RepoTabViewModel[0]
+      Activate RepoTabViewModel for [/tmp/stgit] End
+[40m[37mdbug[39m[22m[49m: SourceTree.ViewModel.RepoTabViewModel[0]
+      Elapsed time for [/tmp/stgit] [00:00:00.1187309]
+[40m[37mdbug[39m[22m[49m: SourceTree.Repo.RepoHandlerGitOld[0]
+      Start for [/tmp/stgit]
+[40m[37mdbug[39m[22m[49m: SourceTree.Model.Repository[0]
+      Called Checksummary for [/tmp/stgit]
+[40m[37mdbug[39m[22m[49m: SourceTree.Model.Repository[0]
+      Called Checksummary for [/tmp/stgit]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Initialize localprocess [11720763]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Start localprocess [11720763] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false remote -v] env=[LD_LIBRARY_PATH=/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,XDG_RUNTIME_DIR=/run/user/1000,WPF_LINUX_ATSPI=1,WPF_LINUX_UI_FONT=Noto Sans CJK SC,WPF_LINUX_WIN32_SHIM=/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/libwpfwin32.so,DISPLAY=:481,PATH=/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin;/home/links-dev/uia-testapp/tools/putty,DOTNET_ReadyToRun=0,DOTNET_ROOT=/home/links-dev/fx-private/dotnet,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,HOME=/home/links-dev,LANG=zh_CN.UTF-8,AT_SPI_BUS_ADDRESS=unix:path=/run/user/1000/at-spi/bus,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/home/links-dev/uia-testapp/tools;/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin,git_ssh=/home/links-dev/uia-testapp/tools/putty/plink.exe,]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Completed localprocess [11720763] [999] [] [System.ComponentModel.Win32Exception: An error occurred trying to start process 'bin\git.exe' with working directory '/tmp/stgit'. No such file or directory
+      ]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Elapsed time  localprocess [11720763] [739937.09:20:03.7168421]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Initialize localprocess [14021241]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Start localprocess [14021241] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false config --local --get core.gvfs] env=[LD_LIBRARY_PATH=/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,XDG_RUNTIME_DIR=/run/user/1000,WPF_LINUX_ATSPI=1,WPF_LINUX_UI_FONT=Noto Sans CJK SC,WPF_LINUX_WIN32_SHIM=/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/libwpfwin32.so,DISPLAY=:481,PATH=/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin;/home/links-dev/uia-testapp/tools/putty,DOTNET_ReadyToRun=0,DOTNET_ROOT=/home/links-dev/fx-private/dotnet,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,HOME=/home/links-dev,LANG=zh_CN.UTF-8,AT_SPI_BUS_ADDRESS=unix:path=/run/user/1000/at-spi/bus,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/home/links-dev/uia-testapp/tools;/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin,git_ssh=/home/links-dev/uia-testapp/tools/putty/plink.exe,]
+[40m[37mdbug[39m[22m[49m: SourceTree.Repo.RepoHandlerGitOld[0]
+      Start for [/tmp/stgit]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Completed localprocess [14021241] [999] [] [System.ComponentModel.Win32Exception: An error occurred trying to start process 'bin\git.exe' with working directory '/tmp/stgit'. No such file or directory
+      ]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Elapsed time  localprocess [14021241] [739937.09:20:03.7176302]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Initialize localprocess [51319244]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Initialize localprocess [45864438]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Start localprocess [51319244] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false rev-parse HEAD] env=[LD_LIBRARY_PATH=/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,XDG_RUNTIME_DIR=/run/user/1000,WPF_LINUX_ATSPI=1,WPF_LINUX_UI_FONT=Noto Sans CJK SC,WPF_LINUX_WIN32_SHIM=/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/libwpfwin32.so,DISPLAY=:481,PATH=/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin;/home/links-dev/uia-testapp/tools/putty,DOTNET_ReadyToRun=0,DOTNET_ROOT=/home/links-dev/fx-private/dotnet,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,HOME=/home/links-dev,LANG=zh_CN.UTF-8,AT_SPI_BUS_ADDRESS=unix:path=/run/user/1000/at-spi/bus,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/home/links-dev/uia-testapp/tools;/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin,git_ssh=/home/links-dev/uia-testapp/tools/putty/plink.exe,]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Completed localprocess [51319244] [999] [] [System.ComponentModel.Win32Exception: An error occurred trying to start process 'bin\git.exe' with working directory '/tmp/stgit'. No such file or directory
+      ]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Elapsed time  localprocess [51319244] [739937.09:20:03.7188909]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Start localprocess [45864438] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false status --porcelain --ignore-submodules=dirty --untracked-files=all] env=[LD_LIBRARY_PATH=/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,XDG_RUNTIME_DIR=/run/user/1000,WPF_LINUX_ATSPI=1,WPF_LINUX_UI_FONT=Noto Sans CJK SC,WPF_LINUX_WIN32_SHIM=/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/libwpfwin32.so,DISPLAY=:481,PATH=/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin;/home/links-dev/uia-testapp/tools/putty,DOTNET_ReadyToRun=0,DOTNET_ROOT=/home/links-dev/fx-private/dotnet,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,HOME=/home/links-dev,LANG=zh_CN.UTF-8,AT_SPI_BUS_ADDRESS=unix:path=/run/user/1000/at-spi/bus,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/home/links-dev/uia-testapp/tools;/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin,git_ssh=/home/links-dev/uia-testapp/tools/putty/plink.exe,]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Completed localprocess [45864438] [999] [] [System.ComponentModel.Win32Exception: An error occurred trying to start process 'bin\git.exe' with working directory '/tmp/stgit'. No such file or directory
+      ]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Elapsed time  localprocess [45864438] [739937.09:20:03.7193779]
+[40m[37mdbug[39m[22m[49m: SourceTree.Analytics.Services.AnalyticsService[0]
+      Launch MAU service [SourceTree.Analytics.Emau.EMauSubmissionService]
+[41m[30mfail[39m[22m[49m: SourceTree.Diagnostics.FailureHandler[0]
+      “current revision”失败，错误代码 -1: System.ComponentModel.Win32Exception: An error occurred trying to start process 'bin\git.exe' with working directory '/tmp/stgit'. No such file or directory
+       (/tmp/stgit)
+[40m[37mdbug[39m[22m[49m: SourceTree.Repo.RepoHandlerGitOld[0]
+      Start for [/tmp/stgit]
+[41m[30mfail[39m[22m[49m: SourceTree.Diagnostics.FailureHandler[0]
+      “git status”失败，错误代码 -1: System.ComponentModel.Win32Exception: An error occurred trying to start process 'bin\git.exe' with working directory '/tmp/stgit'. No such file or directory
+       (/tmp/stgit)
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Initialize localprocess [8106798]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Start localprocess [8106798] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false rev-parse --abbrev-ref HEAD] env=[LD_LIBRARY_PATH=/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,XDG_RUNTIME_DIR=/run/user/1000,WPF_LINUX_ATSPI=1,WPF_LINUX_UI_FONT=Noto Sans CJK SC,WPF_LINUX_WIN32_SHIM=/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/libwpfwin32.so,DISPLAY=:481,PATH=/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin;/home/links-dev/uia-testapp/tools/putty,DOTNET_ReadyToRun=0,DOTNET_ROOT=/home/links-dev/fx-private/dotnet,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,HOME=/home/links-dev,LANG=zh_CN.UTF-8,AT_SPI_BUS_ADDRESS=unix:path=/run/user/1000/at-spi/bus,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/home/links-dev/uia-testapp/tools;/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin,git_ssh=/home/links-dev/uia-testapp/tools/putty/plink.exe,]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Initialize localprocess [30484843]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Completed localprocess [8106798] [999] [] [System.ComponentModel.Win32Exception: An error occurred trying to start process 'bin\git.exe' with working directory '/tmp/stgit'. No such file or directory
+      ]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Start localprocess [30484843] [/tmp/stgit>bin\git.exe flow version] env=[LD_LIBRARY_PATH=/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,XDG_RUNTIME_DIR=/run/user/1000,WPF_LINUX_ATSPI=1,WPF_LINUX_UI_FONT=Noto Sans CJK SC,WPF_LINUX_WIN32_SHIM=/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/libwpfwin32.so,DISPLAY=:481,PATH=/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin;/home/links-dev/uia-testapp/tools/putty,DOTNET_ReadyToRun=0,DOTNET_ROOT=/home/links-dev/fx-private/dotnet,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,HOME=/home/links-dev,LANG=zh_CN.UTF-8,AT_SPI_BUS_ADDRESS=unix:path=/run/user/1000/at-spi/bus,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/home/links-dev/uia-testapp/tools;/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin,git_ssh=/home/links-dev/uia-testapp/tools/putty/plink.exe,]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Elapsed time  localprocess [8106798] [739937.09:20:03.7291691]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Completed localprocess [30484843] [999] [] [System.ComponentModel.Win32Exception: An error occurred trying to start process 'bin\git.exe' with working directory '/tmp/stgit'. No such file or directory
+      ]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Elapsed time  localprocess [30484843] [739937.09:20:03.7294719]
+[41m[30mfail[39m[22m[49m: SourceTree.Repo.RepoHandlerGitOld[0]
+      Unable to get Git-Flow version: System.ComponentModel.Win32Exception: An error occurred trying to start process 'bin\git.exe' with working directory '/tmp/stgit'. No such file or directory
+      
+[40m[37mdbug[39m[22m[49m: SourceTree.Model.Repository[0]
+      Called Checksummary for [/tmp/stgit]
+[40m[37mdbug[39m[22m[49m: SourceTree.Repo.RepoHandlerGitOld[0]
+      Start for [/tmp/stgit]
+[40m[37mdbug[39m[22m[49m: SourceTree.ViewModel.SidebarViewModel[0]
+      Start FetchBranchesTagsRemotes
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Initialize localprocess [4443087]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Start localprocess [4443087] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false rev-parse HEAD] env=[LD_LIBRARY_PATH=/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,XDG_RUNTIME_DIR=/run/user/1000,WPF_LINUX_ATSPI=1,WPF_LINUX_UI_FONT=Noto Sans CJK SC,WPF_LINUX_WIN32_SHIM=/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/libwpfwin32.so,DISPLAY=:481,PATH=/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin;/home/links-dev/uia-testapp/tools/putty,DOTNET_ReadyToRun=0,DOTNET_ROOT=/home/links-dev/fx-private/dotnet,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,HOME=/home/links-dev,LANG=zh_CN.UTF-8,AT_SPI_BUS_ADDRESS=unix:path=/run/user/1000/at-spi/bus,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/home/links-dev/uia-testapp/tools;/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin,git_ssh=/home/links-dev/uia-testapp/tools/putty/plink.exe,]
+[40m[37mdbug[39m[22m[49m: SourceTree.Repo.RepoHandlerGitOld[0]
+      Start for [/tmp/stgit]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Completed localprocess [4443087] [999] [] [System.ComponentModel.Win32Exception: An error occurred trying to start process 'bin\git.exe' with working directory '/tmp/stgit'. No such file or directory
+      ]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Elapsed time  localprocess [4443087] [739937.09:20:03.7405636]
+[40m[37mdbug[39m[22m[49m: SourceTree.Model.Repository[0]
+      Called Checksummary for [/tmp/stgit]
+[41m[30mfail[39m[22m[49m: SourceTree.Diagnostics.FailureHandler[0]
+      “current revision”失败，错误代码 -1: System.ComponentModel.Win32Exception: An error occurred trying to start process 'bin\git.exe' with working directory '/tmp/stgit'. No such file or directory
+       (/tmp/stgit)
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Initialize localprocess [37784329]
+[40m[37mdbug[39m[22m[49m: SourceTree.Accounts.DefaultAccountPersistenceService[0]
+      Load Accounts from [/home/links-dev/.config/Atlassian/SourceTree/accounts.json]
+[40m[37mdbug[39m[22m[49m: SourceTree.Repo.RepoHandlerGitOld[0]
+      Start for [/tmp/stgit]
+[40m[37mdbug[39m[22m[49m: SourceTree.Accounts.DefaultAccountPersistenceService[0]
+      File [/home/links-dev/.config/Atlassian/SourceTree/accounts.json] does not exist.
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Start localprocess [37784329] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false rev-parse --abbrev-ref HEAD] env=[LD_LIBRARY_PATH=/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,XDG_RUNTIME_DIR=/run/user/1000,WPF_LINUX_ATSPI=1,WPF_LINUX_UI_FONT=Noto Sans CJK SC,WPF_LINUX_WIN32_SHIM=/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/libwpfwin32.so,DISPLAY=:481,PATH=/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin;/home/links-dev/uia-testapp/tools/putty,DOTNET_ReadyToRun=0,DOTNET_ROOT=/home/links-dev/fx-private/dotnet,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,HOME=/home/links-dev,LANG=zh_CN.UTF-8,AT_SPI_BUS_ADDRESS=unix:path=/run/user/1000/at-spi/bus,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/home/links-dev/uia-testapp/tools;/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin,git_ssh=/home/links-dev/uia-testapp/tools/putty/plink.exe,]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Completed localprocess [37784329] [999] [] [System.ComponentModel.Win32Exception: An error occurred trying to start process 'bin\git.exe' with working directory '/tmp/stgit'. No such file or directory
+      ]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Elapsed time  localprocess [37784329] [739937.09:20:03.7775379]
+[40m[37mdbug[39m[22m[49m: SourceTree.Repo.RepoHandlerGitOld[0]
+      Start for [/tmp/stgit]
+[40m[37mdbug[39m[22m[49m: SourceTree.Accounts.AccountManager[0]
+      Loaded [0] accounts from [SourceTree.Accounts.DefaultAccountPersistenceService]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Initialize localprocess [5871419]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Start localprocess [5871419] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false rev-parse --abbrev-ref HEAD] env=[LD_LIBRARY_PATH=/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,XDG_RUNTIME_DIR=/run/user/1000,WPF_LINUX_ATSPI=1,WPF_LINUX_UI_FONT=Noto Sans CJK SC,WPF_LINUX_WIN32_SHIM=/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/libwpfwin32.so,DISPLAY=:481,PATH=/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin;/home/links-dev/uia-testapp/tools/putty,DOTNET_ReadyToRun=0,DOTNET_ROOT=/home/links-dev/fx-private/dotnet,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,HOME=/home/links-dev,LANG=zh_CN.UTF-8,AT_SPI_BUS_ADDRESS=unix:path=/run/user/1000/at-spi/bus,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/home/links-dev/uia-testapp/tools;/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin,git_ssh=/home/links-dev/uia-testapp/tools/putty/plink.exe,]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Initialize localprocess [46497064]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Completed localprocess [5871419] [999] [] [System.ComponentModel.Win32Exception: An error occurred trying to start process 'bin\git.exe' with working directory '/tmp/stgit'. No such file or directory
+      ]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Start localprocess [46497064] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false rev-parse HEAD] env=[LD_LIBRARY_PATH=/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,XDG_RUNTIME_DIR=/run/user/1000,WPF_LINUX_ATSPI=1,WPF_LINUX_UI_FONT=Noto Sans CJK SC,WPF_LINUX_WIN32_SHIM=/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/libwpfwin32.so,DISPLAY=:481,PATH=/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin;/home/links-dev/uia-testapp/tools/putty,DOTNET_ReadyToRun=0,DOTNET_ROOT=/home/links-dev/fx-private/dotnet,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,HOME=/home/links-dev,LANG=zh_CN.UTF-8,AT_SPI_BUS_ADDRESS=unix:path=/run/user/1000/at-spi/bus,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/home/links-dev/uia-testapp/tools;/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin,git_ssh=/home/links-dev/uia-testapp/tools/putty/plink.exe,]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Elapsed time  localprocess [5871419] [739937.09:20:03.7914959]
+[40m[37mdbug[39m[22m[49m: SourceTree.Model.Repository[0]
+      Calling Summary for [/tmp/stgit]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Completed localprocess [46497064] [999] [] [System.ComponentModel.Win32Exception: An error occurred trying to start process 'bin\git.exe' with working directory '/tmp/stgit'. No such file or directory
+      ]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Elapsed time  localprocess [46497064] [739937.09:20:03.7920605]
+[40m[37mdbug[39m[22m[49m: SourceTree.Accounts.LegacyAccountPersistenceService[0]
+      Load Accounts from [/home/links-dev/.local/share/Atlassian/SourceTree/hostedaccounts.xml]
+[41m[30mfail[39m[22m[49m: SourceTree.Diagnostics.FailureHandler[0]
+      “current revision”失败，错误代码 -1: System.ComponentModel.Win32Exception: An error occurred trying to start process 'bin\git.exe' with working directory '/tmp/stgit'. No such file or directory
+       (/tmp/stgit)
+[40m[37mdbug[39m[22m[49m: SourceTree.Repo.RepoHandlerGitOld[0]
+      Start for [/tmp/stgit]
+[40m[37mdbug[39m[22m[49m: SourceTree.Repo.RepoHandlerGitOld[0]
+      Start for [/tmp/stgit]
+[40m[37mdbug[39m[22m[49m: SourceTree.Accounts.LegacyAccountPersistenceService[0]
+      File [/home/links-dev/.local/share/Atlassian/SourceTree/hostedaccounts.xml] does not exist.
+[40m[37mdbug[39m[22m[49m: SourceTree.Accounts.AccountManager[0]
+      Loaded [0] accounts from [SourceTree.Accounts.LegacyAccountPersistenceService]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Initialize localprocess [2569844]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Initialize localprocess [12661120]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Start localprocess [2569844] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false config --local --get core.gvfs] env=[LD_LIBRARY_PATH=/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,XDG_RUNTIME_DIR=/run/user/1000,WPF_LINUX_ATSPI=1,WPF_LINUX_UI_FONT=Noto Sans CJK SC,WPF_LINUX_WIN32_SHIM=/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/libwpfwin32.so,DISPLAY=:481,PATH=/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin;/home/links-dev/uia-testapp/tools/putty,DOTNET_ReadyToRun=0,DOTNET_ROOT=/home/links-dev/fx-private/dotnet,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,HOME=/home/links-dev,LANG=zh_CN.UTF-8,AT_SPI_BUS_ADDRESS=unix:path=/run/user/1000/at-spi/bus,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/home/links-dev/uia-testapp/tools;/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin,git_ssh=/home/links-dev/uia-testapp/tools/putty/plink.exe,]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Start localprocess [12661120] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false remote -v] env=[LD_LIBRARY_PATH=/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,XDG_RUNTIME_DIR=/run/user/1000,WPF_LINUX_ATSPI=1,WPF_LINUX_UI_FONT=Noto Sans CJK SC,WPF_LINUX_WIN32_SHIM=/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/libwpfwin32.so,DISPLAY=:481,PATH=/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin;/home/links-dev/uia-testapp/tools/putty,DOTNET_ReadyToRun=0,DOTNET_ROOT=/home/links-dev/fx-private/dotnet,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,HOME=/home/links-dev,LANG=zh_CN.UTF-8,AT_SPI_BUS_ADDRESS=unix:path=/run/user/1000/at-spi/bus,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/home/links-dev/uia-testapp/tools;/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin,git_ssh=/home/links-dev/uia-testapp/tools/putty/plink.exe,]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Completed localprocess [2569844] [999] [] [System.ComponentModel.Win32Exception: An error occurred trying to start process 'bin\git.exe' with working directory '/tmp/stgit'. No such file or directory
+      ]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Elapsed time  localprocess [2569844] [739937.09:20:03.7952525]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Completed localprocess [12661120] [999] [] [System.ComponentModel.Win32Exception: An error occurred trying to start process 'bin\git.exe' with working directory '/tmp/stgit'. No such file or directory
+      ]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Elapsed time  localprocess [12661120] [739937.09:20:03.7953460]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Initialize localprocess [23431800]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Start localprocess [23431800] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false config --local --get core.gvfs] env=[LD_LIBRARY_PATH=/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,XDG_RUNTIME_DIR=/run/user/1000,WPF_LINUX_ATSPI=1,WPF_LINUX_UI_FONT=Noto Sans CJK SC,WPF_LINUX_WIN32_SHIM=/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/libwpfwin32.so,DISPLAY=:481,PATH=/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin;/home/links-dev/uia-testapp/tools/putty,DOTNET_ReadyToRun=0,DOTNET_ROOT=/home/links-dev/fx-private/dotnet,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,HOME=/home/links-dev,LANG=zh_CN.UTF-8,AT_SPI_BUS_ADDRESS=unix:path=/run/user/1000/at-spi/bus,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/home/links-dev/uia-testapp/tools;/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin,git_ssh=/home/links-dev/uia-testapp/tools/putty/plink.exe,]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Completed localprocess [23431800] [999] [] [System.ComponentModel.Win32Exception: An error occurred trying to start process 'bin\git.exe' with working directory '/tmp/stgit'. No such file or directory
+      ]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Elapsed time  localprocess [23431800] [739937.09:20:03.7971296]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Initialize localprocess [61617225]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Start localprocess [61617225] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false status --porcelain --ignore-submodules=dirty --untracked-files=all] env=[LD_LIBRARY_PATH=/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,XDG_RUNTIME_DIR=/run/user/1000,WPF_LINUX_ATSPI=1,WPF_LINUX_UI_FONT=Noto Sans CJK SC,WPF_LINUX_WIN32_SHIM=/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/libwpfwin32.so,DISPLAY=:481,PATH=/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin;/home/links-dev/uia-testapp/tools/putty,DOTNET_ReadyToRun=0,DOTNET_ROOT=/home/links-dev/fx-private/dotnet,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,HOME=/home/links-dev,LANG=zh_CN.UTF-8,AT_SPI_BUS_ADDRESS=unix:path=/run/user/1000/at-spi/bus,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/home/links-dev/uia-testapp/tools;/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin,git_ssh=/home/links-dev/uia-testapp/tools/putty/plink.exe,]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Completed localprocess [61617225] [999] [] [System.ComponentModel.Win32Exception: An error occurred trying to start process 'bin\git.exe' with working directory '/tmp/stgit'. No such file or directory
+      ]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Elapsed time  localprocess [61617225] [739937.09:20:03.8006534]
+[41m[30mfail[39m[22m[49m: SourceTree.Diagnostics.FailureHandler[0]
+      “Summary”失败，错误代码 -1: System.ComponentModel.Win32Exception: An error occurred trying to start process 'bin\git.exe' with working directory '/tmp/stgit'. No such file or directory
+       (/tmp/stgit)
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Initialize localprocess [22683692]
+[40m[37mdbug[39m[22m[49m: SourceTree.Model.Repository[0]
+      UncommittedChanges
+      IsClean:True
+      NumFilesUnknown:0
+      NumFilesMissing:0
+      IsNewBranch:False
+      
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Start localprocess [22683692] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false branch -v --no-abbrev] env=[LD_LIBRARY_PATH=/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,XDG_RUNTIME_DIR=/run/user/1000,WPF_LINUX_ATSPI=1,WPF_LINUX_UI_FONT=Noto Sans CJK SC,WPF_LINUX_WIN32_SHIM=/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/libwpfwin32.so,DISPLAY=:481,PATH=/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin;/home/links-dev/uia-testapp/tools/putty,DOTNET_ReadyToRun=0,DOTNET_ROOT=/home/links-dev/fx-private/dotnet,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,HOME=/home/links-dev,LANG=zh_CN.UTF-8,AT_SPI_BUS_ADDRESS=unix:path=/run/user/1000/at-spi/bus,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/home/links-dev/uia-testapp/tools;/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin,git_ssh=/home/links-dev/uia-testapp/tools/putty/plink.exe,]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Completed localprocess [22683692] [999] [] [System.ComponentModel.Win32Exception: An error occurred trying to start process 'bin\git.exe' with working directory '/tmp/stgit'. No such file or directory
+      ]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Elapsed time  localprocess [22683692] [739937.09:20:03.8027824]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Initialize localprocess [65337010]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Start localprocess [65337010] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false branch -r] env=[LD_LIBRARY_PATH=/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,XDG_RUNTIME_DIR=/run/user/1000,WPF_LINUX_ATSPI=1,WPF_LINUX_UI_FONT=Noto Sans CJK SC,WPF_LINUX_WIN32_SHIM=/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/libwpfwin32.so,DISPLAY=:481,PATH=/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin;/home/links-dev/uia-testapp/tools/putty,DOTNET_ReadyToRun=0,DOTNET_ROOT=/home/links-dev/fx-private/dotnet,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,HOME=/home/links-dev,LANG=zh_CN.UTF-8,AT_SPI_BUS_ADDRESS=unix:path=/run/user/1000/at-spi/bus,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/home/links-dev/uia-testapp/tools;/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin,git_ssh=/home/links-dev/uia-testapp/tools/putty/plink.exe,]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Completed localprocess [65337010] [999] [] [System.ComponentModel.Win32Exception: An error occurred trying to start process 'bin\git.exe' with working directory '/tmp/stgit'. No such file or directory
+      ]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Elapsed time  localprocess [65337010] [739937.09:20:03.8260642]
+[40m[37mdbug[39m[22m[49m: SourceTree.Model.Repository[0]
+      Called Checksummary for [/tmp/stgit]
+[40m[37mdbug[39m[22m[49m: SourceTree.Model.Repository[0]
+      Called Checksummary for [/tmp/stgit]
+[40m[37mdbug[39m[22m[49m: SourceTree.Model.Repository[0]
+      Called Checksummary for [/tmp/stgit]
+[40m[37mdbug[39m[22m[49m: SourceTree.Model.Repository[0]
+      Called Checksummary for [/tmp/stgit]
+[40m[37mdbug[39m[22m[49m: SourceTree.Model.Repository[0]
+      Called Checksummary for [/tmp/stgit]
+[40m[37mdbug[39m[22m[49m: SourceTree.Model.Repository[0]
+      Called Checksummary for [/tmp/stgit]
+[40m[37mdbug[39m[22m[49m: SourceTree.Model.Repository[0]
+      Called Checksummary for [/tmp/stgit]
+[40m[37mdbug[39m[22m[49m: SourceTree.Model.Repository[0]
+      Called Checksummary for [/tmp/stgit]
+[40m[37mdbug[39m[22m[49m: SourceTree.ViewModel.CommitAndFileStatusViewModel[0]
+      Checkbox PushImmediatelyEnabled updating by SummaryUpdated
+[40m[37mdbug[39m[22m[49m: SourceTree.Repo.RepoHandlerGitOld[0]
+      Start for [/tmp/stgit]
+[40m[37mdbug[39m[22m[49m: SourceTree.ViewModel.SidebarViewModel[0]
+      Time elapsed [739937.09:20:03.8334143]
+[40m[37mdbug[39m[22m[49m: SourceTree.ViewModel.SidebarViewModel[0]
+      Sidebar Refresh: Spinner stopped
+[40m[37mdbug[39m[22m[49m: SourceTree.ViewModel.SidebarViewModel[0]
+      Sidebar Refresh: Recurse submodules start
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Initialize localprocess [33786452]
+[40m[37mdbug[39m[22m[49m: SourceTree.Repo.RepoHandlerGitOld[0]
+      Start for [/tmp/stgit]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Start localprocess [33786452] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false remote -v] env=[LD_LIBRARY_PATH=/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,XDG_RUNTIME_DIR=/run/user/1000,WPF_LINUX_ATSPI=1,WPF_LINUX_UI_FONT=Noto Sans CJK SC,WPF_LINUX_WIN32_SHIM=/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/libwpfwin32.so,DISPLAY=:481,PATH=/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin;/home/links-dev/uia-testapp/tools/putty,DOTNET_ReadyToRun=0,DOTNET_ROOT=/home/links-dev/fx-private/dotnet,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,HOME=/home/links-dev,LANG=zh_CN.UTF-8,AT_SPI_BUS_ADDRESS=unix:path=/run/user/1000/at-spi/bus,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/home/links-dev/uia-testapp/tools;/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin,git_ssh=/home/links-dev/uia-testapp/tools/putty/plink.exe,]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Completed localprocess [33786452] [999] [] [System.ComponentModel.Win32Exception: An error occurred trying to start process 'bin\git.exe' with working directory '/tmp/stgit'. No such file or directory
+      ]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Elapsed time  localprocess [33786452] [739937.09:20:03.8341981]
+[40m[37mdbug[39m[22m[49m: SourceTree.Model.Repository[0]
+      Called Checksummary for [/tmp/stgit]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Initialize localprocess [62085016]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Start localprocess [62085016] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false branch -vv] env=[LD_LIBRARY_PATH=/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,XDG_RUNTIME_DIR=/run/user/1000,WPF_LINUX_ATSPI=1,WPF_LINUX_UI_FONT=Noto Sans CJK SC,WPF_LINUX_WIN32_SHIM=/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/libwpfwin32.so,DISPLAY=:481,PATH=/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin;/home/links-dev/uia-testapp/tools/putty,DOTNET_ReadyToRun=0,DOTNET_ROOT=/home/links-dev/fx-private/dotnet,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,HOME=/home/links-dev,LANG=zh_CN.UTF-8,AT_SPI_BUS_ADDRESS=unix:path=/run/user/1000/at-spi/bus,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/home/links-dev/uia-testapp/tools;/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin,git_ssh=/home/links-dev/uia-testapp/tools/putty/plink.exe,]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Completed localprocess [62085016] [999] [] [System.ComponentModel.Win32Exception: An error occurred trying to start process 'bin\git.exe' with working directory '/tmp/stgit'. No such file or directory
+      ]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Elapsed time  localprocess [62085016] [739937.09:20:03.8351251]
+[40m[37mdbug[39m[22m[49m: SourceTree.Repo.RepoHandlerGitOld[0]
+      Start for [/tmp/stgit]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Initialize localprocess [60747511]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Start localprocess [60747511] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false rev-parse --abbrev-ref HEAD] env=[LD_LIBRARY_PATH=/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,XDG_RUNTIME_DIR=/run/user/1000,WPF_LINUX_ATSPI=1,WPF_LINUX_UI_FONT=Noto Sans CJK SC,WPF_LINUX_WIN32_SHIM=/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/libwpfwin32.so,DISPLAY=:481,PATH=/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin;/home/links-dev/uia-testapp/tools/putty,DOTNET_ReadyToRun=0,DOTNET_ROOT=/home/links-dev/fx-private/dotnet,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,HOME=/home/links-dev,LANG=zh_CN.UTF-8,AT_SPI_BUS_ADDRESS=unix:path=/run/user/1000/at-spi/bus,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/home/links-dev/uia-testapp/tools;/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin,git_ssh=/home/links-dev/uia-testapp/tools/putty/plink.exe,]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Completed localprocess [60747511] [999] [] [System.ComponentModel.Win32Exception: An error occurred trying to start process 'bin\git.exe' with working directory '/tmp/stgit'. No such file or directory
+      ]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Elapsed time  localprocess [60747511] [739937.09:20:03.8372780]
+[40m[37mdbug[39m[22m[49m: SourceTree.Model.Repository[0]
+      Called Checksummary for [/tmp/stgit]
+[40m[37mdbug[39m[22m[49m: SourceTree.Model.Repository[0]
+      Called Checksummary for [/tmp/stgit]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Initialize localprocess [20288947]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Start localprocess [20288947] [/tmp/>bin\git.exe lfs version] env=[LD_LIBRARY_PATH=/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,XDG_RUNTIME_DIR=/run/user/1000,WPF_LINUX_ATSPI=1,WPF_LINUX_UI_FONT=Noto Sans CJK SC,WPF_LINUX_WIN32_SHIM=/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/libwpfwin32.so,DISPLAY=:481,PATH=/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin;/home/links-dev/uia-testapp/tools/putty,DOTNET_ReadyToRun=0,DOTNET_ROOT=/home/links-dev/fx-private/dotnet,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,HOME=/home/links-dev,LANG=zh_CN.UTF-8,AT_SPI_BUS_ADDRESS=unix:path=/run/user/1000/at-spi/bus,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/home/links-dev/uia-testapp/tools;/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin,git_ssh=/home/links-dev/uia-testapp/tools/putty/plink.exe,]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Completed localprocess [20288947] [999] [] [System.ComponentModel.Win32Exception: An error occurred trying to start process 'bin\git.exe' with working directory '/tmp/'. No such file or directory
+      ]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Elapsed time  localprocess [20288947] [739937.09:20:03.8634868]
+[41m[30mfail[39m[22m[49m: SourceTree.Repo.RepoHandlerGitOld[0]
+      Unable to get Git-Lfs version: System.ComponentModel.Win32Exception: An error occurred trying to start process 'bin\git.exe' with working directory '/tmp/'. No such file or directory
+      
+[40m[37mdbug[39m[22m[49m: SourceTree.Analytics.Services.AnalyticsService[0]
+      POST Interaction submission: {"batch":[{"messageId":"15da9c17-7c37-4cb8-ab44-70c6f82988d8","anonymousId":"ed1316bc-05e7-4130-9708-d05c3875dae9","userId":"00000000-0000-0000-0000-000000000000","timestamp":"2026-11-18T09:20:03.8006198+08:00","type":"track","event":"repository opened","properties":{"userIdType":"UUID","tenantIdType":"none","eventType":"track","env":"prod","product":"sourcetree","origin":"desktop","version":"3.4.15.0","source":"repositoryScreen","actionSubject":"repository","action":"opened","platform":"windows","attributes":{"scmProvider":"Others"}}}],"sentAt":"2026-11-18T09:20:03.8837938+08:00","context":{"library":{"name":"analytics-sourcetree-net","version":"3.4.15"},"userAgent":" SourcetreeForWindows/3.4.15","locale":"zh-CN","timezone":null}}
+[40m[37mdbug[39m[22m[49m: SourceTree.Analytics.Services.AnalyticsService[0]
+      POST Interaction submission success
+[40m[37mdbug[39m[22m[49m: SourceTree.View.CommitAndFileStatusView[0]
+      Attempt to load Custom Dictionary
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.SpellChecker[0]
+      Attempt to get [/home/links-dev/.local/share/Atlassian/SourceTree/dictionary.lex]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.SpellChecker[0]
+      Got [/home/links-dev/.local/share/Atlassian/SourceTree/dictionary.lex]
+[40m[37mdbug[39m[22m[49m: SourceTree.View.CommitAndFileStatusView[0]
+      Loaded Custom Dictionary [/home/links-dev/.local/share/Atlassian/SourceTree/dictionary.lex]
+[40m[37mdbug[39m[22m[49m: SourceTree.View.CommitAndFileStatusView[0]
+      Attempt to add Custom Dictionary [/home/links-dev/.local/share/Atlassian/SourceTree/dictionary.lex]
+[40m[37mdbug[39m[22m[49m: SourceTree.View.CommitAndFileStatusView[0]
+      Added Custom Dictionary [/home/links-dev/.local/share/Atlassian/SourceTree/dictionary.lex]
+[40m[37mdbug[39m[22m[49m: SourceTree.Analytics.Emau.EMauSubmissionService[0]
+      Launch submission service?
+[40m[37mdbug[39m[22m[49m: SourceTree.Analytics.Emau.EMauSubmissionService[0]
+      Launching submission service
+[40m[37mdbug[39m[22m[49m: SourceTree.Analytics.Emau.EMauSubmissionService[0]
+      Skipping MAU time actual interval = [-00:51:59.8853949] against required interval [01:00:00]
+[40m[37mdbug[39m[22m[49m: SourceTree.Analytics.Emau.EMauSubmissionService[0]
+      Rescheduled MAU submission check for [00:00:02] from now
+[40m[37mdbug[39m[22m[49m: SourceTree.Configuration.DefaultConfigurationManager[0]
+      Saved settings
+[40m[37mdbug[39m[22m[49m: SourceTree.Analytics.Emau.EMauSubmissionService[0]
+      Skipping MAU time actual interval = [-00:51:57.8842839] against required interval [01:00:00]
+[40m[37mdbug[39m[22m[49m: SourceTree.Analytics.Emau.EMauSubmissionService[0]
+      Rescheduled MAU submission check for [00:00:02] from now
+[40m[37mdbug[39m[22m[49m: SourceTree.Configuration.DefaultConfigurationManager[0]
+      Saved settings
+[40m[37mdbug[39m[22m[49m: SourceTree.Repo.RepoHandlerGitOld[0]
+      Start for [/tmp/stgit]
+[40m[37mdbug[39m[22m[49m: SourceTree.Repo.RepoHandlerGitOld[0]
+      Start for [/tmp/stgit]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Initialize localprocess [61345515]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Start localprocess [61345515] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false config --local --get core.gvfs] env=[LD_LIBRARY_PATH=/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,XDG_RUNTIME_DIR=/run/user/1000,WPF_LINUX_ATSPI=1,WPF_LINUX_UI_FONT=Noto Sans CJK SC,WPF_LINUX_WIN32_SHIM=/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/libwpfwin32.so,DISPLAY=:481,PATH=/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin;/home/links-dev/uia-testapp/tools/putty,DOTNET_ReadyToRun=0,DOTNET_ROOT=/home/links-dev/fx-private/dotnet,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,HOME=/home/links-dev,LANG=zh_CN.UTF-8,AT_SPI_BUS_ADDRESS=unix:path=/run/user/1000/at-spi/bus,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/home/links-dev/uia-testapp/tools;/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin,git_ssh=/home/links-dev/uia-testapp/tools/putty/plink.exe,]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Completed localprocess [61345515] [999] [] [System.ComponentModel.Win32Exception: An error occurred trying to start process 'bin\git.exe' with working directory '/tmp/stgit'. No such file or directory
+      ]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Elapsed time  localprocess [61345515] [739937.09:20:15.1791331]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Initialize localprocess [33829786]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Start localprocess [33829786] [/tmp/stgit>bin\git.exe --no-pager -c color.branch=false -c color.diff=false -c color.status=false -c diff.mnemonicprefix=false -c core.quotepath=false status --porcelain --ignore-submodules=dirty --untracked-files=all] env=[LD_LIBRARY_PATH=/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/native:/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11:,XDG_RUNTIME_DIR=/run/user/1000,WPF_LINUX_ATSPI=1,WPF_LINUX_UI_FONT=Noto Sans CJK SC,WPF_LINUX_WIN32_SHIM=/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/libwpfwin32.so,DISPLAY=:481,PATH=/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin;/home/links-dev/uia-testapp/tools/putty,DOTNET_ReadyToRun=0,DOTNET_ROOT=/home/links-dev/fx-private/dotnet,DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,HOME=/home/links-dev,LANG=zh_CN.UTF-8,AT_SPI_BUS_ADDRESS=unix:path=/run/user/1000/at-spi/bus,PLINK_PROTOCOL=ssh,path=/home/links-dev/.local/share/Atlassian/SourceTree/git_extras;/home/links-dev/.local/share/Atlassian/SourceTree/gitflow_local/gitflow;bin;bin;;/home/links-dev/uia-testapp/tools;/home/links-dev/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin,git_ssh=/home/links-dev/uia-testapp/tools/putty/plink.exe,]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Completed localprocess [33829786] [999] [] [System.ComponentModel.Win32Exception: An error occurred trying to start process 'bin\git.exe' with working directory '/tmp/stgit'. No such file or directory
+      ]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoProcess[0]
+      Elapsed time  localprocess [33829786] [739937.09:20:15.1800838]
+[40m[37mdbug[39m[22m[49m: SourceTree.Analytics.Emau.EMauSubmissionService[0]
+      Skipping MAU time actual interval = [-00:51:55.8831851] against required interval [01:00:00]
+[40m[37mdbug[39m[22m[49m: SourceTree.Analytics.Emau.EMauSubmissionService[0]
+      Rescheduled MAU submission check for [00:00:02] from now
+[40m[37mdbug[39m[22m[49m: SourceTree.Configuration.DefaultConfigurationManager[0]
+      Saved settings
+[40m[37mdbug[39m[22m[49m: SourceTree.Analytics.Emau.EMauSubmissionService[0]
+      Skipping MAU time actual interval = [-00:51:53.8829692] against required interval [01:00:00]
+[40m[37mdbug[39m[22m[49m: SourceTree.Analytics.Emau.EMauSubmissionService[0]
+      Rescheduled MAU submission check for [00:00:02] from now
+[40m[37mdbug[39m[22m[49m: SourceTree.Configuration.DefaultConfigurationManager[0]
+      Saved settings
+[40m[37mdbug[39m[22m[49m: SourceTree.Analytics.Emau.EMauSubmissionService[0]
+      Skipping MAU time actual interval = [-00:51:51.8767850] against required interval [01:00:00]
+[40m[37mdbug[39m[22m[49m: SourceTree.Analytics.Emau.EMauSubmissionService[0]
+      Rescheduled MAU submission check for [00:00:02] from now
+[40m[37mdbug[39m[22m[49m: SourceTree.Configuration.DefaultConfigurationManager[0]
+      Saved settings
+[40m[37mdbug[39m[22m[49m: SourceTree.Analytics.Emau.EMauSubmissionService[0]
+      Skipping MAU time actual interval = [-00:51:49.8787261] against required interval [01:00:00]
+[40m[37mdbug[39m[22m[49m: SourceTree.Analytics.Emau.EMauSubmissionService[0]
+      Rescheduled MAU submission check for [00:00:02] from now
+[40m[37mdbug[39m[22m[49m: SourceTree.Configuration.DefaultConfigurationManager[0]
+      Saved settings
+[40m[37mdbug[39m[22m[49m: SourceTree.Analytics.Emau.EMauSubmissionService[0]
+      Skipping MAU time actual interval = [-00:51:47.8781871] against required interval [01:00:00]
+[40m[37mdbug[39m[22m[49m: SourceTree.Analytics.Emau.EMauSubmissionService[0]
+      Rescheduled MAU submission check for [00:00:02] from now
+[40m[37mdbug[39m[22m[49m: SourceTree.Configuration.DefaultConfigurationManager[0]
+      Saved settings
+[40m[37mdbug[39m[22m[49m: SourceTree.Analytics.Emau.EMauSubmissionService[0]
+      Skipping MAU time actual interval = [-00:51:45.8777312] against required interval [01:00:00]
+[40m[37mdbug[39m[22m[49m: SourceTree.Analytics.Emau.EMauSubmissionService[0]
+      Rescheduled MAU submission check for [00:00:02] from now
+[40m[37mdbug[39m[22m[49m: SourceTree.Configuration.DefaultConfigurationManager[0]
+      Saved settings
+[40m[37mdbug[39m[22m[49m: SourceTree.Analytics.Emau.EMauSubmissionService[0]
+      Skipping MAU time actual interval = [-00:51:43.8771391] against required interval [01:00:00]
+[40m[37mdbug[39m[22m[49m: SourceTree.Analytics.Emau.EMauSubmissionService[0]
+      Rescheduled MAU submission check for [00:00:02] from now
+[40m[37mdbug[39m[22m[49m: SourceTree.Configuration.DefaultConfigurationManager[0]
+      Saved settings
+[40m[37mdbug[39m[22m[49m: SourceTree.Analytics.Emau.EMauSubmissionService[0]
+      Skipping MAU time actual interval = [-00:51:41.8768250] against required interval [01:00:00]
+[40m[37mdbug[39m[22m[49m: SourceTree.Analytics.Emau.EMauSubmissionService[0]
+      Rescheduled MAU submission check for [00:00:02] from now
+[40m[37mdbug[39m[22m[49m: SourceTree.Configuration.DefaultConfigurationManager[0]
+      Saved settings
+slf4net: Error initializing LoggerFactory.  Defaulting to no-operation (NOP) logger implementation.
+
+Application information:
+    Application domain: Sourcetree
+    Application path: /home/links-dev/uia-testapp/
+    Machine name: linksdev-VirtualBox
+
+Exception information:
+    Exception type: MissingMethodException
+    Exception message: Method not found: 'System.String System.AppDomainSetup.get_ConfigurationFile()'.
+
+   at slf4net.log4net.XmlConfiguratorHelper.Configure()
+   at slf4net.log4net.Log4netLoggerFactory.Init(String factoryData)
+   at slf4net.Resolvers.AppConfigFactoryResolver.CreateFactoryInstance(FactoryConfigurationElement factoryConfiguration)
+   at slf4net.Resolvers.AppConfigFactoryResolver.ReadConfiguration(SlfConfigurationSection configSection)
+   at slf4net.Resolvers.AppConfigFactoryResolver.LoadConfiguration()
+   at slf4net.Resolvers.AppConfigFactoryResolver..ctor(String sectionName)
+   at slf4net.Resolvers.AppConfigFactoryResolver..ctor()
+   at slf4net.LoggerFactory.PerformInitialization()
+[40m[37mdbug[39m[22m[49m: SourceTree.Model.Repository[0]
+      Called Checksummary for [/tmp/stgit]
+[41m[30mfail[39m[22m[49m: Sourcetree.Installer.Squirrel.Utils.UpdateHelper[0]
+      Unable to locate [/home/links-dev/uia-testapp/tools/Squirrel.exe]
+[40m[37mdbug[39m[22m[49m: SourceTree.Analytics.Emau.EMauSubmissionService[0]
+      Skipping MAU time actual interval = [-00:51:39.8764418] against required interval [01:00:00]
+[40m[37mdbug[39m[22m[49m: SourceTree.Analytics.Emau.EMauSubmissionService[0]
+      Rescheduled MAU submission check for [00:00:02] from now
+[40m[37mdbug[39m[22m[49m: SourceTree.Configuration.DefaultConfigurationManager[0]
+      Saved settings
+[40m[37mdbug[39m[22m[49m: SourceTree.ViewModel.RepoTabViewModel[0]
+      CustomSettings. Saving config...
+[40m[37mdbug[39m[22m[49m: SourceTree.Model.Repository[0]
+      CustomSettings. Repo name: stgit
+[40m[37mdbug[39m[22m[49m: SourceTree.Model.Repository[0]
+      CustomSettings: AutoRefresh:True; AutoRefreshRemotes:True; CommitTextLinks:0; DraftCommitMsg:; IncomingSavedCount:0; LastCheckedRemotes:2026/11/18 09:20:03; LastUsedView:FileStatus; LogBranchFilterIndex:0; OutgoingSavedCount:0; RemoteProjectLinks:0; SidebarExpandedItems:1; SidebarWidth:210; SubtreeLinks:0
+[40m[37mdbug[39m[22m[49m: SourceTree.Model.Repository[0]
+      CustomSettings. Saved.
+[40m[37mdbug[39m[22m[49m: SourceTree.Repo.RepoHandlerBase[0]
+      Ignoring file changes to [.git/]
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoWatcher[0]
+      RepoMonitor: ignoring '/tmp/stgit/.git/sourcetreeconfig.json'
+[40m[37mdbug[39m[22m[49m: SourceTree.Utils.RepoWatcher[0]
+      RepoMonitor: ignoring '/tmp/stgit/.git/sourcetreeconfig.json'
+[40m[37mdbug[39m[22m[49m: SourceTree.Configuration.DefaultConfigurationManager[0]
+      Saved settings
+[40m[37mdbug[39m[22m[49m: SourceTree.Analytics.Emau.EMauSubmissionService[0]
+      Stop submission

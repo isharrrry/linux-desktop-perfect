@@ -337,6 +337,15 @@ if (has('uia')) {
     process.exit(1);
   }
   tree = JSON.parse(fs.readFileSync(treePath, 'utf8'));
+  // 【2026-11-30】钩子导出失败时写的是 `{"error":"timeout: MainWindow 未在 60 s 内出现"}`（SCR-07 现场）。
+  //   原来这里直接往下走 `tree.nodes.map` ⇒ TypeError 崩掉、**一条读数都不落**，
+  //   上层只能靠"有没有读数"猜，最后被 fake 源顶成 DEGRADED —— 失败现场丢失。
+  //   现在把 error 当成 not_implemented 如实落一条读数（FAIL，不是静默）。
+  if (tree.error || !Array.isArray(tree.nodes)) {
+    const file = writeReadout('FAIL', [{ kind: 'not_implemented', detail: `真树未导出：${tree.error || '树里没有 nodes'}` }], { nodes: [] }, 'uia');
+    console.log(`snapshot --uia: 真树未导出，读数 FAIL：${path.relative(ROOT, file)}`);
+    process.exit(1);
+  }
 }
 
 if (has('live')) {

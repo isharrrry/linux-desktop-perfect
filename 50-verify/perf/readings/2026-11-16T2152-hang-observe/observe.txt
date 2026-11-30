@@ -1,0 +1,46 @@
+== observe ts ==
+2026-11-16T21:38:12+08:00
+== proc 316351 ==
+    PID     ELAPSED     TIME %CPU STAT WCHAN                    CMD
+ 316351    01:25:20 02:29:27  175 Sl+  do_poll.constprop.0      /home/links-dev/.local/share/ldp/dotnet/dotnet SourceTree.exe
+== threads ==
+    TID STAT WCHAN                    %CPU COMMAND
+ 316351 Sl+  do_poll.constprop.0      53.4 dotnet
+ 316389 Sl+  do_poll.constprop.0       0.0 .NET SynchManag
+ 316390 Sl+  do_poll.constprop.0       0.3 .NET EventPipe
+ 316391 Sl+  wait_for_partner          0.0 .NET DebugPipe
+ 316392 Sl+  futex_wait_queue          0.0 .NET Debugger
+ 316393 Sl+  futex_wait_queue          0.0 .NET Finalizer
+ 316395 Sl+  futex_wait_queue          0.0 Console logger 
+ 316396 Sl+  pipe_read                 0.0 .NET SigHandler
+ 316398 Sl+  futex_wait_queue          0.0 .NET Timer
+ 316399 Sl+  futex_wait_queue          0.0 dotnet
+ 316400 Sl+  wait_woken                0.0 .NET File Watch
+ 316403 Sl+  futex_wait_queue          0.0 .NET TP Gate
+ 316412 Rl+  -                        60.3 dotnet
+== window geometry ==
+wid=52428808
+WINDOW=52428808
+X=384
+Y=120
+WIDTH=1090
+HEIGHT=733
+SCREEN=0
+== popup 0x3200050 ==
+  Absolute upper-left X:  623
+  Absolute upper-left Y:  524
+  Width: 65
+  Height: 24
+  Visual Class: TrueColor
+  Class: InputOutput
+  Map State: IsViewable
+  Override Redirect State: yes
+_NET_WM_WINDOW_TYPE(ATOM) = _NET_WM_WINDOW_TYPE_NORMAL
+WM_CLASS(STRING) = "HwndWrapper[Sourcetree;;fc1d9e5e-e420-4e78-b717-01d08cfae336]", "HwndWrapper[Sourcetree;;fc1d9e5e-e420-4e78-b717-01d08cfae336]"
+== 6s capture: frames=119 changed_frames=2 first_change=(5953.8, 179324) ==
+== sourcetree.log tail ==
+2026-11-16T21:23:57: LogHost: Initializing to normal mode
+2026-11-16T21:24:51: LogHost: Initializing to normal mode
+2026-11-16T21:34:57: LogHost: Initializing to normal mode
+2026-11-16T21:36:23: LogHost: Initializing to normal mode
+2026-11-16T21:37:25: LogHost: Initializing to normal mode

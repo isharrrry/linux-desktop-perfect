@@ -1,0 +1,146 @@
+{
+  "kind": "pm0112-toolbar-accept",
+  "version": 2,
+  "mode": "auto",
+  "display": ":10",
+  "pid": 458028,
+  "wid": 52428808,
+  "geo": {
+    "WINDOW": 52428808,
+    "X": 192,
+    "Y": 120,
+    "WIDTH": 600,
+    "HEIGHT": 518,
+    "SCREEN": 0
+  },
+  "band": {
+    "y0": 95,
+    "y1": 107,
+    "x0": 17,
+    "x1": 43,
+    "source": "auto-textblock"
+  },
+  "thresholds": {
+    "clear_min_max": 150,
+    "r_clear": 0.5,
+    "r_faded": 0.2,
+    "wait_s": 2.0,
+    "settle_s": 0.6,
+    "ae_fail_aux": 200,
+    "min_conclusive": 8,
+    "min_tooltip": 8,
+    "frame_bytes": 4977613,
+    "calibration": {
+      "requested": 3,
+      "deltas": [
+        4978649,
+        4977822,
+        4977613
+      ],
+      "frame_bytes": 4977613
+    }
+  },
+  "hover_xy": [
+    452,
+    426
+  ],
+  "neutral_xy": [
+    3067,
+    1915
+  ],
+  "min_base": 66,
+  "cycles_done": 10,
+  "cycles_target": 10,
+  "cycles_failed": 10,
+  "cycles_faded": 1,
+  "cycles_grey": 0,
+  "cycles_conclusive": 1,
+  "cycles_tooltip": 1,
+  "per_cycle": [
+    {
+      "cycle": 1,
+      "min_base": 66,
+      "min_hover": 66,
+      "min_after": 242,
+      "r_hover": 1.0,
+      "r_after": 0.069,
+      "class_hover": "CLEAR",
+      "class_after": "FADED",
+      "ae_hover": 0,
+      "ae_after": 176,
+      "tooltip_seen": true,
+      "render_evidence": true,
+      "d_wchar": 13733965,
+      "d_syscw": 445,
+      "census_growth": false,
+      "conclusive": true,
+      "fail": [
+        "stuck-faded-after-move"
+      ]
+    },
+    {
+      "cycle": 2,
+      "fail": [
+        "baseline-not-clear"
+      ],
+      "min_base": 242
+    },
+    {
+      "cycle": 3,
+      "fail": [
+        "baseline-not-clear"
+      ],
+      "min_base": 242
+    },
+    {
+      "cycle": 4,
+      "fail": [
+        "baseline-not-clear"
+      ],
+      "min_base": 242
+    },
+    {
+      "cycle": 5,
+      "fail": [
+        "baseline-not-clear"
+      ],
+      "min_base": 242
+    },
+    {
+      "cycle": 6,
+      "fail": [
+        "baseline-not-clear"
+      ],
+      "min_base": 242
+    },
+    {
+      "cycle": 7,
+      "fail": [
+        "baseline-not-clear"
+      ],
+      "min_base": 242
+    },
+    {
+      "cycle": 8,
+      "fail": [
+        "baseline-not-clear"
+      ],
+      "min_base": 242
+    },
+    {
+      "cycle": 9,
+      "fail": [
+        "baseline-not-clear"
+      ],
+      "min_base": 242
+    },
+    {
+      "cycle": 10,
+      "fail": [
+        "baseline-not-clear"
+      ],
+      "min_base": 242
+    }
+  ],
+  "verdict": "FAIL"
+}

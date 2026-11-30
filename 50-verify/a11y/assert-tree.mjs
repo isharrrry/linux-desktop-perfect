@@ -35,12 +35,26 @@ if (self.status !== 0) {
 
 // ②取树并 diff：优先真 UIA 树（--uia，DOTNET_STARTUP_HOOKS 挂 LdpA11y），
 //    真树不可用（未安装/未实现）时才回落 fake 源 —— 回落的判定必须是 DEGRADED，不是 PASS。
+//
+// 【读数保真 / 2026-11-30】真树读数必须在**回落 fake 之前**取：
+//   fake 桩件是拿期望文件回话的（永远 PASS），先回落再取 `latestReadout` 会把真树的
+//   FAIL（SCR-02/03/04/05 实测 12/12/27/3 处结构差异）整条盖成 DEGRADED，
+//   结构差异数在最新读数里**完全不可见** —— 与 08 §1.5「verdict 不许自证」相反。
+//   现在：真树给了 PASS/FAIL 就采信；只有「没拿到真树」（not_implemented / 空的 error 树）才回落。
 const uia = spawnSync('node', [snapshot, '--uia', '--scr', scr], { encoding: 'utf8', timeout: 300000 });
-const useUia = uia.status === 0;
+const uiaReadout = latestReadout('ACC-027');
+const uiaData = uiaReadout?.data;
+const uiaForThisScr = !!uiaData && uiaData.env?.scr === scr;
+const uiaNoTree = (uiaData?.diff || []).some((d) => d && d.kind === 'not_implemented');
+const useUia = uiaForThisScr && !uiaNoTree && (uiaData.verdict === 'PASS' || uiaData.verdict === 'FAIL');
 if (!useUia) {
   spawnSync('node', [snapshot, '--fake', '--scr', scr], { encoding: 'utf8', timeout: 180000 });
 }
-const after = latestReadout('ACC-027');
+const after = useUia ? uiaReadout : latestReadout('ACC-027');
+// 真树没拿到时的现场（SCR-07 实测：钩子写出 {"error":"timeout: MainWindow 未在 60 s 内出现"}）
+const uiaFailNote = useUia
+  ? null
+  : `真树未导出：${(uiaData?.diff || []).map((d) => (typeof d === 'string' ? d : d.detail || JSON.stringify(d)))[0] || '无读数'}`;
 const env = {
   scr,
   selftest: selfLine,
@@ -50,6 +64,10 @@ const env = {
   bounds_diff: (after?.data?.bounds_diff || []).length,
   extra_nodes: (after?.data?.extra_nodes || []).length,
   session_limited: (after?.data?.session_limited || []).length,
+  // 每屏的结构差异总数与 missing_node 数：验收要求「7 屏逐屏数字」，直接写进读数
+  structural_diffs: useUia ? (uiaData.diff || []).length : null,
+  missing_node: useUia ? (uiaData.diff || []).filter((d) => d && d.kind === 'missing_node').length : null,
+  ...(uiaFailNote ? { uia_error: uiaFailNote } : {}),
 };
 // ③判定：DEGRADED 不算通过
 // 真 UIA 树：PASS/FAIL 直接采信；fake 源：结构通路通过也只能判 DEGRADED（08 §1.5）
@@ -61,8 +79,10 @@ finish({
   acc: 'ACC-027', started, env,
   expectRef: 'ACC-027：节点 role/name/states/actions/relations/child_count 与期望一致',
   verdict,
-  degrade: verdict === 'DEGRADED' ? 'fake 源只验结构数据通路；真桥（MOD-81）未实现（08 §1.5：DEGRADED≠PASS）' : 'none',
+  degrade: verdict === 'DEGRADED'
+    ? `fake 源只验结构数据通路；真树未拿到（08 §1.5：DEGRADED≠PASS）${uiaFailNote ? `——${uiaFailNote}` : ''}`
+    : 'none',
   diff: verdict === 'DEGRADED' || verdict === 'SKIP'
-    ? [`snapshot 读数：${after?.file || '无'}`]
+    ? [uiaFailNote || '真树未拿到，回落 fake 源', `snapshot 读数：${after?.file || '无'}`]
     : [...diffs.slice(0, 5), `snapshot 读数：${after?.file || '无'}`],
 });

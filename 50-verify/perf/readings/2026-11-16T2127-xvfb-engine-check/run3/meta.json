@@ -1,0 +1,68 @@
+{
+  "tool": "rdp-lag-bench.py",
+  "version": "1.0",
+  "display": ":99",
+  "window_name": "RdpLagFixture",
+  "region": {
+    "x": 190,
+    "y": 100,
+    "w": 900,
+    "h": 600
+  },
+  "scale": 2,
+  "min_changed_px": 120,
+  "expected_inputs": 8,
+  "received_inputs": 0,
+  "extra_inputs": 0,
+  "frame_count": 2444,
+  "avg_frame_ms": 16.4,
+  "started_at": "2026-11-16T21:27:42+08:00",
+  "elapsed_s": 40.01,
+  "reasons": [
+    "达到 --max-seconds=40.0 仍未收齐 8 个输入（实收 0）",
+    "只收到 0/8 个输入事件"
+  ],
+  "steps": [
+    {
+      "idx": 1,
+      "name": "全屏",
+      "class": "ui"
+    },
+    {
+      "idx": 2,
+      "name": "进入项目 tab",
+      "class": "ui"
+    },
+    {
+      "idx": 3,
+      "name": "进入 history",
+      "class": "ui"
+    },
+    {
+      "idx": 4,
+      "name": "进入 commit",
+      "class": "ui"
+    },
+    {
+      "idx": 5,
+      "name": "暂存所有",
+      "class": "data"
+    },
+    {
+      "idx": 6,
+      "name": "点第一个暂存项",
+      "class": "ui"
+    },
+    {
+      "idx": 7,
+      "name": "取消所有暂存",
+      "class": "data"
+    },
+    {
+      "idx": 8,
+      "name": "关窗口",
+      "class": "ui"
+    }
+  ],
+  "reader_error": null
+}

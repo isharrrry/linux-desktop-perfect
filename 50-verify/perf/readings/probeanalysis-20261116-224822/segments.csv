@@ -1,0 +1,3 @@
+segment,frames,fps,dt_p50_ms,dt_p95_ms,window_s,main_cpu_pct,main_ms_per_frame
+A,34,3.3,301.55,342.78,9.647,93.02,281.89
+B,33,3.25,307.94,356.74,9.634,92.45,284.45

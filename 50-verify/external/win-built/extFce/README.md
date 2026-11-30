@@ -19,7 +19,7 @@
 | `ExtFce.dll` (9216 B) | Windows 上编译的托管程序集 |
 | `ExtFce.deps.json` (412) / `ExtFce.runtimeconfig.json` (519) | 依赖与框架引用 |
 | `run.log` (196 行) | Linux 上运行的完整 stderr（含全部 `=== FCE:` 块）|
-| `shot.png` (859 B) | 运行中的截图（窗口与 6 个控件布局正确）|
+| `shot.png` (859 B) | 运行中的截图（窗口与 6 个控件布局正确）；**该 PNG 已移出公开仓**：全图读数 800x600 / 4 色 / 859 B / sha8 9fb5b909，读数登记见[证据说明](../../../evidence/README.md) |
 
 ## 🎯 结论：4 个 `NotImplementedException` 的来源
 

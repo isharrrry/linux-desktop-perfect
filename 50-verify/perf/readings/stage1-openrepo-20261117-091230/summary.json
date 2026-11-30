@@ -1,0 +1,29 @@
+{
+  "kind": "stage1-openrepo-verify",
+  "probe_log": "/tmp/dnprobe2.log",
+  "app_log": "/tmp/stage1-relaunch.log",
+  "checks": [
+    {
+      "check": "probe-log-exists",
+      "pass": true,
+      "detail": "取最后一条 init 之后 11 行（init 行号 6）"
+    },
+    {
+      "check": "probe-sequence",
+      "pass": true,
+      "detail": "indices dump1/OpenRepo/items2/dump2/done = [3, 4, 6, 9, 10]"
+    },
+    {
+      "check": "dragablz-items",
+      "pass": true,
+      "detail": "在 DRAGABLZITEMS=2 与 dump2 之间找到 2 条 RepoTabViewModel；anim/rt 合规=True"
+    },
+    {
+      "check": "app-log-no-crash",
+      "pass": true,
+      "detail": "{'RenderTransform.ScaleX': 0, 'KeyNotFoundException': 0, 'application is terminating': 0}"
+    }
+  ],
+  "verdict": "PASS",
+  "judged_at": "2026-11-17T09:12:30+08:00"
+}

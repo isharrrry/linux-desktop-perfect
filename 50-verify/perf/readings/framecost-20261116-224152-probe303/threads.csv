@@ -1,0 +1,33 @@
+tid,comm,wchan,cpu_pct,syscr_s
+385396,dotnet,0,96.25,9.6
+385400,.NET EventPipe,do_poll.constprop.0,29.45,0.0
+385420,.NET Finalizer,futex_wait_queue,0.17,0.0
+385417,.NET TP Worker,futex_wait_queue,0.05,0.0
+385404,.NET Tiered Com,futex_wait_queue,0.03,0.0
+385419,dotnet,do_poll.constprop.0,0.03,2.4
+385478,.NET System Eve,do_poll.constprop.0,0.03,1.8
+385405,Console logger,futex_wait_queue,0.02,0.0
+385407,.NET Timer,futex_wait_queue,0.01,0.0
+385411,.NET TP Gate,futex_wait_queue,0.01,0.0
+385493,.NET TP Worker,futex_wait_queue,0.01,0.0
+385399,.NET SynchManag,do_poll.constprop.0,0.0,0.0
+385401,.NET DebugPipe,wait_for_partner,0.0,0.0
+385402,.NET Debugger,futex_wait_queue,0.0,0.0
+385403,.NET Finalizer,futex_wait_queue,0.0,0.0
+385406,.NET SigHandler,pipe_read,0.0,0.0
+385408,dotnet,futex_wait_queue,0.0,0.0
+385409,.NET File Watch,wait_woken,0.0,0.0
+385424,.NET Sockets,ep_poll,0.0,0.0
+385440,PrioritySchedul,futex_wait_queue,0.0,0.0
+385442,PrioritySchedul,futex_wait_queue,0.0,0.0
+385443,PrioritySchedul,futex_wait_queue,0.0,0.0
+385444,PrioritySchedul,futex_wait_queue,0.0,0.0
+385466,PrioritySchedul,futex_wait_queue,0.0,0.0
+385467,PrioritySchedul,futex_wait_queue,0.0,0.0
+385470,PrioritySchedul,futex_wait_queue,0.0,0.0
+385471,PrioritySchedul,futex_wait_queue,0.0,0.0
+385472,PrioritySchedul,futex_wait_queue,0.0,0.0
+385473,PrioritySchedul,futex_wait_queue,0.0,0.0
+385477,dotnet,futex_wait_queue,0.0,0.0
+385479,.NET SigHandler,pipe_read,0.0,0.0
+385485,.NET File Watch,wait_woken,0.0,0.0

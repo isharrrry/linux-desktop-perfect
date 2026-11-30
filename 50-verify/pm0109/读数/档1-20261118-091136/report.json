@@ -1,0 +1,17 @@
+{
+  "env": {
+    "display": ":481",
+    "bus": "unix:path=/run/user/1000/at-spi/bus",
+    "app": "org.a11y.atspi.SourceTree",
+    "shim": "/home/links-dev/fx-private/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/libwpfwin32.so",
+    "shim_sha256": "0f3e5c253c029e892a417daac4f338cbbef8291c8f79a74e4f8dfd519785f06b",
+    "app_dir": "/home/links-dev/uia-testapp",
+    "repo": "/tmp/stgit",
+    "fakeclick": null,
+    "atspi_xy": null,
+    "time": "2026-11-18T09:11:36+0800"
+  },
+  "stages": {},
+  "result": "BLOCKED",
+  "reason": "实例启动失败：进程提前退出 rc=131，见 /home/links-dev/netTest/GitProj/linux-desktop-perfect/50-verify/pm0109/读数/档1-20261118-091136/app.out"
+}

@@ -1,0 +1,316 @@
+Thread (0x5ECBC):
+  [Native Frames]
+  PresentationCore!System.Windows.Media.MediaContext.CommitChannel()
+  PresentationCore!System.Windows.Media.MediaContext.Render(class System.Windows.Media.ICompositionTarget)
+  PresentationCore!System.Windows.Media.MediaContext.RenderMessageHandlerCore(class System.Object)
+  PresentationCore!System.Windows.Media.MediaContext.AnimatedRenderMessageHandler(class System.Object)
+  WindowsBase!System.Windows.Threading.ExceptionWrapper.InternalRealCall(class System.Delegate,class System.Object,int32)
+  WindowsBase!System.Windows.Threading.ExceptionWrapper.TryCatchWhen(class System.Object,class System.Delegate,class System.Object,int32,class System.Delegate)
+  WindowsBase!System.Windows.Threading.DispatcherOperation.InvokeImpl()
+  WindowsBase!MS.Internal.CulturePreservingExecutionContext.CallbackWrapper(class System.Object)
+  System.Private.CoreLib!System.Threading.ExecutionContext.RunInternal(class System.Threading.ExecutionContext,class System.Threading.ContextCallback,class System.Object)
+  WindowsBase!System.Windows.Threading.DispatcherOperation.Invoke()
+  WindowsBase!System.Windows.Threading.Dispatcher.ProcessQueue()
+  WindowsBase!MS.Win32.HwndWrapper.WndProc(int,int32,int,int,bool&)
+  WindowsBase!MS.Win32.HwndSubclass.DispatcherCallbackOperation(class System.Object)
+  WindowsBase!System.Windows.Threading.ExceptionWrapper.InternalRealCall(class System.Delegate,class System.Object,int32)
+  WindowsBase!System.Windows.Threading.ExceptionWrapper.TryCatchWhen(class System.Object,class System.Delegate,class System.Object,int32,class System.Delegate)
+  WindowsBase!MS.Win32.HwndSubclass.SubclassWndProc(int,int32,int,int)
+  ?!?
+  WindowsBase!System.Windows.Threading.Dispatcher.TranslateAndDispatchMessage(value class System.Windows.Interop.MSG&)
+  WindowsBase!System.Windows.Threading.Dispatcher.PushFrameImpl(class System.Windows.Threading.DispatcherFrame)
+  WindowsBase!System.Windows.Threading.Dispatcher.PushFrame(class System.Windows.Threading.DispatcherFrame)
+  WindowsBase!System.Windows.Threading.Dispatcher.Run()
+  PresentationFramework!System.Windows.Application.RunDispatcher(class System.Object)
+  PresentationFramework!System.Windows.Application.RunInternal(class System.Windows.Window)
+  PresentationFramework!System.Windows.Application.Run(class System.Windows.Window)
+  PresentationFramework!System.Windows.Application.Run()
+  SourceTree!SourceTree.App.Main()
+
+Thread (0x5ECCD):
+  [Native Frames]
+  System.Private.CoreLib!System.Threading.SemaphoreSlim.WaitUntilCountOrTimeout(int64,int64,value class System.Threading.CancellationToken)
+  System.Private.CoreLib!System.Threading.SemaphoreSlim.WaitCore(int64,value class System.Threading.CancellationToken)
+  System.Collections.Concurrent!System.Collections.Concurrent.BlockingCollection`1[Microsoft.Extensions.Logging.Console.Internal.LogMessageEntry].TryTakeWithNoTimeValidation(!0&,int32,value class System.Threading.CancellationToken,class System.Threading.CancellationTokenSource)
+  System.Collections.Concurrent!System.Collections.Concurrent.BlockingCollection`1+<GetConsumingEnumerable>d__68[Microsoft.Extensions.Logging.Console.Internal.LogMessageEntry].MoveNext()
+  Microsoft.Extensions.Logging.Console!Microsoft.Extensions.Logging.Console.Internal.ConsoleLoggerProcessor.ProcessLogQueue()
+  System.Private.CoreLib!System.Threading.Thread+StartHelper.RunWorker()
+  System.Private.CoreLib!System.Threading.Thread+StartHelper.Run()
+  System.Private.CoreLib!System.Threading.Thread.StartCallback()
+
+Thread (0x5ECCF):
+  [Native Frames]
+  System.Private.CoreLib!System.Threading.WaitHandle.WaitOne(int32)
+  System.Private.CoreLib!System.Threading.TimerQueue.TimerThread()
+  System.Private.CoreLib!System.Threading.Thread+StartHelper.RunWorker()
+  System.Private.CoreLib!System.Threading.Thread+StartHelper.Run()
+  System.Private.CoreLib!System.Threading.Thread.StartCallback()
+
+Thread (0x5ECD0):
+  [Native Frames]
+  System.Private.CoreLib!System.Threading.Monitor.Wait(value class System.Runtime.CompilerServices.ObjectHandleOnStack,int32)
+  System.Private.CoreLib!System.Threading.Monitor.Wait(class System.Object,int32)
+  System.Private.CoreLib!System.Threading.SemaphoreSlim.WaitUntilCountOrTimeout(int64,int64,value class System.Threading.CancellationToken)
+  System.Private.CoreLib!System.Threading.SemaphoreSlim.WaitCore(int64,value class System.Threading.CancellationToken)
+  System.Private.CoreLib!System.Threading.SemaphoreSlim.Wait(value class System.Threading.CancellationToken)
+  System.Reactive!System.Reactive.Linq.ObservableImpl.Delay`1+Base`1+L[System.__Canon,System.__Canon].DrainQueue(class System.Reactive.Disposables.ICancelable)
+  System.Reactive!System.Reactive.Concurrency.Scheduler+<>c.<ScheduleLongRunning>b__83_0(class System.Action`1<class System.Reactive.Disposables.ICancelable>,class System.Reactive.Disposables.ICancelable)
+  System.Reactive!System.Reactive.Concurrency.DefaultScheduler+LongRunning+LongScheduledWorkItem`1+<>c[System.__Canon].<.ctor>b__3_0(class System.Object)
+  System.Reactive!System.Reactive.Concurrency.ConcurrencyAbstractionLayerImpl+<>c.<StartThread>b__8_0(class System.Object)
+  System.Private.CoreLib!System.Threading.Thread+StartHelper.RunWorker()
+  System.Private.CoreLib!System.Threading.Thread+StartHelper.Run()
+  System.Private.CoreLib!System.Threading.Thread.StartCallback()
+
+Thread (0x5ECD9):
+  [Native Frames]
+  System.IO.FileSystem.Watcher!Interop+Sys.Read(class System.Runtime.InteropServices.SafeHandle,unsigned int8*,int32)
+  System.IO.FileSystem.Watcher!System.IO.FileSystemWatcher+RunningInstance.TryReadEvent(value class NotifyEvent&)
+  System.IO.FileSystem.Watcher!System.IO.FileSystemWatcher+RunningInstance.ProcessEvents()
+  System.IO.FileSystem.Watcher!System.IO.FileSystemWatcher+RunningInstance+<>c.<Start>b__14_0(class System.Object)
+  System.Private.CoreLib!System.Threading.Thread+StartHelper.RunWorker()
+  System.Private.CoreLib!System.Threading.Thread+StartHelper.Callback(class System.Object)
+  System.Private.CoreLib!System.Threading.ExecutionContext.RunInternal(class System.Threading.ExecutionContext,class System.Threading.ContextCallback,class System.Object)
+  System.Private.CoreLib!System.Threading.Thread+StartHelper.Run()
+  System.Private.CoreLib!System.Threading.Thread.StartCallback()
+
+Thread (0x5ECDE):
+  [Native Frames]
+  System.Private.CoreLib!System.Threading.LowLevelLifoSemaphore.WaitForSignal(int32)
+  System.Private.CoreLib!System.Threading.LowLevelLifoSemaphore.Wait(int32,bool)
+  System.Private.CoreLib!System.Threading.PortableThreadPool+WorkerThread.WorkerThreadStart()
+  System.Private.CoreLib!System.Threading.Thread+StartHelper.RunWorker()
+  System.Private.CoreLib!System.Threading.Thread+StartHelper.Run()
+  System.Private.CoreLib!System.Threading.Thread.StartCallback()
+
+Thread (0x5ECDF):
+  [Native Frames]
+  System.Private.CoreLib!System.Threading.WaitHandle.WaitOne(int32)
+  System.Private.CoreLib!System.Threading.PortableThreadPool+GateThread.GateThreadStart()
+  System.Private.CoreLib!System.Threading.Thread+StartHelper.RunWorker()
+  System.Private.CoreLib!System.Threading.Thread+StartHelper.Run()
+  System.Private.CoreLib!System.Threading.Thread.StartCallback()
+
+Thread (0x5ECE2):
+  [Native Frames]
+  System.Private.CoreLib!System.Threading.LowLevelLifoSemaphore.WaitForSignal(int32)
+  System.Private.CoreLib!System.Threading.LowLevelLifoSemaphore.Wait(int32,bool)
+  System.Private.CoreLib!System.Threading.PortableThreadPool+WorkerThread.WorkerThreadStart()
+  System.Private.CoreLib!System.Threading.Thread+StartHelper.RunWorker()
+  System.Private.CoreLib!System.Threading.Thread+StartHelper.Run()
+  System.Private.CoreLib!System.Threading.Thread.StartCallback()
+
+Thread (0x5ECF3):
+  [Native Frames]
+  WindowsBase!MS.Win32.UnsafeNativeMethods.GetMessageW(value class System.Windows.Interop.MSG&,value class System.Runtime.InteropServices.HandleRef,int32,int32)
+  WindowsBase!System.Windows.Threading.Dispatcher.GetMessage(value class System.Windows.Interop.MSG&,int,int32,int32)
+  WindowsBase!System.Windows.Threading.Dispatcher.PushFrameImpl(class System.Windows.Threading.DispatcherFrame)
+  WindowsBase!System.Windows.Threading.Dispatcher.PushFrame(class System.Windows.Threading.DispatcherFrame)
+  WindowsBase!System.Windows.Threading.Dispatcher.Run()
+  SourceTree.Api.UI.Wpf!SourceTree.Utils.RepoWatcher+<>c__DisplayClass14_0.<CreateDispatcher>b__0()
+  SourceTree.Api.UI.Wpf!SourceTree.Utils.RepoWatcher+<>c__DisplayClass14_0.<CreateDispatcher>b__1()
+  System.Private.CoreLib!System.Threading.Thread+StartHelper.RunWorker()
+  System.Private.CoreLib!System.Threading.Thread+StartHelper.Callback(class System.Object)
+  System.Private.CoreLib!System.Threading.ExecutionContext.RunInternal(class System.Threading.ExecutionContext,class System.Threading.ContextCallback,class System.Object)
+  System.Private.CoreLib!System.Threading.Thread+StartHelper.Run()
+  System.Private.CoreLib!System.Threading.Thread.StartCallback()
+
+Thread (0x5ED04):
+  [Native Frames]
+  System.Net.Sockets!System.Net.Sockets.SocketAsyncEngine.EventLoop()
+  System.Net.Sockets!System.Net.Sockets.SocketAsyncEngine+<>c.<.ctor>b__15_0(class System.Object)
+  System.Private.CoreLib!System.Threading.Thread+StartHelper.RunWorker()
+  System.Private.CoreLib!System.Threading.Thread+StartHelper.Run()
+  System.Private.CoreLib!System.Threading.Thread.StartCallback()
+
+Thread (0x5ED1D):
+  [Native Frames]
+  System.Private.CoreLib!System.Threading.Monitor.Wait(value class System.Runtime.CompilerServices.ObjectHandleOnStack,int32)
+  System.Private.CoreLib!System.Threading.Monitor.Wait(class System.Object,int32)
+  System.Private.CoreLib!System.Threading.SemaphoreSlim.WaitUntilCountOrTimeout(int64,int64,value class System.Threading.CancellationToken)
+  System.Private.CoreLib!System.Threading.SemaphoreSlim.WaitCore(int64,value class System.Threading.CancellationToken)
+  System.Private.CoreLib!System.Threading.SemaphoreSlim.Wait(int32,value class System.Threading.CancellationToken)
+  System.Collections.Concurrent!System.Collections.Concurrent.BlockingCollection`1[System.__Canon].TryTakeWithNoTimeValidation(!0&,int32,value class System.Threading.CancellationToken,class System.Threading.CancellationTokenSource)
+  System.Collections.Concurrent!System.Collections.Concurrent.BlockingCollection`1+<GetConsumingEnumerable>d__68[System.__Canon].MoveNext()
+  SourceTree.Api!SourceTree.Utils.PriorityScheduler.<QueueTask>b__8_0()
+  System.Private.CoreLib!System.Threading.Thread+StartHelper.RunWorker()
+  System.Private.CoreLib!System.Threading.Thread+StartHelper.Callback(class System.Object)
+  System.Private.CoreLib!System.Threading.ExecutionContext.RunInternal(class System.Threading.ExecutionContext,class System.Threading.ContextCallback,class System.Object)
+  System.Private.CoreLib!System.Threading.Thread+StartHelper.Run()
+  System.Private.CoreLib!System.Threading.Thread.StartCallback()
+
+Thread (0x5ED1E):
+  [Native Frames]
+  System.Private.CoreLib!System.Threading.Monitor.Wait(value class System.Runtime.CompilerServices.ObjectHandleOnStack,int32)
+  System.Private.CoreLib!System.Threading.Monitor.Wait(class System.Object,int32)
+  System.Private.CoreLib!System.Threading.SemaphoreSlim.WaitUntilCountOrTimeout(int64,int64,value class System.Threading.CancellationToken)
+  System.Private.CoreLib!System.Threading.SemaphoreSlim.WaitCore(int64,value class System.Threading.CancellationToken)
+  System.Private.CoreLib!System.Threading.SemaphoreSlim.Wait(int32,value class System.Threading.CancellationToken)
+  System.Collections.Concurrent!System.Collections.Concurrent.BlockingCollection`1[System.__Canon].TryTakeWithNoTimeValidation(!0&,int32,value class System.Threading.CancellationToken,class System.Threading.CancellationTokenSource)
+  System.Collections.Concurrent!System.Collections.Concurrent.BlockingCollection`1+<GetConsumingEnumerable>d__68[System.__Canon].MoveNext()
+  SourceTree.Api!SourceTree.Utils.PriorityScheduler.<QueueTask>b__8_0()
+  System.Private.CoreLib!System.Threading.Thread+StartHelper.RunWorker()
+  System.Private.CoreLib!System.Threading.Thread+StartHelper.Callback(class System.Object)
+  System.Private.CoreLib!System.Threading.ExecutionContext.RunInternal(class System.Threading.ExecutionContext,class System.Threading.ContextCallback,class System.Object)
+  System.Private.CoreLib!System.Threading.Thread+StartHelper.Run()
+  System.Private.CoreLib!System.Threading.Thread.StartCallback()
+
+Thread (0x5ED1F):
+  [Native Frames]
+  System.Private.CoreLib!System.Threading.Monitor.Wait(value class System.Runtime.CompilerServices.ObjectHandleOnStack,int32)
+  System.Private.CoreLib!System.Threading.Monitor.Wait(class System.Object,int32)
+  System.Private.CoreLib!System.Threading.SemaphoreSlim.WaitUntilCountOrTimeout(int64,int64,value class System.Threading.CancellationToken)
+  System.Private.CoreLib!System.Threading.SemaphoreSlim.WaitCore(int64,value class System.Threading.CancellationToken)
+  System.Private.CoreLib!System.Threading.SemaphoreSlim.Wait(int32,value class System.Threading.CancellationToken)
+  System.Collections.Concurrent!System.Collections.Concurrent.BlockingCollection`1[System.__Canon].TryTakeWithNoTimeValidation(!0&,int32,value class System.Threading.CancellationToken,class System.Threading.CancellationTokenSource)
+  System.Collections.Concurrent!System.Collections.Concurrent.BlockingCollection`1+<GetConsumingEnumerable>d__68[System.__Canon].MoveNext()
+  SourceTree.Api!SourceTree.Utils.PriorityScheduler.<QueueTask>b__8_0()
+  System.Private.CoreLib!System.Threading.Thread+StartHelper.RunWorker()
+  System.Private.CoreLib!System.Threading.Thread+StartHelper.Callback(class System.Object)
+  System.Private.CoreLib!System.Threading.ExecutionContext.RunInternal(class System.Threading.ExecutionContext,class System.Threading.ContextCallback,class System.Object)
+  System.Private.CoreLib!System.Threading.Thread+StartHelper.Run()
+  System.Private.CoreLib!System.Threading.Thread.StartCallback()
+
+Thread (0x5ED20):
+  [Native Frames]
+  System.Private.CoreLib!System.Threading.Monitor.Wait(class System.Object,int32)
+  System.Private.CoreLib!System.Threading.SemaphoreSlim.WaitUntilCountOrTimeout(int64,int64,value class System.Threading.CancellationToken)
+  System.Private.CoreLib!System.Threading.SemaphoreSlim.WaitCore(int64,value class System.Threading.CancellationToken)
+  System.Collections.Concurrent!System.Collections.Concurrent.BlockingCollection`1[System.__Canon].TryTakeWithNoTimeValidation(!0&,int32,value class System.Threading.CancellationToken,class System.Threading.CancellationTokenSource)
+  System.Collections.Concurrent!System.Collections.Concurrent.BlockingCollection`1+<GetConsumingEnumerable>d__68[System.__Canon].MoveNext()
+  SourceTree.Api!SourceTree.Utils.PriorityScheduler.<QueueTask>b__8_0()
+  System.Private.CoreLib!System.Threading.Thread+StartHelper.RunWorker()
+  System.Private.CoreLib!System.Threading.Thread+StartHelper.Callback(class System.Object)
+  System.Private.CoreLib!System.Threading.ExecutionContext.RunInternal(class System.Threading.ExecutionContext,class System.Threading.ContextCallback,class System.Object)
+  System.Private.CoreLib!System.Threading.Thread+StartHelper.Run()
+  System.Private.CoreLib!System.Threading.Thread.StartCallback()
+
+Thread (0x5ED32):
+  [Native Frames]
+  System.Private.CoreLib!System.Threading.Monitor.Wait(value class System.Runtime.CompilerServices.ObjectHandleOnStack,int32)
+  System.Private.CoreLib!System.Threading.Monitor.Wait(class System.Object,int32)
+  System.Private.CoreLib!System.Threading.SemaphoreSlim.WaitUntilCountOrTimeout(int64,int64,value class System.Threading.CancellationToken)
+  System.Private.CoreLib!System.Threading.SemaphoreSlim.WaitCore(int64,value class System.Threading.CancellationToken)
+  System.Private.CoreLib!System.Threading.SemaphoreSlim.Wait(int32,value class System.Threading.CancellationToken)
+  System.Collections.Concurrent!System.Collections.Concurrent.BlockingCollection`1[System.__Canon].TryTakeWithNoTimeValidation(!0&,int32,value class System.Threading.CancellationToken,class System.Threading.CancellationTokenSource)
+  System.Collections.Concurrent!System.Collections.Concurrent.BlockingCollection`1+<GetConsumingEnumerable>d__68[System.__Canon].MoveNext()
+  SourceTree.Api!SourceTree.Utils.PriorityScheduler.<QueueTask>b__8_0()
+  System.Private.CoreLib!System.Threading.Thread+StartHelper.RunWorker()
+  System.Private.CoreLib!System.Threading.Thread+StartHelper.Callback(class System.Object)
+  System.Private.CoreLib!System.Threading.ExecutionContext.RunInternal(class System.Threading.ExecutionContext,class System.Threading.ContextCallback,class System.Object)
+  System.Private.CoreLib!System.Threading.Thread+StartHelper.Run()
+  System.Private.CoreLib!System.Threading.Thread.StartCallback()
+
+Thread (0x5ED33):
+  [Native Frames]
+  System.Private.CoreLib!System.Threading.Monitor.Wait(value class System.Runtime.CompilerServices.ObjectHandleOnStack,int32)
+  System.Private.CoreLib!System.Threading.Monitor.Wait(class System.Object,int32)
+  System.Private.CoreLib!System.Threading.SemaphoreSlim.WaitUntilCountOrTimeout(int64,int64,value class System.Threading.CancellationToken)
+  System.Private.CoreLib!System.Threading.SemaphoreSlim.WaitCore(int64,value class System.Threading.CancellationToken)
+  System.Private.CoreLib!System.Threading.SemaphoreSlim.Wait(int32,value class System.Threading.CancellationToken)
+  System.Collections.Concurrent!System.Collections.Concurrent.BlockingCollection`1[System.__Canon].TryTakeWithNoTimeValidation(!0&,int32,value class System.Threading.CancellationToken,class System.Threading.CancellationTokenSource)
+  System.Collections.Concurrent!System.Collections.Concurrent.BlockingCollection`1+<GetConsumingEnumerable>d__68[System.__Canon].MoveNext()
+  SourceTree.Api!SourceTree.Utils.PriorityScheduler.<QueueTask>b__8_0()
+  System.Private.CoreLib!System.Threading.Thread+StartHelper.RunWorker()
+  System.Private.CoreLib!System.Threading.Thread+StartHelper.Callback(class System.Object)
+  System.Private.CoreLib!System.Threading.ExecutionContext.RunInternal(class System.Threading.ExecutionContext,class System.Threading.ContextCallback,class System.Object)
+  System.Private.CoreLib!System.Threading.Thread+StartHelper.Run()
+  System.Private.CoreLib!System.Threading.Thread.StartCallback()
+
+Thread (0x5ED36):
+  [Native Frames]
+  System.Private.CoreLib!System.Threading.Monitor.Wait(value class System.Runtime.CompilerServices.ObjectHandleOnStack,int32)
+  System.Private.CoreLib!System.Threading.Monitor.Wait(class System.Object,int32)
+  System.Private.CoreLib!System.Threading.SemaphoreSlim.WaitUntilCountOrTimeout(int64,int64,value class System.Threading.CancellationToken)
+  System.Private.CoreLib!System.Threading.SemaphoreSlim.WaitCore(int64,value class System.Threading.CancellationToken)
+  System.Private.CoreLib!System.Threading.SemaphoreSlim.Wait(int32,value class System.Threading.CancellationToken)
+  System.Collections.Concurrent!System.Collections.Concurrent.BlockingCollection`1[System.__Canon].TryTakeWithNoTimeValidation(!0&,int32,value class System.Threading.CancellationToken,class System.Threading.CancellationTokenSource)
+  System.Collections.Concurrent!System.Collections.Concurrent.BlockingCollection`1+<GetConsumingEnumerable>d__68[System.__Canon].MoveNext()
+  SourceTree.Api!SourceTree.Utils.PriorityScheduler.<QueueTask>b__8_0()
+  System.Private.CoreLib!System.Threading.Thread+StartHelper.RunWorker()
+  System.Private.CoreLib!System.Threading.Thread+StartHelper.Callback(class System.Object)
+  System.Private.CoreLib!System.Threading.ExecutionContext.RunInternal(class System.Threading.ExecutionContext,class System.Threading.ContextCallback,class System.Object)
+  System.Private.CoreLib!System.Threading.Thread+StartHelper.Run()
+  System.Private.CoreLib!System.Threading.Thread.StartCallback()
+
+Thread (0x5ED37):
+  [Native Frames]
+  System.Private.CoreLib!System.Threading.Monitor.Wait(value class System.Runtime.CompilerServices.ObjectHandleOnStack,int32)
+  System.Private.CoreLib!System.Threading.Monitor.Wait(class System.Object,int32)
+  System.Private.CoreLib!System.Threading.SemaphoreSlim.WaitUntilCountOrTimeout(int64,int64,value class System.Threading.CancellationToken)
+  System.Private.CoreLib!System.Threading.SemaphoreSlim.WaitCore(int64,value class System.Threading.CancellationToken)
+  System.Private.CoreLib!System.Threading.SemaphoreSlim.Wait(int32,value class System.Threading.CancellationToken)
+  System.Collections.Concurrent!System.Collections.Concurrent.BlockingCollection`1[System.__Canon].TryTakeWithNoTimeValidation(!0&,int32,value class System.Threading.CancellationToken,class System.Threading.CancellationTokenSource)
+  System.Collections.Concurrent!System.Collections.Concurrent.BlockingCollection`1+<GetConsumingEnumerable>d__68[System.__Canon].MoveNext()
+  SourceTree.Api!SourceTree.Utils.PriorityScheduler.<QueueTask>b__8_0()
+  System.Private.CoreLib!System.Threading.Thread+StartHelper.RunWorker()
+  System.Private.CoreLib!System.Threading.Thread+StartHelper.Callback(class System.Object)
+  System.Private.CoreLib!System.Threading.ExecutionContext.RunInternal(class System.Threading.ExecutionContext,class System.Threading.ContextCallback,class System.Object)
+  System.Private.CoreLib!System.Threading.Thread+StartHelper.Run()
+  System.Private.CoreLib!System.Threading.Thread.StartCallback()
+
+Thread (0x5ED38):
+  [Native Frames]
+  System.Private.CoreLib!System.Threading.Monitor.Wait(value class System.Runtime.CompilerServices.ObjectHandleOnStack,int32)
+  System.Private.CoreLib!System.Threading.Monitor.Wait(class System.Object,int32)
+  System.Private.CoreLib!System.Threading.SemaphoreSlim.WaitUntilCountOrTimeout(int64,int64,value class System.Threading.CancellationToken)
+  System.Private.CoreLib!System.Threading.SemaphoreSlim.WaitCore(int64,value class System.Threading.CancellationToken)
+  System.Private.CoreLib!System.Threading.SemaphoreSlim.Wait(int32,value class System.Threading.CancellationToken)
+  System.Collections.Concurrent!System.Collections.Concurrent.BlockingCollection`1[System.__Canon].TryTakeWithNoTimeValidation(!0&,int32,value class System.Threading.CancellationToken,class System.Threading.CancellationTokenSource)
+  System.Collections.Concurrent!System.Collections.Concurrent.BlockingCollection`1+<GetConsumingEnumerable>d__68[System.__Canon].MoveNext()
+  SourceTree.Api!SourceTree.Utils.PriorityScheduler.<QueueTask>b__8_0()
+  System.Private.CoreLib!System.Threading.Thread+StartHelper.RunWorker()
+  System.Private.CoreLib!System.Threading.Thread+StartHelper.Callback(class System.Object)
+  System.Private.CoreLib!System.Threading.ExecutionContext.RunInternal(class System.Threading.ExecutionContext,class System.Threading.ContextCallback,class System.Object)
+  System.Private.CoreLib!System.Threading.Thread+StartHelper.Run()
+  System.Private.CoreLib!System.Threading.Thread.StartCallback()
+
+Thread (0x5ED39):
+  [Native Frames]
+  System.Private.CoreLib!System.Threading.Monitor.Wait(value class System.Runtime.CompilerServices.ObjectHandleOnStack,int32)
+  System.Private.CoreLib!System.Threading.Monitor.Wait(class System.Object,int32)
+  System.Private.CoreLib!System.Threading.SemaphoreSlim.WaitUntilCountOrTimeout(int64,int64,value class System.Threading.CancellationToken)
+  System.Private.CoreLib!System.Threading.SemaphoreSlim.WaitCore(int64,value class System.Threading.CancellationToken)
+  System.Private.CoreLib!System.Threading.SemaphoreSlim.Wait(int32,value class System.Threading.CancellationToken)
+  System.Collections.Concurrent!System.Collections.Concurrent.BlockingCollection`1[System.__Canon].TryTakeWithNoTimeValidation(!0&,int32,value class System.Threading.CancellationToken,class System.Threading.CancellationTokenSource)
+  System.Collections.Concurrent!System.Collections.Concurrent.BlockingCollection`1+<GetConsumingEnumerable>d__68[System.__Canon].MoveNext()
+  SourceTree.Api!SourceTree.Utils.PriorityScheduler.<QueueTask>b__8_0()
+  System.Private.CoreLib!System.Threading.Thread+StartHelper.RunWorker()
+  System.Private.CoreLib!System.Threading.Thread+StartHelper.Callback(class System.Object)
+  System.Private.CoreLib!System.Threading.ExecutionContext.RunInternal(class System.Threading.ExecutionContext,class System.Threading.ContextCallback,class System.Object)
+  System.Private.CoreLib!System.Threading.Thread+StartHelper.Run()
+  System.Private.CoreLib!System.Threading.Thread.StartCallback()
+
+Thread (0x5ED65):
+  [Native Frames]
+  System.Private.CoreLib!System.Threading.WaitHandle.WaitOneCore(int,int32,bool)
+  System.Private.CoreLib!System.Threading.WaitHandle.WaitOneNoCheck(int32,bool,class System.Object,value class WaitHandleWaitSourceMap)
+  System.Private.CoreLib!System.Threading.WaitHandle.WaitOne()
+  PresentationCore!System.Windows.Media.Imaging.BitmapDownload.DownloadThreadProc()
+  System.Private.CoreLib!System.Threading.Thread+StartHelper.RunWorker()
+  System.Private.CoreLib!System.Threading.Thread+StartHelper.Callback(class System.Object)
+  System.Private.CoreLib!System.Threading.ExecutionContext.RunInternal(class System.Threading.ExecutionContext,class System.Threading.ContextCallback,class System.Object)
+  System.Private.CoreLib!System.Threading.Thread+StartHelper.Run()
+  System.Private.CoreLib!System.Threading.Thread.StartCallback()
+
+Thread (0x5ED6C):
+  [Native Frames]
+  Microsoft.Win32.SystemEvents.il!Interop+User32.GetMessageW(value class MSG&,int,int32,int32)
+  Microsoft.Win32.SystemEvents.il!Microsoft.Win32.SystemEvents.WindowThreadProc()
+  System.Private.CoreLib!System.Threading.Thread+StartHelper.RunWorker()
+  System.Private.CoreLib!System.Threading.Thread+StartHelper.Callback(class System.Object)
+  System.Private.CoreLib!System.Threading.ExecutionContext.RunInternal(class System.Threading.ExecutionContext,class System.Threading.ContextCallback,class System.Object)
+  System.Private.CoreLib!System.Threading.Thread+StartHelper.Run()
+  System.Private.CoreLib!System.Threading.Thread.StartCallback()
+
+Thread (0x5EDC6):
+  [Native Frames]
+  System.IO.FileSystem.Watcher!Interop+Sys.Read(class System.Runtime.InteropServices.SafeHandle,unsigned int8*,int32)
+  System.IO.FileSystem.Watcher!System.IO.FileSystemWatcher+RunningInstance.TryReadEvent(value class NotifyEvent&)
+  System.IO.FileSystem.Watcher!System.IO.FileSystemWatcher+RunningInstance.ProcessEvents()
+  System.IO.FileSystem.Watcher!System.IO.FileSystemWatcher+RunningInstance+<>c.<Start>b__14_0(class System.Object)
+  System.Private.CoreLib!System.Threading.Thread+StartHelper.RunWorker()
+  System.Private.CoreLib!System.Threading.Thread+StartHelper.Callback(class System.Object)
+  System.Private.CoreLib!System.Threading.ExecutionContext.RunInternal(class System.Threading.ExecutionContext,class System.Threading.ContextCallback,class System.Object)
+  System.Private.CoreLib!System.Threading.Thread+StartHelper.Run()
+  System.Private.CoreLib!System.Threading.Thread.StartCallback()
+

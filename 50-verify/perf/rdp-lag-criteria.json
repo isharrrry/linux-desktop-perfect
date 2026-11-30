@@ -1,0 +1,21 @@
+{
+  "version": "v2-approved-2026-11-16",
+  "status": "大肥鱼 2026-11-16 21:3x 认可（数值未改）；首轮只作基线、不判档；合计按每轮总时长取中位数，不许把各步中位数相加。",
+  "scope": "服务端响应 T_s：真实输入事件到达 X server → 应用窗口首个可见帧变化；不含 RDP 客户端输入传输与画面回传",
+  "per_step": {
+    "ui": {"green_max_ms": 100, "yellow_max_ms": 300},
+    "data": {"green_max_ms": 300, "yellow_max_ms": 800}
+  },
+  "total": {"green_max_ms": 1200, "yellow_max_ms": 3400},
+  "stability": {"spike_factor": 2.0, "spike_floor_ms": 300, "max_spike_steps": 1},
+  "phase_policy": {
+    "first_round": "baseline_only",
+    "total_aggregation": "median_of_per_run_totals",
+    "subjective_required_per_run": true
+  },
+  "basis": {
+    "ui": "RAIL 100ms 输入响应目标；100–300ms 可感知但可接受；>300ms 感知为卡",
+    "data": "含 git index 写盘/列表重建，绿档给 3 倍余量；>800ms 不可用",
+    "total": "6 步 ui ×100 + 2 步 data ×300 = 1200ms；黄档上限 6×300 + 2×800 = 3400ms"
+  }
+}

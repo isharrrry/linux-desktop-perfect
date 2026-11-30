@@ -58,10 +58,32 @@ function pickFreeDisplay() {
   return `:${100 + Math.floor(Math.random() * 90)}`;
 }
 
+// 【诊断收尾 2026-11-30】允许把判据的 X 会话固定到一个 display（`LDP_XVFB_DISPLAY=:21`）：
+// 固定模式下用约定的 1600x1000x24 + `-ac` 起（DPI 档仍按 opts.dpi 追加 `-dpi`，否则三档无从测起），
+// 并在每次起之前清掉同编号的旧 Xvfb（上一档/上一条判据的残留在会让新 server 起不来、读数落到旧会话上）。
+// 未设置该变量时行为与原来完全一致（随机空闲 display）。
+function pinnedDisplay() {
+  return process.env.LDP_XVFB_DISPLAY || '';
+}
+
+function killXvfbOn(display) {
+  const out = spawnSync('sh', ['-c', `pgrep -f '^Xvfb ${display} ' || true`], { encoding: 'utf8' }).stdout || '';
+  for (const pid of out.trim().split(/\s+/).filter(Boolean)) {
+    try { process.kill(Number(pid), 'SIGTERM'); } catch {}
+  }
+  spawnSync('sh', ['-c', 'sleep 0.4']);
+}
+
 export function startXvfb(display = pickFreeDisplay(), opts = {}) {
-  const args = [display, '-screen', '0', opts.screen || '1280x1024x24'];
+  const pinned = pinnedDisplay();
+  if (pinned) {
+    display = pinned;
+    killXvfbOn(display);
+  }
+  const args = [display, '-screen', '0', pinned ? '1600x1000x24' : (opts.screen || '1280x1024x24')];
   // Xvfb 的 -dpi 决定 X server 报告的 screen DPI —— shim 的 GetDpiForWindow 就是读它（ACC-011 的三档来源）
   if (opts.dpi) args.push('-dpi', String(opts.dpi));
+  if (pinned) args.push('-ac');
   const proc = spawn('Xvfb', args, { stdio: 'ignore' });
   // 【环境缺口修复 / K-208-K-209】**Xvfb 只是 X server，它不提供窗口管理器。**
   //   而 `findWindow()` 靠 `wmctrl -l` 找窗口，`wmctrl` 需要 EWMH 的 `_NET_CLIENT_LIST`，

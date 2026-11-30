@@ -1,0 +1,99 @@
+{
+  "tool": "frame-cost-bench.py",
+  "version": "1.0",
+  "pid": 386103,
+  "display": ":303",
+  "window_id": 4194310,
+  "window_geometry": {
+    "WINDOW": 4194310,
+    "X": 42,
+    "Y": 42,
+    "WIDTH": 1250,
+    "HEIGHT": 833,
+    "SCREEN": 0
+  },
+  "label": "stack",
+  "seconds": 3.02,
+  "interval_s": 1.0,
+  "main_thread_tid": 386103,
+  "main_cpu_pct": 96.61,
+  "total_cpu_pct": 121.98,
+  "frames": 0,
+  "frame_mode": "capture",
+  "fps": 0.0,
+  "main_cpu_ms_per_frame": null,
+  "process_syscr_s": 26.2,
+  "process_syscw_s": 126.9,
+  "ctxt_s": 83.6,
+  "threads_top": [
+    {
+      "tid": 386103,
+      "comm": "dotnet",
+      "wchan": "0",
+      "cpu_pct": 96.61,
+      "syscr_s": 8.7
+    },
+    {
+      "tid": 386107,
+      "comm": ".NET EventPipe",
+      "wchan": "do_poll.constprop.0",
+      "cpu_pct": 25.05,
+      "syscr_s": 0.0
+    },
+    {
+      "tid": 386135,
+      "comm": ".NET Finalizer",
+      "wchan": "futex_wait_queue",
+      "cpu_pct": 0.13,
+      "syscr_s": 0.0
+    },
+    {
+      "tid": 386197,
+      "comm": ".NET System Eve",
+      "wchan": "do_poll.constprop.0",
+      "cpu_pct": 0.05,
+      "syscr_s": 8.7
+    },
+    {
+      "tid": 386133,
+      "comm": "dotnet",
+      "wchan": "do_poll.constprop.0",
+      "cpu_pct": 0.04,
+      "syscr_s": 7.4
+    },
+    {
+      "tid": 386126,
+      "comm": ".NET TP Worker",
+      "wchan": "futex_wait_queue",
+      "cpu_pct": 0.03,
+      "syscr_s": 0.0
+    },
+    {
+      "tid": 386111,
+      "comm": ".NET Tiered Com",
+      "wchan": "futex_wait_queue",
+      "cpu_pct": 0.02,
+      "syscr_s": 0.0
+    },
+    {
+      "tid": 386123,
+      "comm": ".NET TP Gate",
+      "wchan": "futex_wait_queue",
+      "cpu_pct": 0.02,
+      "syscr_s": 0.0
+    }
+  ],
+  "stack": {
+    "samples": 2,
+    "pattern": "CommitChannel|RenderMessageHandler|GetMessage",
+    "hits": 2,
+    "hit_rate": 1.0,
+    "commit_ms_per_frame_est": null
+  },
+  "notes": [
+    "离屏测量，不是 :10 RDP 验收",
+    "fps = 窗口可见变化率（截屏差分），不是 DUCE commit 次数",
+    "main_cpu_ms_per_frame = 主线程 CPU% × 1000 / fps；含事件循环+渲染，不是 Commit 单独耗时",
+    "per-frame Commit 成本 = 上式 × 渲染路径栈命中率（见 stack 字段），属估算"
+  ]
+}

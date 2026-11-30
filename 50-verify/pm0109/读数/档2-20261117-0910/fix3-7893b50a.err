@@ -1,0 +1,12 @@
+[G147_WORKAREA] source=net-workarea GetMonitorInfo mon=0,0,1600,1000 work=0,0,1600,1000 prop_present=1 prop_n=16
+[ATSPI-ACTION] injected click hwnd=0x400004 at 310,200
+[FONT_FALLBACK] requested=NOTO SANS CJK SC fallback=no resolved=NOTO SANS CJK SC
+[FONT_FALLBACK] requested=GARGI fallback=no resolved=GARGI
+[FONT_ALIAS] from=MARLETT to=DejaVu Sans
+[FONT_FALLBACK] requested=DejaVu Sans fallback=no resolved=DejaVu Sans
+[FONT_FALLBACK] requested=NOTO SANS CJK SC fallback=no resolved=NOTO SANS CJK SC
+[FONT_ALIAS] from=SEGOE UI SEMIBOLD to=Noto Sans CJK SC
+[FONT_FALLBACK] requested=Noto Sans CJK SC fallback=no resolved=Noto Sans CJK SC
+[FONT_FALLBACK] requested=NOTO SANS CJK SC fallback=no resolved=NOTO SANS CJK SC
+[FONT_ALIAS] from=ARIAL to=Liberation Sans
+[FONT_FALLBACK] requested=Liberation Sans fallback=no resolved=Liberation Sans

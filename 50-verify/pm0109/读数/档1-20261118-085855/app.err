@@ -1,0 +1,2 @@
+Unhandled exception. System.TypeLoadException: Could not load type 'System.Windows.SplashScreen' from assembly 'WindowsBase, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.
+   at SourceTree.App.Main()

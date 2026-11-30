@@ -1,0 +1,17 @@
+{
+  "kind": "burst",
+  "pid": "392093",
+  "display": ":303",
+  "window_id": 4194310,
+  "geometry": {
+    "WINDOW": 4194310,
+    "X": 42,
+    "Y": 42,
+    "WIDTH": 1250,
+    "HEIGHT": 833,
+    "SCREEN": 0
+  },
+  "count": 12,
+  "interval_s": 0.12,
+  "captured_at": "2026-11-16T22:56:42+08:00"
+}

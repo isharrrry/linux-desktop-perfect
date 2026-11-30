@@ -1,0 +1,17 @@
+﻿{
+  "kind": "pm0108-icon-slot-spec",
+  "version": 1,
+  "size": "600x518 client",
+  "source": "调查和知识专家 探针 PointToScreen（x 两批独立实例一致）；y 不冻结",
+  "x": [15, 98, 155, 212, 295, 352, 435, 518],
+  "names": ["commit","pull","push","fetch","branch","merge","stash","reset"],
+  "w": 31, "h": 31,
+  "y_search": [60, 95],
+  "ink": {"threshold_gray": 200, "note": "每个槽位在 x..x+31, y_center-15..y_center+16 内数 gray<200 像素"},
+  "rules": [
+    "x 可冻结；y 用连通域在 60..95 带内定心后再冻结当时的实测值",
+    "前置：工具栏清晰态（冻结框 min<120），否则不计",
+    "New Tab 页 5 个图标块是渲染路径的正样本（同一实例同一尺寸）",
+    "部署前基线：仓库页 y55..95 图标块 0 个（原版主题 dll）"
+  ]
+}
