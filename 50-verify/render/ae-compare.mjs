@@ -43,13 +43,13 @@ const SCENES = [
   { sample: 'WpfFirstWindow', scr: 'SCR-01', variant: 'theme-aero', theme: 'Aero' },
   { sample: 'WpfFirstWindow', scr: 'SCR-01', variant: 'theme-luna', theme: 'Luna' },
   { sample: 'WpfTextDemo', scr: 'SCR-02', variant: 'theme-aerolite', theme: 'AeroLite' },
-  // 下面两屏所属切片尚未实现（媒体/Ink=ACC-022/023、WinForms=ACC-028）：
-  // 它们起不来属于"切片刻度未到"，不计为 AE 回归失败，但要如实写进读数并让整体判 DEGRADED。
-  { sample: 'WpfMediaInk', scr: 'SCR-06', variant: 'default', pendingSlice: 'ACC-022/023（媒体/Ink）' },
-  { sample: 'WinFormsBasics', scr: 'SCR-07', variant: 'default', pendingSlice: 'ACC-028（WinForms）' },
+  // 媒体/Ink（ACC-022/023）与 WinForms（ACC-028）两条切片均已落地，下面两屏不再豁免：
+  // 挂 `pendingSlice` 的理由（"切片刻度未到"）已不成立，起不来就是 FAIL（2026-11-30 复核）。
+  { sample: 'WpfMediaInk', scr: 'SCR-06', variant: 'default' },
+  { sample: 'WinFormsBasics', scr: 'SCR-07', variant: 'default' },
 ];
 
-const missingEnv = ['Xvfb', 'xwd', 'convert', 'compare'].filter((b) => !which(b));
+const missingEnv = ['Xvfb', 'xwd', 'convert', 'compare', 'identify'].filter((b) => !which(b));
 if (missingEnv.length) {
   finish({ acc: 'ACC-008', started, verdict: 'SKIP', degrade: `环境缺件：${missingEnv.join(', ')}`,
     expectRef: 'ACC-008：多场景 PNG 与基准的 AE 指标在阈值内', diff: [`环境缺件：${missingEnv.join(', ')}`], env: {} });
@@ -70,7 +70,13 @@ const captureOne = async (scene) => {
       const firstErr = app.trace().split(String.fromCharCode(10)).find((l) => /Exception|error/i.test(l)) || '';
       return { sample, scr, ok: false, reason: `25 s 内没等到窗口${firstErr ? `；首行：${firstErr.slice(0, 120)}` : ''}` };
     }
-    await waitMapped(xvfb.display, win.id);
+    // 【2026-11-30 读数诚实化】窗口没变成 IsViewable 时 `xwd -id` 会 `BadMatch`、
+    //   `import -window` 也读不到 ⇒ 原来只报一句"抓帧失败"，把"窗口根本没映射"和
+    //   "映射了但抓帧工具坏"混成一团。这里把未映射单独报出来（`SCR-07 WinFormsBasics`
+    //   当前就是这种：`Map State: IsUnMapped`、`WM_STATE` 不存在）。
+    if (!(await waitMapped(xvfb.display, win.id))) {
+      return { sample, scr, ok: false, reason: `窗口 ${win.id} 40 s 内没有变成 IsViewable（xwd 会 BadMatch），无法抓帧` };
+    }
     await sleep(1200);
     // 变体动作：改尺寸 / 滚轮下滚 / （换主题已在启动参数里）
     if (scene.width && scene.height) {
@@ -101,6 +107,17 @@ const aeRatio = (a, b) => {
   return Number.isFinite(num) ? num : null;
 };
 
+// 【2026-11-30 读数诚实化】**尺寸不同就不能算 AE**。
+//   `compare -metric AE` 对两张尺寸不同的图**不报错**，只按重叠区数差异像素 ⇒ 读出来
+//   是个"看着像百分数"的假读数。实证（2026-11-01 的读数）：10 屏 AE 9%~20%，
+//   把 `ae_pixels/ae_pct` 反推总像素全是 480 000（= 800x600），而基线是 1000x667 等 ——
+//   当时的差别是**窗口几何**（800x600 CW_USEDEFAULT 兜底），不是渲染退步。
+//   这里先比尺寸：不一致就如实报"尺寸不一致"，不去产出一个没有意义的百分比。
+const imageSize = (png) => {
+  const r = spawnSync('identify', ['-format', '%wx%h', png], { encoding: 'utf8', timeout: 20000 });
+  return (r.stdout || '').trim() || null;
+};
+
 const rows = [];
 for (const scene of SCENES) {
   await sleep(500);
@@ -115,10 +132,17 @@ for (const scene of SCENES) {
   }
   const base = path.join(BASE_DIR, `${sceneKey(scene)}.png`);
   if (!fs.existsSync(base)) { rows.push({ ...scene, ok: false, reason: `无基线：${path.relative(abs('.'), base)}（先跑 --baseline）` }); continue; }
+  const curSize = `${cap.width}x${cap.height}`;
+  const baseSize = imageSize(base);
+  if (baseSize && baseSize !== curSize) {
+    rows.push({ ...scene, ok: false, width: cap.width, height: cap.height, baseline_size: baseSize,
+      reason: `尺寸不一致：基线 ${baseSize} ≠ 本次 ${curSize} ⇒ AE 无意义（先确认窗口几何，或按 --baseline 重采）` });
+    continue;
+  }
   const ae = aeRatio(base, cap.png);
   const total = cap.width * cap.height;
   const pct = ae == null ? null : Number(((ae / total) * 100).toFixed(3));
-  rows.push({ ...scene, ok: ae != null, ae_pixels: ae, ae_pct: pct, threshold_pct: thresholdPct, colors: cap.colors, non_white_ratio: cap.non_white_ratio, png: cap.png, baseline: path.relative(abs('.'), base) });
+  rows.push({ ...scene, ok: ae != null, width: cap.width, height: cap.height, ae_pixels: ae, ae_pct: pct, threshold_pct: thresholdPct, colors: cap.colors, non_white_ratio: cap.non_white_ratio, png: cap.png, baseline: path.relative(abs('.'), base) });
 }
 
 if (doBaseline) {
