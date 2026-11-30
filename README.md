@@ -111,10 +111,10 @@ WPF 源码 → 自产 Ref pack 编译 → 自产 Runtime pack 加载
 | S1 首帧最小路径 | 能编、能开窗、首帧非空、树快照可导出 | 已完成 | [S1 阶段记录](30-design/阶段记录/S1-阶段记录.md) |
 | S2 文本与输入 | 字体回退、shaping、行布局、CFF、IME 四路径 | **已完成** | [#text 判据](50-verify/text/)、ACC-013~017 全 PASS（2026-11-30 重跑） |
 | S3 图像/主题/控件 | WIC 五格式、ICC、六主题、Ribbon、DPI 三档 | **已完成** | [#image 判据](50-verify/image/)、ACC-018~021 与 ACC-011 全 PASS（2026-11-30 重跑） |
-| S4 打印/媒体/Ink | XPS→CUPS、GStreamer 播放、笔迹采集 | **进行中** | [#print 判据](50-verify/print/)、ACC-024/025 PASS、**ACC-023 已转 PASS**（11-30 14:23 读数）；**ACC-022 FAIL**（媒体状态机） |
+| S4 打印/媒体/Ink | XPS→CUPS、GStreamer 播放、笔迹采集 | **可关闭（留 1 项观察）** | ACC-022 **PASS**（14:32 读数 `READY→PLAYING`）、ACC-023 **PASS**（14:23）、ACC-025 PASS；**ACC-024 仅覆盖样本自写 XPS，CUPS 出纸未覆盖**（D-012） |
 | S5 无障碍全量与合成 | 8 类控件角色/名称/动作/事件全通；DWM 降级路径 | **进行中** | [#a11y 判据](50-verify/a11y/)、ACC-026 PASS；**ACC-027 七屏 2 PASS / 4 FAIL / 1 DEGRADED** |
 | S6 pack 与兼容层 | pack 安装即用；WinForms 六控件与缺失控件不崩 | **已完成** | [#winforms 判据](50-verify/winforms/)、ACC-028 与 ACC-001~005 回归全 PASS（2026-11-30 重跑） |
-| S7 全量验收 | 30 条 ACC 全绿或降级登记；性能与长跑 | **进行中** | 31 条读数已齐：**28 PASS / 3 FAIL**（ACC-008、ACC-022、ACC-023）；ACC-027 逐屏 4 红；TG-015 四入口已落地（1 PASS / 1 DEGRADED / 2 FAIL） |
+| S7 全量验收 | 30 条 ACC 全绿或降级登记；性能与长跑 | **进行中** | 31 条最新：**30 PASS / 1 FAIL（ACC-008，读数仍 11-01）**；ACC-027 逐屏 4 红；TG-015 四入口已落地（memory PASS / fps FAIL 点击 1.52 fps / startup FAIL 2338.5 ms / soak DEGRADED 5min<8h） |
 
 **注（2026-11-30 重跑后的判定口径）**：
 
@@ -122,7 +122,7 @@ WPF 源码 → 自产 Ref pack 编译 → 自产 Runtime pack 加载
 - **S2/S3/S6 判「已完成」**：其出口 ACC 全部 PASS（S2: 013~017；S3: 018~021+011；S6: 028+001~005）。
 - **S4 判「进行中」**：`ACC-023` FAIL（根因已定位 —— `InkCanvas._OnQueryCursor → BitmapVisualManager.Render → QueryInterface(IID_IMILRenderTargetBitmap)`，本仓 `MILQueryInterface` 只放行 `IID_IUnknown`）；`ACC-022` DEGRADED（实现可用，判据观测被 Ink 崩溃短路）。
 - **S5 判「进行中」**：`ACC-027` 七屏中 SCR-02/03/04/05 仍有结构差异（54 处，含 24 处 missing_node），SCR-07 依赖 ACC-028。
-- **S7 判「进行中」**：31 条读数已齐（**28 PASS / 3 FAIL**：ACC-008 屏差、ACC-022 媒体、ACC-023 已修但读数需更新后复核）+ ACC-027 四屏红；`TG-015` 四入口已落地，但只 1 PASS（memory）、1 DEGRADED（fps 交互段 0 帧）、2 FAIL（startup 2338.5 ms、soak 790 MB/h）。
+- **S7 判「进行中」**：31 条最新为 **30 PASS / 1 FAIL**（ACC-008 读数仍是 11-01，需按现役件重跑）+ ACC-027 逐屏 4 红（SCR-02/03/04/05）；`TG-015` 四入口已落地并真跑：memory **PASS**（240 MB）、fps **FAIL**（点击 1.52 fps，resize 段 46–69 fps 只作补充）、startup **FAIL**（2338.5 ms > 2000）、soak **DEGRADED**（5 min < 8 h 口径，RSS 增长 0）。
 - 本表是**判据汇总，不是签署**；阶段正式关闭仍需按 [《09-开工前置与切片计划》](30-design/设计文档包/09-开工前置与切片计划.md) §6 的流程签署。
 
 ---
