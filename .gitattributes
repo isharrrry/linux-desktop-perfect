@@ -1,0 +1,32 @@
+# GitHub 语言统计与差异视图口径
+#
+# 规则只影响 GitHub 的统计与 diff 展示，不改工作区内容、不设换行策略
+# （仓内已有 59 个 CRLF 文件，统一换行会制造整文件 diff，故不做 eol 归一）。
+#
+# 上游只读快照：不计入本仓语言统计、不参与 diff（见 AGENTS「不改上游与归档」）
+40-build/upstream/** linguist-vendored
+40-build/upstream/** -diff
+
+# 归档与原始输入按文档计，不算代码
+90-archive/**        linguist-documentation
+10-input/**          linguist-documentation
+00-admin/**          linguist-documentation
+20-spec/**           linguist-documentation
+30-design/**         linguist-documentation
+60-deliver/**        linguist-documentation
+70-operate/**        linguist-documentation
+
+# 二进制：禁止文本 diff / 合并 / 换行转换
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.webp  binary
+*.gif   binary
+*.ico   binary
+*.deb   binary
+*.nupkg binary
+*.so    binary
+*.dll   binary
+*.pdb   binary
+*.zip   binary
+*.zst   binary

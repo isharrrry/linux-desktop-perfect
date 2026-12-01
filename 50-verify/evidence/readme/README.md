@@ -4,6 +4,8 @@
 
 **它不是判据产物**，不参与任何 ACC 判定；判据与读数仍在 `50-verify/读数/` 与 [#证据说明](../README.md)。
 
+同目录另有 `social-preview.png`（1200×630）：它是 `04-WpfControlGallery-decorated.png` 居中铺在 `#f0f0f0` 上的 1:1 社交预览图，**只用于在 GitHub 仓设置里上传**（Settings → General → Social preview → Upload image），不参与 README 正文、不参与判据。
+
 ## 1 七格是什么
 
 | 格 | 样本（`50-verify/samples/`） | 启动参数 | 装饰后尺寸 |
