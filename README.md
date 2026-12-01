@@ -1,5 +1,11 @@
 # LinuxDesktopPerfect — 让 WindowsDesktop 在 Linux 上源码级完整运行
 
+[![License: MIT](https://img.shields.io/github/license/isharrrry/linux-desktop-perfect?label=license)](LICENSE)
+[![gates](https://img.shields.io/github/actions/workflow/status/isharrrry/linux-desktop-perfect/gates.yml?branch=main&label=gates)](https://github.com/isharrrry/linux-desktop-perfect/actions/workflows/gates.yml)
+[![release](https://img.shields.io/github/v/release/isharrrry/linux-desktop-perfect?include_prereleases&label=release)](https://github.com/isharrrry/linux-desktop-perfect/releases)
+[![platform](https://img.shields.io/badge/platform-Linux%20x64%20%2F%20X11-4c8fbf)](#)
+[![.NET](https://img.shields.io/badge/.NET-10.0-512bd4)](https://dotnet.microsoft.com/)
+
 **中文**（英文版待补）
 
 > 这个仓不是又一个 UI 框架，也不重新发明 XAML。它把 `Microsoft.WindowsDesktop.App` 的托管层原样保留（`dotnet/wpf` 全量 + `dotnet/winforms` 兼容层），
