@@ -2,6 +2,6 @@
   <!-- 仓级版本声明（SAK release_ready 的四条件之一：version/tag/CHANGELOG 三处一致）。
        只声明版本号，不改目标框架与包版本；各 csproj 的显式 Version 仍优先。 -->
   <PropertyGroup>
-    <Version>10.0.11-preview2</Version>
+    <Version>10.0.11-preview3</Version>
   </PropertyGroup>
 </Project>

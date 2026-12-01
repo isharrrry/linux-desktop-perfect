@@ -355,12 +355,39 @@ entries:
   - name: libwpfwin32.so
     kind: deployed-binary
     version: "pack 10.0.11 + make -C 40-build/native-shim 产物"
-    sha256: "84a4890225ebc4a298653c066f8cfb4670670782a6e404dfb8e0c0ad7a07c773"
+    sha256: "4dd1ad1467fd22ff787474e205397f80250f926a1f3e16fcd3d9d9ecd0a4358d"
     source_url: "file:${LDP_FX}/libwpfwin32.so"
     license: MIT
     pinned_by: "40-build/native-shim/Makefile:16-18,27（CC/CSTD/OPT/DEFS/LDLIBS）"
-    measured_at: "2026-11-30"
-    note: "853,520 B；2026-12-01 重建（自发 WM_GETOBJECT 跳过 WinForms 窗口，修 SCR-07 顶层窗不 map）；构建参数变了必须换 sha"
+    measured_at: "2026-12-01"
+    note: "871,752 B；2026-12-01 c18：【K-1530】`win32_gdi_dc.c/.h` 的契约注释改成「非恒等 `Transform` 由 SDC 传四角映射后的轴对齐包围盒（近似：只多画不少画，不是精确仿射）」——**仅注释改动**，`make -C 40-build/native-shim -j4` 复跑二进制逐字节不变（sha/字节同 c13）。2026-12-01 c13 修三处评审缺口：①【K-1527】`wpf_x11_create_window` 的建窗失败分支（`if (!xid)`）先 `XUNLOCK()` 再 `return 0` —— 修前从 `XLOCK()` 区直接返回 ⇒ xlock 永久泄漏、之后任何取该锁的 X 入口阻塞（`LD_PRELOAD` 失败注入实测：修前 `wpf_x11_destroy_window` 12 s 超时被杀，修后 0.1 ms 返回且再建窗成功）；②【K-1528】`atspi_register_node` 对已存在节点只在 `name && *name` 时覆盖 name，空名/NULL 保留已有值（gdbus 读 `org.a11y.atspi.Accessible.Name` 实测：修前 `AlphaName`→`''`→`''`，修后三次都是 `AlphaName`）；③【K-1530】新增 `WpfLinuxWin32_SetHdcClipRect(hdc,x,y,w,h)`（`XSetClipRectangles`；w/h<=0 = 清空 clip）与 `WpfLinuxWin32_ClearHdcClip(hdc)`：SDC 在 `GetHdc*` 交出 shim HDC 前把 GDI+ 的**轴对齐 clip** 投影过来，`ReleaseHdc*`/`Dispose` 清除（Pixmap 像素实测：clip=(50,50 80x40) 内涂红、clip 外 4 点全 0 像素变化；Clear 后整面可画）；（当轮口径）**非恒等 transform 不投影**（诚实降级，诊断 `LDP_SDC_HDC_DIAG=1`；c18 已改为包围盒近似）。上一版（871,488 B；2026-12-01 评审阻塞项 B-1/B-2 + 11 组（13 条）已定性缺陷）：①【B-1】`wpf_atspi_register_window` 删掉 `!mapped && parent!=NULL` 判据 —— `mapped` 只在 `ShowWindow` 写、注册点在建窗路径 ⇒ 带 owner 的顶层窗（对话框）整类不再丢 frame 节点；②【B-2】`wpf_x11_create_window` 的 AT-SPI 注册挪到 `XUNLOCK()` 之后（锁序回到 `wpf_lock→XLOCK`）；③`GetCharWidthW` 入口拒绝 >0x10FFFF / 一次 >65536 码点、代理码点不探针；④`wpf_text_measure_utf8` 复用绘制面的 `wpf_utf8_valid`（提为公共）；⑤`apply_zorder` 入口查窗口表（已销毁 HWND 不再发 BadWindow），sibling 分支要求两边都是真子窗且同父（消 BadMatch）；⑥`atspi_register_control_impl` 父查找/pidx/path 全部挪进 `g_nodes_lock`，path 缓冲 128→192 并检查 `snprintf`（拒绝超节点表 128 字节的截断）；⑦`WpfLinuxWin32_HdcForDrawable` find-or-create 单锁，`XGetGeometry` 失败返回 NULL；⑧`ConfigureNotify` 的 `XTranslateCoordinates` 失败不再把近似值写进 `w->x/y`；⑨`normalize_extent` 兜底按轴（高不再退 800）；⑩locale 兜底只动 `LC_CTYPE`（不再进程全局 `LC_ALL`），并在 `XOpenIM` 之前显式调用；⑪`backtrace` 用 `__GLIBC__` 包起来（musl 降级为只打参数）；⑫`DefWindowProcW` 的 ListBox/ComboBox 行高改 fontset 真度量（原写死 18）；⑬`DT_VCENTER` 死变量删除。上一版 5e73c387（871,392 B）的 AT-SPI 控件层与坐标系统一保留；构建参数变了必须换 sha"
+  - name: winforms-a11y.dll
+    kind: deployed-binary
+    version: "MOD-63 托管钩子（源码构建，程序集版本 10.0.11-preview3）"
+    sha256: "bd4d7b831883686532b66217b9468692f40a7a3f263a4388181da3e70aac8654"
+    source_url: "file:${LDP_FX}/winforms-a11y.dll"
+    license: MIT
+    pinned_by: "40-build/appliers/winforms-a11y/build.mjs（dotnet build -c Release；SDK 钉 40-build/global.json:3）"
+    measured_at: "2026-12-01"
+    note: "22,016 B；源码 40-build/appliers/winforms-a11y/{Bridge.cs,StartupHook.cs,WinFormsRoleMap.cs,winforms-a11y.csproj,build.mjs}，产物不入库（.gitignore 的 40-build/**/bin/）。由 40-build/pack/install-runtime.mjs install -m 644 装进 ${LDP_FX}，挂载点写在该脚本生成的 env.sh（DOTNET_STARTUP_HOOKS=${LDP_FX}/winforms-a11y.dll，MOD-61/MOD-63）。信息版本钉成 `10.0.11-preview3`（csproj 的 IncludeSourceRevisionInInformationalVersion=false），不再拼 `+<提交号>` ⇒ 全量重建两次（清 bin/obj）与**提交之后重建**都同 sha（2026-12-01 实测：bd4d7b83…，SDK 10.0.401）。缺产物时 install-runtime 只告警 LDP-E-PACK-213 且 env.sh 不导出该变量（不存在的启动钩子会让应用启动即崩）"
+  - name: LdpA11y.dll
+    kind: deployed-binary
+    version: "pack 10.0.11 + Linux a11y 自建件（程序集 10.0.11-preview3）"
+    sha256: "81a4e1bf78c2360335ec43f79756703b9bc40b8e97ab1cb06c818b99007bca37"
+    source_url: "file:${LDP_FX}/LdpA11y.dll"
+    license: MIT
+    pinned_by: "node 40-build/wpf-port/build-port.mjs --only LdpA11y"
+    measured_at: "2026-12-01"
+    note: "46,592 B；MOD-81 托管侧第一半：DOTNET_STARTUP_HOOKS 树导出器（AutomationPeer → IF-071 形状 JSON；判据侧以 DOTNET_STARTUP_HOOKS=${LDP_FX}/LdpA11y.dll + LDP_A11Y_DUMP=<json> 挂载）。源码 40-build/wpf-port/src/Microsoft.DotNet.Wpf.Linux/src/a11y/{StartupHook.cs,TreeDumper.cs,Win32ShimCoverage.cs}。pinned_by 命令实测重建同 sha（1/1 成功、2951 ms、deterministic）⇒ 可复算。产物先落 a11y/bin/Release/LdpA11y.dll，再由 40-build/pack/build-pack.mjs 的映射表（LdpA11y → 40-build/wpf-port/out/LdpA11y.dll）随 Runtime pack 分发到 ${LDP_FX}。⚠️ 2026-12-01 c17 已修：把同源件 a11y/bin/Release/LdpA11y.dll（46,592 B / 81a4e1bf…，与部署位同 sha）拷到 wpf-port/out/LdpA11y.dll（未跑 `build-port --map`——它会 `rmSync(out)` 清掉别的件）⇒ 下次 build-pack 打包的就是同源件；但 40-build/pack/out/ 里现役 Runtime nupkg 仍是 2026-11-12 的，内含更早的 24,064 B 件（sha e910aaea387f25a5ab9ea490860192c669e3944aa996bdc853a6f8ae119a98c1）⇒ 重打 nupkg 之前，install-runtime 与 deb 铺出的 LdpA11y.dll 仍是旧件。本条按**部署位实测值**登记"
+  - name: System.Drawing.Common.dll
+    kind: deployed-binary
+    version: "corefx 3.1 派生构建 + sdc-inject 元数据注入（部署到 pack 10.0.11 位）"
+    sha256: "3e116af0907831b10dfb9e8a19d07660ac1e2cac184f59820058891501a5ebaa"
+    source_url: "file:${LDP_FX}/System.Drawing.Common.dll"
+    license: MIT
+    pinned_by: "40-build/system-drawing-common/SystemDrawingCommon.Linux.csproj + 40-build/appliers/sdc-inject/apply.sh"
+    measured_at: "2026-12-01"
+    note: "398,848 B；从 40-build/system-drawing-common 重建（net10.0，PublicSign）+ sh 40-build/appliers/sdc-inject/apply.sh 注入 IGraphics/GetHdcContext 后 install 到 ${LDP_FX}。2026-12-01 c18：【K-1530】非恒等 `Transform` 不再「不投影」：`ApplyShimHdcClip` 把 `ClipBounds` 的四角经当前世界变换映射到设备坐标后取**轴对齐包围盒**（floor/ceil 向外取整）下传，语义只多画不少画（旋转 30° 实测包围盒外 0 像素；像素探针 + 真实 WinForms 进程双证据，修前同一场景整窗越界 309,016 像素）；诊断行 `[SDC/K-1530] transform 近似` 保留（`LDP_SDC_HDC_DIAG=1`，限流 50 行）。2026-12-01 c13：【K-1530】`Graphics.GetHdc/GetHdcContext/GetHdcCtx` 交出 shim HDC 前，把 `Clip` 的**轴对齐包围盒**（`ClipBounds`=`GdipGetClipBounds`，只可能比真 clip 大 ⇒ 只多画不少画）经 `WpfLinuxWin32_SetHdcClipRect` 投影到 shim；`ReleaseHdcInternal`/`ReleaseHdcCtx`/`Dispose` 经 `WpfLinuxWin32_ClearHdcClip` 清除；（当轮口径）**非恒等 `Transform` 不投影**（不猜错矩形），只打 `[SDC/K-1530]` 诊断（`LDP_SDC_HDC_DIAG=1`，限流 50 行）——混合绘制仍可能越界，属诚实降级；c18 已改为包围盒近似。2026-12-01 c3：①Graphics 补 DrawLines(ReadOnlySpan<Point/PointF>)（WinForms 10 的 ToolStrip.PaintInsertionMark 需要）；②Graphics 记住 X11 drawable 并经 WpfLinuxWin32_HdcForDrawable 把 GetHdcContext/GetHdcCtx/GetHdc 换回 shim 真 HDC；③BufferedGraphics 在目标 DC 是 shim HDC 时改用 shim 离屏 Pixmap 双缓冲（经 BitBlt 合成），不再用托管 Bitmap；④c9：BufferedGraphicsContext 按 (targetDC,尺寸) 复用缓冲、Dispose 幂等（先清字段再 try/finally）、BitBlt 前 source.Flush()；⑤补 FillPolygon(ReadOnlySpan<Point>/+FillMode) 两个转发重载（WinForms 10 的 Flat Combo/ToolStrip 箭头/DataGridView 三角需要）"
   - name: libwpfwic.so
     kind: deployed-binary
     version: "pack 10.0.11 + WIC 原生面自建件"

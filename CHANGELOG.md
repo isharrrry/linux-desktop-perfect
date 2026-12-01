@@ -3,6 +3,37 @@
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。版本声明见仓根 `Directory.Build.props`；每个发行 tag 与本文顶层版本段一一对应。
 每条记录必须能追到判据或提交；未验证的不写「已支持」。
 
+## 10.0.11-preview3
+
+本版相对 `10.0.11-preview2` 的变化（判据读数见 `50-verify/读数/`，缺陷登记见《已知坑清单》K-1519~K-1530（12 条））：
+
+### 修复
+
+- **WinForms 文本乱码（SCR-07）**：`TextOutW/ExtTextOutW` 走 `XDrawString`（8-bit）把 UTF-8 当 Latin-1 画 ⇒ 改 Xlib fontset + `Xutf8DrawString`（保留 `XDrawString` 退化），并修 ListBox/ComboBox 项存储的「UTF-8 逐字节扩宽」；`确定/项 1/选项一/缺失控件占位` 均为正确汉字（ACC-028 PASS）。
+- **菜单项「文件」不绘制**：部署位 `System.Drawing.Common.dll` 缺 `sdc-inject` 的接口注入（`IGraphicsContextInfo` 派发抛 `EntryPointNotFoundException`）、`BeginPaint` 返回 BOOL、双缓冲走托管 `Bitmap` ⇒ 三处一并修（SDC 重建+注入、`BeginPaint` 返回真 HDC、`BufferedGraphics` 用 shim 离屏 Pixmap + `BitBlt`）。
+- **WinForms 窗口几何三套坐标系**：`GetWindowRect` 给父相对、`PointToScreen` 符号相反、`MapWindowPoints` 方向反 ⇒ 统一到唯一入口 `wpf_window_screen_origin()`，a11y 的 WinForms `bounds` 不再置 `null`（K-1520）。
+- **AutoSize Label 的 65535×65535**：`DrawTextExW(DT_CALCRECT)` 不真量 ⇒ AutoSize 把 `INT_MAX` 当尺寸；度量面与几何入口同修，删除临时兜底（K-1520 同批）。
+- **GDI 文本度量是假值**（`len*8`、16px 常数）⇒ 全部改由 fontset 实量（`GetTextMetricsW/GetTextExtentPoint32W/DrawTextW` 居中）。
+- **z-order 反了**（MenuStrip 压住 Button）⇒ `SetWindowPos` 接回 `hWndInsertAfter`。
+- **ACC-010 偶发 `type_text got ""`**：X 键盘焦点停在 WPF 隐藏消息窗口 ⇒ 判据侧加「确认焦点→清空→带延迟键入→轮询」，判据口径不变（K-1521）。
+- **重装运行时退化**：`install-runtime.mjs` 自动覆盖 SDC 注入件（缺件只 `WARN LDP-E-PACK-211`，不中断）并补跑 `install-shims.sh`（失败即 `fail('LDP-E-PACK-212')`，K-1522）。
+- **几何自洽判据（K-1524）**：`50-verify/a11y/expect/*.json` 的 `bounds` 全为 `null`、`diffBounds` 见 `null` 即跳 ⇒ 几何从未被任何判据覆盖 ⇒ `snapshot.mjs --uia` 增三条真树自洽断言（`bounds_negative`、`bounds_out_of_parent`、`bounds_overlap_siblings`；TOL=1px、可滚动容器白名单 12 角色），`--selftest` 24/24、七屏 `assert-tree` 重跑 **7/7 PASS**（几何已检 85 节点、差异 0；另有 frame↔`xwininfo` 外部锚点校验）。
+
+### 变更
+
+- **ACC-027 期望表与投影按真树订正**：SCR-04 的 Ribbon 改为真实 UIA Tab 模型（组在标签页之下）；SCR-07 菜单项 `0/5/0/0`→`0/5/0`、占位角色 `filler`→`label`、缺陷号正则接受 `D-xxx`（K-1519）；投影补 control view 过滤、ItemsControl/SelectorItem/Expander/DataGrid 容器递归、段落投影与 Ribbon 逻辑投影。七屏 `verdict=PASS`。
+- `filler` 口径统一到代码事实「`filler` 是桥对未知角色的兜底（`Bridge.cs`/`WinFormsRoleMap.cs`，已存在）；SCR-07 的占位是 `Label`，按类型映射优先得 `label`，判据按 `label`」（02/03/05/06 + GAP-009）。
+- Win32 别名口径收口为 **53 条**（部署位实测；历史 63 件字节副本不可考），`60-deliver` 框架包重建为 53 条软链，`deliver-check` 的期望值改读 `versions.lock`。
+- **判据侧 `DOTNET_ReadyToRun` 从 `1` 改回 `0`**（D-005，与产线同口径）：`=1` 时上游 R2R 件在本机会抛 `TypeInitializationException`/`BadImageFormatException`（`0x8007000B`，`WpfMediaInk` 必现），`50-verify/lib/app-session.mjs`/`snapshot.mjs`/`deliver-check.mjs` 与 `install-runtime.mjs` 写出的 `env.sh` 统一 `=0`；要做 R2R 实验时用 `LDP_READY_TO_RUN=1` 显式覆盖。
+- **部署件 9 件**：`LdpA11y.dll`（MOD-81 托管树导出器，46,592 B / `81a4e1bf…`）入部署位 `${LDP_FX}`（随 Runtime pack 分发），框架目录自建/改造件由 8 件增至 9 件（清单见[版本登记](00-admin/版本登记.md) §7；`40-build/wpf-port/out` 的映射件仍是旧件、与部署件不一致，见该文 §8 第 5 条）。
+
+### 新增
+
+- **AT-SPI over D-Bus 的 WinForms 控件桥**：原生 shim 侧补子窗过滤/空名不兜底/嵌套控件与 `ChildrenChanged`；控件 `AccessibleName` 由新增启动钩子 `40-build/appliers/winforms-a11y`（反射 `OpenForms/Controls/ToolStrip.Items`，不引用 WinForms 程序集）供给。`node 50-verify/a11y/atspi-probe.mjs` → `PASS`（frame + 6 控件 role/name/`GetRole`/extents 全对，两次一致）。
+- `50-verify/a11y/atspi-probe.mjs`：独立于 `LdpA11y` 钩子的 AT-SPI 通路过检（自起会话总线 + registryd）。
+- `50-verify/render/ae-compare.mjs --only <sample>`：只重采/只比对指定屏，`--baseline` 时合并 `manifest.json`。
+- 缺陷册新增 K-1519~K-1530（12 条）。
+
 ## 10.0.11-preview2
 
 **预览发行**：[Gitee Releases](https://gitee.com/the50w/linux-desktop-perfect/releases) / tag `v10.0.11-preview2`。
