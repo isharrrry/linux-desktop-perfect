@@ -26,6 +26,26 @@ namespace System.Drawing
         /// </summary>
         internal IntPtr NativeGraphics { get; private set; }
 
+        /// <summary>
+        /// 【SCR-07 / c3】本 Graphics 绑定的 X11 Drawable（Window 或 Pixmap）；0 = 不绑（位图/离屏 GDI+）。
+        /// 记它的目的：libgdiplus 的 `GdipGetDC` 返回的是 `GpGraphics*` 本身（实测），
+        /// 不是 shim 能识别的 HDC ⇒ GDI 绘制（`TextRenderer`/`ControlPaint`）会静默落空。
+        /// 有了 drawable 就能向 shim 换回真正绑定同一 surface 的 HDC。
+        /// </summary>
+        private IntPtr _xDrawable;
+
+        /// <summary>
+        /// 【SCR-07 / c3】`_nativeHdc` 是否来自 shim（`WpfLinuxWin32_HdcForDrawable`）。
+        /// shim 的 HDC 由 shim 的句柄表管理，**不能**交给 `GdipReleaseDC` 释放。
+        /// </summary>
+        private bool _shimHdc;
+
+        /// <summary>
+        /// 【K-1530】最近一次交给调用方的 shim HDC —— clip 投影的清除簿记。
+        /// `ReleaseHdcCtx()` 没有句柄入参，靠它记住要清哪一个（`ReleaseHdc(hdc)` 用入参）。
+        /// </summary>
+        private IntPtr _shimHdcLast;
+
         public Region Clip
         {
             get
@@ -315,6 +335,20 @@ namespace System.Drawing
         public IntPtr GetHdc()
         {
             IntPtr hdc = IntPtr.Zero;
+            // 【SCR-07 / c3】绑了 X11 drawable 就返回 shim 的 HDC（GDI 落同一 surface）。
+            //   修前这里只会走 `GdipGetDC` ⇒ 拿到 libgdiplus 的 `GpGraphics*` ⇒ shim 不认。
+            if (_xDrawable != IntPtr.Zero)
+            {
+                IntPtr shimHdc = WpfWin32Bridge.HdcForDrawable(_xDrawable);
+                if (shimHdc != IntPtr.Zero)
+                {
+                    _nativeHdc = shimHdc;
+                    _shimHdc = true;
+                    ApplyShimHdcClip(shimHdc);   // 【K-1530】交出 HDC 前把轴对齐 clip 投影到 shim
+                    return shimHdc;
+                }
+            }
+            _shimHdc = false;
             // 【ACC-028 / K-026 诊断】确认真的走到 GdipGetDC（下一轮可删）
             try { System.IO.File.AppendAllText("/tmp/getHdc.log", "[Graphics.GetHdc] native=" + NativeGraphics.ToString("x") + "\n"); } catch { }
             Console.Error.WriteLine("[Graphics.GetHdc] 调 GdipGetDC, nativeGraphics=" + NativeGraphics.ToString("x"));
@@ -364,7 +398,12 @@ namespace System.Drawing
         //   关键：签名 blob 只记 TypeDefOrRef 索引，不记字段 ⇒ 重定向后签名就是官方的。
         internal global::System.ValueTuple<LdpPlaceholders.GpHdcStub, int> GetHdcContext(LdpPlaceholders.GpApplyGraphicsStub apply, bool alwaysSaveState)
         {
-            return new global::System.ValueTuple<LdpPlaceholders.GpHdcStub, int>(new LdpPlaceholders.GpHdcStub { Value = NativeGraphics }, 0);
+            // 【SCR-07 / c3】有 X11 drawable 时返回 **shim 的真 HDC**（与 libgdiplus 的 Graphics 同 surface）；
+            //   没有（位图/离屏）才退回 NativeGraphics（行为与修前一致）。
+            IntPtr shimHdc = WpfWin32Bridge.HdcForDrawable(_xDrawable);
+            if (shimHdc != global::System.IntPtr.Zero) ApplyShimHdcClip(shimHdc);   // 【K-1530】
+            return new global::System.ValueTuple<LdpPlaceholders.GpHdcStub, int>(
+                new LdpPlaceholders.GpHdcStub { Value = shimHdc != global::System.IntPtr.Zero ? shimHdc : NativeGraphics }, 0);
         }
 
         internal global::System.IntPtr GetPointerGpGraphics()
@@ -374,11 +413,175 @@ namespace System.Drawing
 
         internal LdpPlaceholders.GpHdcStub GetHdcCtx()
         {
-            return new LdpPlaceholders.GpHdcStub { Value = NativeGraphics };
+            // 【SCR-07 / c3】同 GetHdcContext：drawable 可用就换成 shim HDC。
+            IntPtr shimHdc = WpfWin32Bridge.HdcForDrawable(_xDrawable);
+            if (shimHdc != global::System.IntPtr.Zero) ApplyShimHdcClip(shimHdc);   // 【K-1530】
+            return new LdpPlaceholders.GpHdcStub { Value = shimHdc != global::System.IntPtr.Zero ? shimHdc : NativeGraphics };
         }
 
         internal void ReleaseHdcCtx()
         {
+            ClearShimHdcClip();   // 【K-1530】对应 GetHdcCtx：ClearShimHdcClip 无入参时用 _shimHdcLast
+        }
+
+        /// <summary>
+        /// 【K-1530】把 GDI+ 侧的 clip 投影到 shim 的 HDC（`WpfLinuxWin32_SetHdcClipRect`）。
+        ///
+        /// 背景：`GetHdc*` 在绑了 X11 drawable 时换回 **shim 的真 HDC**，GDI 绘制
+        /// （`TextRenderer`/`ControlPaint`）走 shim 的 X 连接与 GC，而 libgdiplus 的 clip
+        /// 只作用于 GDI+ 绘制 ⇒ 混用时 GDI 侧会画到 clip 外（K-1530）。
+        ///
+        /// 口径（只多画、不少画）：
+        /// · `Clip` 的包围盒取自 `ClipBounds`（`GdipGetClipBounds` —— 与 `Clip.GetBounds()`
+        ///   同一读数，但少一次 `Region` 分配）；只取**轴对齐包围盒** ⇒ 只可能比真 clip 大
+        ///   （只多画、不少画）；
+        /// · **恒等 transform**：`ClipBounds` 就是设备坐标（世界 = 设备），floor/ceil 后直接投影；
+        /// · **非恒等 transform**（平移/旋转/缩放/错切）：本机 libgdiplus 实测 `ClipBounds` 是
+        ///   **世界坐标**（`TranslateTransform(30,40)` 后 `SetClip(50,50,80,40)` 仍读回同一个矩形）
+        ///   ⇒ 把四个角经当前世界变换矩阵映射到设备坐标，再取**轴对齐包围盒**（floor/ceil 向外
+        ///   取整）作为 shim 的 clip 矩形下传。这是**包围盒近似，不是精确仿射**：旋转/错切时
+        ///   包围盒比真 clip 多出四角外的一圈（只多画、不会少画）；GDI 侧的线条/文字本身仍不带
+        ///   几何变换 ⇒ 这一层只把越界范围收进包围盒，不等价于 GDI+ 的精确裁剪。
+        ///   诊断行（`LDP_SDC_HDC_DIAG=1`）固定带 `transform 近似` 字样；
+        /// · libgdiplus 用超大矩形表示"无裁剪"（实测 (-4194304,-4194304,8388608,8388608)）
+        ///   ⇒ 判为无裁剪，不往 GC 上挂 65535×65535；空 clip（X 矩形表达不了"什么都不画"）
+        ///   同样退化为清空（此时 GDI 侧可能多画）并写明；
+        /// · 矩阵读数失败 / 映射出非有限值 / 包围盒大到 X 表达不了 ⇒ 退化为"无裁剪"（只多画）；
+        /// · 任何读数/绑定异常都**不**让 `GetHdc` 抛（ACC-028 / K-153 的教训），只记诊断。
+        /// </summary>
+        private void ApplyShimHdcClip(IntPtr hdc)
+        {
+            _shimHdcLast = hdc;
+            RectangleF b;
+            try { b = ClipBounds; }
+            catch
+            {
+                // 读数不可用（EntryPointNotFound 等）⇒ 不裁剪：只多画、不少画
+                WpfWin32Bridge.ClearHdcClip(hdc);
+                K1530Diag("clip 读数失败 ⇒ 未投影（按无裁剪处理，只多画不少画）");
+                return;
+            }
+            // libgdiplus 的"无裁剪"= 超大矩形（见上）；空 clip 也无法用 X 矩形表达
+            if (b.Width >= 1e6f || b.Height >= 1e6f || b.X <= -1e6f || b.Y <= -1e6f)
+            {
+                WpfWin32Bridge.ClearHdcClip(hdc);
+                K1530Diag("clip=无裁剪（超大矩形）⇒ ClearHdcClip");
+                return;
+            }
+            if (b.Width <= 0 || b.Height <= 0)
+            {
+                WpfWin32Bridge.ClearHdcClip(hdc);
+                K1530Diag("clip 为空（X 矩形表达不了空裁剪）⇒ ClearHdcClip，GDI 侧可能多画");
+                return;
+            }
+
+            // 世界 → 设备：`ClipBounds` 是世界坐标；恒等时世界 = 设备，非恒等时按四角映射取包围盒
+            bool approx = false;
+            double[] m = null;
+            try
+            {
+                using (Matrix xf = Transform)
+                {
+                    if (!xf.IsIdentity)
+                    {
+                        float[] e = xf.Elements;
+                        m = new double[6];
+                        for (int i = 0; i < 6; i++) m[i] = e[i];
+                        approx = true;
+                    }
+                }
+            }
+            catch
+            {
+                WpfWin32Bridge.ClearHdcClip(hdc);
+                K1530Diag("transform 读数失败 ⇒ 未投影（按无裁剪处理，只多画不少画）");
+                return;
+            }
+
+            double x0, y0, x1, y1;
+            if (!approx)
+            {
+                x0 = b.X; y0 = b.Y; x1 = b.Right; y1 = b.Bottom;
+            }
+            else
+            {
+                // 四角映射（System.Drawing 的行向量约定：x' = x*m11 + y*m21 + dx，y' = x*m12 + y*m22 + dy）
+                double m11 = m[0], m12 = m[1], m21 = m[2], m22 = m[3], dx = m[4], dy = m[5];
+                double[] cx = { b.Left, b.Right, b.Left, b.Right };
+                double[] cy = { b.Top, b.Top, b.Bottom, b.Bottom };
+                x0 = double.MaxValue; y0 = double.MaxValue;
+                x1 = double.MinValue; y1 = double.MinValue;
+                for (int i = 0; i < 4; i++)
+                {
+                    double px = cx[i] * m11 + cy[i] * m21 + dx;
+                    double py = cx[i] * m12 + cy[i] * m22 + dy;
+                    if (!double.IsFinite(px) || !double.IsFinite(py))
+                    {
+                        WpfWin32Bridge.ClearHdcClip(hdc);
+                        K1530Diag("transform 近似 ⇒ 角点非有限值，退化为无裁剪（只多画不少画）");
+                        return;
+                    }
+                    if (px < x0) x0 = px;
+                    if (py < y0) y0 = py;
+                    if (px > x1) x1 = px;
+                    if (py > y1) y1 = py;
+                }
+            }
+
+            // X 矩形能表达的范围有限（shim 侧按 16 位夹紧）：远到/大到表达不了就退化为"无裁剪"，
+            // 方向始终是"多画"而不是"少画"
+            if (x0 <= -1e6 || y0 <= -1e6 || x1 >= 1e6 || y1 >= 1e6)
+            {
+                WpfWin32Bridge.ClearHdcClip(hdc);
+                K1530Diag(approx ? "transform 近似 ⇒ 包围盒超出可表达范围，退化为无裁剪（只多画不少画）"
+                                 : "clip 超出可表达范围 ⇒ ClearHdcClip");
+                return;
+            }
+
+            // 取整方向：左上 floor、右下 ceil ⇒ 投影矩形是包围盒的**超集**
+            int x = (int)Math.Floor(x0);
+            int y = (int)Math.Floor(y0);
+            int w = (int)Math.Ceiling(x1) - x;
+            int h = (int)Math.Ceiling(y1) - y;
+            if (w <= 0 || h <= 0)
+            {
+                WpfWin32Bridge.ClearHdcClip(hdc);
+                K1530Diag(approx ? "transform 近似 ⇒ 包围盒退化为空，ClearHdcClip（GDI 侧可能多画）"
+                                 : "clip 为空（X 矩形表达不了空裁剪）⇒ ClearHdcClip，GDI 侧可能多画");
+                return;
+            }
+            WpfWin32Bridge.SetHdcClipRect(hdc, x, y, w, h);
+            if (approx)
+                K1530Diag("transform 近似（四角经世界变换取轴对齐包围盒，非精确仿射）⇒ clip=(" +
+                          x + "," + y + " " + w + "x" + h + ") m=(" +
+                          m[0].ToString("0.###") + "," + m[1].ToString("0.###") + "," +
+                          m[2].ToString("0.###") + "," + m[3].ToString("0.###") + "," +
+                          m[4].ToString("0.###") + "," + m[5].ToString("0.###") + ")");
+            else
+                K1530Diag("clip 已投影 rect=(" + x + "," + y + " " + w + "x" + h + ")");
+        }
+
+        /// <summary>
+        /// 【K-1530】清掉投影到 shim HDC 的 clip。`ReleaseHdc*`/`Dispose` 必须调：
+        /// shim 的 HDC（及其 GC）按 drawable **复用**，clip 是 GC 状态，不清就会泄漏给下一次绘制。
+        /// </summary>
+        private void ClearShimHdcClip(IntPtr hdc)
+        {
+            if (hdc == global::System.IntPtr.Zero) return;
+            WpfWin32Bridge.ClearHdcClip(hdc);
+            if (_shimHdcLast == hdc) _shimHdcLast = global::System.IntPtr.Zero;
+        }
+
+        private void ClearShimHdcClip() => ClearShimHdcClip(_shimHdcLast);
+
+        private static int _k1530DiagCount;
+
+        /// <summary>【K-1530】诊断开关 `LDP_SDC_HDC_DIAG=1`；限流 50 行（绘制热路径，不刷日志）。</summary>
+        private static void K1530Diag(string msg)
+        {
+            if (Environment.GetEnvironmentVariable("LDP_SDC_HDC_DIAG") == null) return;
+            if (_k1530DiagCount++ >= 50) return;
+            try { Console.Error.WriteLine("[SDC/K-1530] " + msg); Console.Error.Flush(); } catch { }
         }
         public void ReleaseHdc(IntPtr hdc) => ReleaseHdcInternal(hdc);
 

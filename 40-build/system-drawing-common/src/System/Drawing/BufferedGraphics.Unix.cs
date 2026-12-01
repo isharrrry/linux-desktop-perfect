@@ -40,13 +40,92 @@ namespace System.Drawing
         private Rectangle size;
         private Bitmap membmp = null;
         private Graphics source = null;
+        // 【X4】缓存缓冲的 owner（`BufferedGraphicsContext`）；临时缓冲/托管 Bitmap 路径为 null。
+        private BufferedGraphicsContext _context;
+        // true = 本对象负责释放 source/_shimBufferDc/membmp；缓存缓冲由 context 统一释放。
+        private bool _ownsResources;
+
+        // 【SCR-07 / c3】目标 DC 是 shim 的真 HDC 时，双缓冲不再用 `Bitmap`，
+        //   而是用 shim 的**离屏 X11 Pixmap**（`CreateCompatibleDC`）。
+        //   为什么：WinForms 的 ToolStrip/MenuStrip 绘制是「GDI 与 GDI+ 混用」——
+        //     `OnPaint` 拿到 `e.GraphicsInternal`（本类的 Graphics），随后
+        //     `DeviceContextHdcScope` 向它要 HDC、用 `BitBlt` 把菜单项位图贴回来。
+        //   用 `Bitmap` 时那个 HDC 是 libgdiplus 的 `GpGraphics*` ⇒ shim 的 BitBlt 认不出
+        //   ⇒ 菜单项文字画在 item pixmap 上却**永远贴不回主窗口**（实测：`DrawTextW`
+        //   len=2 有调用、`[BITBLT]` 也调了，但帧里没有「文件」）。
+        //   换成 shim Pixmap 后，Graphics 的 `_xDrawable` 就是这块 Pixmap ⇒
+        //   `GetHdcContext()` 换回 shim HDC ⇒ BitBlt/GDI+ 落在同一个 surface 上，
+        //   最后 `RenderInternal` 用 `BitBlt` 一次拷回窗口。
+        private IntPtr _shimBufferDc = IntPtr.Zero;
+
+        // 【X4】shim 离屏表面（`CreateCompatibleDC` + `Graphics.FromHdc`）的**唯一创建入口**：
+        //   context 的缓存与新缓冲都走这里，避免两套资源创建代码漂移。失败返回 null（调用方
+        //   自己回落到托管 Bitmap）。
+        internal static Graphics TryCreateShimSurface(IntPtr targetDc, out IntPtr bufferDc)
+        {
+            bufferDc = IntPtr.Zero;
+            if (targetDc == IntPtr.Zero || targetDc == (IntPtr)1) return null;
+            if (WpfWin32Bridge.HwndOf(targetDc) == IntPtr.Zero) return null;
+            IntPtr buf = UnsafeNativeMethods.CreateCompatibleDC(new HandleRef(null, targetDc));
+            if (buf == IntPtr.Zero || buf == (IntPtr)1) return null;
+            Graphics g = null;
+            try { g = Graphics.FromHdc(buf); }
+            catch { g = null; }
+            if (g == null)
+            {
+                try { UnsafeNativeMethods.DeleteDC(new HandleRef(null, buf)); } catch { }
+                return null;
+            }
+            bufferDc = buf;
+            return g;
+        }
 
         internal BufferedGraphics(Graphics targetGraphics, IntPtr targetDc, Rectangle targetRectangle)
         {
             _targetGraphics = targetGraphics;
             _targetDC = targetDc;
             size = targetRectangle;
+            _ownsResources = true;
+
+            IntPtr buf = IntPtr.Zero;
+            Graphics g = targetGraphics == null ? TryCreateShimSurface(targetDc, out buf) : null;
+            if (g != null)
+            {
+                _shimBufferDc = buf;
+                source = g;
+                TraceShimBuffer("new");
+                return;
+            }
+
             membmp = new Bitmap(size.Width, size.Height);
+        }
+
+        // 【X4】复用 context 缓存的 shim 表面：本包装对象只持有引用，不拥有资源
+        //   （`_ownsResources=false`），Dispose 时把占用状态还给 context。
+        internal BufferedGraphics(Graphics targetGraphics, IntPtr targetDc, Rectangle targetRectangle,
+                                  Graphics sharedSource, IntPtr sharedBufferDc, BufferedGraphicsContext context)
+        {
+            _targetGraphics = targetGraphics;
+            _targetDC = targetDc;
+            size = targetRectangle;
+            source = sharedSource;
+            _shimBufferDc = sharedBufferDc;
+            _context = context;
+            _ownsResources = false;
+            TraceShimBuffer("bind");
+        }
+
+        private void TraceShimBuffer(string what)
+        {
+            if (Environment.GetEnvironmentVariable("LDP_BG_TRACE") != "1") return;
+            try
+            {
+                Console.Error.WriteLine("[BG] " + what + " shim buffer dc=0x" + _shimBufferDc.ToString("x")
+                    + " size=" + size.Width + "x" + size.Height);
+            }
+            catch
+            {
+            }
         }
 
         public Graphics Graphics
@@ -62,27 +141,87 @@ namespace System.Drawing
             }
         }
 
+        // 【X4】幂等 Dispose：**先把字段清空**（第二次调用看到 null/Zero 直接返回），再在
+        //   `try/finally` 里释放本对象拥有的资源。缓存缓冲只把「占用」还给 context，
+        //   资源由 context 持有/复用——不能被这里的 Dispose 干掉。
         public void Dispose()
         {
-            if (membmp != null)
-            {
-                membmp.Dispose();
-                membmp = null;
-            }
+            Graphics oldSource = source;
+            Bitmap oldBitmap = membmp;
+            IntPtr oldDc = _shimBufferDc;
+            BufferedGraphicsContext ctx = _context;
+            bool owns = _ownsResources;
 
-            if (source != null)
-            {
-                source.Dispose();
-                source = null;
-            }
-
+            source = null;
+            membmp = null;
+            _shimBufferDc = IntPtr.Zero;
+            _context = null;
+            _ownsResources = false;
             _targetGraphics = null;
+
+            try
+            {
+                if (ctx != null)
+                {
+                    ctx.ReleaseBuffer(this);
+                    // 临时 manager（大缓冲）路径：context 只服务这一份缓冲，随它一起释放。
+                    if (DisposeContext) ctx.Dispose();
+                }
+            }
+            finally
+            {
+                if (owns)
+                {
+                    try
+                    {
+                        if (oldSource != null) oldSource.Dispose();
+                    }
+                    finally
+                    {
+                        try
+                        {
+                            if (oldDc != IntPtr.Zero) UnsafeNativeMethods.DeleteDC(new HandleRef(this, oldDc));
+                        }
+                        catch
+                        {
+                        }
+                        try
+                        {
+                            if (oldBitmap != null) oldBitmap.Dispose();
+                        }
+                        catch
+                        {
+                        }
+                    }
+                }
+            }
         }
 
         public void Render(Graphics target)
         {
             if (target == null)
                 return;
+
+            if (_shimBufferDc != IntPtr.Zero)
+            {
+                // 【SCR-07 / c3】Pixmap → 目标 Graphics 的 HDC（同一个 shim surface 时是 XCopyArea）。
+                // 【X4】两条 X 连接不共享输出缓冲：拷走之前必须把 GDI+ 侧最后一笔显式刷出去，
+                //   否则最后几笔可能还在 libgdiplus 的缓冲里、没落到 Pixmap 上。
+                try { if (source != null) source.Flush(); } catch { }
+                try
+                {
+                    IntPtr hdc = target.GetHdc();
+                    try
+                    {
+                        SafeNativeMethods.BitBlt(new HandleRef(target, hdc), size.X, size.Y,
+                                                 size.Width, size.Height,
+                                                 new HandleRef(this, _shimBufferDc), 0, 0, 0x00CC0020);
+                    }
+                    finally { target.ReleaseHdc(hdc); }
+                }
+                catch { }
+                return;
+            }
 
             target.DrawImage(membmp, size);
         }
@@ -124,7 +263,25 @@ namespace System.Drawing
 
         private void RenderInternal(HandleRef refTargetDC)
         {
-            if (refTargetDC.Handle == IntPtr.Zero || membmp == null)
+            if (refTargetDC.Handle == IntPtr.Zero)
+                throw new NotImplementedException();
+
+            // 【SCR-07 / c3】shim Pixmap 缓冲：一次 BitBlt 拷回目标 HDC（XCopyArea）。
+            if (_shimBufferDc != IntPtr.Zero)
+            {
+                if (size.Width <= 0 || size.Height <= 0) return;
+                if (Environment.GetEnvironmentVariable("LDP_BG_TRACE") == "1") {
+                    try { Console.Error.WriteLine("[BG] RenderInternal(shim) hdc=0x" + refTargetDC.Handle.ToString("x")
+                            + " size=" + size.Width + "x" + size.Height); } catch { }
+                }
+                // 【X4】同 Render：先 Flush（GDI+ 输出缓冲 → Pixmap），再 XCopyArea。
+                try { if (source != null) source.Flush(); } catch { }
+                SafeNativeMethods.BitBlt(refTargetDC, size.X, size.Y, size.Width, size.Height,
+                                         new HandleRef(this, _shimBufferDc), 0, 0, 0x00CC0020);
+                return;
+            }
+
+            if (membmp == null)
                 throw new NotImplementedException();
             if (Environment.GetEnvironmentVariable("LDP_BG_TRACE") == "1") {
                 try { Console.Error.WriteLine("[BG] RenderInternal hdc=0x" + refTargetDC.Handle.ToString("x")

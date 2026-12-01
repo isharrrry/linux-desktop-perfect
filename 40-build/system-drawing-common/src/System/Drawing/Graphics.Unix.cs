@@ -253,6 +253,9 @@ namespace System.Drawing
             int status;
             if (!disposed)
             {
+                // 【K-1530】GetHdcContext/GetHdcCtx 的 clip 投影没有走 `_nativeHdc`，
+                //   Dispose 也要清（shim 的 GC 按 drawable 复用，残留 clip 会泄漏给后续绘制）。
+                ClearShimHdcClip();
                 if (_nativeHdc != IntPtr.Zero) // avoid a handle leak.
                 {
                     ReleaseHdc();
@@ -1031,6 +1034,29 @@ namespace System.Drawing
             Gdip.CheckStatus(status);
         }
 
+        // 【SCR-07 / c3】.NET 8+ 的 `ReadOnlySpan<Point>` 重载 —— WinForms 10 的
+        //   `ToolStrip.PaintInsertionMark`（`g.DrawLines(SystemPens.ControlText, (ReadOnlySpan<Point>)[...])`）
+        //   按新签名编译；corefx 3.1 源码里只有 `Point[]` ⇒ 运行期 `MissingMethodException`
+        //   ⇒ `ToolStrip.OnPaint` 在「项已画完之后」抛异常 ⇒ Application.ThreadException ⇒ 对话框。
+        //   实现转发到已有的数组重载（语义完全一致；span 很短，复制可忽略）。
+        public void DrawLines(Pen pen, ReadOnlySpan<Point> points)
+        {
+            if (pen == null)
+                throw new ArgumentNullException(nameof(pen));
+            if (points.Length < 2)
+                throw new ArgumentException("points", "Parameter is not valid.");
+            DrawLines(pen, points.ToArray());
+        }
+
+        public void DrawLines(Pen pen, ReadOnlySpan<PointF> points)
+        {
+            if (pen == null)
+                throw new ArgumentNullException(nameof(pen));
+            if (points.Length < 2)
+                throw new ArgumentException("points", "Parameter is not valid.");
+            DrawLines(pen, points.ToArray());
+        }
+
         public void DrawPath(Pen pen, GraphicsPath path)
         {
             if (pen == null)
@@ -1528,6 +1554,26 @@ namespace System.Drawing
             Gdip.CheckStatus(status);
         }
 
+        // 【X5】.NET 8+ 的 `ReadOnlySpan<Point>` 重载 —— WinForms 10 的 4 处调用按新签名编译：
+        //   `ComboBox.FlatComboAdapter`（:160）、`ToolStripComboBoxFlatComboAdapter`（:146）、
+        //   `DataGridViewComboBoxCell`（:2183）、`ToolStripRenderer` 的 `arrow` 多边形（:694）。
+        //   corefx 3.1 源码里只有数组重载 ⇒ 运行期 `MissingMethodException`（Flat 组合框/子菜单
+        //   箭头第一次绘制时抛）。实现转发到数组重载（语义完全一致；span 很短，复制可忽略），
+        //   与上面的 `DrawLines(ReadOnlySpan<...>)` 同一写法。
+        public void FillPolygon(Brush brush, ReadOnlySpan<Point> points)
+        {
+            if (brush == null)
+                throw new ArgumentNullException(nameof(brush));
+            FillPolygon(brush, points.ToArray());
+        }
+
+        public void FillPolygon(Brush brush, ReadOnlySpan<Point> points, FillMode fillMode)
+        {
+            if (brush == null)
+                throw new ArgumentNullException(nameof(brush));
+            FillPolygon(brush, points.ToArray(), fillMode);
+        }
+
         public void FillRectangle(Brush brush, RectangleF rect)
         {
             if (brush == null)
@@ -1708,7 +1754,8 @@ namespace System.Drawing
 
             int s = Gdip.GdipCreateFromXDrawable_linux(drawable, display, out graphics);
             Gdip.CheckStatus(s);
-            return new Graphics(graphics);
+            // 【SCR-07 / c3】记住 drawable：GDI 互操作（GetHdcContext/GetHdc）要换回 shim 的真 HDC。
+            return new Graphics(graphics) { _xDrawable = drawable };
         }
 
         public static IntPtr GetHalftonePalette()
@@ -1848,6 +1895,16 @@ namespace System.Drawing
             int status = Gdip.InvalidParameter;
             if (hdc == _nativeHdc)
             {
+                if (_shimHdc)
+                {
+                    // 【SCR-07 / c3】shim 的 HDC 归 shim 的句柄表所有（同 drawable 复用），
+                    //   交给 libgdiplus 的 GdipReleaseDC 会把它当 GpGraphics* 解引用。
+                    // 【K-1530】clip 是 GC 状态（同 drawable 的 HDC 复用）⇒ 释放前必须清掉。
+                    ClearShimHdcClip(hdc);
+                    _shimHdc = false;
+                    _nativeHdc = IntPtr.Zero;
+                    return;
+                }
                 status = Gdip.GdipReleaseDC(new HandleRef(this, NativeGraphics), new HandleRef(this, _nativeHdc));
                 _nativeHdc = IntPtr.Zero;
             }
@@ -1929,6 +1986,42 @@ namespace System.Drawing
             if (hdc == IntPtr.Zero) return IntPtr.Zero;
             try { return NativeHdcHwnd(hdc); }
             catch { return IntPtr.Zero; }
+        }
+
+        // 【SCR-07 / c3】按 X11 Drawable 取 shim 的真 HDC（没有就由 shim 建一个）。
+        //   这是 `Graphics`（libgdiplus 的 GpGraphics*）与 GDI 世界之间的桥：
+        //   `TextRenderer` 拿到 Graphics 后要 HDC，只有这个 HDC 能让 shim 的 `DrawTextW`
+        //   落到同一个 X11 surface 上（菜单项「文件」就是经由它画出来的）。
+        [System.Runtime.InteropServices.DllImport("libwpfwin32.so", EntryPoint = "WpfLinuxWin32_HdcForDrawable")]
+        private static extern IntPtr NativeHdcForDrawable(IntPtr drawable);
+
+        internal static IntPtr HdcForDrawable(IntPtr drawable)
+        {
+            if (drawable == IntPtr.Zero) return IntPtr.Zero;
+            try { return NativeHdcForDrawable(drawable); }
+            catch { return IntPtr.Zero; }
+        }
+
+        // 【K-1530】把 GDI+ 侧轴对齐 clip 投影到 shim HDC（实现见 win32_gdi_dc.c）。
+        //   w/h <= 0 = 清空 clip；非本 shim 的 HDC 返回 0（这里只关心"有没有生效"，
+        //   调用方不需要），抛异常一律吞掉：绝不让 clip 投影把 `GetHdc`/`ReleaseHdc` 弄挂
+        //   （ACC-028 / K-153 的教训：`GetHdc` 抛 ⇒ `ExceptionWhilePainting` ⇒ 永久空白）。
+        [System.Runtime.InteropServices.DllImport("libwpfwin32.so", EntryPoint = "WpfLinuxWin32_SetHdcClipRect")]
+        private static extern int NativeSetHdcClipRect(IntPtr hdc, int x, int y, int w, int h);
+
+        internal static void SetHdcClipRect(IntPtr hdc, int x, int y, int w, int h)
+        {
+            if (hdc == IntPtr.Zero) return;
+            try { NativeSetHdcClipRect(hdc, x, y, w, h); } catch { }
+        }
+
+        [System.Runtime.InteropServices.DllImport("libwpfwin32.so", EntryPoint = "WpfLinuxWin32_ClearHdcClip")]
+        private static extern int NativeClearHdcClip(IntPtr hdc);
+
+        internal static void ClearHdcClip(IntPtr hdc)
+        {
+            if (hdc == IntPtr.Zero) return;
+            try { NativeClearHdcClip(hdc); } catch { }
         }
     }
 
