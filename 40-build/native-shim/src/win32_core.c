@@ -8,6 +8,12 @@
 #include "win32_gdi_dc.h"
 
 #include <errno.h>
+/* 【SCR-07 / c2】几何坏值诊断的调用栈：`backtrace(3)` 是 glibc 扩展，musl 没有
+   `execinfo.h`。用 `__GLIBC__` 包起来：非 glibc 平台降级成"只打参数行"，
+   不让诊断设施把一个可移植的 .so 变成只能在 glibc 上编。 */
+#if defined(__GLIBC__)
+#include <execinfo.h>
+#endif
 #include <fcntl.h>
 #include <pthread.h>
 #include <sys/syscall.h>
@@ -545,22 +551,43 @@ int UnregisterClass(const void *p, HINSTANCE h) { return UnregisterClassW(p, h);
 #define WPF_CW_USEDEFAULT ((int32_t)0x80000000)
 
 // 位置：CW_USEDEFAULT → 0（X11 下无层叠管理器，用原点即可；WPF 会立即重定位）
+// 【SCR-07 / c2 · T2】**再补一道域检查**：X11 的窗口坐标是 int16（`XConfigureWindow` 的
+//   x/y 走 INT16），把 `INT_MAX` 之类原样发出去会被服务器按 16 位截断 —— 落在屏幕另一侧，
+//   比"拒绝"更难查。Win32 允许负坐标（屏幕外的窗口）⇒ 只夹到 int16 两端，不强行抬到 0。
 static int32_t normalize_position(int32_t v)
 {
-    return v == WPF_CW_USEDEFAULT ? 0 : v;
-}
-
-// 尺寸：CW_USEDEFAULT 或任何 <= 0 的值 → 默认值。
-// X11 不允许 0/负尺寸的窗口（XCreateSimpleWindow 会报 BadValue），
-// 所以这里必须兜住，而不是把非法值传给 server。
-static int32_t normalize_extent(int32_t v, int32_t fallback)
-{
-    if (v == WPF_CW_USEDEFAULT || v <= 0) return fallback;
+    if (v == WPF_CW_USEDEFAULT) return 0;
+    if (v < -32768) return -32768;
+    if (v >  32767) return  32767;
     return v;
 }
 
-#define WPF_DEFAULT_WINDOW_W 800
+// ── 【SCR-07 / c2 · T2 根治】尺寸：不是"可用的客户区尺寸"就退回 fallback ──────────────
+// 修前的判据只有 `CW_USEDEFAULT || <= 0`，于是 `INT_MAX`（`0x7FFFFFFF`）**原样落到 X**：
+//   X 协议的 width/height 是 CARD16 ⇒ `XCreateSimpleWindow` 把 0x7FFFFFFF 截成 **65535**
+//   ⇒ WinForms 的 AutoSize Label 在 `xwininfo -id <form> -children` 里就是 `65535x65535`
+//   （本轮实测原文：`0x200011 "缺失控件占位": () 65535x65535+12+268`）。
+// 现在按 Win32 语义把三类「不是几何尺寸」的值统一归到 fallback：
+//   · `CW_USEDEFAULT`(0x80000000)：由系统选（本仓建窗路径会先按屏 3/4 解析，见 create_window_utf8）；
+//   · `<= 0`：X11 不接受（`XCreateSimpleWindow` 报 BadValue），Win32 下也无意义；
+//   · `> WPF_MAX_EXTENT`：超出 X11 的 16 位上限 —— 这类值必然是**上游的"没有值"哨兵**
+//     （本轮实测是 `int.MaxValue`，来自修前 `DrawTextExW(DT_CALCRECT)` 什么都不量），
+//     落到 X 上只会被截断成 65535 并被当成一个 65535 像素的窗口来绘制/裁切。
+// ⚠️ 这是**入口防御**，不是唯一修法：根因（度量面不量 `DT_CALCRECT`）已在
+//   `win32_gdi_text.c` 同步修掉，两处一起才叫"根治"（只修这里 ⇒ 控件尺寸仍是 INT_MAX 的近似值）。
+#define WPF_MAX_EXTENT 0x7FFF     // 32767：留在 int16 正区间内，远大于任何真实客户区
+#define WPF_DEFAULT_WINDOW_W 800   // （定义提前到此：normalize_extent 的兜底要用）
 #define WPF_DEFAULT_WINDOW_H 600
+// 【B-1 / 尺寸兜底按轴】修前 fallback 非法时**一律**退 `WPF_DEFAULT_WINDOW_W`(800)，
+//   于是高度兜底也拿到 800（宽 800 碰巧对、高 800 是错的：默认窗口是 800x600）。
+//   ⇒ 多一个 `axis_default` 参数，由调用方按轴传 WPF_DEFAULT_WINDOW_W/H。
+static int32_t normalize_extent(int32_t v, int32_t fallback, int32_t axis_default)
+{
+    // 调用方给的兜底值本身也可能是坏值（"窗口表里的旧尺寸"就可能是上一轮写坏的）⇒ 一并校验
+    if (fallback <= 0 || fallback > WPF_MAX_EXTENT) fallback = axis_default;
+    if (v == WPF_CW_USEDEFAULT || v <= 0 || v > WPF_MAX_EXTENT) return fallback;
+    return v;
+}
 
 // ══════════════════════════════════════════════════════════════════════════
 //  【波 58】顶层窗"装得下"：钳制**策略**（屏幕/工作区读数与 X 写入在 win32_x11.c）
@@ -1045,6 +1072,42 @@ void wpf_hints_publish(HWND hwnd, const char *where)
 // 【只对顶层**非** message-only 窗口】与建窗那一拍同一谓词（子窗口/消息窗没有"最大化"语义）。
 //   ⚠️ 这条谓词现在写在 `wpf_hints_publish` 里（**唯一**一份），三处调用点共用。
 
+// ── 【SCR-07 / c2】几何坏值诊断（env `WPF_LINUX_CREATE_DIAG=1`）──────────────────
+//   目的：**定位**是谁把坏宽高送进几何入口（AutoSize Label 实测在 X 上是 65535x65535）。
+//   只在「值明显不像几何」时打印（负值 / 0xFFFFFFFF / CW_USEDEFAULT / >10000），
+//   并附调用栈（`backtrace`，托管帧不会有符号，但原生帧足够区分入口）。
+//   ⚠️ 这是**诊断**，不改行为；定位完由 `normalize_extent` 在几何入口根治。
+static int wpf_geom_diag_on(void)
+{
+    static int cached = -1;
+    if (cached < 0) { const char *e = getenv("WPF_LINUX_CREATE_DIAG"); cached = (e && *e && *e != '0') ? 1 : 0; }
+    return cached;
+}
+
+static int wpf_geom_bad(int32_t v)
+{
+    return v < 0 || v > 10000 || v == (int32_t)0xFFFFFFFFu || v == (int32_t)0x80000000u;
+}
+
+static void wpf_geom_diag(const char *site, HWND hwnd, long a, long b, int32_t cx, int32_t cy)
+{
+    static int n = 0;
+    if (!wpf_geom_diag_on()) return;
+    if (!wpf_geom_bad(cx) && !wpf_geom_bad(cy)) return;
+    if (n++ >= 120) return;
+    fprintf(stderr, "[GEOM_DIAG] %s hwnd=%p a=%ld b=%ld cx=%d cy=%d (0x%08x,0x%08x)\n",
+            site, (void *)hwnd, a, b, cx, cy, (unsigned)cx, (unsigned)cy);
+#if defined(__GLIBC__)
+    void *bt[24];
+    int nb = backtrace(bt, 24);
+    backtrace_symbols_fd(bt, nb, fileno(stderr));
+#else
+    /* 非 glibc（musl 等）：没有 `backtrace(3)` ⇒ 降级为**只打参数**
+       （上面的 [GEOM_DIAG] 行），不伪造栈、不因诊断而编不过。 */
+#endif
+    fflush(stderr);
+}
+
 static HWND create_window_utf8(uint32_t dwExStyle, const char *cls,
                                const char *title, uint32_t dwStyle,
                                int32_t X, int32_t Y, int32_t nWidth, int32_t nHeight,
@@ -1059,6 +1122,7 @@ static HWND create_window_utf8(uint32_t dwExStyle, const char *cls,
     //   （原样传会让窗口被建成 800x600 之类，且掩盖真实的 XAML Width/Height）。
     //   实测（K-238）：`MainWindow.xaml` 的 `Width=960 Height=640` 到 shim 时变成
     //   `size=-2147483648x-2147483648` ⇒ 窗口 800x600 ⇒ ACC-011（DPI）期望 1440 得到 800。
+    wpf_geom_diag("CreateWindowEx(raw)", hWndParent, (long)dwStyle, 0, nWidth, nHeight);
     if (nWidth == (int32_t)0x80000000) {
         wpf_screen_metrics sm; wpf_x11_screen_metrics(&sm);
         nWidth = (sm.pixels_wide > 0) ? (sm.pixels_wide * 3 / 4) : 800;
@@ -1121,8 +1185,9 @@ static HWND create_window_utf8(uint32_t dwExStyle, const char *cls,
     //   而 WM 的自动最大化判决在 map 那一刻按"尺寸 + 装饰"做。钳完**同一组值**落回
     //   窗口表（GetClientRect/GetWindowRect 与 X 一致）。
     int32_t wx = normalize_position(X), wy = normalize_position(Y);
-    int32_t ww = normalize_extent(nWidth, WPF_DEFAULT_WINDOW_W);
-    int32_t wh = normalize_extent(nHeight, WPF_DEFAULT_WINDOW_H);
+    int32_t ww = normalize_extent(nWidth, WPF_DEFAULT_WINDOW_W, WPF_DEFAULT_WINDOW_W);
+    int32_t wh = normalize_extent(nHeight, WPF_DEFAULT_WINDOW_H, WPF_DEFAULT_WINDOW_H);
+    wpf_geom_diag("CreateWindowEx(table)", w->hwnd, (long)ww, (long)wh, ww, wh);
     clamp_toplevel_extent_flags(w->is_message_only, hWndParent, w->style,
                                 "CreateWindowEx", &wx, &wy, &ww, &wh);
     w->x = wx;
@@ -1418,9 +1483,11 @@ BOOL MoveWindow(HWND hwnd, int x, int y, int w, int h, BOOL repaint)
     wpf_window *win = wpf_window_find(hwnd);
     if (!win) { pthread_mutex_unlock(&g_wpf.lock);
                 wpf_set_last_error(ERROR_INVALID_WINDOW_HANDLE); return 0; }
+    wpf_geom_diag("MoveWindow(raw)", hwnd, (long)x, (long)y, w, h);
     x = normalize_position(x); y = normalize_position(y);
-    w = normalize_extent(w, win->width > 0 ? win->width : WPF_DEFAULT_WINDOW_W);
-    h = normalize_extent(h, win->height > 0 ? win->height : WPF_DEFAULT_WINDOW_H);
+    w = normalize_extent(w, win->width > 0 ? win->width : WPF_DEFAULT_WINDOW_W, WPF_DEFAULT_WINDOW_W);
+    h = normalize_extent(h, win->height > 0 ? win->height : WPF_DEFAULT_WINDOW_H, WPF_DEFAULT_WINDOW_H);
+    wpf_geom_diag("MoveWindow(table)", hwnd, (long)w, (long)h, w, h);
     pthread_mutex_unlock(&g_wpf.lock);
 
     // 【波 58】显式改尺寸 ⇒ 钳制（clamp_toplevel_extent 自己取锁，故必须在解锁之后调）
@@ -1443,14 +1510,121 @@ BOOL MoveWindow(HWND hwnd, int x, int y, int w, int h, BOOL repaint)
     return 1;
 }
 
+// ── 【SCR-07 / c2 · T1】`SetWindowPos` 的 `hWndInsertAfter` → X11 叠放顺序 ────────────
+// 【修前为什么错】`SetWindowPos` 里只有一句 `(void)after;` —— 参数被**整个丢掉**
+//   ⇒ 子控件的叠放顺序完全由建窗顺序决定。WinForms 先建 Button、后建 MenuStrip
+//   ⇒ MenuStrip（`900x24+0+0`）压在 Button（`75x23+12+12`）上面，"确定" 的上半截
+//   被菜单条盖住（`xwininfo -id <form> -children` 实测：Button 在 MenuStrip 之前列出）。
+// 【Win32 语义 → X11 等价物】
+//   · `HWND_TOP`(0)    → `XRaiseWindow`：同层栈顶。
+//     ⚠️ 0/1 与本仓 HWND（X11 Window id，实测 0x20000x 起）不冲突，可以安全当哨兵。
+//   · `HWND_BOTTOM`(1) → `XLowerWindow`：同层栈底（等价 `XConfigureWindow(..., Below)`）。
+//   · 某个兄弟 `HWND` → `XConfigureWindow(..., CWSibling|CWStackMode, **Below**, sibling)`。
+//     【为什么是 `Below` 而不是 `Above` —— 这一条本轮踩过一次，记下来】
+//     Win32 的 `hWndInsertAfter` 定义是「**A handle to the window to precede the positioned
+//     window in the Z order**」：Win32 的 Z 序表是**从上到下**列的 ⇒ "precede" = 在它**前面**，
+//     即被定位的窗口排在它**下面**。翻成 Xlib 就是 `Below`（"放在 sibling 之下"）。
+//     第一版按字面"insert after ⇒ 紧挨其上方"写成 `Above`，实测**叠放没变**：
+//     WinForms 的 `Control.UpdateChildZOrder(child)` 传的 `prev` 是 `childIndex-1` 那个控件
+//     （`Control.cs`），而 WinForms 的约定是 **`Controls[0]` 在最上层** ⇒ 必须把 child 放到
+//     prev **之下**，z 序才与控件集合顺序一致。写成 `Above` 时每个新控件都压到上一个上面
+//     ⇒ 与建窗顺序完全同构（MenuStrip 仍在 Button 之上），症状**一点没变**。
+//     **证据**：改为 `Below` 后 `xwininfo -id <form> -children` 的首行变成 `0x20000a "确定"`
+//     （xwininfo 按**从上到下**列子窗口）。
+//     兄弟 = 同一个 X 父窗口：Win32 的子窗口叠放本来就在父的客户区里排序，
+//     拿别的父的窗口当锚点没有定义，这里**不动叠放**并打一行诊断（不猜）。
+//   · `HWND_TOPMOST`(-1) / `HWND_NOTOPMOST`(-2)：**本仓没有 WM 分层栈**
+//     （没有"topmost 层"，所有 X 窗口同层）⇒ 按等价处理：
+//       - TOPMOST   → 退化成 `XRaiseWindow`（"始终最上" → "当前最上"）；
+//       - NOTOPMOST → 退化成 no-op（Win32 原文「若窗口已经是非 topmost 则无效果」，
+//         而这里**从来**不是 topmost ⇒ 幂等）。
+//   · `SWP_NOZORDER` 置位 ⇒ **完全不动叠放**（Win32：该位让 `hWndInsertAfter` 被忽略）。
+// 【与几何的关系】叠放**独立于** `SWP_NOSIZE`/`SWP_NOMOVE`：那两位只说"几何不动"，
+//   本函数因此不放在几何写入块里（否则 `SetWindowPos(NOSIZE|NOMOVE)` 的置顶请求会被丢掉）。
+static void apply_zorder(HWND hwnd, HWND after, UINT flags)
+{
+    const UINT SWP_NOZORDER = 0x0004;
+    const HWND HWND_TOP_ = (HWND)0, HWND_BOTTOM_ = (HWND)1;
+    const HWND HWND_TOPMOST_ = (HWND)(intptr_t)-1, HWND_NOTOPMOST_ = (HWND)(intptr_t)-2;
+    if (flags & SWP_NOZORDER) return;
+    if (!hwnd) return;
+    if (!wpf_x11_ensure()) return;
+    Window win = (Window)(uintptr_t)hwnd;
+    const char *action = "none";
+
+    /* 【B-1 / 已销毁 HWND】入口先查窗口表：修前 TOP/BOTTOM/TOPMOST 三个分支**直接**发
+       `XRaiseWindow`/`XLowerWindow`，不验证 hwnd 是否还是本进程的表项 ⇒ 已 `DestroyWindow`
+       的句柄会把陈旧的 XID 送到服务器，得到异步 `BadWindow`（错误处理器只把字符串记进
+       `g_wpf.x_error`，调用方看起来像"成功"）。Win32 语义：无效句柄 ⇒ 不动叠放。
+       同一次取锁里把「兄弟」也解析掉，避免下面再取一次锁（也避免两次快照之间表变化）。 */
+    wpf_lock();
+    wpf_window *self = wpf_window_find(hwnd);
+    wpf_window *sib  = NULL;
+    int sibling_ok = 0;
+    if (self && after != HWND_TOP_ && after != HWND_BOTTOM_ &&
+        after != HWND_TOPMOST_ && after != HWND_NOTOPMOST_ && after != hwnd)
+        sib = wpf_window_find(after);
+    if (self && sib) {
+        /* 【B-1 / 跨 X 父窗口的 BadMatch】只有**两边都是真子窗且同一个父**才是同一个 X 叠放域：
+           Win32 的 `hWndInsertAfter` 兄弟语义要求同一父；而 X 的 `CWSibling` **不接受**别的
+           X 父下的窗口 ⇒ 修前只比 `w->parent`，reparent 之后两个顶层窗（parent 都是 NULL）
+           会被判成"兄弟"，发出 `XConfigureWindow(CWSibling|Below)` ⇒ `BadMatch`。
+           `wpf_window_is_child()` 是"真子窗"的唯一口径（见 win32_internal.h）。 */
+        sibling_ok = wpf_window_is_child(self) && wpf_window_is_child(sib) &&
+                     self->parent == sib->parent;
+    }
+    pthread_mutex_unlock(&g_wpf.lock);
+    if (!self) {
+        if (wpf_geom_diag_on())
+            fprintf(stderr, "[ZORDER] hwnd=%p after=%p flags=0x%x action=none(unknown-window)\n",
+                    (void *)hwnd, (void *)after, flags);
+        return;                 // 已销毁/未知 HWND：不碰 X（否则 BadWindow）
+    }
+
+    if (after == HWND_TOP_) {
+        XRaiseWindow(g_wpf.dpy, win);
+        action = "raise(TOP)";
+    } else if (after == HWND_BOTTOM_) {
+        XLowerWindow(g_wpf.dpy, win);
+        action = "lower(BOTTOM)";
+    } else if (after == HWND_TOPMOST_) {
+        // 本仓无分层栈：TOPMOST 退化成"当前栈顶"（见上方注释）
+        XRaiseWindow(g_wpf.dpy, win);
+        action = "raise(TOPMOST->top)";
+    } else if (after == HWND_NOTOPMOST_) {
+        // 本仓无分层栈：本来就"不是 topmost" ⇒ Win32 语义下无效果
+        action = "noop(NOTOPMOST)";
+    } else if (after == hwnd) {
+        action = "none(self)";           // X 的 sibling 不能是自己（BadMatch）
+    } else if (!sib) {
+        action = "none(unknown-sibling)";
+    } else if (!sibling_ok) {
+        // 不同父 / 有一边不是真子窗 ⇒ 不在同一叠放域
+        action = "none(not-sibling)";
+    } else {
+        XWindowChanges ch;
+        memset(&ch, 0, sizeof(ch));
+        ch.sibling    = (Window)(uintptr_t)after;
+        // Win32 的 `hWndInsertAfter` = "在 Z 序里**先于**被定位窗口" ⇒ 被定位窗口在它**之下**
+        ch.stack_mode = Below;
+        XConfigureWindow(g_wpf.dpy, win, CWSibling | CWStackMode, &ch);
+        action = "below(sibling)";
+    }
+    if (wpf_geom_diag_on())
+        fprintf(stderr, "[ZORDER] hwnd=%p after=%p flags=0x%x action=%s\n",
+                (void *)hwnd, (void *)after, flags, action);
+    wpf_x11_flush();
+}
+
 BOOL SetWindowPos(HWND hwnd, HWND after, int x, int y, int cx, int cy, UINT flags)
 {
-    (void)after;
     wpf_global_init();
     const UINT SWP_NOSIZE = 0x0001, SWP_NOMOVE = 0x0002, SWP_NOZORDER = 0x0004;
     const UINT SWP_NOACTIVATE = 0x0010, SWP_SHOWWINDOW = 0x0040, SWP_HIDEWINDOW = 0x0080;
     const UINT SWP_FRAMECHANGED = 0x0020;
     wpf_show_diag("SetWindowPos", hwnd, (long)flags, ((long)cx << 16) | ((long)cy & 0xffffL));
+    wpf_geom_diag("SetWindowPos(raw)", hwnd, (long)flags, (long)after,
+                  (flags & SWP_NOSIZE) ? 0 : cx, (flags & SWP_NOSIZE) ? 0 : cy);
     (void)SWP_NOZORDER; (void)SWP_NOACTIVATE;
 
     // ── 【波 59 · C】`SWP_FRAMECHANGED` = "应用重算了自己的窗框" ───────────────────
@@ -1476,9 +1650,10 @@ BOOL SetWindowPos(HWND hwnd, HWND after, int x, int y, int cx, int cy, UINT flag
     int nx = (flags & SWP_NOMOVE) ? win->x : normalize_position(x);
     int ny = (flags & SWP_NOMOVE) ? win->y : normalize_position(y);
     int nw = (flags & SWP_NOSIZE) ? win->width
-                                  : normalize_extent(cx, win->width > 0 ? win->width : WPF_DEFAULT_WINDOW_W);
+                                  : normalize_extent(cx, win->width > 0 ? win->width : WPF_DEFAULT_WINDOW_W, WPF_DEFAULT_WINDOW_W);
     int nh = (flags & SWP_NOSIZE) ? win->height
-                                  : normalize_extent(cy, win->height > 0 ? win->height : WPF_DEFAULT_WINDOW_H);
+                                  : normalize_extent(cy, win->height > 0 ? win->height : WPF_DEFAULT_WINDOW_H, WPF_DEFAULT_WINDOW_H);
+    wpf_geom_diag("SetWindowPos(table)", hwnd, (long)nw, (long)nh, nw, nh);
     pthread_mutex_unlock(&g_wpf.lock);
 
     // 【波 58】钳制**只作用于"调用方真的在改尺寸/位置"的那一半**：
@@ -1498,6 +1673,12 @@ BOOL SetWindowPos(HWND hwnd, HWND after, int x, int y, int cx, int cy, UINT flag
     int old_w = win->width, old_h = win->height;      // ★ 波 51：改前尺寸（判"真的变了"）
     win->x = nx; win->y = ny; win->width = nw; win->height = nh;
     pthread_mutex_unlock(&g_wpf.lock);
+
+    // ── 【SCR-07 / c2 · T1】先把叠放顺序落实（`hWndInsertAfter`，见 `apply_zorder` 的注释）──
+    //   放在这里而不是几何写入块里，是因为叠放**与** `SWP_NOSIZE`/`SWP_NOMOVE` **无关**：
+    //   `SetWindowPos(NOSIZE|NOMOVE)` 的"置顶"请求照样要生效（WinForms 的
+    //   `SetChildZOrder` 就是只带 `NOSIZE|NOMOVE` 调用的）。
+    apply_zorder(hwnd, after, flags);
 
     // ── 【波 52 · W114A · `D-G98`】`SWP_NOSIZE|SWP_NOMOVE` ⇒ 这次调用**不改几何** ────────
     //   【Win32 语义】两个位**同时**置位时，`SetWindowPos` 对位置与尺寸**什么都不做**；
@@ -1549,23 +1730,83 @@ BOOL GetClientRect(HWND hwnd, WPF_RECT *rc)
     return 1;
 }
 
+// ══════════════════════════════════════════════════════════════════════════
+//  【坐标系统一 / 2026-12-01】唯一换算入口：`wpf_window_screen_origin()`
+// ══════════════════════════════════════════════════════════════════════════
+//
+// ── 修前的现场（三种 API 对同一个控件给出三个值）────────────────────────────────
+//   同一窗体（`MainForm`）+ 8 个控件，实测：
+//     · `Control.Location`        按钮 = 12,12（父客户区相对，正确）
+//     · shim `GetWindowRect(button)` = 12,12（**父坐标**，不是 Win32 的屏幕坐标）
+//     · shim `ClientToScreen(button, 0,0)` = 12,12（**少加祖先原点**：应为 362,162）
+//     · shim `MapWindowPoints(button → NULL)` = -12,-12（**符号相反**）
+//     · `xwininfo -id <button>` Absolute = 362,162（X 侧一直是对的）
+//   于是 `Control.PointToScreen(Point.Empty)` 给 -12,-12、`GetWindowRect` 给父坐标、
+//   `xwininfo` 给屏幕绝对 —— 三套读数互相矛盾（a11y 侧只能把 bounds 置 null，IF-071）。
+//
+// ── 根因（两处，必须一起修）──────────────────────────────────────────────────
+//   ① **`w->x/w->y` 被写进两套坐标系**：建窗/`SetWindowPos`/`MoveWindow` 写「父客户区
+//      相对」（与 Win32/X11 入参同域），而 `win32_x11.c` 的 `ConfigureNotify` 用
+//      `XTranslateCoordinates` 得到 root 绝对再写回表里。子控件只要被布局挪一次，
+//      表里就变成「屏幕绝对」；下一次 `SetWindowPos` 又把它当父相对发出去 ⇒
+//      控件在 X 上被**重复平移**（实测：TextBox 的 `Location` 漂到 712,348 =
+//      屏幕绝对 362,198 + 窗体原点 350,150）。
+//      ⇒ 现在：**唯一**口径是「父客户区相对」（顶层窗的父就是 root ⇒ 屏幕绝对）。
+//        `ConfigureNotify` 对子窗直接采纳 `ev.xconfigure.x/y`（本来就是父相对）。
+//   ② **做「父相对 → 屏幕绝对」的站点各算一套**：`ClientToScreen` 只加自己的原点、
+//      `GetWindowRect` 一个都不加、`MapWindowPoints` 把方向弄反了。
+//      ⇒ 现在：只有本函数能沿 `parent` 链累加，所有几何 API 一律调它。
+//
+// ── 语义（与 Win32 对齐）──────────────────────────────────────────────────────
+//   `GetWindowRect`：屏幕绝对矩形（子窗也一样，Win32 从不返回父坐标）。
+//   `ClientToScreen`：客户区坐标 + 本窗客户区原点的屏幕绝对 = 屏幕坐标。
+//   `ScreenToClient`：屏幕坐标 - 本窗客户区原点的屏幕绝对 = 客户区坐标。
+//   `MapWindowPoints(from,to)`：p + origin(from) - origin(to)（origin = 客户区左上角在 root 上）。
+void wpf_window_screen_origin(HWND hwnd, int *sx, int *sy)
+{
+    if (sx) *sx = 0;
+    if (sy) *sy = 0;
+    wpf_global_init();
+    wpf_lock();
+    wpf_window *w = wpf_window_find(hwnd);
+    if (!w) { pthread_mutex_unlock(&g_wpf.lock); return; }
+    int x = w->x, y = w->y;
+    // 只沿**真子窗口**链累加（`wpf_window_is_child`：`WS_CHILD`）：非 WS_CHILD 窗口的
+    //   `w->parent` 是 Win32 的 owner（X 侧挂 root、坐标本来就是屏幕绝对）⇒ 不能加。
+    //   深度护栏 64：防窗口表被写坏成环（真出环时输出"前 64 层"的和，不是死循环）。
+    for (int guard = 0; guard < 64 && wpf_window_is_child(w); guard++) {
+        wpf_window *pw = wpf_window_find(w->parent);
+        if (!pw) break;            // 父不在表里（外部 X 窗口）⇒ 现有累加值就是屏幕绝对
+        x += pw->x; y += pw->y;
+        w = pw;
+    }
+    pthread_mutex_unlock(&g_wpf.lock);
+    if (sx) *sx = x;
+    if (sy) *sy = y;
+}
+
 BOOL GetWindowRect(HWND hwnd, WPF_RECT *rc)
 {
     wpf_global_init();
     if (!rc) return 0;
+    int sx = 0, sy = 0;
     wpf_lock();
     wpf_window *w = wpf_window_find(hwnd);
     if (!w) { pthread_mutex_unlock(&g_wpf.lock);
               wpf_set_last_error(ERROR_INVALID_WINDOW_HANDLE); return 0; }
-    rc->left = w->x; rc->top = w->y;
-    rc->right = w->x + w->width + 2 * w->border;
-    rc->bottom = w->y + w->height + 2 * w->border;
+    // 【Win32 语义】`GetWindowRect` 给的是**屏幕坐标**（子窗也是），尺寸含边框。
+    //   修前这里直接给 `w->x/w->y`（子窗 ⇒ 父坐标）⇒ 与 `xwininfo`/`Location` 都对不上。
+    int width = w->width, height = w->height, border = w->border;
     pthread_mutex_unlock(&g_wpf.lock);
+    wpf_window_screen_origin(hwnd, &sx, &sy);
+    rc->left = sx; rc->top = sy;
+    rc->right = sx + width + 2 * border;
+    rc->bottom = sy + height + 2 * border;
     return 1;
 }
 
-// 非客户区在 X11 上由窗口管理器（Xvfb 下没有 WM）负责，我们只有客户区，
-// 所以 ScreenToClient/ClientToScreen 就是「减去/加上窗口原点」。
+// 非客户区在 X11 上由窗口管理器负责（本 shim 只维护客户区）⇒ 两个方向的换算
+// 都只差「本窗客户区左上角的屏幕绝对坐标」这一项（祖先原点由唯一入口累加）。
 BOOL ScreenToClient(HWND hwnd, WPF_POINT *pt)
 {
     wpf_global_init();
@@ -1573,8 +1814,10 @@ BOOL ScreenToClient(HWND hwnd, WPF_POINT *pt)
     wpf_lock();
     wpf_window *w = wpf_window_find(hwnd);
     if (!w) { pthread_mutex_unlock(&g_wpf.lock); return 0; }
-    pt->x -= w->x; pt->y -= w->y;
     pthread_mutex_unlock(&g_wpf.lock);
+    int sx = 0, sy = 0;
+    wpf_window_screen_origin(hwnd, &sx, &sy);
+    pt->x -= sx; pt->y -= sy;
     return 1;
 }
 
@@ -1585,8 +1828,10 @@ BOOL ClientToScreen(HWND hwnd, WPF_POINT *pt)
     wpf_lock();
     wpf_window *w = wpf_window_find(hwnd);
     if (!w) { pthread_mutex_unlock(&g_wpf.lock); return 0; }
-    pt->x += w->x; pt->y += w->y;
     pthread_mutex_unlock(&g_wpf.lock);
+    int sx = 0, sy = 0;
+    wpf_window_screen_origin(hwnd, &sx, &sy);
+    pt->x += sx; pt->y += sy;
     return 1;
 }
 
@@ -2212,17 +2457,15 @@ LRESULT DefWindowProcW(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam)
     //   只返回"选中项"或空），所以它们的多行项还画不全 —— 那需要 `LB_GETCOUNT`/`LB_GETTEXT`
     //   （见 K-350 的后续工作）。但 `TextBox` 的内容能完整画出来。
     if (msg == 0x000F /*WM_PAINT*/) {
-        extern int BeginPaint(HWND, WPF_PAINTSTRUCT *);
+        extern HDC BeginPaint(HWND, WPF_PAINTSTRUCT *);   // 【SCR-07 / c3】返回 HDC（Win32 语义）
         extern int EndPaint(HWND, const void *);
         extern int GetWindowTextW(HWND, uint16_t *, int);
         extern int DrawTextW(void *, const uint16_t *, int32_t, void *, uint32_t);
         WPF_PAINTSTRUCT ps;
         memset(&ps, 0, sizeof ps);
-        // 【K-458 决定性修复】`BeginPaint` 返回 **BOOL**（成功=1），不是 HDC！
-        //   原来写成 `HDC dc = (HDC)BeginPaint(hwnd, &ps)` ⇒ `dc = 0x1` ⇒
-        //   `wpf_draw_text` 里 `wpf_hdc_of(0x1)` 返回 NULL ⇒ **一个像素都没画**。
-        //   真正的 HDC 在 `ps.hdc` 里（`BeginPaint` 已经填好）。
-        //   这个 bug 让 K-453/K-454 的「逐项绘制」全部静默失效。
+        // 【SCR-07 / c3】**`BeginPaint` 的返回值就是 HDC**（Win32：`HDC BeginPaint(...)`；
+        //   `EndPaint` 才返回 BOOL）。K-458 的注释把它写成 BOOL 是错的；不过这里的写法
+        //   （忽略返回值、用 `ps.hdc`）在两种签名下都对 ⇒ 只修正类型声明，不动行为。
         (void)BeginPaint(hwnd, &ps);
         HDC dc = ps.hdc;
         if (dc) {
@@ -2238,18 +2481,27 @@ LRESULT DefWindowProcW(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam)
                 fflush(stderr);
             }
             if (it && it->count > 0) {
-                int lineH = 18;                       // 行高（与 WPF_FAKE_FONT_HEIGHT 一致）
+                /* 【SCR-07 / c3】行高按 fontset 的**真度量**（`wpf_text_font_metrics` 的
+                   max_logical_extent.height，与 `win32_gdi_text.c` 的 `text_px_height()`
+                   同源）。修前写死 `18` 并注释成"与 WPF_FAKE_FONT_HEIGHT 一致"——那句是错的
+                   （常数是 16），而且真行高 >18 时每一行都被下一行的矩形裁掉。
+                   fontset 不可用（无 X / locale 非 UTF-8）时才退回 18，与修前降级路径一致。 */
+                int lineH = 0;
+                if (!wpf_text_font_metrics(&lineH, NULL, NULL, NULL, NULL) || lineH <= 0)
+                    lineH = 18;
                 for (int i = 0; i < it->count; ++i) {
                     int32_t y = rc.top + i * lineH;
                     if (y + lineH > rc.bottom) break;  // 超出客户区就停
                     WPF_RECT line = { rc.left, y, rc.right, y + lineH };
                     // 把存储的 UTF-8 转成 UTF-16（DrawTextW 要 UTF-16）
-                    uint16_t u16[LDP_MAX_ITEMLEN];
+                    // 【SCR-07 / c1】**必须整码点解码**。修前是 `u16[n] = (uint16_t)(unsigned char)src[n]`
+                    //   —— 逐字节扩宽：`项`(E9 A1 B9) 会变成 U+00E9/U+00A1/U+00B9，fontset 照画
+                    //   就是 `é¡¹`（实测帧里 ListBox/ComboBox 项即如此）。改用现成解码器。
+                    uint16_t *u16 = wpf_utf8_to_utf16_dup(it->items[i]);
                     int n = 0;
-                    const char *src = it->items[i];
-                    while (src[n] && n < LDP_MAX_ITEMLEN - 1) { u16[n] = (uint16_t)(unsigned char)src[n]; ++n; }
-                    u16[n] = 0;
-                    if (n > 0) DrawTextW((void *)dc, u16, n, &line, 0);
+                    if (u16) { while (u16[n] && n < LDP_MAX_ITEMLEN - 1) ++n; }
+                    if (u16 && n > 0) DrawTextW((void *)dc, u16, n, &line, 0);
+                    free(u16);
                 }
             } else {
                 // 其他控件：保持旧行为（画窗口文字）
@@ -2922,7 +3174,11 @@ BOOL EnumThreadWindows(uint32_t threadId, void *proc, LPARAM lParam)
 }
 
 // MapWindowPoints：把 cPoints 个点从 hWndFrom 的客户坐标系搬到 hWndTo 的客户坐标系。
-// 我们没有非客户区，坐标系只差窗口原点，所以就是「加上 from 原点、减去 to 原点」。
+// 本侧没有非客户区，坐标系只差「客户区左上角的屏幕绝对坐标」。
+// 【正确方向】**p_dest = p_src + origin(from) - origin(to)**。
+//   修前写的是 `dx = -origin(from) + origin(to)`（**正好相反**）⇒ 实测
+//   `MapWindowPoints(button, NULL, 0,0)` = -12,-12（应为 362,162），
+//   而 WinForms 的 `Control.PointToScreen` 正是这条路径 ⇒ `PointToScreen` 给负值。
 // 注意 Win32 的语义：缓冲区被当作一个 **POINT 数组**，cPoints 是**点的个数**——
 // 所以托管侧传 `ref RECT, cPoints=2` 时正好是「矩形的左上 + 右下」两个点，
 // 一套实现同时覆盖 POINT / RECT / Win32Rect / Win32Point 四种声明。
@@ -2930,17 +3186,10 @@ int MapWindowPoints(HWND hWndFrom, HWND hWndTo, WPF_POINT *pts, int cPoints)
 {
     wpf_global_init();
     if (!pts) return 0;
-    int dx = 0, dy = 0;
-    wpf_lock();
-    if (hWndFrom && hWndFrom != HWND_DESKTOP) {
-        wpf_window *w = wpf_window_find(hWndFrom);
-        if (w) { dx -= w->x; dy -= w->y; }
-    }
-    if (hWndTo && hWndTo != HWND_DESKTOP) {
-        wpf_window *w = wpf_window_find(hWndTo);
-        if (w) { dx += w->x; dy += w->y; }
-    }
-    pthread_mutex_unlock(&g_wpf.lock);
+    int fx = 0, fy = 0, tx = 0, ty = 0;
+    if (hWndFrom && hWndFrom != HWND_DESKTOP) wpf_window_screen_origin(hWndFrom, &fx, &fy);
+    if (hWndTo && hWndTo != HWND_DESKTOP)     wpf_window_screen_origin(hWndTo, &tx, &ty);
+    int dx = fx - tx, dy = fy - ty;
     for (int i = 0; i < cPoints; i++) {
         pts[i].x += dx;
         pts[i].y += dy;

@@ -320,7 +320,16 @@ void wpf_dirty_note_full(HWND h)
     wpf_dirty_union_src(h, NULL, 0);
 }
 
-BOOL BeginPaint(HWND h, WPF_PAINTSTRUCT *ps)
+// 【SCR-07 / c3】**签名修正：Win32 的 `BeginPaint` 返回 HDC，不是 BOOL**。
+//   依据：Win32 API `HDC BeginPaint(HWND, LPPAINTSTRUCT)`（`EndPaint` 才返回 BOOL）；
+//   托管侧 CSWin32 `BeginPaintScope.HDC = PInvokeCore.BeginPaint(hwnd, out ps)`
+//   （`System.Private.Windows.Core/.../BeginPaintScope.cs:31`）直接把它当 DC 用。
+//   修前这里 `return 1` ⇒ 托管侧拿到的 DC 恒为 `WPF_FAKE_DC`（0x1）⇒
+//   `Control.WmPaint` 的 `dc = paintScope.HDC` 是 0x1 ⇒ 所有 WinForms 自绘
+//   （`BufferedGraphics`/`TextRenderer`/背景）都落到"屏幕哨兵"上，窗口上什么都不出现。
+//   实测证据：`[BG] RenderInternal hdc=0x1 size=900x24`（应为该窗口的真 HDC）。
+//   真 HDC 就在 `ps->hdc` 里（本函数已经填好）。
+HDC BeginPaint(HWND h, WPF_PAINTSTRUCT *ps)
 {
     /* 【K-965】诊断 */
     if (getenv("WPF_LINUX_PAINT_DIAG")) {
@@ -332,7 +341,7 @@ BOOL BeginPaint(HWND h, WPF_PAINTSTRUCT *ps)
         static int bp = 0;
         if (bp++ < 20) { fprintf(stderr, "[PAINT] BeginPaint hwnd=%p (第 %d 次)\n", (void *)h, bp); fflush(stderr); }
     }
-    if (!ps) return 0;
+    if (!ps) return NULL;
     memset(ps, 0, sizeof(*ps));
     // 【ACC-028 / K-144】真 HDC（原来给的是假值 ⇒ WinForms 画到内存，落不到 X11）
     { wpf_hdc *d = wpf_hdc_get(h);
@@ -416,9 +425,11 @@ BOOL BeginPaint(HWND h, WPF_PAINTSTRUCT *ps)
             //   ⇒ 跨线程死锁 ⇒ `ShowWindow` 永远到不了 ⇒ 窗口从未 map
             //   ⇒ `wmctrl -l` 看不到 ⇒ ACC-022/ACC-023 FAIL（K-212～K-220 十四轮追踪的终点）。
             //   **修法：返回前必须释放锁。**（可重入锁只解决同线程重入，救不了"带锁返回"。）
+            //   【SCR-07 / c3】返回值同样是 HDC（`ps->hdc`），不是 1。
             if (!cname || !strstr(cname, "WindowsForms")) {
+                HDC ret = ps->hdc;
                 pthread_mutex_unlock(&g_wpf.lock);
-                return 1;
+                return ret;
             }
         }
         if (ps->hdc != WPF_FAKE_DC) {
@@ -478,9 +489,34 @@ BOOL BeginPaint(HWND h, WPF_PAINTSTRUCT *ps)
                                 } else clean[cn++] = wbuf[i];
                             }
                             if (cn > 0) {
-                                // 垂直居中、左侧留 4px
-                                int32_t ty = (pw2->height + 16) / 2;
-                                wpf_draw_text(ps->hdc, 4, ty, clean, cn);
+                                // 【SCR-07 / c2 · T2】**这里删掉了修前的「窗口尺寸是坏值就按常数行高硬算」特判**
+                                //   （旧代码先把窗口高度钳成一个常数，再按那个常数求基线）。
+                                //   那是**兜底**：窗口尺寸坏成 65535 时基线溢出，只好按常数行高硬算。
+                                //   根因已在两处修掉，兜底不再需要：
+                                //     ① 度量面 —— `win32_gdi_text.c` 的 `DrawTextExW(DT_CALCRECT)`
+                                //        修前「返回 1 什么都不做」⇒ WinForms 拿 `int.MaxValue` 当
+                                //        AutoSize Label 的尺寸；现在真量并写回；
+                                //     ② 几何入口 —— `win32_core.c` 的 `normalize_extent` 不再让
+                                //        `INT_MAX`/`CW_USEDEFAULT`/负值落成 X 的 65535。
+                                //   现在这里只做一件事：按**这段文字自己的**真度量垂直居中
+                                //   （与 `wpf_draw_text` 同一个 fontset ⇒ 量的和画的一致）。
+                                char u8[512];
+                                int un = wpf_utf16_to_utf8(clean, (int)cn, u8, (int)sizeof(u8));
+                                int tw = 0, th = 0, ta = 0;
+                                if (un <= 0 || !wpf_text_measure_utf8(u8, un, &tw, &th, &ta)) {
+                                    // 退化（fontset 不可用）：沿用修前的 16px 行高口径，不是"兜底坏尺寸"
+                                    tw = 0; th = 16; ta = 13;
+                                }
+                                int32_t wh = pw2->height, ww = pw2->width;
+                                int32_t ty = (wh - th) / 2 + ta;
+                                if (ty < ta) ty = ta;
+                                if (ty > wh - (th - ta)) ty = wh - (th - ta);
+                                int32_t tx = 4;
+                                if (tw > 0 && tx + tw > ww) {          // 4px 左内边距放不下 ⇒ 居中，
+                                    tx = (ww - tw) / 2;                 //   避免末字被窗口右边界裁掉
+                                    if (tx < 1) tx = 1;
+                                }
+                                wpf_draw_text(ps->hdc, tx, ty, clean, cn);
                             }
                         }
                     }
@@ -503,7 +539,7 @@ BOOL BeginPaint(HWND h, WPF_PAINTSTRUCT *ps)
         }
         pthread_mutex_unlock(&g_wpf.lock);
     }
-    return 1;
+    return ps->hdc;
 }
 BOOL EndPaint(HWND h, const WPF_PAINTSTRUCT *ps)
 {
@@ -1038,14 +1074,20 @@ BOOL GetWindowPlacement(HWND h, void *pl)
     memset(pl, 0, 44);
     *(uint32_t *)((char *)pl + 0) = 44;    // length
     *(uint32_t *)((char *)pl + 8) = 1;     // showCmd = SW_SHOWNORMAL
+    int ww = 0, hh = 0;
     wpf_lock();
     wpf_window *w = wpf_window_find(h);
-    if (w) {
-        WPF_RECT *rc = (WPF_RECT *)((char *)pl + 28);   // rcNormalPosition @ 28
-        rc->left = w->x; rc->top = w->y;
-        rc->right = w->x + w->width; rc->bottom = w->y + w->height;
-    }
+    if (w) { ww = w->width; hh = w->height; }
     pthread_mutex_unlock(&g_wpf.lock);
+    if (w) {
+        // `rcNormalPosition` 与 `GetWindowRect` 同域：**屏幕绝对坐标**（Win32）。
+        //   ⇒ 走唯一换算入口；修前直接给 `w->x/w->y`（子窗是父坐标）。
+        int sx = 0, sy = 0;
+        wpf_window_screen_origin(h, &sx, &sy);
+        WPF_RECT *rc = (WPF_RECT *)((char *)pl + 28);   // rcNormalPosition @ 28
+        rc->left = sx; rc->top = sy;
+        rc->right = sx + ww; rc->bottom = sy + hh;
+    }
     return 1;
 }
 BOOL SetWindowPlacement(HWND h, const void *pl)

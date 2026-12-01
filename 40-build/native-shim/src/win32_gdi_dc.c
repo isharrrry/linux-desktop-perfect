@@ -2,6 +2,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <locale.h>      // 【SCR-07 / c1】setlocale：fontset 必须运行在 UTF-8 locale 下
+#include <langinfo.h>    // 【SCR-07 / c1】nl_langinfo(CODESET)：判断当前 locale 是否 UTF-8
 #include "win32_internal.h"
 #include "win32_gdi_dc.h"
 
@@ -36,6 +38,23 @@ typedef struct wpf_gdi_obj {
 
 static wpf_hdc     *g_hdcs = NULL;
 static wpf_gdi_obj *g_objs = NULL;
+
+// ── 【SCR-07 / c1】Xlib 原生 fontset：UTF-8 文本绘制的落点 ────────────────────
+// 现状问题：`XDrawString` 是 Xlib 的 **8-bit** 文本接口，只按 Latin-1 解释字节 ⇒
+//   中文的 UTF-8 字节被逐字节当 Latin-1 画出来（"确定" → "ç¡®"）。
+// 修法：用 `XCreateFontSet` 建一个覆盖 CJK 的 fontset，再用 `Xutf8DrawString` 画。
+//   fontset **按 Display 惰性建一次、进程内复用**；拿不到就返回 NULL，
+//   调用方退回 `XDrawString`（保留原行为，不崩、不静默丢字）。
+//   本机实测（主代理探针）：base 用 `-*-*-medium-r-normal--*-*-*-*-*-*-*-*-*,*`、
+//   locale 为 C.UTF-8 时，`Xutf8DrawString` 能正确渲染中文（字形来自
+//   /usr/share/fonts/X11/misc 的 `-misc-fixed-*-ja-*-iso10646-1` 位图字体）。
+//   Xft 不可用（无 dev 头/库），所以路线只能是 Xlib 原生 fontset。
+#define WPF_FONTSET_BASE "-*-*-medium-r-normal--*-*-*-*-*-*-*-*-*,*"
+static Display *g_fs_dpy   = NULL;   // fontset 所属 Display（换 Display 即作废）
+static XFontSet g_fs       = NULL;   // NULL = 不可用
+static int      g_fs_tried = 0;      // 已在 g_fs_dpy 上尝试过（失败不反复重试）
+static int      g_locale_tried = 0;  // locale 兜底已跑过
+static int      g_locale_ok    = 0;  // 1 = 当前 locale 的 CODESET 是 UTF-8
 
 // COLORREF（0x00BBGGRR）→ X11 像素（0xRRGGBB）
 uint32_t wpf_colorref_to_x(uint32_t c)
@@ -180,7 +199,9 @@ wpf_hdc *wpf_hdc_compat(HDC src)
 {
     wpf_hdc *s = wpf_hdc_of(src);
     int32_t w = s ? s->width : 1, hgt = s ? s->height : 1;
-    if (w <= 0) w = 1; if (hgt <= 0) hgt = 1;
+    // 【SCR-07 / c1】拆成两行：原同一行两条 if 触发 -Wmisleading-indentation（语义完全不变）
+    if (w <= 0) w = 1;
+    if (hgt <= 0) hgt = 1;
     if (!g_wpf.dpy) return NULL;
 
     wpf_hdc *h = wpf_hdc_new();
@@ -308,15 +329,275 @@ int wpf_draw_line(HDC dc, int32_t x1, int32_t y1, int32_t x2, int32_t y2, uint32
     return 1;
 }
 
+// ── 【K-1530】把 GDI+ 侧的**轴对齐 clip** 投影到 shim 的 HDC ──────────────────
+//   为什么要这一层：托管侧 `System.Drawing.Graphics.GetHdc*` 在绑了 X11 drawable 时
+//   换回的是**本 .so 的 HDC**（`WpfLinuxWin32_HdcForDrawable`）。此时 GDI 绘制
+//   （`TextRenderer`/`ControlPaint`）走本 .so 的 X 连接与 GC，而 libgdiplus 的
+//   `Graphics` 自己的 clip 只作用于 GDI+ 绘制 ⇒ 两者混用时 GDI 侧会**画到 clip 外**。
+//   SDC 侧（`Graphics.cs`）在交出 shim HDC 前把 `Graphics.Clip` 的**轴对齐包围盒**
+//   （`GdipGetClipBounds`；非恒等 `Transform` 时先把四角经世界变换映射再取包围盒）
+//   投影过来，`ReleaseHdc*`/`Dispose` 时清掉。
+//   契约（SDC 侧 `WpfWin32Bridge` 按同一签名 P/Invoke）：
+//     · `w`/`h` <= 0 ⇒ **清空 clip**（等价 `XSetClipMask(None)`；空矩形就是"没有裁剪"，
+//       这是托管侧"空 clip = 恢复无裁剪"的约定）；
+//     · 矩形按 **drawable 坐标**解释（与 `wpf_draw_fill_rect` 等的入参同一坐标系）；
+//     · `XRectangle` 分量是 16 位 ⇒ 先按 int64 夹紧到 [-32768, 32767]（真实窗口 < 32k px
+//       不会触发；触发时按 X 能表达的最大范围放行），夹完为空同样退化为清空；
+//     · 不是本 shim 的 HDC / 无 GC ⇒ 返回 0（如实失败，调用方静默降级，不抛）；
+//     · clip 落在 **GC** 上 ⇒ 对本 HDC 之后所有 `wpf_draw_*`/`BitBlt` 生效，直到 Clear。
+//   ⚠️ **非恒等 `Transform` 是包围盒近似**（不是精确仿射）：SDC 侧把 `ClipBounds` 的四角
+//     经当前世界变换矩阵映射到设备坐标后取**轴对齐包围盒**（floor/ceil 向外取整）再下传
+//     ⇒ 旋转/错切时可能多画包围盒四角外的一圈，但**不会少画**；GDI 侧的线条/文字本身仍
+//     不带几何变换。SDC 侧在 `LDP_SDC_HDC_DIAG=1` 时打印 `transform 近似` 一行。
+static void wpf_hdc_clip_diag(const char *what, const wpf_hdc *d,
+                              int x, int y, int w, int h)
+{
+    if (!getenv("LDP_SDC_HDC_DIAG")) return;
+    static int n = 0;
+    if (n++ >= 40) return;                     // 限流：绘制热路径上每次 GetHdc 一行就够
+    fprintf(stderr, "[GDI/K-1530] clip %s hdc=%p drawable=0x%lx rect=(%d,%d %dx%d)\n",
+            what, (const void *)d, (unsigned long)d->drawable, x, y, w, h);
+    fflush(stderr);
+}
+
+int WpfLinuxWin32_SetHdcClipRect(HDC dc, int32_t x, int32_t y, int32_t w, int32_t h)
+{
+    wpf_hdc *d = wpf_hdc_of(dc);
+    if (!d || !d->gc || !g_wpf.dpy) return 0;
+    if (w <= 0 || h <= 0) {
+        XSetClipMask(g_wpf.dpy, d->gc, None);
+        wpf_hdc_clip_diag("CLEAR(空矩形)", d, 0, 0, 0, 0);
+        return 1;
+    }
+    int64_t x0 = x, y0 = y, x1 = (int64_t)x + w, y1 = (int64_t)y + h;
+    if (x0 < -32768) x0 = -32768;
+    if (y0 < -32768) y0 = -32768;
+    if (x1 >  32767) x1 =  32767;
+    if (y1 >  32767) y1 =  32767;
+    if (x1 <= x0 || y1 <= y0) {
+        XSetClipMask(g_wpf.dpy, d->gc, None);
+        wpf_hdc_clip_diag("CLEAR(超 16 位范围)", d, x, y, w, h);
+        return 1;
+    }
+    XRectangle r;
+    r.x = (short)x0;
+    r.y = (short)y0;
+    r.width  = (unsigned short)(x1 - x0);
+    r.height = (unsigned short)(y1 - y0);
+    XSetClipRectangles(g_wpf.dpy, d->gc, 0, 0, &r, 1, Unsorted);
+    wpf_hdc_clip_diag("SET", d, r.x, r.y, (int)r.width, (int)r.height);
+    return 1;
+}
+
+int WpfLinuxWin32_ClearHdcClip(HDC dc)
+{
+    wpf_hdc *d = wpf_hdc_of(dc);
+    if (!d || !d->gc || !g_wpf.dpy) return 0;
+    XSetClipMask(g_wpf.dpy, d->gc, None);
+    wpf_hdc_clip_diag("CLEAR", d, 0, 0, 0, 0);
+    return 1;
+}
+
+// ── 【SCR-07 / c1】fontset 与 locale ─────────────────────────────────────────
+// 为什么必须自己兜底 locale（主代理 Xvfb 探针实测）：
+//   · 进程 locale 是 `C` 时，`XmbTextEscapement` 返回 0、`Xutf8DrawString` **一个像素都不画**；
+//   · `C.UTF-8` 时 missing_charsets=0、中文正常；`zh_CN.UTF-8` 时 missing_charsets=1（缺 GBK-0）
+//     但仍能画出中文。
+//   ⇒ 光建 fontset 不够，必须先保证 locale 的 CODESET 是 UTF-8，否则结果是「静默不画」，
+//     比 mojibake 更难查。这里 `setlocale(LC_ALL,"")` 尊重环境，不是 UTF-8 就依次回退
+//     `C.UTF-8` → `zh_CN.UTF-8`（本机 `locale -a` 两条都有）。
+static int wpf_text_codeset_is_utf8(const char *cs)
+{
+    if (!cs) return 0;
+    char b[32];
+    size_t i = 0;
+    for (; cs[i] && i + 1 < sizeof(b); ++i) {
+        char c = cs[i];
+        if (c >= 'A' && c <= 'Z') c = (char)(c - 'A' + 'a');
+        b[i] = c;
+    }
+    b[i] = '\0';
+    // glibc：C.UTF-8 / zh_CN.UTF-8 都报 "UTF-8"；容忍 "utf8" 写法
+    return strcmp(b, "utf-8") == 0 || strcmp(b, "utf8") == 0;
+}
+
+// 由环境（LANG/LC_*）决定 locale；不是 UTF-8 就回退到本机确定存在的两个 UTF-8 locale。
+// 只跑一次（进程内结果稳定）。返回 1 = 当前 CODESET 是 UTF-8。
+// ── 为什么只动 `LC_CTYPE`（修前是 `LC_ALL`）──────────────────────────────────
+//   `setlocale(LC_ALL, …)` 是**进程全局副作用**：它同时改 `LC_NUMERIC`（小数点）、
+//   `LC_TIME`（日期格式）、`LC_COLLATE`（排序）…… ⇒ `printf("%f")`/`strtod`/
+//   `strcoll` 从这一刻起按新的 locale 解释。本函数的**唯一**目的只是让 Xlib 的
+//   fontset 拿到 UTF-8 的 `CODESET`（属 `LC_CTYPE`），没有理由顺带改数字/时间格式。
+//   ⇒ 只 `setlocale(LC_CTYPE, …)`；`nl_langinfo(CODESET)` 正是 CTYPE 类的查询，
+//   语义不变。`XOpenIM` 的时序见 `wpf_text_locale_ensure` 的头文件声明与
+//   `win32_x11.c:wpf_xim_init_once()` 的调用点（先本函数、后 `XOpenIM`）。
+int wpf_text_locale_ensure(void)
+{
+    int ok;
+    wpf_lock();
+    if (!g_locale_tried) {
+        static const char *const fallback[] = { "C.UTF-8", "zh_CN.UTF-8" };
+        setlocale(LC_CTYPE, "");
+        ok = wpf_text_codeset_is_utf8(nl_langinfo(CODESET));
+        for (int i = 0; !ok && i < (int)(sizeof(fallback) / sizeof(fallback[0])); ++i) {
+            if (!setlocale(LC_CTYPE, fallback[i])) continue;
+            ok = wpf_text_codeset_is_utf8(nl_langinfo(CODESET));
+        }
+        g_locale_ok = ok;
+        g_locale_tried = 1;
+        if (getenv("WPF_LINUX_FONT_DIAG") || getenv("WPF_LINUX_KEY_DIAG")) {
+            fprintf(stderr, "[FONT] setlocale(LC_CTYPE) -> locale=%s codeset=%s utf8=%d\n",
+                    setlocale(LC_CTYPE, NULL), nl_langinfo(CODESET), ok);
+            fflush(stderr);
+        }
+    }
+    ok = g_locale_ok;
+    wpf_unlock();
+    return ok;
+}
+
+// 惰性建 fontset：按 Display 建一次，进程内复用；失败返回 NULL（调用方退化到 XDrawString）。
+// 【SCR-07 / c2 · T3】对外暴露**同一个** fontset（头文件里声明为 `void *`）。
+//   度量面（`win32_gdi_text.c`）与绘制面必须共用它：`Xutf8DrawString` 落笔用的是这个
+//   fontset 的字形集合，`Xutf8TextExtents` 量的也必须是它，两者才严格一致。
+void *wpf_text_fontset(void)
+{
+    XFontSet fs;
+    if (!g_wpf.dpy) return NULL;
+    if (!wpf_text_locale_ensure()) return NULL;   // locale 非 UTF-8 ⇒ 画不出来，别建
+
+    wpf_lock();
+    if (g_fs_dpy != g_wpf.dpy) {                   // 换 Display（进程内实际不会发生）
+        g_fs = NULL; g_fs_tried = 0; g_fs_dpy = g_wpf.dpy;
+    }
+    if (!g_fs && !g_fs_tried) {
+        char **missing = NULL;
+        int    nmissing = 0;
+        char  *def = NULL;
+        g_fs_tried = 1;
+        // "@im=none"：只要字体，不要输入法（否则 Xlib 会去连 IM、在无 IM 的 Xvfb 上噪声/失败）
+        XSetLocaleModifiers("@im=none");
+        g_fs = XCreateFontSet(g_wpf.dpy, WPF_FONTSET_BASE, &missing, &nmissing, &def);
+        if (missing) XFreeStringList(missing);     // 缺字符集（如 zh_CN 缺 GBK-0）不致命：仍能画
+        if (getenv("WPF_LINUX_FONT_DIAG") || getenv("WPF_LINUX_KEY_DIAG")) {
+            fprintf(stderr, "[FONT] XCreateFontSet -> %s missing=%d\n",
+                    g_fs ? "ok" : "FAILED（退化 XDrawString）", nmissing);
+            fflush(stderr);
+        }
+    }
+    fs = g_fs;
+    wpf_unlock();
+    return (void *)fs;    // 头文件里是不透明 `void *`（见 win32_gdi_dc.h 的说明）
+}
+
+// ── 【SCR-07 / c2 · T3】真文本度量：由**同一个** fontset 派生 ──────────────────────
+//   为什么是"派生"而不是新建：fontset 是"服务器端字形集合"的句柄，服务器并不会把
+//   `XExtentsOfFontSet` 之外的逐字形度量交给我们（Xlib 原生路线没有 FreeType/Xft 的
+//   `XftTextExtents`）。所以：
+//     · **整串宽度**用 `Xutf8TextExtents`（与 `Xutf8DrawString` 同一套度量 ⇒ 严格一致）；
+//     · **行高/上升/下降/字符宽**用 `XExtentsOfFontSet` 的 `max_logical_extent`
+//       （一个 fontset 只有"最大逻辑范围"这一个整体度量，这正是它给得出的东西）；
+//     · `ave_w` 取 `max_logical_extent.width`：本机 fontset 命中的是等宽位图字体
+//       （`-misc-fixed-*-ja-*-iso10646-1`），等宽下"平均宽"就是"字符格宽"。
+//       ⚠️ 诚实登记：**非**等宽 fontset 下 `tmAveCharWidth` 会偏大（那是 max 宽）。
+int wpf_text_measure_utf8(const char *s, int n, int *w, int *h, int *ascent)
+{
+    XFontSet fs = (XFontSet)wpf_text_fontset();
+    if (!fs || !s || n <= 0) return 0;
+    /* 【B-1】与绘制路径同一道 UTF-8 守卫：修前度量入口没有，非法字节直接进
+       `Xutf8TextExtents`（未定义行为）。非法 ⇒ 返回 0，调用方保留自己的退化常数
+       （与 `wpf_draw_text` 退回 8-bit 是同一口径：不拿未定义的度量去做布局）。 */
+    if (!wpf_utf8_valid(s, n)) return 0;
+    XRectangle ink, log;
+    memset(&ink, 0, sizeof(ink));
+    memset(&log, 0, sizeof(log));
+    // 返回值 = 整体逻辑宽度（Xlib 文档：Xmb/Xwc/Xutf8TextExtents 的返回值就是它）
+    int adv = Xutf8TextExtents(fs, s, n, &ink, &log);
+    if (adv <= 0) adv = (int)log.width;
+    if (w) *w = adv;
+    if (h) *h = (int)log.height;
+    // 单行逻辑矩形：左上角相对基线的偏移是 (x, y)，y 为负 ⇒ 上升 = -y
+    if (ascent) *ascent = (int)(-log.y);
+    return 1;
+}
+
+int wpf_text_font_metrics(int *height, int *ascent, int *descent, int *ave_w, int *max_w)
+{
+    XFontSet fs = (XFontSet)wpf_text_fontset();
+    if (!fs) return 0;
+    XFontSetExtents *fe = XExtentsOfFontSet(fs);
+    if (!fe) return 0;
+    int hgt = (int)fe->max_logical_extent.height;
+    if (hgt <= 0) return 0;
+    // max_logical_extent.y 是"相对基线的上边界"（负值）⇒ 上升 = -y
+    int asc = (int)(-fe->max_logical_extent.y);
+    if (asc < 0) asc = 0;
+    if (asc > hgt) asc = hgt;
+    if (height)  *height  = hgt;
+    if (ascent)  *ascent  = asc;
+    if (descent) *descent = hgt - asc;
+    if (ave_w)   *ave_w   = (int)fe->max_logical_extent.width;
+    if (max_w)   *max_w   = (int)fe->max_logical_extent.width;
+    return 1;
+}
+
+// UTF-8 字节序列自检：**绘制面与度量面共用**（声明见 win32_gdi_dc.h，【B-1】提为公共）。
+// 为什么需要：`wpf_utf16_to_utf8` 遇到未配对代理项时会写出 3 字节的「代理区编码」，
+// 那不是合法 UTF-8，交给 `Xutf8DrawString`/`Xutf8TextExtents` 属未定义行为
+// ⇒ 绘制面退回 8-bit 路径，度量面按"量不到"退化（两边口径一致）。
+int wpf_utf8_valid(const char *s, int n)
+{
+    int i = 0;
+    while (i < n) {
+        unsigned char c = (unsigned char)s[i];
+        int need;
+        uint32_t cp;
+        if (c < 0x80) { ++i; continue; }
+        else if ((c & 0xE0) == 0xC0) { need = 1; cp = c & 0x1Fu; }
+        else if ((c & 0xF0) == 0xE0) { need = 2; cp = c & 0x0Fu; }
+        else if ((c & 0xF8) == 0xF0) { need = 3; cp = c & 0x07u; }
+        else return 0;
+        if (i + need >= n) return 0;                         // 尾部截断
+        for (int k = 1; k <= need; ++k) {
+            unsigned char cc = (unsigned char)s[i + k];
+            if ((cc & 0xC0) != 0x80) return 0;
+            cp = (cp << 6) | (uint32_t)(cc & 0x3F);
+        }
+        if ((need == 1 && cp < 0x80u) || (need == 2 && cp < 0x800u) ||
+            (need == 3 && cp < 0x10000u)) return 0;          // 过长编码
+        if (cp > 0x10FFFFu || (cp >= 0xD800u && cp <= 0xDFFFu)) return 0;   // 越界/代理区
+        i += need + 1;
+    }
+    return 1;
+}
+
 int wpf_draw_text(HDC dc, int32_t x, int32_t y, const uint16_t *s, int32_t len)
 {
     wpf_hdc *d = wpf_hdc_of(dc);
     if (!d || !s || !g_wpf.dpy) return 0;
     char buf[1024];
+    // 截断语义（已核 `wpf_utf16_to_utf8`）：它**整码点原子写入**（`if (n + need >= outsz) break;`
+    // 在写之前判），所以 1024 字节缓冲只会截在完整序列边界，不会切在多字节中间 ⇒ 这里无需再收边。
     int n = wpf_utf16_to_utf8(s, len, buf, (int)sizeof(buf));
     if (n <= 0) return 0;
+    // 【SCR-07 / c3】诊断（env `WPF_LINUX_TEXT_DIAG=1`）：把真正交给 X 的 UTF-8 串打出来。
+    //   这是「文件」被画过的直接证据（入口是 `DrawTextW`/`TextOutW`，落点是本函数）。
+    if (getenv("WPF_LINUX_TEXT_DIAG")) {
+        static int tr = 0;
+        if (tr++ < 200) {
+            fprintf(stderr, "[WPF_DRAW_TEXT] hdc=%p x=%d y=%d len16=%d text=\"%.*s\"\n",
+                    (void *)dc, (int)x, (int)y, (int)len, n, buf);
+            fflush(stderr);
+        }
+    }
     XSetForeground(g_wpf.dpy, d->gc, wpf_colorref_to_x(d->text_color));
     if (d->bk_mode == 1) XSetBackground(g_wpf.dpy, d->gc, wpf_colorref_to_x(d->bk_color));
+    // 优先 UTF-8 路径；fontset 不可用 / 字节非法时保留原 8-bit 退化路径（文本色与 bk_mode 语义不变）。
+    XFontSet fs = (XFontSet)wpf_text_fontset();
+    if (fs && wpf_utf8_valid(buf, n)) {
+        Xutf8DrawString(g_wpf.dpy, d->drawable, fs, d->gc, x, y, buf, n);
+        return 1;
+    }
     XDrawString(g_wpf.dpy, d->drawable, d->gc, x, y, buf, n);
     return 1;
 }
@@ -342,12 +623,20 @@ int wpf_draw_text_bg(HDC dc, const WPF_RECT *rc)
 
 // 【ACC-028 / K-146】给托管侧（自编 System.Drawing.Common）的查询入口：
 //   `Graphics.FromHdc(hdc)` 拿到的是我们 shim 的真 HDC（绑 X11 Window+GC），
-//   但 libgdiplus 的 `GdipCreateFromHDC` **不认识它** ⇒ 要转成 `FromXDrawable(hwnd, display)`。
-//   本函数返回该 HDC 绑定的 hwnd（X11 Window），不是我们的 HDC 就返回 0。
+//   但 libgdiplus 的 `GdipCreateFromHDC` **不认识它** ⇒ 要转成 `FromXDrawable(drawable, display)`。
+//   本函数返回该 HDC 绑定的 **X11 Drawable**，不是我们的 HDC 就返回 0。
+//   【SCR-07 / c3】**离屏 DC 也要返回 drawable（Pixmap）**：
+//     旧实现只返回 `d->hwnd`，而 `CreateCompatibleDC` 造的离屏 DC 的 hwnd 恒为 0
+//     ⇒ 托管侧判定"不是 shim 的 HDC" ⇒ 落到 `GdipCreateFromHDC(离屏DC指针)` ⇒
+//     libgdiplus 把那个 malloc 指针当 X11 XID 调 `XGetGeometry` ⇒ **原生 SIGSEGV**
+//     （实测：`Graphics.FromHdcInternal(0x55555584f270)` 之后
+//      `#0 XGetGeometry (libX11) / #1 GdipCreateFromHDC (libgdiplus)`）。
+//     离屏 DC 的 drawable 就是它的 Pixmap（`wpf_hdc_compat` 里创建），
+//     `GdipCreateFromXDrawable_linux` 对 Pixmap/Window 都接受（探针 status=0）。
 void *wpf_hdc_hwnd(void *hdc)
 {
     wpf_hdc *d = wpf_hdc_of((HDC)hdc);
-    if (d) return (void *)(uintptr_t)d->hwnd;
+    if (d) return (void *)(uintptr_t)(d->drawable ? d->drawable : d->pixmap);
     /* 【ACC-028 / SCR-07】**屏幕 DC 的哨兵句柄必须映射到 root，不能返回 0。**
        `GetDC(NULL)`（= 整个屏幕/桌面的 DC）在 `win32_misc.c` 里返回哨兵 `0x0001`
        （语义："这个后端没有真的 GDI 屏幕 DC"）。这个哨兵**不在** g_hdcs 表里 ⇒ 旧实现
@@ -361,6 +650,47 @@ void *wpf_hdc_hwnd(void *hdc)
     if ((uintptr_t)hdc == 1 && g_wpf.dpy && g_wpf.root)
         return (void *)(uintptr_t)g_wpf.root;
     return NULL;
+}
+
+// 【SCR-07 / c3】给托管侧 `System.Drawing.Common` 的**反向映射**入口：
+//   按 X11 Drawable（Window 或 Pixmap）取一个 shim HDC（没有就建一个只服务该 drawable 的）。
+//   用途：`Graphics` 在 Unix 上包的是 libgdiplus 的 `GpGraphics*`，它自己的 HDC 就是
+//   那个指针（`GdipGetDC` 返回同一个地址）——交给 shim 的 GDI 入口（`DrawTextW`/`FillRect`）
+//   是认不出来的。托管侧因此在本函数上把 drawable 换回真 HDC：
+//     `Graphics.GetHdcContext()` / `GetHdcCtx()` / `GetHdc()` ⇒ 本函数。
+//   这样 `TextRenderer`、`ControlPaint` 等"GDI 撒在 GDI+ Graphics 上"的路径才落得到
+//   同一个 X11 surface（菜单项文字就是这条路径）。
+//   安全：只按精确 drawable 匹配已有 HDC；新建的 HDC 只含 drawable+GC，不绑定窗口尺寸语义。
+void *WpfLinuxWin32_HdcForDrawable(void *drawable)
+{
+    Drawable dr = (Drawable)(uintptr_t)drawable;
+    if (!dr || !g_wpf.dpy) return NULL;
+    /* 【B-1】find-or-create 必须在**同一个**临界区：修前先 `wpf_unlock()` 再
+       `wpf_hdc_new()` ⇒ 两个线程同时进来会各建一份指向同一 drawable 的 HDC
+       （`g_hdcs` 里两份、GC 两份，销毁/复用不唯一；命中哪一份看线程时序）。
+       `wpf_hdc_new()` 内部取的是同一把可重入锁 ⇒ 持锁调用安全。 */
+    wpf_lock();
+    for (wpf_hdc *h = g_hdcs; h; h = h->next) {
+        if (h->drawable == dr) { wpf_unlock(); return h; }
+    }
+    wpf_hdc *h = wpf_hdc_new();
+    if (!h) { wpf_unlock(); return NULL; }
+    h->drawable = dr;
+    Window root; int x = 0, y = 0; unsigned w = 0, hh = 0, bw = 0, depth = 0;
+    if (!XGetGeometry(g_wpf.dpy, dr, &root, &x, &y, &w, &hh, &bw, &depth)) {
+        /* 【B-1】修前：失败仍返回 HDC 且 w/h 留在 0（调用方按 0x0 画 ⇒ 静默丢内容）。
+           如实失败：把刚建的表项/GC 销毁干净再返回 NULL（不返回半残对象）。 */
+        if (getenv("WPF_LINUX_KEY_DIAG"))
+            fprintf(stderr, "[GDI] HdcForDrawable: XGetGeometry(0x%lx) 失败 -> NULL\n",
+                    (unsigned long)dr);
+        wpf_hdc_destroy(h);
+        wpf_unlock();
+        return NULL;
+    }
+    h->width = (int32_t)w; h->height = (int32_t)hh;
+    if (!wpf_hdc_make_gc(h)) { wpf_hdc_destroy(h); wpf_unlock(); return NULL; }
+    wpf_unlock();
+    return h;
 }
 
 // 同理：返回该 HDC 的 X11 Drawable（离屏 DC 时是 Pixmap）

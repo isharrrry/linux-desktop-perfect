@@ -3,11 +3,13 @@
 // 三个存根（WPF 不需要 GDI 绘制）。这里按 WinForms 的实际调用面批量补齐。
 //
 // 口径（AGENTS.md 约束 5「诚实降级」）：
-//   · **度量类**（`GetTextMetricsW`/`GetTextExtentPoint32W`/`GetCharWidthW`…）返回**合理的固定值**
-//     （按 16px 等宽近似），让布局能算出来；
-//   · **绘制类**（`TextOutW`/`ExtTextOutW`/`DrawTextW`/`FillRect`…）**返回成功但不真的画**。
-//     这一点必须诚实：WinForms 控件的**文字不会出现在屏幕上**，除非将来接到 Skia 那条链上。
-//     本文件的每个绘制桩都带这一句注释，避免后来者误以为"已经渲染了"。
+//   · **度量类**（`GetTextMetricsW`/`GetTextExtentPoint32W`/`GetCharWidthW`/`DrawTextW(DT_CALCRECT)`…）
+//     【SCR-07 / c2 · T3】**改成真度量**：由 `win32_gdi_dc.c` 里那个唯一 fontset 派生
+//     （`wpf_text_measure_utf8` / `wpf_text_font_metrics`，声明见 `win32_gdi_dc.h`）。
+//     fontset 不可用时仍退回原来的 16px/8px 等宽常数 —— **退化路径保留**，行为与修前一致。
+//   · **绘制类**（`TextOutW`/`ExtTextOutW`/`DrawTextW`/`FillRect`…）**真画**：经
+//     `win32_gdi_dc.c` 的 `wpf_draw_text` 落 X11（`Xutf8DrawString`，CJK 正确）。
+//     仍未接 Skia/MIL：笔画粗细、抗锯齿、字距调整（kerning）不做。
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -19,7 +21,22 @@
 // 由 win32_core.c 实现；这里只需地址（GetClassInfoW 要把它填进 WNDCLASSW.lpfnWndProc）
 extern intptr_t DefWindowProcW(void *hwnd, uint32_t msg, uintptr_t wp, intptr_t lp);
 
-// ── 一段固定度量：16px 字体、等宽近似 ───────────────────────────────────────
+// ── 真度量：fontset（`win32_gdi_dc.c` 的那个）＋ 退化常数 ──────────────────────
+// 【SCR-07 / c2 · T3】**修前这一整段是假值**：`WPF_FAKE_FONT_HEIGHT 16` / `WPF_FAKE_CHAR_WIDTH 8`，
+//   `GetTextExtentPoint32W` 直接 `len*8`、`GetTextMetricsW` 全是常数、`GetCharWidth32W` 全填 8。
+//   实测后果：本机 CJK 字形在 fontset 里是 **16px 宽**（等宽位图字体
+//   `-misc-fixed-*-ja-*-iso10646-1`），假值按 8px 算 ⇒
+//     · `DT_CENTER`/`DT_RIGHT` 把 CJK 串摆偏一半；
+//     · WinForms 用 `DrawTextEx(DT_CALCRECT)` 量 AutoSize Label 时量出的宽度只有真值的一半，
+//       与几何坏值（T2）叠加成 `65535x65535` 的窗口。
+//   现在：**度量走 `wpf_text_measure_utf8` / `wpf_text_font_metrics`** —— 它们与
+//   `Xutf8DrawString` 共用**同一个** fontset（访问器声明见 `win32_gdi_dc.h`）⇒
+//   「量出来的宽度」与「画出来的位置」严格同源。
+//   fontset 不可用（非 UTF-8 locale / XCreateFontSet 失败 / 无 Display）时才退回这两个常数：
+//   **退化路径保留**，行为与修前一致（16px 等宽近似），不崩、不丢字。
+#define WPF_FAKE_FONT_HEIGHT 16
+#define WPF_FAKE_CHAR_WIDTH   8
+
 // TEXTMETRICW 的字段顺序（Windows 真实布局）：
 //   LONG tmHeight, tmAscent, tmDescent, tmInternalLeading, tmExternalLeading,
 //        tmAveCharWidth, tmMaxCharWidth, tmWeight, tmOverhang, tmDigitizedAspectX, tmDigitizedAspectY,
@@ -33,19 +50,70 @@ typedef struct {
     uint8_t tmItalic, tmUnderlined, tmStruckOut, tmPitchAndFamily, tmCharSet;
 } WPF_TEXTMETRICW;
 
-#define WPF_FAKE_FONT_HEIGHT 16
-#define WPF_FAKE_CHAR_WIDTH   8
+// 【SCR-07 / c2】诊断（env `WPF_LINUX_TEXT_DIAG=1`）：把「fontset 实测值」与「GDI 返回的度量」
+//   成对打出来，判据要能直接对照（T3 验收 4）。只打印，不改行为；每进程每个点位限量。
+static void wpf_text_diag(const char *site, const char *s, int n, int cx, int cy, int extra)
+{
+    static int cached = -1, cnt = 0;
+    if (cached < 0) { const char *e = getenv("WPF_LINUX_TEXT_DIAG"); cached = (e && *e && *e != '0') ? 1 : 0; }
+    if (!cached || cnt++ >= 200) return;
+    if (s && n > 0) {
+        fprintf(stderr, "[TEXT_DIAG] %s text=\"%.*s\" n=%d cx=%d cy=%d extra=%d\n",
+                site, n, s, n, cx, cy, extra);
+    } else {
+        fprintf(stderr, "[TEXT_DIAG] %s cx=%d cy=%d extra=%d\n", site, cx, cy, extra);
+    }
+    fflush(stderr);
+}
+
+// 诊断开关（同一个 env，见文件头的 `wpf_text_diag`）。给"对齐落笔点"那一条用。
+static int wpf_text_diag_on(void)
+{
+    static int cached = -1;
+    if (cached < 0) { const char *e = getenv("WPF_LINUX_TEXT_DIAG"); cached = (e && *e && *e != '0') ? 1 : 0; }
+    return cached;
+}
+
+// 当前字体的行高（fontset 的 max_logical_extent.height）；不可用 ⇒ 退化常数 16。
+static int32_t text_px_height(void)
+{
+    int h = 0;
+    if (wpf_text_font_metrics(&h, NULL, NULL, NULL, NULL) && h > 0) return (int32_t)h;
+    return WPF_FAKE_FONT_HEIGHT;
+}
+
+// 当前字体的基线（fontset 的 max_logical_extent 上边界）；不可用 ⇒ 退化常数 13。
+static int32_t text_px_ascent(void)
+{
+    int a = 0;
+    if (wpf_text_font_metrics(NULL, &a, NULL, NULL, NULL) && a >= 0) return (int32_t)a;
+    return 13;
+}
 
 static void fill_textmetric(WPF_TEXTMETRICW *tm)
 {
+    int h = 0, asc = 0, desc = 0, ave = 0, mx = 0;
+    int real = wpf_text_font_metrics(&h, &asc, &desc, &ave, &mx);
     memset(tm, 0, sizeof(*tm));
-    tm->tmHeight           = WPF_FAKE_FONT_HEIGHT;
-    tm->tmAscent           = 13;
-    tm->tmDescent          = 3;
-    tm->tmInternalLeading  = 2;
+    if (real) {
+        tm->tmHeight       = h;
+        tm->tmAscent       = asc;
+        tm->tmDescent      = desc;
+        // Win32 的 tmInternalLeading 是「行距里不属于字形的部分」，它**包含在 tmAscent 内**。
+        // fontset 只给整体逻辑范围、不区分行距 ⇒ 如实填 0（不猜），
+        // 由 tmHeight/tmAscent/tmDescent 三个真值承担布局。
+        tm->tmInternalLeading = 0;
+        tm->tmAveCharWidth = ave;      // 等宽 fontset 下 = 字符格宽（见 win32_gdi_dc.c 的注释）
+        tm->tmMaxCharWidth = mx;
+    } else {
+        tm->tmHeight       = WPF_FAKE_FONT_HEIGHT;
+        tm->tmAscent       = 13;
+        tm->tmDescent      = 3;
+        tm->tmInternalLeading = 2;
+        tm->tmAveCharWidth = WPF_FAKE_CHAR_WIDTH;
+        tm->tmMaxCharWidth = WPF_FAKE_CHAR_WIDTH * 2;
+    }
     tm->tmExternalLeading  = 0;
-    tm->tmAveCharWidth     = WPF_FAKE_CHAR_WIDTH;
-    tm->tmMaxCharWidth     = WPF_FAKE_CHAR_WIDTH * 2;
     tm->tmWeight           = 400;
     tm->tmDigitizedAspectX = 96;
     tm->tmDigitizedAspectY = 96;
@@ -53,7 +121,7 @@ static void fill_textmetric(WPF_TEXTMETRICW *tm)
     tm->tmLastChar         = 0xFFFF;
     tm->tmDefaultChar      = 63;
     tm->tmBreakChar        = 32;
-    tm->tmPitchAndFamily   = 0x31;   // FF_MODERN | FIXED_PITCH
+    tm->tmPitchAndFamily   = 0x31;   // FF_MODERN | FIXED_PITCH（本机 fontset 命中的是等宽位图字体）
     tm->tmCharSet          = 1;      // DEFAULT_CHARSET
 }
 
@@ -62,6 +130,7 @@ int GetTextMetricsW(void *hdc, WPF_TEXTMETRICW *tm)
     (void)hdc;
     if (!tm) return 0;
     fill_textmetric(tm);
+    wpf_text_diag("GetTextMetricsW", NULL, 0, tm->tmHeight, tm->tmAveCharWidth, tm->tmMaxCharWidth);
     return 1;
 }
 int GetTextMetricsA(void *hdc, void *tm) { return GetTextMetricsW(hdc, (WPF_TEXTMETRICW *)tm); }
@@ -75,13 +144,61 @@ uint32_t GetOutlineTextMetricsW(void *hdc, uint32_t size, void *otm)
     return 0;
 }
 
-// ── 文本度量：宽度按 8px/字符近似 ────────────────────────────────────────────
-// 老式字符宽度缓存（WinForms 的 TextRenderer 会用）
+// 一个 Unicode 码点 → UTF-8（最多 4 字节，不写结尾 0）。返回字节数。
+static int wpf_cp_to_utf8(uint32_t cp, char *out)
+{
+    if (cp < 0x80) { out[0] = (char)cp; return 1; }
+    if (cp < 0x800) {
+        out[0] = (char)(0xC0 | (cp >> 6)); out[1] = (char)(0x80 | (cp & 0x3F)); return 2;
+    }
+    if (cp < 0x10000) {
+        out[0] = (char)(0xE0 | (cp >> 12)); out[1] = (char)(0x80 | ((cp >> 6) & 0x3F));
+        out[2] = (char)(0x80 | (cp & 0x3F)); return 3;
+    }
+    out[0] = (char)(0xF0 | (cp >> 18)); out[1] = (char)(0x80 | ((cp >> 12) & 0x3F));
+    out[2] = (char)(0x80 | ((cp >> 6) & 0x3F)); out[3] = (char)(0x80 | (cp & 0x3F)); return 4;
+}
+
+// ── 字符宽度（WinForms 的 TextRenderer 会用）─────────────────────────────────
+//   【SCR-07 / c2 · T3】修前：**一律 8**。现在按 fontset 逐码点量 `Xutf8TextExtents`。
+//   成本闸：`last-first` 超过 `WPF_CHARWIDTH_MAX_PROBE` 时**只逐个量 ASCII**，
+//   其余填 fontset 的字符格宽（`max_logical_extent.width`）—— 一次 `GetCharWidth32W(32,0xFFFF)`
+//   是 65504 个码点，逐个走 X 往返会把首帧拖到秒级；这就是那道闸存在的唯一理由。
+#define WPF_CHARWIDTH_MAX_PROBE 4096
+/* 【B-1 / 范围上限】`widths` 的元素个数就是 `last - first + 1`，调用方按它分配。
+   修前只在**循环体末尾**挡 `c == 0xFFFFFFFF` 回绕 ⇒ `first=0, last=0xFFFFFFFF` 会先
+   跑 42 亿次（在写爆 `widths` 之前就先卡死）。入口直接拒绝：
+     · 码点必须落在 `0..0x10FFFF`（Unicode 标量域）；
+     · 一次最多一个 BMP（65536 个码点）—— Win32 的 `GetCharWidth32W` 实际调用域就在这里，
+       更大的"范围"没有任何合法调用方，按"参数非法"失败，不做近似。
+   代理区（D800..DFFF）不是字符：范围内的代理码点**不探针**，按字符格宽填（见循环）。 */
+#define WPF_CHARWIDTH_MAX_RANGE 0x10000u
 int GetCharWidthW(void *hdc, uint32_t first, uint32_t last, int32_t *widths)
 {
     (void)hdc;
     if (!widths || last < first) return 0;
-    for (uint32_t c = first; c <= last; c++) widths[c - first] = WPF_FAKE_CHAR_WIDTH;
+    if (first > 0x10FFFFu || last > 0x10FFFFu) return 0;
+    if (last - first + 1u > WPF_CHARWIDTH_MAX_RANGE) return 0;
+    int ave = 0, mx = 0;
+    int have = wpf_text_font_metrics(NULL, NULL, NULL, &ave, &mx);
+    int probe_each = have && (last - first) < WPF_CHARWIDTH_MAX_PROBE;
+    for (uint32_t c = first; c <= last; ++c) {
+        int w = 0;
+        int is_surrogate = (c >= 0xD800u && c <= 0xDFFFu);
+        if (probe_each && c >= 32 && !is_surrogate) {
+            char u8[8];
+            int n = wpf_cp_to_utf8(c, u8);
+            if (!wpf_text_measure_utf8(u8, n, &w, NULL, NULL)) w = 0;
+        }
+        if (w <= 0) {
+            if (!have)                w = WPF_FAKE_CHAR_WIDTH;       // 退化：原常数
+            else if (c < 128)         w = ave;                        // 控制字符/未量到：字符格宽
+            else                      w = mx;                         // 非 ASCII：fontset 字符格宽
+        }
+        widths[c - first] = w;
+    }
+    wpf_text_diag("GetCharWidthW", NULL, 0, (int)(last - first + 1), widths[0],
+                  have ? mx : WPF_FAKE_CHAR_WIDTH);
     return 1;
 }
 int GetCharWidthA(void *hdc, uint32_t first, uint32_t last, int32_t *widths) { return GetCharWidthW(hdc, first, last, widths); }
@@ -93,13 +210,28 @@ int GetCharABCWidthsW(void *hdc, uint32_t first, uint32_t last, void *abc)
     return 1;   // 无 ABC 信息；调用方通常退回等宽
 }
 
+// ── 文本尺寸（`SIZE`）────────────────────────────────────────────────────────
+//   【SCR-07 / c2 · T3】修前：`cx = len * 8`、`cy = 16`（假值）。现在：
+//   量 UTF-8 串的 `Xutf8TextExtents`，**与 `Xutf8DrawString` 同一 fontset** ⇒
+//   `DT_CENTER`/`DT_RIGHT` 与 `TextRenderer.MeasureText` 都拿到 CJK 的真宽（16px/字）。
 int GetTextExtentPoint32W(void *hdc, const uint16_t *s, int32_t len, void *size)
 {
-    (void)hdc; (void)s;
+    (void)hdc;
     if (!size) return 0;
     int32_t *sz = (int32_t *)size;
-    sz[0] = len * WPF_FAKE_CHAR_WIDTH;          // cx
-    sz[1] = WPF_FAKE_FONT_HEIGHT;               // cy
+    char u8[1024];
+    int n = (s && len != 0) ? wpf_utf16_to_utf8(s, len, u8, (int)sizeof(u8)) : 0;
+    int cx = 0, cy = 0;
+    if (n > 0 && wpf_text_measure_utf8(u8, n, &cx, &cy, NULL) && cx > 0) {
+        sz[0] = cx;
+        sz[1] = (cy > 0) ? cy : (int32_t)text_px_height();
+        wpf_text_diag("GetTextExtentPoint32W", u8, n, sz[0], sz[1], len);
+        return 1;
+    }
+    // 退路（诚实保留）：空串 / 非法字节 / fontset 不可用 ⇒ 修前的等宽近似。
+    sz[0] = (len > 0 ? len : 0) * WPF_FAKE_CHAR_WIDTH;
+    sz[1] = WPF_FAKE_FONT_HEIGHT;
+    wpf_text_diag("GetTextExtentPoint32W(fallback)", u8, n, sz[0], sz[1], len);
     return 1;
 }
 int GetTextExtentPoint32A(void *hdc, const char *s, int32_t len, void *size) { return GetTextExtentPoint32W(hdc, (const uint16_t *)s, len, size); }
@@ -107,10 +239,12 @@ int GetTextExtentPoint32A(void *hdc, const char *s, int32_t len, void *size) { r
 int GetTextExtentPointW(void *hdc, const uint16_t *s, int32_t len, void *size) { return GetTextExtentPoint32W(hdc, s, len, size); }
 
 // ── 绘制：返回成功，但**不真的画**（见文件头口径说明）──────────────────────────
-// 【ACC-028 / K-144】**TextOutW 真画**：UTF-16 → UTF-8，XDrawString。
+// 【ACC-028 / K-144】**TextOutW 真画**：UTF-16 → UTF-8，再交给 `wpf_draw_text`。
+// 【SCR-07 / c1】真正的绘制在 `win32_gdi_dc.c:wpf_draw_text`：优先 `Xutf8DrawString` + Xlib fontset
+//   （CJK 正确），fontset 不可用时退化到 `XDrawString`（8-bit，中文会 mojibake）。
 int TextOutW(void *hdc, int32_t x, int32_t y, const uint16_t *s, int32_t len)
 {
-    // 【ACC-028 / K-144】真画：UTF-16 → UTF-8 → XDrawString
+    // 【ACC-028 / K-144】真画：UTF-16 → UTF-8 → wpf_draw_text（Xutf8DrawString / XDrawString 退化）
     return wpf_draw_text((HDC)hdc, x, y, s, len) ? 1 : 1;
 }
 int TextOutA(void *hdc, int32_t x, int32_t y, const char *s, int32_t len) { (void)hdc; (void)x; (void)y; (void)s; (void)len; return 1; }
@@ -130,60 +264,118 @@ int ExtTextOutA(void *hdc, int32_t x, int32_t y, uint32_t opts, const void *rect
     return 1;
 }
 
-int DrawTextW(void *hdc, const uint16_t *s, int32_t len, void *rect, uint32_t fmt)
+// DrawTextW / DrawTextExW 的共同实现（单行）。
+//   【SCR-07 / c2 · T3】相对 K-356 的三处**有意**变化：
+//     ① `DT_CALCRECT` **真实现**（只量不画、把结果写回 `rect`）—— WinForms 的
+//        `TextRenderer.MeasureText` 走的就是 `DrawTextExW(DT_CALCRECT)`，修前它拿到的是
+//        调用方传进来的「未约束尺寸」（`int.MaxValue`）⇒ AutoSize Label 的窗口尺寸
+//        被定成 INT_MAX（X 上截成 65535）；这是 T2 的**根因**，必须在度量面修。
+//     ② 行高/基线取**这段文字自己的真度量**（`wpf_text_measure_utf8` 的 logical 矩形：
+//        h = 逻辑高、ascent = 基线以上），不再是写死的 16/13/3。
+//        垂直公式同步改成 `top + (h - 文本高)/2 + 上升`：修前的 `(h + 16)/2` 只在「h 恰好
+//        等于行高」时等价，h 偏小时会把整行推到窗口下沿、下半截被裁（实测 Label）。
+//        字体级 (`fontset max_logical_extent`) 的 24px 上升**不能**用于单行居中：本机 fontset
+//        含一个 32px 字体（`-arabic-newspaper-*-32-*`），它的 24px 上升会把 16px 的 CJK 行压低。
+//     ③ 水平宽度取 `GetTextExtentPoint32W`（已是真度量）⇒ `DT_CENTER`/`DT_RIGHT` 的
+//        CJK 位置不再偏一半。
+//   仍未做（诚实登记，与 K-356 相同）：`DT_WORDBREAK` 多行、`DT_END_ELLIPSIS` 省略号、
+//   `DT_TABSTOP` 制表位、`DT_PATH_ELLIPSIS`。单行以外的排版本仓不承诺。
+#define WPF_DT_CALCRECT 0x0400u
+static int wpf_drawtext_single(void *hdc, const uint16_t *s, int32_t len, void *rect, uint32_t fmt)
 {
-    // 【K-356】从「只做垂直居中画一行」升级为**支持对齐标志**的单行绘制。
-    //   原实现（K-144）忽略全部 `fmt`，一律「rect 内垂直居中 + 左对齐 + 2px 内边距」
-    //   —— 够 Button/Label 用，但：
-    //     · `DT_CENTER`/`DT_RIGHT` 的文本会在错误位置（比如 CheckBox 的居中标题、标题栏）
-    //     · `DT_TOP`/`DT_BOTTOM` 同理
-    //   现在按 `fmt` 分派。**默认行为与旧实现完全一致**（都没设时仍垂直居中 + 左对齐）。
-    //
-    //   仍未做（诚实登记）：`DT_WORDBREAK` 多行自动换行、`DT_END_ELLIPSIS` 省略号、
-    //   `DT_CALCRECT` 只量不画 —— 这些需要真实的字体度量，本仓的 `WPF_FAKE_FONT_HEIGHT`
-    //   是固定 16（K-144 的简化），做不了。
     if (!rect) return 1;
     // 【K-456 诊断】确认 `DrawTextW` 是否真的被调用、`dc` 是什么
     if (getenv("LDP_WIC_TRACE")) {
         const WPF_RECT *rr = (const WPF_RECT *)rect;
-        fprintf(stderr, "[DRAWTEXT] dc=%p len=%d rect=%d,%d,%d,%d\n",
-                hdc, len, rr->left, rr->top, rr->right, rr->bottom);
+        fprintf(stderr, "[DRAWTEXT] dc=%p len=%d rect=%d,%d,%d,%d fmt=0x%x\n",
+                hdc, len, rr->left, rr->top, rr->right, rr->bottom, fmt);
         fflush(stderr);
     }
-    const WPF_RECT *r = (const WPF_RECT *)rect;
+    WPF_RECT *r = (WPF_RECT *)rect;
     const uint32_t DT_LEFT = 0x0000, DT_CENTER = 0x0001, DT_RIGHT = 0x0002,
-                   DT_VCENTER = 0x0004, DT_BOTTOM = 0x0008, DT_TOP = 0x0000;
+                   DT_BOTTOM = 0x0008, DT_TOP = 0x0000;
     int w = r->right - r->left, h = r->bottom - r->top;
+
+    // 文本尺寸：真度量（**这一段文字自己的**逻辑矩形，含它自己的基线）
+    //   · 用 `wpf_text_measure_utf8` 而不是 `GetTextExtentPoint32W`：后者只回 cx/cy，
+    //     拿不到"基线在哪"，垂直居中就只能借用**字体级**上升（fontset 的 max_logical_extent，
+    //     被无关的大字号字体撑大：本机实测 24px vs 实际 CJK 串 13px）⇒ 整行偏低。
+    int32_t tw = 0, th = 0, ta = 0;
+    {
+        char u8[1024];
+        int n = (s && len != 0) ? wpf_utf16_to_utf8(s, len, u8, (int)sizeof(u8)) : 0;
+        if (n <= 0 || !wpf_text_measure_utf8(u8, n, &tw, &th, &ta)) {
+            // 退化：与 `GetTextExtentPoint32W` 的退化路径同一口径（16px 等宽近似）
+            tw = (len > 0 ? len : 0) * WPF_FAKE_CHAR_WIDTH;
+            th = WPF_FAKE_FONT_HEIGHT;
+            ta = 13;
+        }
+    }
+    if (th <= 0) { th = text_px_height(); ta = text_px_ascent(); }
+    if (ta < 0) ta = 0;
+    if (ta > th) ta = th;
+    int32_t fh  = th;              // 行盒高 = 这段文字自己的逻辑高
+    int32_t asc = ta;              // 基线 = 行盒顶 + 这段文字自己的上升
+    int32_t desc = th - ta;        // 基线以下
+
+    // ── DT_CALCRECT：只量不画，把结果写回 rect ─────────────────────────────────
+    if (fmt & WPF_DT_CALCRECT) {
+        // 单行语义（Win32）：宽度取文本宽，高度取行高。
+        // `+ 4`：本实现的左对齐落笔点是 `left + 2`（见下），右侧也要预留同样的 2px，
+        //   否则 AutoSize 出来的窗口「刚好等于文字宽」⇒ 末字被裁 2px。
+        r->right  = r->left + tw + 4;
+        r->bottom = r->top + (fh > th ? fh : th);
+        wpf_text_diag("DrawTextW(CALCRECT)", NULL, 0, tw + 4, r->bottom - r->top, (int)fmt);
+        return (int)(r->bottom - r->top);           // Win32：返回计算出的高度
+    }
+
     if (w <= 0 || h <= 0) return 1;
 
     // 水平位置
     int32_t tx = r->left + 2;                       // 默认左对齐 + 2px 内边距（与旧实现一致）
     if (fmt & (DT_CENTER | DT_RIGHT)) {
-        int32_t tw = 0;
-        uint32_t sz[2] = {0, 0};                    // SIZE {cx, cy}
-        extern int GetTextExtentPoint32W(void *, const uint16_t *, int32_t, void *);
-        GetTextExtentPoint32W(hdc, s, len, sz);
-        tw = (int32_t)sz[0];
         if (fmt & DT_CENTER) tx = r->left + (w - tw) / 2;
         else                 tx = r->right - tw - 2;
         if (tx < r->left) tx = r->left;             // 防越界
     }
-    // 垂直位置
-    int32_t ty = r->top + (h + WPF_FAKE_FONT_HEIGHT) / 2;   // 默认垂直居中（与旧实现一致）
-    if (fmt & DT_VCENTER)      ty = r->top + (h + WPF_FAKE_FONT_HEIGHT) / 2;
-    else if (fmt & DT_BOTTOM)  ty = r->bottom - 2;
-    else if (fmt & DT_TOP)     ty = r->top + WPF_FAKE_FONT_HEIGHT;
-    // 注意：旧实现用的是 `(h + FONT_HEIGHT) / 2`，这里保持**完全一致**（不 +1、不 -1）
+    // 垂直位置：基线 = 行盒垂直居中后的顶 + 上升（真度量，见函数头 ②）
+    int32_t ty;
+    if (fmt & DT_BOTTOM)        ty = r->bottom - desc;
+    else if (fmt & DT_TOP)      ty = r->top + asc;
+    else                        ty = r->top + (h - fh) / 2 + asc;
+    if (ty < r->top + asc) ty = r->top + asc;       // 防负：行盒比窗口高时仍从顶部落笔
+    if (ty > r->bottom - desc) ty = r->bottom - desc;
 
-    TextOutW(hdc, tx, ty, s, len);
+    wpf_text_diag("DrawTextW", NULL, 0, tw, th, (int)fmt);
+    // 【SCR-07 / c2 · T3 验收】`DT_CENTER`/`DT_RIGHT` 的**落笔点**直接可读：
+    //   期望 `tx = rect.left + (rect宽 - tw)/2`（CENTER）或 `rect.right - tw - 2`（RIGHT），
+    //   其中 `tw` 就是上面 `wpf_text_measure_utf8` 量出来的真宽（与 `Xutf8DrawString` 同源）。
+    if ((fmt & (DT_CENTER | DT_RIGHT)) && wpf_text_diag_on()) {
+        fprintf(stderr, "[TEXT_DIAG] DrawTextW(align) fmt=0x%x rect=(%d,%d)-(%d,%d) tw=%d tx=%d expect=%d\n",
+                fmt, (int)r->left, (int)r->top, (int)r->right, (int)r->bottom, (int)tw, (int)tx,
+                (int)((fmt & DT_CENTER) ? (r->left + (w - tw) / 2) : (r->right - tw - 2)));
+        fflush(stderr);
+    }
+    wpf_draw_text((HDC)hdc, tx, ty, s, len);
     return 1;
 }
+
+int DrawTextW(void *hdc, const uint16_t *s, int32_t len, void *rect, uint32_t fmt)
+{
+    return wpf_drawtext_single(hdc, s, len, rect, fmt);
+}
+
 int DrawTextA(void *hdc, const char *s, int32_t len, void *rect, uint32_t fmt) { (void)hdc; (void)s; (void)len; (void)rect; (void)fmt; return 1; }
 
+// 【SCR-07 / c2 · T3】`DrawTextExW` 修前是「返回 1，什么都不做」——而 WinForms 的
+//   `TextRenderer.MeasureText` 正是走它（`DT_CALCRECT`）量 AutoSize 控件。
+//   那次「什么都不做」把调用方传进来的「未约束尺寸」（`int.MaxValue`）原样留在 rect 里
+//   ⇒ 控件尺寸 = INT_MAX（X 协议截成 65535）。现在与 `DrawTextW` 走**同一条**实现，
+//   `DT_CALCRECT` 会真的量、真的写回；`params`（DRAWTEXTPARAMS）本仓不使用（如实登记）。
 int DrawTextExW(void *hdc, uint16_t *s, int32_t len, void *rect, uint32_t fmt, void *params)
 {
-    (void)hdc; (void)s; (void)len; (void)rect; (void)fmt; (void)params;
-    return 1;   // 不绘制
+    (void)params;
+    return wpf_drawtext_single(hdc, s, len, rect, fmt);
 }
 
 // ── 状态设置：纯记账（无 GDI 上下文，接受即返回成功）─────────────────────────

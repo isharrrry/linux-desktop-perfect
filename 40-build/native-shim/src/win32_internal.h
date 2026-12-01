@@ -330,7 +330,15 @@ typedef struct wpf_window {
     int64_t   exstyle;
     void     *userdata;
     HWND      parent;
-    int32_t   x, y;                 // 客户区左上角在 root 上的坐标
+    // 【坐标口径（唯一，2026-12-01 定死）】客户区左上角在**父窗口客户区坐标系**里的坐标：
+    //   · 顶层窗（`parent == NULL` **或** 非 `WS_CHILD`：后者时 `parent` 只是 Win32 的
+    //     **owner**，X 侧挂 root）⇒ 父坐标系就是 root ⇒ 存的就是**屏幕绝对坐标**；
+    //   · 真子窗（`wpf_window_is_child()`：`WS_CHILD` 且有父）⇒ 存的是**父客户区相对**
+    //     坐标 —— 与 Win32 `CreateWindowEx`/`SetWindowPos`/`MoveWindow` 的入参域、
+    //     X11 `XConfigureWindow` 的入参域**同一套**。
+    //   要屏幕绝对坐标**只能**走 `wpf_window_screen_origin()`（沿 parent 链累加），
+    //   不许任何站点自己再算一遍（修前 `ConfigureNotify` 往里写 root 绝对 ⇒ 两套混用）。
+    int32_t   x, y;
     int32_t   width, height;        // 客户区尺寸
     int32_t   border;
     int       mapped;               // XMapWindow 过且没 Unmap
@@ -365,6 +373,17 @@ typedef struct wpf_window {
     wpf_prop *props;
     struct wpf_window *next;
 } wpf_window;
+
+// ── 「真子窗口」判定（坐标系统一的**唯一**口径）───────────────────────────────
+//   `w->parent` 在本 shim 里是**重载**的：对非 `WS_CHILD` 的窗口它是 Win32 的 **owner**
+//   （X 侧仍挂在 root 上、坐标仍是屏幕绝对，见 `wpf_x11_create_window` 的 K-1513 注释）。
+//   ⇒ 只有「`WS_CHILD` 且父在表里」才是坐标父相对的真子窗口；把所有 `parent` 都当坐标父
+//   会把对话框（owner=主窗）的屏幕坐标再加一次主窗原点。
+static inline int wpf_window_is_child(const wpf_window *w)
+{
+    return (w && w->parent && w->parent != HWND_MESSAGE &&
+            ((w->style & (int64_t)(int32_t)WS_CHILD) != 0)) ? 1 : 0;
+}
 
 typedef struct wpf_class {
     ATOM     atom;
@@ -564,6 +583,12 @@ BOOL    MoveWindow(HWND, int, int, int, int, BOOL);
 BOOL    PostMessageW(HWND, UINT, WPARAM, LPARAM);
 uint32_t RegisterWindowMessageW(const uint16_t *);
 int     MapWindowPoints(HWND, HWND, WPF_POINT *, int);
+// 【坐标换算**唯一**入口】客户区左上角的屏幕绝对坐标（root 坐标）。
+//   实现见 `win32_core.c` 的 `wpf_window_screen_origin()`；`GetWindowRect`/`ClientToScreen`/
+//   `ScreenToClient`/`MapWindowPoints`/`GetWindowPlacement` 全部只经它换算，不许各算一套。
+//   窗口不在表里 ⇒ 输出 (0,0)（与 `GetWindowRect` 失败面同口径：调用方先判返回值）。
+//   取锁是**可重入**的（`g_wpf.lock` 是 PTHREAD_MUTEX_RECURSIVE）⇒ 持锁站点也可直接调。
+void    wpf_window_screen_origin(HWND, int *, int *);
 LONG    GetWindowLongW(HWND, int);
 INT_PTR SetWindowLongPtrW(HWND, int, INT_PTR);
 UINT_PTR SetTimer(HWND, UINT_PTR, UINT, TIMERPROC);
@@ -745,6 +770,15 @@ void wpf_atspi_register_window(uint64_t hwnd, const char *title);
 void wpf_atspi_update_name(uint64_t hwnd, const char *title);
 void wpf_atspi_unregister_window(uint64_t hwnd);
 int wpf_atspi_node_count(void);
+/* 【TBL-012 / MOD-63】控件注册（托管侧调用）：顶层 + 嵌套（parent_id=父控件 ctl_id） */
+int wpf_atspi_register_control(uint64_t hwnd, int id, const char *name, const char *role,
+                               uint32_t role_id, int32_t x, int32_t y, int32_t w, int32_t h,
+                               int has_action);
+int wpf_atspi_register_control_at(uint64_t hwnd, int parent_id, int id, const char *name,
+                                  const char *role, uint32_t role_id,
+                                  int32_t x, int32_t y, int32_t w, int32_t h, int has_action);
+void wpf_atspi_clear_controls(uint64_t hwnd);
+void wpf_atspi_notify_children_changed(uint64_t hwnd);
 /* K-1161（T3）：Action 接口写入侧 */
 void wpf_atspi_set_action(uint64_t hwnd, const char *name, const char *desc);
 void wpf_atspi_set_action_invoker(void *fn);

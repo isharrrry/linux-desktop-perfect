@@ -459,6 +459,31 @@ static int atspi_emit(const char *kind_iface, const char *name, const char *deta
     return 1;
 }
 
+/* 【TBL-012 / MOD-63】在**任意节点路径**上发 AT-SPI 事件（签名同 `(siiv)`）。
+   现有 `atspi_emit()` 固定发在 root 上；控件树变化要发在父节点（frame/panel）路径上，
+   客户端（libatspi 的 cache 监听）才能把「新增子节点」挂到正确的父上。 */
+static int atspi_emit_on_path(const char *path, const char *iface, const char *name,
+                              const char *detail, int32_t d1, int32_t d2)
+{
+    if (!atspi_ensure() || !g_bus || !path || path[0] != '/') return 0;
+    DBusMessage *m = dbus_message_new_signal(path, iface, name);
+    if (!m) return 0;
+    DBusMessageIter it, var;
+    dbus_message_iter_init_append(m, &it);
+    const char *d = detail ? detail : "";
+    dbus_message_iter_append_basic(&it, DBUS_TYPE_STRING, &d);
+    dbus_message_iter_append_basic(&it, DBUS_TYPE_INT32, &d1);
+    dbus_message_iter_append_basic(&it, DBUS_TYPE_INT32, &d2);
+    dbus_message_iter_open_container(&it, DBUS_TYPE_VARIANT, "s", &var);
+    const char *empty = "";
+    dbus_message_iter_append_basic(&var, DBUS_TYPE_STRING, &empty);
+    dbus_message_iter_close_container(&it, &var);
+    dbus_connection_send(g_bus, m, NULL);
+    dbus_message_unref(m);
+    dbus_connection_flush(g_bus);
+    return 1;
+}
+
 // ── 最小 IUnknown（给 UiaGetReserved* 用）───────────────────────────────────
 // .NET 侧是 `[MarshalAs(UnmanagedType.IUnknown)] out object` + `Marshal.GetObjectForIUnknown`，
 //   所以必须返回一个**真的带 vtable 的 COM 对象**，不能是裸哨兵指针。
@@ -779,7 +804,9 @@ static uint32_t atspi_role_id_for(const char *role)
     if (strcmp(role, "label") == 0) return 29;   /* 【PM-0149】Atspi.Role.LABEL=29（原写 28；2.44 实测） */
     if (strcmp(role, "text") == 0) return 61;   /* 【PM-0151】ATSPI_ROLE_TEXT=61（原写 46，与枚举不符） */
     if (strcmp(role, "menu") == 0) return 33;
+    if (strcmp(role, "menu bar") == 0) return 34;   /* 【TBL-012 / MOD-63】MENU_BAR=34（本机 Atspi.Role 实测） */
     if (strcmp(role, "menu item") == 0) return 35;   /* 【PM-0151】MENU_ITEM=35（原 34 错一位） */
+    if (strcmp(role, "filler") == 0) return 20;      /* 【TBL-012】FILLER=20（缺失控件占位投影用） */
     if (strcmp(role, "list item") == 0) return 32;   /* 【PM-0151】LIST_ITEM=32（原缺） */
     if (strcmp(role, "scroll bar") == 0) return 48;  /* 【PM-0149】Atspi.Role.SCROLL_BAR=48（原写 60） */
     if (strcmp(role, "list") == 0) return 31;           /* 【PM-0151】ATSPI_ROLE_LIST=31（原 50 错） */
@@ -2058,7 +2085,12 @@ static int atspi_register_node(const char *path, const char *name, const char *r
     if (!g_bus) return 0;
     wpf_atspi_node *n = atspi_node_by_path(path);   /* 【PM-0270 T3】按 path 去重 */
     if (n) {
-        snprintf(n->name, sizeof(n->name), "%s", name ? name : "");
+        /* 【K-1528】**空名不覆盖已有名**：修前这里无条件用入参覆盖 `n->name`，
+           任何"补注册/重复注册"路径（`wpf_atspi_register_window(hwnd, NULL)`、
+           `ShowWindow` 首次 map 的补注册等）都会把托管侧已写入的 `AccessibleName`
+           清成空串 —— 把 IF-051「空就是空」反向变成「非空被清空」。
+           名称为非空才视为"这一侧有新事实"；空名称保留已有值（更新路径只用于带名注册）。 */
+        if (name && *name) snprintf(n->name, sizeof(n->name), "%s", name);
         return 1;
     }
     if (g_node_count >= WPF_ATSPI_MAX_NODES) return 0;
@@ -2079,9 +2111,48 @@ static int atspi_register_node(const char *path, const char *name, const char *r
     return 1;
 }
 
+/* 【TBL-012 / MOD-63】子窗（WinForms 控件的真实 HWND）**不再**当顶层 frame 注册。
+ *   修前：`create_window_utf8`/`wpf_x11_create_window` 对**每个**窗口都调本函数 ⇒
+ *   SCR-07 的应用根长出 12 个 frame（8 个是控件窗 + 2 个 .NET 内部窗），
+ *   控件窗的 name 还被兜底成 app 名（违反 IF-051「accName 空就是空」）。
+ *   现在：控制节点由托管侧（启动钩子读 `AccessibleName`）走 `wpf_atspi_register_control*`
+ *   注册；这里只留真正的顶层窗口。message-only 与 `WS_CHILD` 控件窗一并跳过。
+ *   【B-1 修正】修前这里还有 `!w->mapped && w->parent != NULL` 一条。它把**带 owner 的
+ *   顶层窗（对话框）**整类误杀：`w->mapped` 唯一的写点是 `ShowWindow`（`win32_core.c`），
+ *   而本函数唯一有效的调用点是建窗路径（`create_window_utf8`，在 `ShowWindow` **之前**）
+ *   ⇒ `mapped` 此刻**恒为 0**；而 WPF 把 owner 传进 `CreateWindowEx`（`Window.cs:2624`）
+ *   ⇒ 所有 owned 顶层窗（对话框等）从不注册 ⇒ 它们下面的控件节点也因为
+ *   `atspi_register_control_impl` 要求父窗节点存在而全部挂不上。
+ *   `w->parent` 对非 `WS_CHILD` 窗口只是 **owner**（X 侧仍挂 root）⇒ 不能用它判"子窗"。
+ *   现在只看 `wpf_window_is_child()`（唯一口径，见 `win32_internal.h`）与 `is_message_only`。
+ *   锁：`wpf_lock()` 可重入（win32_core.c），在 CreateWindowEx 调用链里重复取是安全的。 */
+static int atspi_window_is_subwindow(uint64_t hwnd)
+{
+    /* 查不到窗口记录 ⇒ **推迟**（不是"顶层"）：`wpf_x11_create_window` 里调用本函数时
+       `w->hwnd` 还没回填（core.c:1187 之后才赋值）⇒ 这一刻无法判断是否子窗。
+       `create_window_utf8` 在本函数返回后会再调一次（那时 hwnd 已回填），以那次为准。
+       （实测：不推迟的话，8 个 WinForms 控件窗会先被 x11 路径注册成顶层 frame，
+        后面那次再"跳过"也来不及——节点已经发出去了。） */
+    int skip = 1;
+    wpf_lock();
+    wpf_window *w = wpf_window_find((HWND)(uintptr_t)hwnd);
+    if (w) {
+        skip = 0;
+        if (wpf_window_is_child(w)) skip = 1;                 /* WS_CHILD 且有父 ⇒ 控件窗 */
+        else if (w->is_message_only) skip = 1;
+    }
+    wpf_unlock();
+    return skip;
+}
+
 // 【对外】窗口创建时注册（在 create_window_utf8 里调用）
 void wpf_atspi_register_window(uint64_t hwnd, const char *title)
 {
+    if (atspi_window_is_subwindow(hwnd)) {
+        atspi_diag("[ATSPI] 跳过窗口注册 hwnd=0x%llx（子窗交给托管侧 / 或窗口表尚未回填，等下一次）",
+                   (unsigned long long)hwnd);
+        return;
+    }
     if (!atspi_ensure()) return;
     static int root_done = 0;
     if (!root_done) {
@@ -2096,9 +2167,9 @@ void wpf_atspi_register_window(uint64_t hwnd, const char *title)
     }
     char path[128];
     snprintf(path, sizeof(path), "/org/a11y/atspi/accessible/wpf/win_%llx", (unsigned long long)hwnd);
-    /* 【K-1069】WPF 从不调 `SetWindowTextW`（K-1068 实测 `[SETTEXT]` 0 次）⇒ title 永远空
-     *   ⇒ frame 的 name 是空串。兜底：空 title 时用**本应用的派生名**（不再写死产品名）。 */
-    atspi_register_node(path, (title && *title) ? title : g_app_name, "frame", hwnd);
+    /* 【TBL-012 / IF-051】空 title 就登记空 name，**不再兜底 app 名**（兜底会伪造 accName）。
+       窗口真正显示后由 `SetWindowTextW` → `wpf_atspi_update_name` 写入真标题。 */
+    atspi_register_node(path, title ? title : "", "frame", hwnd);
 }
 
 /* ══ 【PM-0109 档 1】控件层注册（托管侧调用）══════════════════════════════════
@@ -2144,29 +2215,67 @@ static int atspi_reg_detail(void)
     return atspi_reg_detail_enabled;
 }
 
-int wpf_atspi_register_control(uint64_t hwnd, int id, const char *name, const char *role,
-                               uint32_t role_id, int32_t x, int32_t y, int32_t w, int32_t h,
-                               int has_action)
+/* 【TBL-012 / MOD-63】控件注册实现：`parent_id == 0` 挂窗口节点，否则挂到同一 hwnd 下
+   `ctl_id == parent_id` 的控件节点（Panel 内子控件 / MenuStrip 的 ToolStripItem）。
+   父子关系只由托管侧给（原生分不清 MenuStrip 与 Panel：两者窗口类名同为
+   `WindowsForms10.Window.0...`）⇒ shim 不猜角色、不造父。 */
+static int atspi_register_control_impl(uint64_t hwnd, int parent_id, int id, const char *name,
+                                       const char *role, uint32_t role_id,
+                                       int32_t x, int32_t y, int32_t w, int32_t h, int has_action)
 {
     /* 【PM-0145 诊断】失败路径必须留痕：否则「托管侧没调」「ensure 没就绪」「父窗口没挂上」
        三种情况在日志里长得一模一样。仅诊断，不改行为。 */
     if (!atspi_ensure() || !g_bus) {
-        atspi_diag("[ATSPI] ctl 注册诊断：ensure/g_bus 未就绪 hwnd=0x%llx id=%d name=%s",
-                   (unsigned long long)hwnd, id, name ? name : "?");
+        atspi_diag("[ATSPI] ctl 注册诊断：ensure/g_bus 未就绪 hwnd=0x%llx id=%d parent=%d name=%s",
+                   (unsigned long long)hwnd, id, parent_id, name ? name : "?");
         return 0;
     }
-    wpf_atspi_node *parent = atspi_window_node(hwnd);
-    if (!parent || parent->hwnd == 0) {
-        atspi_diag("[ATSPI] ctl 注册诊断：父窗口未注册 hwnd=0x%llx id=%d name=%s 节点数=%d",
-                   (unsigned long long)hwnd, id, name ? name : "?", g_node_count);
-        return 0;
-    }
-    int pidx = (int)(parent - g_nodes);
-
-    char path[128];
-    snprintf(path, sizeof(path), "%s/ctl_%d", parent->path, id);
-
+    /* 【B-1 / 并发挂错父】窗口/父控件查找、`pidx`、`path` 构造原本都在 `g_nodes_lock` **之外**
+       （锁在下面才拿）。D-Bus 线程（GetChildren / clear_controls / 重注册）与本线程并发时，
+       `parent` 指针可能在用之前就被 `memset` 掉（节点被清空/复用）⇒ 读到的是别人的
+       `parent->path` ⇒ 新节点挂到错误父下、或 path 指向已不存在的父。
+       整段必须与节点表同锁。`atspi_diag` 只写 stderr（不碰 g_nodes_lock），锁内调用安全。 */
+    char path[192];
+    int pidx = -1;
     pthread_mutex_lock(&g_nodes_lock);
+    wpf_atspi_node *win = atspi_window_node(hwnd);
+    if (!win || win->hwnd == 0) {
+        atspi_diag("[ATSPI] ctl 注册诊断：窗口未注册 hwnd=0x%llx id=%d parent=%d name=%s 节点数=%d",
+                   (unsigned long long)hwnd, id, parent_id, name ? name : "?", g_node_count);
+        pthread_mutex_unlock(&g_nodes_lock);
+        return 0;
+    }
+    wpf_atspi_node *parent = win;
+    if (parent_id > 0) {
+        parent = NULL;
+        for (int i = 0; i < g_node_count; ++i) {
+            if (!g_nodes[i].alive || g_nodes[i].hwnd != hwnd || g_nodes[i].ctl_id != parent_id) continue;
+            if (g_nodes[i].parent_index < 0) continue;
+            parent = &g_nodes[i];
+            break;
+        }
+        if (!parent) {
+            atspi_diag("[ATSPI] ctl 注册诊断：父控件未注册 hwnd=0x%llx id=%d parent=%d name=%s",
+                       (unsigned long long)hwnd, id, parent_id, name ? name : "?");
+            pthread_mutex_unlock(&g_nodes_lock);
+            return 0;
+        }
+    }
+    pidx = (int)(parent - g_nodes);
+
+    /* 【B-1 / path 截断】修前缓冲只有 128：嵌套 ≥4 层（`win_x/ctl_1/ctl_2/ctl_3/ctl_4`）时
+       `snprintf` 静默截断 ⇒ 不同控件落成同一个 path ⇒ `atspi_node_by_path` 的按 path 去重
+       把后来的控件并进别人的节点（树静默少节点/挂错父）。改成 192（与本文件
+       `set_text_value` / `atspi_ctl_lookup_locked` 一致）并**检查返回值**；连节点表
+       `path[128]` 字段都放不下的路径直接拒绝（不许截断后静默复用别人的 path）。 */
+    int pn = snprintf(path, sizeof(path), "%s/ctl_%d", parent->path, id);
+    if (pn < 0 || (size_t)pn >= sizeof g_nodes[0].path) {
+        atspi_diag("[ATSPI] ctl 注册诊断：path 过长（%d 字节，节点表上限 %zu）hwnd=0x%llx id=%d parent=%d",
+                   pn, sizeof g_nodes[0].path, (unsigned long long)hwnd, id, parent_id);
+        pthread_mutex_unlock(&g_nodes_lock);
+        return 0;
+    }
+
     wpf_atspi_node *n = atspi_node_by_path(path);
     if (!n) {
         /* 【PM-0109 槽位复用修复】`clear_controls` 把子节点 memset 掉（path/alive/registered 全清）
@@ -2194,7 +2303,10 @@ int wpf_atspi_register_control(uint64_t hwnd, int id, const char *name, const ch
             n = &g_nodes[g_node_count];
         }
         memset(n, 0, sizeof(*n));
-        snprintf(n->path, sizeof(n->path), "%s", path);
+        /* 上面已按 `sizeof n->path` 校验过长度（pn < 128）⇒ 这里是**有界**拷贝，
+           不用 snprintf（编译器会对 192 字节源与 128 字节目标报 -Wformat-truncation，
+           而那条警告在这里是假阳性：截断已被入口拒绝）。 */
+        memcpy(n->path, path, (size_t)pn + 1);
         if (!dbus_connection_register_object_path(g_bus, n->path, &g_atspi_vtbl, NULL)) {
             atspi_diag("[ATSPI] register_object_path 失败 path=%s", n->path);
             pthread_mutex_unlock(&g_nodes_lock);
@@ -2241,7 +2353,39 @@ int wpf_atspi_register_control(uint64_t hwnd, int id, const char *name, const ch
     return 1;
 }
 
-/* 清掉某窗口下已注册的整棵控件子树（重新布局/窗口销毁前调）。 */
+/* 【对外】顶层控件（父 = 窗口节点）。保留原 ABI：既有的 WPF UiaBridge 走这里。 */
+int wpf_atspi_register_control(uint64_t hwnd, int id, const char *name, const char *role,
+                               uint32_t role_id, int32_t x, int32_t y, int32_t w, int32_t h,
+                               int has_action)
+{
+    return atspi_register_control_impl(hwnd, 0, id, name, role, role_id, x, y, w, h, has_action);
+}
+
+/* 【对外】嵌套控件（父 = 同一 hwnd 下 ctl_id == parent_id 的控件节点）。
+   WinForms 启动钩子用它挂 Panel 内子控件与 ToolStripItem。 */
+int wpf_atspi_register_control_at(uint64_t hwnd, int parent_id, int id, const char *name,
+                                  const char *role, uint32_t role_id,
+                                  int32_t x, int32_t y, int32_t w, int32_t h, int has_action)
+{
+    return atspi_register_control_impl(hwnd, parent_id, id, name, role, role_id, x, y, w, h, has_action);
+}
+
+/* 【MOD-63 嵌套】节点 i 是否在 root 的子树里（沿 parent_index 上溯，带环保护）。
+   调用方必须已持 g_nodes_lock。 */
+static int atspi_node_is_descendant_locked(int i, int root)
+{
+    int p = g_nodes[i].parent_index;
+    for (int depth = 0; p >= 0 && depth < 64; ++depth) {
+        if (p == root) return 1;
+        if (p >= g_node_count) return 0;
+        p = g_nodes[p].parent_index;
+    }
+    return 0;
+}
+
+/* 清掉某窗口下已注册的整棵控件子树（重新布局/窗口销毁前调）。
+   【MOD-63 嵌套】先**收集**再清：边遍历边 memset 会把孩子的 parent_index 链打断，
+   孙子节点就漏清（Panel 内子控件/ToolStripItem 会残留成孤儿节点）。 */
 void wpf_atspi_clear_controls(uint64_t hwnd)
 {
     if (!atspi_ensure() || !g_bus) return;
@@ -2249,8 +2393,15 @@ void wpf_atspi_clear_controls(uint64_t hwnd)
     if (!parent || parent->hwnd == 0) return;
     pthread_mutex_lock(&g_nodes_lock);
     int pidx = (int)(parent - g_nodes);
+    int victims[WPF_ATSPI_MAX_NODES];
+    int nv = 0;
     for (int i = 0; i < g_node_count; ++i) {
-        if (!g_nodes[i].alive || g_nodes[i].parent_index != pidx) continue;
+        if (!g_nodes[i].alive || i == pidx) continue;
+        if (!atspi_node_is_descendant_locked(i, pidx)) continue;
+        victims[nv++] = i;
+    }
+    for (int k = 0; k < nv; ++k) {
+        int i = victims[k];
         if (g_nodes[i].registered)
             dbus_connection_unregister_object_path(g_bus, g_nodes[i].path);
         memset(&g_nodes[i], 0, sizeof(g_nodes[i]));
@@ -2276,6 +2427,29 @@ void wpf_atspi_clear_controls(uint64_t hwnd)
         atspi_diag("[ATSPI] 清空控件子树 hwnd=0x%llx", (unsigned long long)hwnd);
 }
 
+/* 【对外】【TBL-012 / MOD-63】批量注册完成后通知客户端：frame 下新增了子节点。
+   发 `org.a11y.atspi.Event.Object.ChildrenChanged`（`(siiv)`，detail="add"，
+   detail1=子节点在父内的序号，detail2=0）—— 与 `Cache.AddAccessible`（缓存刷新）互补：
+   后者只让客户端知道「有这个对象」，前者让**已建好的树**重新取子节点。
+   托管侧（winforms-a11y 启动钩子）在 `clear_controls` + 全部 `register_control*` 之后调一次。 */
+void wpf_atspi_notify_children_changed(uint64_t hwnd)
+{
+    if (!atspi_ensure() || !g_bus) return;
+    wpf_atspi_node *win = atspi_window_node(hwnd);
+    if (!win || win->hwnd == 0) return;
+    char frame_path[128];
+    int wi = -1, nchild = 0;
+    pthread_mutex_lock(&g_nodes_lock);
+    wi = (int)(win - g_nodes);
+    atspi_copy_path_locked(win, frame_path, sizeof frame_path);
+    for (int i = 0; i < g_node_count; ++i)
+        if (g_nodes[i].alive && g_nodes[i].parent_index == wi) ++nchild;
+    pthread_mutex_unlock(&g_nodes_lock);
+    for (int i = 0; i < nchild; ++i)
+        atspi_emit_on_path(frame_path, "org.a11y.atspi.Event.Object", "ChildrenChanged", "add", i, 0);
+    atspi_diag("[ATSPI] ChildrenChanged 已发 path=%s children=%d", frame_path, nchild);
+}
+
 // 【对外】【K-655】窗口标题变化时更新 AT-SPI node 的 name
 //   根因（K-654）：`create_window_utf8` 时 WPF 还没调 `SetWindowTextW`，
 //   所以注册时 `title` 是空 ⇒ frame 的 name 是空串。
@@ -2296,6 +2470,8 @@ void wpf_atspi_update_name(uint64_t hwnd, const char *title)
                            (unsigned long long)g_nodes[i].hwnd, g_nodes[i].path, g_nodes[i].name);
         return;
     }
+    /* 【MOD-63】幂等：托管侧每拍会重推 AccName（窗口标题可能后到并覆盖它），同名不写不刷日志。 */
+    if (strcmp(n->name, title) == 0) return;
     snprintf(n->name, sizeof(n->name), "%s", title);
     atspi_diag("[ATSPI] 更新 node name: hwnd=0x%llx name=%s", (unsigned long long)hwnd, title);
 }
@@ -2308,8 +2484,15 @@ void wpf_atspi_unregister_window(uint64_t hwnd)
     if (!n) return;
     pthread_mutex_lock(&g_nodes_lock);
     int pidx = (int)(n - g_nodes);
+    int victims[WPF_ATSPI_MAX_NODES];
+    int nv = 0;
     for (int i = 0; i < g_node_count; ++i) {
-        if (!g_nodes[i].alive || g_nodes[i].parent_index != pidx) continue;
+        if (!g_nodes[i].alive || i == pidx) continue;
+        if (!atspi_node_is_descendant_locked(i, pidx)) continue;
+        victims[nv++] = i;
+    }
+    for (int k = 0; k < nv; ++k) {
+        int i = victims[k];
         if (g_nodes[i].registered)
             dbus_connection_unregister_object_path(g_bus, g_nodes[i].path);
         memset(&g_nodes[i], 0, sizeof(g_nodes[i]));

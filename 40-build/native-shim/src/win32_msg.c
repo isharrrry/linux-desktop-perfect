@@ -1656,10 +1656,15 @@ LRESULT SendMessageW(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
             ldp_items *it = ldp_items_of(hwnd, 0);
             if (!it || (int)wp >= it->count || !lp) return 0;
             uint16_t *dst = (uint16_t *)lp;
-            const char *src = it->items[wp];
+            // 【SCR-07 / c1】存储是 UTF-8，必须**整码点解码**回 UTF-16。
+            //   修前逐字节扩宽（`dst[n] = (uint16_t)(unsigned char)src[n]`）⇒ `项` 变成 `é¡¹`，
+            //   WinForms 再读回去画就是 mojibake（LB_GETTEXT/CB_GETLBTEXT 是托管侧的读回入口）。
+            uint16_t *u16 = wpf_utf8_to_utf16_dup(it->items[wp]);
+            if (!u16) return 0;
             int n = 0;
-            while (src[n] && n < LDP_MAX_ITEMLEN - 1) { dst[n] = (uint16_t)(unsigned char)src[n]; ++n; }
+            while (u16[n] && n < LDP_MAX_ITEMLEN - 1) { dst[n] = u16[n]; ++n; }
             dst[n] = 0;
+            free(u16);
             return n;
         }
         default: break;

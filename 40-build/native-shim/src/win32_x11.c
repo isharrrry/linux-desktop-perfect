@@ -22,6 +22,7 @@
 
 #define _GNU_SOURCE
 #include "win32_internal.h"
+#include "win32_gdi_dc.h"   // 【B-1 / locale 时序】wpf_text_locale_ensure()：XOpenIM 之前定 locale
 
 #include <X11/Xatom.h>
 #include <X11/Xutil.h>
@@ -90,6 +91,12 @@ static void wpf_xim_init_once(void)
     if (g_xim_inited) return;
     g_xim_inited = 1;
     if (!g_wpf.dpy) return;
+    /* 【B-1 / locale 时序】**Xlib 的 locale 是进程全局的，`XOpenIM` 必须跑在 `setlocale` 之后**
+       （否则 IM 按 "C" locale 协商编码，中文输入拿到的不是 UTF-8）。
+       修前 text 面的 locale 兜底是惰性的（第一次建 fontset 时）⇒ 顺序不确定：
+       若 `XOpenIM` 先跑，之后 fontset 才把 locale 改成 UTF-8，IM 会话已经建错了。
+       这里显式先跑 `wpf_text_locale_ensure()`（只动 LC_CTYPE、只跑一次、幂等）。 */
+    (void)wpf_text_locale_ensure();
     // 【ACC-017 / K-079】**必须把 XMODIFIERS 传进去**。
     //   传空串时 XNQueryInputStyle 只返回 2 个 style（PreeditNone/StatusNone + PreeditNothing/StatusNothing），
     //   传 "@im=ibus" 才看得到全部 6 个（含 PreeditCallbacks）。之前"ibus 不支持 callbacks"是观测假象。
@@ -901,7 +908,11 @@ uint64_t wpf_x11_create_window(wpf_window *w, const char *title)
         XChangeWindowAttributes(d, xid, CWOverrideRedirect, &ora);
     }
     wpf_create_diag("CREATE", w, (uint64_t)xid);
-    if (!xid) return 0;
+    /* 【K-1527】**失败必须解锁再返回**：修前这条 `return 0` 从 `XLOCK()` 区（:891）直接退出，
+       xlock 永不释放 ⇒ 之后任何取该锁的线程（`wpf_x11_map/destroy_window`、下一次建窗、
+       事件泵里所有 X 入口）**永久阻塞**：建窗失败从「返回 NULL」退化成「进程卡死」。
+       本函数在 `XLOCK()` 之后只有这一个提前 `return`（范围内的其它返回点都在锁外）。 */
+    if (!xid) { XUNLOCK(); return 0; }
     /* 【K-1513】顶层窗口若有 owner，声明 transient 关系（WM 据此置顶/跟随；不裁切客户区）
        【cl-a perf-2】无显式 owner 的弹窗用上面推断的隐式 owner 落同一条提示。 */
     if (owner_xid || dyn_owner_xid)
@@ -914,13 +925,6 @@ uint64_t wpf_x11_create_window(wpf_window *w, const char *title)
         XChangeProperty(d, xid, a_net_wm_name, a_utf8_string, 8, PropModeReplace,
                         (const unsigned char *)title, (int)strlen(title));
     }
-
-    /* 【K-612】把新窗口注册到 AT-SPI 对象树（懒初始化 bus + 注册 D-Bus 路径） */
-    wpf_atspi_register_window((uint64_t)xid, title);
-    /* 【K-629】**必须清 last_error**：AT-SPI 注册会调 Xlib/D-Bus，这些不维护 Win32
-     *   的 `GetLastError`；WPF 在窗口创建后会读它，读到脏值就抛
-     *   `Win32Exception(1400)`（"The application is terminating"）并崩溃。 */
-    wpf_set_last_error(0);
 
     XSelectInput(d, xid, WPF_EVENT_MASK);
 
@@ -958,6 +962,20 @@ uint64_t wpf_x11_create_window(wpf_window *w, const char *title)
 
     XFlush(d);
     XUNLOCK();
+
+    /* 【K-612】把新窗口注册到 AT-SPI 对象树（懒初始化 bus + 注册 D-Bus 路径）。
+       【B-2 / 锁序】**必须在 `XUNLOCK()` 之后**：`wpf_atspi_register_window` →
+       `atspi_window_is_subwindow` → `wpf_lock()`，而本文件 `wpf_x11_ensure` 的既有契约是
+       `wpf_lock → XLOCK`（见文件头 xlock 的说明）。修前这里在 XLOCK 区内调它 ⇒ 逆序
+       （`XLOCK → wpf_lock`），与其它站点构成潜在死锁环。注册本身不碰 X，挪出临界区即可。
+       注意：`wpf_set_last_error(0)` 也必须留在注册**之后**（AT-SPI 的 Xlib/D-Bus 调用
+       会弄脏 win32 的 last_error，见下面 K-629 的说明）——两者一起挪到 `XUNLOCK()` 之后。 */
+    wpf_atspi_register_window((uint64_t)xid, title);
+    /* 【K-629】**必须清 last_error**：AT-SPI 注册会调 Xlib/D-Bus，这些不维护 Win32
+     *   的 `GetLastError`；WPF 在窗口创建后会读它，读到脏值就抛
+     *   `Win32Exception(1400)`（"The application is terminating"）并崩溃。 */
+    wpf_set_last_error(0);
+
     // 【ACC-017 / K-096】**把 IMM32 的投递目标绑到这个窗口**。
     //   之前只在 `wpf_xim_attach()`（XIM 路线）里绑，而 XIM 已被弃用（K-087）
     //   ⇒ `g_himc.hwnd` 一直是 NULL ⇒ `wpf_imm_post_char` 拿不到目标 ⇒
@@ -1863,15 +1881,35 @@ int wpf_x11_pump_into_queue(wpf_thread *t)
             //   原点错 200,150 ⇒ 标题栏那一点被算成 y=164 ⇒ `_HitTestNca` 判"客户区" ⇒
             //   **拖动/按钮全失效**（实测：同一点在未 resize 时 ht=2 HTCAPTION、被外部 resize
             //   之后变 ht=1 HTCLIENT）。⇒ 这里换成 root 坐标后再落表。
+            // ── 【2026-12-01 坐标系统一】子窗口的 `ConfigureNotify.x/y` **就是**父客户区相对坐标 ──
+            //   修前这里对**所有**窗口都做 `XTranslateCoordinates` 换成 root 绝对再落表，
+            //   于是子控件被布局挪一次之后，表里就"父相对坐标 = 屏幕绝对坐标"两套混用：
+            //   下一次 `SetWindowPos` 把绝对坐标当父相对发出去 ⇒ 控件在 X 上被重复平移
+            //   （实测 SCR-07：TextBox 的 `Control.Location` 漂到 712,348 = 绝对 362,198 + 窗体原点 350,150）；
+            //   同时 `GetWindowRect`/`ClientToScreen`/`PointToScreen` 各读出一套值 ⇒ 三套 API 互相矛盾。
+            //   存储口径（唯一，见 `win32_internal.h` 的 `wpf_window.x` 注释）：**父客户区相对**；
+            //   顶层窗的父就是 root ⇒ 那一支仍要翻译成 root 绝对（WM 会把客户窗 reparent 进 frame，
+            //   `ev.xconfigure.x/y` 报的是"在 frame 里的位置"，恒为 0,0 附近）。
+            int is_child = 0;
+            wpf_lock();
+            { wpf_window *wc_ = wpf_window_find(h); is_child = wpf_window_is_child(wc_); }
+            pthread_mutex_unlock(&g_wpf.lock);
+            int pos_ok = is_child ? 1 : 0;      /* 子窗的 x/y 本来就是父客户区相对 ⇒ 直接可信 */
             int cx_root = ev.xconfigure.x, cy_root = ev.xconfigure.y;
-            if (g_wpf.dpy) {
+            if (!is_child && g_wpf.dpy) {
                 Window child = 0; int tx = 0, ty = 0;
                 XLOCK();
                 if (XTranslateCoordinates(g_wpf.dpy, (Window)(uintptr_t)h, g_wpf.root, 0, 0, &tx, &ty, &child)) {
                     cx_root = tx; cy_root = ty;
+                    pos_ok = 1;
                 }
                 XUNLOCK();
             }
+            /* 【B-1】**翻译失败时不许把近似值落表**：修前 `cx_root/cy_root` 预置成
+               `ev.xconfigure.x/y`（= 客户窗在 WM frame 里的位置，恒 0,0 附近），
+               `XTranslateCoordinates` 失败也照样写进 `w->x/y` ⇒ 表里的 root 绝对坐标被
+               悄悄改成 (0,0)（本段注释自己警告过的那件事）。失败 ⇒ 保留表里上一次的值，
+               下面写表那一支据此跳过 x/y（宽高仍采纳：它与坐标系无关）。 */
             // ── 【波 59】WM_SIZE 的 wParam 必须反映**窗口状态**，不能恒为 SIZE_RESTORED ──
             //   为什么（这条是"能最大化但窗态立刻被自己改回普通"的根因）：
             //   上游 `Window.WmSize`（`Window.cs:4680-4740`）按 wParam 分派：收到
@@ -1894,8 +1932,8 @@ int wpf_x11_pump_into_queue(wpf_thread *t)
             wpf_lock();
             wpf_window *w = wpf_window_find(h);
             if (w) {
-                w->x = cx_root;
-                w->y = cy_root;
+                if (pos_ok) { w->x = cx_root; w->y = cy_root; }
+                else        { cx_root = w->x; cy_root = w->y; }  /* 翻译失败：不改表，WM_MOVE 用旧值 */
                 w->width = ev.xconfigure.width;
                 w->height = ev.xconfigure.height;
                 w->border = ev.xconfigure.border_width;
@@ -3177,6 +3215,19 @@ int wpf_x11_moveresize_window(HWND hwnd, int x, int y, int w, int h)
     if (w <= 0 || h <= 0) return 0;
     Window win = (Window)(uintptr_t)hwnd;
     int use_wm = wpf_x11_has_ewmh_wm();     // 自己取锁（下面 XLOCK 是另一把锁，顺序：xlock 在外）
+    // ── 【2026-12-01 坐标系统一】子窗口**不受 WM 管理**：`_NET_MOVERESIZE_WINDOW` 只对
+    //   顶层客户窗有效。修前子窗也被判成"被 reparent 的顶层"（因为 `parent != root`）而走 EWMH，
+    //   实测（Xvfb + openbox，:41）：`SetWindowPos(child, 40,50,80,30)` 之后 shim 表已变成
+    //   `40,50 80x30`，但 **X 侧子窗一动不动**（`xwininfo` 仍是 `75x23+12+12` / 绝对 +362+170）
+    //   ⇒ 表与 X 不一致 ⇒ `PointToScreen` 与 `xwininfo` 永远对不上（坐标系统一的判据之一）。
+    //   ⇒ 子窗一律走裸 `XMoveResizeWindow`（X11 的子窗几何本来就是父相对，直接写就是对的）。
+    {
+        int is_child = 0;
+        wpf_lock();
+        { wpf_window *wc_ = wpf_window_find(hwnd); is_child = wpf_window_is_child(wc_); }
+        pthread_mutex_unlock(&g_wpf.lock);
+        if (is_child) use_wm = 0;
+    }
     XLOCK();
     // 【TASK-0109 仪器】分支在这里定下来 —— 下面**照旧**二选一，语义一字未改；
     //   新增的只有"我走了哪一支"的产品自报（`W130A` §10-C 的缺口）。
