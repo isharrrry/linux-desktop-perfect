@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    MOD-63 / TBL-012：WinForms 的 AT-SPI 提供侧（托管）。
+    形态 = **独立 DOTNET_STARTUP_HOOKS 程序集**（不碰 LdpA11y 那条通路，也不改样本）：
+      DOTNET_STARTUP_HOOKS=<本程序集> dotnet WinFormsBasics.dll
+    为什么不引用 System.Windows.Forms：钩子在 Main 之前跑，且同一程序集也要能被
+    非 WinForms 进程安全加载；所有控件访问都走反射（见 Bridge.cs）。
+    产线化缺口：正式产品应把挂载点并入 MOD-61 的 FormsBootstrap；本轮只做判据侧挂载。
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>winforms-a11y</AssemblyName>
+    <RootNamespace>Ldp.WinFormsA11y</RootNamespace>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+    <EnablePInvokeAnalyzer>false</EnablePInvokeAnalyzer>
+    <NoWarn>$(NoWarn);CA1416;CS1591</NoWarn>
+    <!-- 产物 sha 不能跟着 HEAD 跑：默认的 InformationalVersion 会拼上 `+<提交号>`（曾实测
+         `10.0.11-preview3+82af4cd…`），每次提交后重建都是新 sha，登记值立刻过期。
+         钉住信息版本 ⇒ 同源码同 SDK 重建（含提交之后）同 sha，versions.lock 的登记值才可复算。 -->
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+  </PropertyGroup>
+</Project>

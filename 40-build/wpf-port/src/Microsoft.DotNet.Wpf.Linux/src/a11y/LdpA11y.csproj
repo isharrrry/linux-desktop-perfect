@@ -36,6 +36,9 @@
     <Compile Include="StartupHook.cs" />
     <Compile Include="TreeDumper.cs" />
     <Compile Include="Win32ShimCoverage.cs" />
+    <!-- TBL-012 的 WinForms 角色映射**只有一份**：与 40-build/appliers/winforms-a11y 共用同一源码。
+         Link 只改编译期显示名，不复制文件（避免再次分叉）。 -->
+    <Compile Include="../../../../../appliers/winforms-a11y/WinFormsRoleMap.cs" Link="WinFormsRoleMap.cs" />
   </ItemGroup>
   <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
 </Project>
