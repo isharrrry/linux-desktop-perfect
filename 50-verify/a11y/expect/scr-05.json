@@ -127,8 +127,24 @@
     },
     {
       "path": "0/5/0",
-      "role": "paragraph",
-      "name": "正则 第 \\d+ 段",
+      "role": "label",
+      "name": "正则 第 1 段",
+      "states": [
+        "visible"
+      ],
+      "actions": [],
+      "acc": [
+        "ACC-025",
+        "ACC-027"
+      ],
+      "bounds": null,
+      "value": null,
+      "relations": []
+    },
+    {
+      "path": "0/5/1",
+      "role": "label",
+      "name": "正则 第 2 段",
       "states": [
         "visible"
       ],

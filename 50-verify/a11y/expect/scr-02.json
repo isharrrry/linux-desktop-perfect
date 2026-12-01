@@ -77,9 +77,45 @@
       "relations": []
     },
     {
+      "path": "0/1/1",
+      "role": "list item",
+      "name": "Noto Sans CJK SC",
+      "states": [
+        "selectable"
+      ],
+      "actions": [
+        "click"
+      ],
+      "acc": [
+        "ACC-013",
+        "ACC-027"
+      ],
+      "bounds": null,
+      "value": null,
+      "relations": []
+    },
+    {
+      "path": "0/2",
+      "role": "document frame",
+      "name": "文本样本",
+      "states": [
+        "visible"
+      ],
+      "actions": [
+        "scroll"
+      ],
+      "acc": [
+        "ACC-014",
+        "ACC-027"
+      ],
+      "bounds": null,
+      "value": null,
+      "relations": []
+    },
+    {
       "path": "0/2/0",
       "role": "label",
-      "name": "正则 汉\\p{Han}",
+      "name": "正则 [\\u4e00-\\u9fff]",
       "states": [
         "visible"
       ],
@@ -127,7 +163,7 @@
     {
       "path": "0/3",
       "role": "label",
-      "name": "含 RTL 字符（正则 \\p{Arabic}）",
+      "name": "正则 [\\u0600-\\u06ff]",
       "states": [
         "visible"
       ],
@@ -147,9 +183,7 @@
       "states": [
         "visible"
       ],
-      "actions": [
-        "scroll"
-      ],
+      "actions": [],
       "acc": [
         "ACC-015",
         "ACC-027"

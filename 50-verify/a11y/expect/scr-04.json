@@ -60,6 +60,22 @@
       "relations": []
     },
     {
+      "path": "0/2",
+      "role": "panel",
+      "name": "基础控件",
+      "states": [
+        "visible"
+      ],
+      "actions": [],
+      "acc": [
+        "ACC-006",
+        "ACC-027"
+      ],
+      "bounds": null,
+      "value": null,
+      "relations": []
+    },
+    {
       "path": "0/2/0",
       "role": "push button",
       "name": "按钮",
@@ -143,8 +159,24 @@
         "focusable"
       ],
       "actions": [
-        "focus（值改走键盘注入）"
+        "focus"
       ],
+      "acc": [
+        "ACC-006",
+        "ACC-027"
+      ],
+      "bounds": null,
+      "value": null,
+      "relations": []
+    },
+    {
+      "path": "0/3",
+      "role": "panel",
+      "name": "列表与下拉",
+      "states": [
+        "visible"
+      ],
+      "actions": [],
       "acc": [
         "ACC-006",
         "ACC-027"
@@ -173,6 +205,24 @@
     },
     {
       "path": "0/3/0/0",
+      "role": "list item",
+      "name": "正则 项 \\d+",
+      "states": [
+        "selected"
+      ],
+      "actions": [
+        "click"
+      ],
+      "acc": [
+        "ACC-006",
+        "ACC-027"
+      ],
+      "bounds": null,
+      "value": null,
+      "relations": []
+    },
+    {
+      "path": "0/3/0/1",
       "role": "list item",
       "name": "正则 项 \\d+",
       "states": [
@@ -227,9 +277,41 @@
       "relations": []
     },
     {
+      "path": "0/3/2/0",
+      "role": "table row",
+      "name": "正则 ^$",
+      "states": [
+        "visible"
+      ],
+      "actions": [],
+      "acc": [
+        "ACC-006",
+        "ACC-027"
+      ],
+      "bounds": null,
+      "value": null,
+      "relations": []
+    },
+    {
       "path": "0/3/2/0/0",
       "role": "table cell",
       "name": "名称",
+      "states": [
+        "visible"
+      ],
+      "actions": [],
+      "acc": [
+        "ACC-006",
+        "ACC-027"
+      ],
+      "bounds": null,
+      "value": null,
+      "relations": []
+    },
+    {
+      "path": "0/4",
+      "role": "panel",
+      "name": "标签与容器",
       "states": [
         "visible"
       ],
@@ -277,9 +359,59 @@
       "relations": []
     },
     {
+      "path": "0/4/0/1",
+      "role": "page tab",
+      "name": "第二页",
+      "states": [
+        "selectable"
+      ],
+      "actions": [
+        "click"
+      ],
+      "acc": [
+        "ACC-006",
+        "ACC-027"
+      ],
+      "bounds": null,
+      "value": null,
+      "relations": []
+    },
+    {
       "path": "0/4/1",
       "role": "panel",
       "name": "分组",
+      "states": [
+        "visible"
+      ],
+      "actions": [],
+      "acc": [
+        "ACC-006",
+        "ACC-027"
+      ],
+      "bounds": null,
+      "value": null,
+      "relations": []
+    },
+    {
+      "path": "0/4/1/0",
+      "role": "label",
+      "name": "分组",
+      "states": [
+        "visible"
+      ],
+      "actions": [],
+      "acc": [
+        "ACC-006",
+        "ACC-027"
+      ],
+      "bounds": null,
+      "value": null,
+      "relations": []
+    },
+    {
+      "path": "0/4/1/1",
+      "role": "label",
+      "name": "分组内容",
       "states": [
         "visible"
       ],
@@ -313,7 +445,7 @@
     },
     {
       "path": "0/5",
-      "role": "tool bar",
+      "role": "page tab list",
       "name": "Ribbon",
       "states": [
         "visible"
@@ -346,7 +478,7 @@
       "relations": []
     },
     {
-      "path": "0/5/1",
+      "path": "0/5/0/0",
       "role": "panel",
       "name": "剪贴板",
       "states": [
@@ -362,7 +494,7 @@
       "relations": []
     },
     {
-      "path": "0/5/1/0",
+      "path": "0/5/0/0/0",
       "role": "push button",
       "name": "粘贴",
       "states": [
