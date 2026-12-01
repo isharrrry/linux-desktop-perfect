@@ -16,7 +16,7 @@
             <ComboBoxItem Content="Royale" AutomationProperties.Name="Royale" />
             <ComboBoxItem Content="Classic" AutomationProperties.Name="Classic" />
         </ComboBox>
-        <GroupBox Margin="0,0,0,8">
+        <GroupBox AutomationProperties.Name="基础控件" Margin="0,0,0,8">
             <StackPanel>
                 <Button Content="按钮" AutomationProperties.Name="按钮" />
                 <TextBox AutomationProperties.Name="文本" />
@@ -25,7 +25,7 @@
                 <Slider AutomationProperties.Name="滑杆" Minimum="0" Maximum="100" Value="50" />
             </StackPanel>
         </GroupBox>
-        <GroupBox Margin="0,0,0,8">
+        <GroupBox AutomationProperties.Name="列表与下拉" Margin="0,0,0,8">
             <StackPanel>
                 <ListBox AutomationProperties.Name="列表" Height="64">
                     <ListBoxItem Content="项 1" AutomationProperties.Name="项 1" IsSelected="True" />
@@ -41,7 +41,7 @@
                 </DataGrid>
             </StackPanel>
         </GroupBox>
-        <GroupBox Margin="0,0,0,8">
+        <GroupBox AutomationProperties.Name="标签与容器" Margin="0,0,0,8">
             <StackPanel>
                 <TabControl AutomationProperties.Name="选项卡">
                     <TabItem Header="第一页" AutomationProperties.Name="第一页" />

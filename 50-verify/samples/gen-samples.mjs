@@ -45,7 +45,10 @@ const csprojWpf = (dir) => L(
 // 【ACC-024 / K-056】打印样本专用 csproj：显式引用**运行时**的 ReachFramework.dll，
 // 绕开 NuGet 的 ref 版（microsoft.windowsdesktop.app.ref 里那份只有 5120 字节 / 8 类型，
 // XpsDocument 只暴露 Dispose() —— 编译期根本看不到 CreateXpsDocumentWriter 等 API）。
-// 注意 HintPath 用生成时展开的绝对路径：构建期没有 $(DOTNET_ROOT)，不能依赖它。
+// 注意 HintPath 里的 HOME 写成 MSBuild 属性 `$(HOME)`：环境变量在 MSBuild 里就是属性，构建时展开。
+//   ① 不落真实私有路径（00-admin/脱敏规则.md C3）—— 仓内检索真实 HOME 绝对路径零命中；
+//   ② 是合法 XML 文本（早期写成 `<HOME>` 会被 XML 当子元素，工程直接解析失败、不可构建），可直接 `dotnet build`；
+//   ③ 生成器**不得**展开 process.env.HOME（否则与仓内内容漂移、`--check` 恒红）。
 const csprojWpfWithReachFramework = (dir) => L(
   '<!-- 派生样本：由 50-verify/samples/gen-samples.mjs 生成，勿手改 -->',
   '<Project Sdk="Microsoft.NET.Sdk">',
@@ -64,7 +67,7 @@ const csprojWpfWithReachFramework = (dir) => L(
   '  <ItemGroup>',
   '    <!-- 运行时的完整 ReachFramework（594 类型 / 619008 字节）覆盖 NuGet 的 ref 子集 -->',
   '    <Reference Include="ReachFramework">',
-  '      <HintPath>' + process.env.HOME + '/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/ReachFramework.dll</HintPath>',
+  '      <HintPath>$(HOME)/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/ReachFramework.dll</HintPath>',
   '      <Private>false</Private>',
   '    </Reference>',
   '  </ItemGroup>',
@@ -409,7 +412,7 @@ const scr02 = {
       '            <ListBoxItem Content="DejaVu Sans" AutomationProperties.Name="DejaVu Sans" IsSelected="True" />',
       '            <ListBoxItem Content="Noto Sans CJK SC" AutomationProperties.Name="Noto Sans CJK SC" />',
       '        </ListBox>',
-      '        <FlowDocumentScrollViewer Height="140" Margin="0,8,0,0">',
+      '        <FlowDocumentScrollViewer AutomationProperties.Name="文本样本" Height="140" Margin="0,8,0,0">',
       '            <FlowDocument>',
       '                <Paragraph AutomationProperties.Name="汉字样本">汉字样本：中文排版与回退链。</Paragraph>',
       '                <Paragraph AutomationProperties.Name="Latin sample">Latin sample: The quick brown fox jumps over the lazy dog.</Paragraph>',
@@ -490,7 +493,7 @@ const scr04 = {
       '            <ComboBoxItem Content="Royale" AutomationProperties.Name="Royale" />',
       '            <ComboBoxItem Content="Classic" AutomationProperties.Name="Classic" />',
       '        </ComboBox>',
-      '        <GroupBox Margin="0,0,0,8">',
+      '        <GroupBox AutomationProperties.Name="基础控件" Margin="0,0,0,8">',
       '            <StackPanel>',
       '                <Button Content="按钮" AutomationProperties.Name="按钮" />',
       '                <TextBox AutomationProperties.Name="文本" />',
@@ -499,7 +502,7 @@ const scr04 = {
       '                <Slider AutomationProperties.Name="滑杆" Minimum="0" Maximum="100" Value="50" />',
       '            </StackPanel>',
       '        </GroupBox>',
-      '        <GroupBox Margin="0,0,0,8">',
+      '        <GroupBox AutomationProperties.Name="列表与下拉" Margin="0,0,0,8">',
       '            <StackPanel>',
       '                <ListBox AutomationProperties.Name="列表" Height="64">',
       '                    <ListBoxItem Content="项 1" AutomationProperties.Name="项 1" IsSelected="True" />',
@@ -515,7 +518,7 @@ const scr04 = {
       '                </DataGrid>',
       '            </StackPanel>',
       '        </GroupBox>',
-      '        <GroupBox Margin="0,0,0,8">',
+      '        <GroupBox AutomationProperties.Name="标签与容器" Margin="0,0,0,8">',
       '            <StackPanel>',
       '                <TabControl AutomationProperties.Name="选项卡">',
       '                    <TabItem Header="第一页" AutomationProperties.Name="第一页" />',
@@ -800,6 +803,7 @@ if (checkOnly) {
   //   （必须在应用侧做 —— 在 LdpA11y 的投影路径上访问 Block 会触发同步排版并卡住）。
   const HANDWRITTEN = new Set([
     '50-verify/samples/WpfTextDemo/DocCache.cs',
+    '50-verify/samples/WpfPrintDoc/DocCache.cs',
     '50-verify/samples/WpfMediaInk/MediaHookup.cs',
   ]);
   for (const s of SAMPLES) {

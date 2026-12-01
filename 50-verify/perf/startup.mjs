@@ -152,7 +152,8 @@ try {
           render_t_probe: 'WPF_LINUX_RENDER_T=1',
           // 口径必录：D-005 的 R2R 开关会直接改变启动耗时（同日 10 次：window 2419.5 ms → 1181 ms），
           //   不记录就无法比较历次读数（80-derived 已就此提过口径不可比）。
-          ready_to_run: process.env.LDP_READY_TO_RUN ?? '1',
+          //   默认值跟 `50-verify/lib/app-session.mjs` 的实际下发一致：不设 LDP_READY_TO_RUN 时生效的是 0（D-005）。
+          ready_to_run: process.env.LDP_READY_TO_RUN ?? '0',
           threshold_source: { doc: th.source, section: th.section },
         },
         diff,

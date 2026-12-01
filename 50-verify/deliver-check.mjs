@@ -39,8 +39,13 @@ const DOC_CONTRACTS = [
 const KNOWN = {
   A_md5: '18e599a87059e1499f01cdc71c8e57c5',
   B_sha: 'a6a32d4c912e3b66a9d561e3466992765c141e7fd08cf5e539a92d0ed8221fb7',
-  C_sha: '9f4b635a2a3254fa9ae62d8487b1c85b55aace550c738e2821560c5be6f5dfbd',
-  C_aliases: ['shlwapi.dll.so', 'libshlwapi.dll.so'],
+  // C 链的 shim 期望值**不写死**：取 40-build/versions.lock 里 libwpfwin32.so 的 sha256。
+  // 曾写死成 9f4b635a…（K-1444 时代），shim 每重建一次就必然红，且与登记表两处各说一套。
+  C_pin_lib: '40-build/versions.lock',
+  C_pin_name: 'libwpfwin32.so',
+  // 部署位真实存在的四个 Win32 名（53 条别名里的 shlwapi 全部拼写，K-345）；
+  // 旧断言 shlwapi.dll.so / libshlwapi.dll.so 在部署位**不存在**（那套是 shim-chain.mjs 的旧别名）
+  C_aliases: ['SHLWAPI.dll', 'SHLWAPI', 'shlwapi.dll', 'shlwapi'],
   D_marker: 'sleep 0.15',
 };
 
@@ -55,6 +60,21 @@ function sha256(file) {
 }
 function exists(p) {
   try { fs.accessSync(p); return true; } catch { return false; }
+}
+
+// 读 40-build/versions.lock 某条目的 sha256（只吃本仓固定形态：entries 列表 + 每条一组标量，不引 YAML 依赖）
+function lockSha(name) {
+  const rel = KNOWN.C_pin_lib;
+  const lock = path.join(ROOT, rel);
+  if (!exists(lock)) return { sha: null, detail: `缺 ${rel}` };
+  const lines = fs.readFileSync(lock, 'utf8').split('\n');
+  const at = lines.findIndex((l) => l.trim() === `- name: ${name}`);
+  if (at < 0) return { sha: null, detail: `${rel} 无 ${name} 条目` };
+  for (let i = at + 1; i < lines.length && !/^\s*-\s+name:/.test(lines[i]); i++) {
+    const m = /^\s+sha256:\s*"?([0-9a-f]{64})"?\s*$/.exec(lines[i]);
+    if (m) return { sha: m[1], detail: `${rel} 的 ${name}` };
+  }
+  return { sha: null, detail: `${rel} 的 ${name} 条目无 sha256` };
 }
 
 // ---------- 静态：四链 ----------
@@ -74,7 +94,10 @@ function checkChainC() {
   const so = path.join(FX, 'libwpfwin32.so');
   if (!exists(so)) return record('C', 'libwpfwin32.so', false, `缺失 ${so}`);
   const h = sha256(so);
-  record('C', 'libwpfwin32.so (PathRelativePathTo+WFE 降级)', h === KNOWN.C_sha, h.slice(0, 16) + '…');
+  const pin = lockSha(KNOWN.C_pin_name);
+  record('C', 'libwpfwin32.so (PathRelativePathTo+WFE 降级)', pin.sha !== null && h === pin.sha,
+    pin.sha === null ? `${h.slice(0, 16)}…（${pin.detail}）`
+      : `${h.slice(0, 16)}…（登记 ${pin.sha.slice(0, 16)}…，取自 ${pin.detail}）`);
   for (const alias of KNOWN.C_aliases) {
     const p = path.join(FX, alias);
     let ok = false;

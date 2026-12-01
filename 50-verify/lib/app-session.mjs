@@ -123,15 +123,10 @@ export async function startApp({ sample = 'WpfFirstWindow', scr = 'SCR-01', disp
     env: {
       ...process.env,
       DOTNET_ROOT,
-      // 【PM-0281 B15-S4-AO 之后的纠偏】原来硬写 '0'（D-005：**上游** Runtime pack 的件是 win-x64 R2R，
-      //   Linux 上加载抛 BadImageFormatException 时的权宜之计）。PM-0281 已把 29 件 Windows R2R 剥成纯 IL、
-      //   3 件核心件（PresentationCore/PresentationFramework/WindowsBase）换成自建 **linux-x64 R2R**，
-      //   并让产线 env.sh 下发 `DOTNET_ReadyToRun=1`（40-build/pack/install-runtime.mjs:197）。
-      //   判据侧仍写 '0' ⇒ 每轮都把 R2R 关掉测，读数比产线配置差。同日 10 次实测：
-      //     =0 → startup 2559.5 / window 2419.5 ms（读数 2026-11-30T14-47-37-425Z）
-      //     =1 → startup 1292   / window 1181   ms（读数 2026-11-30T14-54-08-349Z）
-      //   且 =1 下不再抛 BadImageFormatException（D-005 的成因是上游 win-x64 R2R，PM-0281 已换成 Linux R2R）。
-      //   默认跟产线一致，可用 LDP_READY_TO_RUN=0 回退。
+      // 默认 '0'（D-005）：`=1` 会让部分样本抛 TypeInitializationException/
+      //   BadImageFormatException（0x8007000B），实测 WpfMediaInk 必现（0c95be2）。
+      //   产线侧同口径：`40-build/pack/install-runtime.mjs` 写出的 env.sh 也是 `DOTNET_ReadyToRun=0`，
+      //   所以判据读数与产线配置一致。需要实验 R2R 时才用 `LDP_READY_TO_RUN=1` 显式覆盖。
       DOTNET_ReadyToRun: process.env.LDP_READY_TO_RUN ?? '0',
       DISPLAY: display,
       WPF_LINUX_WIN32_SHIM: SHIM,
@@ -210,6 +205,76 @@ export async function waitMapped(display, windowId, timeoutMs = 40000) {
     const r = spawnSync('sh', ['-c', `DISPLAY=${display} xwininfo -id ${windowId} 2>/dev/null | grep -m1 "Map State"`], { encoding: 'utf8' });
     return /IsViewable/.test(r.stdout || '') ? true : null;
   }, timeoutMs, 250);
+}
+
+// —— 输入辅助（ACC-010 的键盘时序加固）——
+// 事实：`LdpA11y` 树里 entry 的 states 出现 `focused` 只说明 **WPF 内部**把键盘焦点给了控件，
+//   不代表 **X 键盘焦点**在这个顶层窗口上。实测（Xvfb + openbox，`:45`）：应用刚 map 时
+//   `xdotool getwindowfocus` 返回一个无 `WM_NAME`/`WM_CLASS` 的窗口（WPF 的隐藏消息窗口），
+//   此时 `xdotool type` 的 XTEST 键事件全落到那个隐藏窗口 ⇒ 读树 value 恒为空，
+//   即 ACC-010 的历史失败 `type_text want abc got ""`（6 FAIL / 1 PASS）。
+//   ⇒ 键入前必须显式把 X 输入焦点交给目标顶层窗口并**确认**，不能只靠 sleep。
+function parseWindowId(id) {
+  if (typeof id === 'number') return Number.isFinite(id) ? id : null;
+  const s = String(id || '').trim();
+  if (!s) return null;
+  const n = /^0x/i.test(s) ? Number.parseInt(s.slice(2), 16) : Number.parseInt(s, 10);
+  return Number.isFinite(n) ? n : null;
+}
+
+function inputFocusId(display) {
+  const r = spawnSync('sh', ['-c', `DISPLAY=${display} xdotool getwindowfocus 2>/dev/null`], { encoding: 'utf8', timeout: 3000 });
+  if (r.status !== 0) return null;
+  const v = String(r.stdout || '').trim();
+  if (!v) return null;
+  const n = /^0x/i.test(v) ? Number.parseInt(v.slice(2), 16) : Number.parseInt(v, 10);
+  return Number.isFinite(n) ? n : null;
+}
+
+// 把 X 输入焦点交给目标窗口：先 EWMH 激活（有 WM 时），`windowactivate` 不行再用 `windowfocus`
+// （无 WM 时唯一可用的路径），每步都用 `getwindowfocus` 轮询确认，最多等 timeoutMs。
+// 返回读数（ok/waited_ms/method/trail）：`method` 记**真正生效的那条命令**，不是第一条尝试的命令。
+export async function focusWindow(display, windowId, timeoutMs = 3000) {
+  const target = parseWindowId(windowId);
+  const t0 = Date.now();
+  const trail = [];
+  if (!target) return { ok: false, waited_ms: 0, focus_id: null, method: null, trail: ['窗口 id 不可解析'] };
+  const run = (args) => spawnSync('sh', ['-c', `DISPLAY=${display} xdotool ${args} 2>&1`], { encoding: 'utf8', timeout: 5000 });
+  const curId = () => inputFocusId(display);
+  const hexId = (v) => (v === null ? null : `0x${v.toString(16)}`);
+  let cur = curId();
+  if (cur === target) return { ok: true, waited_ms: Date.now() - t0, focus_id: hexId(cur), method: 'already', trail };
+  const act = run(`windowactivate --sync ${windowId}`);
+  trail.push({ method: 'windowactivate', rc: act.status, out: String(act.stdout || '').trim().slice(0, 160) });
+  while (Date.now() - t0 < timeoutMs) {
+    cur = curId();
+    if (cur === target) {
+      return { ok: true, waited_ms: Date.now() - t0, focus_id: hexId(cur), method: act.status === 0 ? 'windowactivate' : 'windowfocus', trail };
+    }
+    const f = run(`windowfocus --sync ${windowId}`);
+    trail.push({ method: 'windowfocus', rc: f.status, out: String(f.stdout || '').trim().slice(0, 160), focus: hexId(curId()) });
+    cur = curId();
+    if (cur === target) return { ok: true, waited_ms: Date.now() - t0, focus_id: hexId(cur), method: 'windowfocus', trail };
+    // `windowfocus --sync` 自己会等焦点变化；这里再兜一轮短轮询，避免无谓的忙等
+    await sleep(150);
+  }
+  return { ok: false, waited_ms: Date.now() - t0, focus_id: hexId(curId()), method: null, trail };
+}
+
+// 清空输入框：ctrl+a 全选 + BackSpace 删除；再补 N 个 Backspace 兜住 ctrl+a 未生效的情况。
+export function clearField(display, { delayMs = 40, backspaces = 0 } = {}) {
+  const first = spawnSync('sh', ['-c', `DISPLAY=${display} xdotool key --delay ${delayMs} ctrl+a BackSpace 2>&1`], { encoding: 'utf8', timeout: 8000 });
+  for (let i = 0; i < backspaces; i += 1) {
+    spawnSync('sh', ['-c', `DISPLAY=${display} xdotool key --delay ${delayMs} BackSpace 2>&1`], { encoding: 'utf8', timeout: 8000 });
+  }
+  return { rc: first.status, out: String(first.stdout || '').trim().slice(0, 160), backspaces };
+}
+
+// 键入：`--delay` 让每个字符之间留出事件处理时间（Xvfb 上 WPF 的输入管线不是即时消费的）。
+export function typeText(display, text, { delayMs = 60 } = {}) {
+  const q = String(text).replace(/'/g, `'\\''`);
+  const r = spawnSync('sh', ['-c', `DISPLAY=${display} xdotool type --delay ${delayMs} '${q}' 2>&1`], { encoding: 'utf8', timeout: 15000 });
+  return { rc: r.status, out: String(r.stdout || '').trim().slice(0, 160), delay_ms: delayMs };
 }
 
 // 抓一帧：xwd → PNG，返回 { png, width, height, colors, nonWhiteRatio }

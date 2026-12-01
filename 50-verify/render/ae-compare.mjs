@@ -2,7 +2,7 @@
 // ACC-008：AE 帧对照（TG-003，渲染回归的"牙齿"）
 //
 // 判据口径：
-//   · `--baseline`：把 7 个样本各跑一次、抓帧存成 `50-verify/render/baseline/<样本>.png`
+//   · `--baseline`：把全部场景各跑一次、抓帧存成 `50-verify/render/baseline/<sceneKey>.png`
 //     （**基线是本仓自产**：本机没有 Windows 可比对，读数里如实标 baseline_source，
 //      不冒充"与 Windows 基准一致"）；
 //   · 默认：再跑一遍，逐像素与基线比 AE（ImageMagick `compare -metric AE`），
@@ -14,6 +14,12 @@
 // 用法：
 //   node 50-verify/render/ae-compare.mjs --baseline      # 采集/刷新基线
 //   node 50-verify/render/ae-compare.mjs                 # 与基线比对
+//   node 50-verify/render/ae-compare.mjs --only WinFormsBasics --baseline   # 只重采一屏（manifest 合并）
+//   node 50-verify/render/ae-compare.mjs --only WinFormsBasics,WpfTextDemo  # 只比对多屏（逗号分隔）
+//
+// `--only`：按 `sample`（如 `WinFormsBasics`）、`sample-variant`（如 `WinFormsBasics-default`）
+//   或 `sceneKey`（如 `WpfFirstWindow-theme-aero`）精确匹配；多个值用逗号分隔
+//   （`parseArgs` 只保留最后一个 `--only`，故不支持重复给）。一个都没匹配到会在起 Xvfb 之前直接 FAIL。
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -49,13 +55,34 @@ const SCENES = [
   { sample: 'WinFormsBasics', scr: 'SCR-07', variant: 'default' },
 ];
 
+const sceneKey = (sc) => (sc.variant && sc.variant !== 'default' ? `${sc.sample}-${sc.variant}` : sc.sample);
+const ALL_KEYS = SCENES.map(sceneKey);
+
+// 【--only 过滤】命中 `sample`、`sample-variant`（如 `WinFormsBasics-default`）或 `sceneKey`
+//   任一即选中；多个值用逗号分隔。必须在**起 Xvfb 之前**判定，否则"过滤键写错"会被误读成"场景起不来"。
+const sceneAliases = (sc) => [sc.sample, `${sc.sample}-${sc.variant}`, sceneKey(sc)];
+const onlyGiven = Object.prototype.hasOwnProperty.call(opts, 'only');
+const onlyWanted = [...new Set((typeof opts.only === 'string' ? opts.only : '').split(',').map((s) => s.trim()).filter(Boolean))];
+const runScenes = onlyGiven
+  ? SCENES.filter((sc) => sceneAliases(sc).some((k) => onlyWanted.includes(k)))
+  : SCENES;
+const onlyKeys = runScenes.map(sceneKey);
+const onlyNote = onlyGiven ? `本次只覆盖 ${runScenes.length} 屏（过滤：${onlyKeys.join(', ') || '无匹配'}）` : '';
+if (onlyGiven && !runScenes.length) {
+  finish({
+    acc: 'ACC-008', started, verdict: 'FAIL',
+    expectRef: 'ACC-008：`--only` 必须命中至少一个场景',
+    env: { mode: doBaseline ? 'baseline' : 'compare', only: onlyWanted, scene_count: 0, available_keys: ALL_KEYS },
+    diff: [`--only 没匹配到任何场景：给了 ${onlyWanted.length ? onlyWanted.map((k) => `"${k}"`).join(', ') : '(空值)'}；`
+      + `可用键（sample / sample-variant / sceneKey）：${ALL_KEYS.join(', ')}`],
+  });
+}
+
 const missingEnv = ['Xvfb', 'xwd', 'convert', 'compare', 'identify'].filter((b) => !which(b));
 if (missingEnv.length) {
   finish({ acc: 'ACC-008', started, verdict: 'SKIP', degrade: `环境缺件：${missingEnv.join(', ')}`,
     expectRef: 'ACC-008：多场景 PNG 与基准的 AE 指标在阈值内', diff: [`环境缺件：${missingEnv.join(', ')}`], env: {} });
 }
-
-const sceneKey = (sc) => (sc.variant && sc.variant !== 'default' ? `${sc.sample}-${sc.variant}` : sc.sample);
 
 const captureOne = async (scene) => {
   const { sample, scr } = scene;
@@ -119,7 +146,7 @@ const imageSize = (png) => {
 };
 
 const rows = [];
-for (const scene of SCENES) {
+for (const scene of runScenes) {
   await sleep(500);
   const cap = await captureOne(scene);
   if (!cap.ok) { rows.push({ ...scene, ok: false, reason: cap.reason }); continue; }
@@ -147,42 +174,87 @@ for (const scene of SCENES) {
 
 if (doBaseline) {
   const done = rows.filter((r) => r.ok);
+  const failed = rows.filter((r) => !r.ok).map((r) => ({ sample: r.sample, scr: r.scr, variant: r.variant, reason: r.reason }));
+  const entryOf = (r) => ({ sample: r.sample, scr: r.scr, variant: r.variant, baseline: r.baseline });
+  const sameScene = (a, b) => a.sample === b.sample && a.scr === b.scr && a.variant === b.variant;
+  let scenesOut = done.map(entryOf);
+  let failedOut = failed;
+  if (onlyGiven) {
+    // 【--only 必须合并 manifest】只采一屏时若整体重写，其余 13 条的基线记录会被抹掉，
+    //   看起来像"基线只剩一屏"。这里按 sample/scr/variant 去重：被选中的条目原地更新，
+    //   未被选中的条目原样保留（顺序不变）；created 仍刷新。
+    const manifestPath = path.join(BASE_DIR, 'manifest.json');
+    let prev = { scenes: [], failed: [] };
+    if (fs.existsSync(manifestPath)) {
+      try { prev = JSON.parse(fs.readFileSync(manifestPath, 'utf8')); } catch { prev = { scenes: [], failed: [] }; }
+    }
+    const merged = Array.isArray(prev.scenes) ? prev.scenes.slice() : [];
+    for (const r of done) {
+      const i = merged.findIndex((m) => sameScene(m, r));
+      if (i >= 0) merged[i] = entryOf(r); else merged.push(entryOf(r));
+    }
+    const mergedFailed = (Array.isArray(prev.failed) ? prev.failed : []).filter((f) => !rows.some((r) => sameScene(f, r)));
+    mergedFailed.push(...failed);
+    scenesOut = merged;
+    failedOut = mergedFailed;
+  }
   fs.mkdirSync(BASE_DIR, { recursive: true });
   fs.writeFileSync(path.join(BASE_DIR, 'manifest.json'), JSON.stringify({
     created: new Date().toISOString(),
     baseline_source: '本仓自产（本机无 Windows 可比对；ACC-008 的 Windows 基准待补）',
-    scenes: done.map((r) => ({ sample: r.sample, scr: r.scr, variant: r.variant, baseline: r.baseline })),
-    failed: rows.filter((r) => !r.ok).map((r) => ({ sample: r.sample, scr: r.scr, variant: r.variant, reason: r.reason })),
+    scenes: scenesOut,
+    failed: failedOut,
   }, null, 2) + '\n');
   finish({
-    acc: 'ACC-008', started, expectRef: 'ACC-008：基线采集',
-    env: { dotnet_root: DOTNET_ROOT, mode: 'baseline', scenes: rows, baseline_dir: path.relative(abs('.'), BASE_DIR) },
+    acc: 'ACC-008', started, expectRef: `ACC-008：基线采集${onlyGiven ? `；${onlyNote}` : ''}`,
+    env: { dotnet_root: DOTNET_ROOT, mode: 'baseline', only: onlyKeys, scene_count: runScenes.length, scenes: rows, baseline_dir: path.relative(abs('.'), BASE_DIR) },
     verdict: done.length ? 'PASS' : 'FAIL',
-    degrade: done.length < SCENES.length ? `基线覆盖 ${done.length}/${SCENES.length}（其余样本起不来，读数见 env.scenes）` : 'none',
+    degrade: done.length < runScenes.length ? `基线覆盖 ${done.length}/${runScenes.length}（其余样本起不来，读数见 env.scenes）` : 'none',
     diff: rows.filter((r) => !r.ok).map((r) => `${r.sample}（${r.scr}）：${r.reason}`),
   });
 }
 
+// 【覆盖度收口 / 2026-12-01】compare 模式的 verdict 必须按**覆盖度**判，不能只看本次跑过的屏：
+//   评审发现 `--only WinFormsBasics` 时读数只有 1 屏却是 `verdict=PASS`（`scene_count=1`），
+//   极易被读成「ACC-008 全量 14 屏通过」。这里只收紧、不放宽：
+//   · 只选中了一部分屏（`--only` 未选满 SCENES.length）⇒ 最高 DEGRADED，degrade / diff 写清未覆盖清单；
+//   · 全部 14 屏都选中、都没超阈值、无 pendingSlice ⇒ 才允许 PASS。
+//   `--baseline` 分支在上面已经 return，**不受此收口影响**（重采单屏仍按基线采集的 PASS 口径）。
 const bad = rows.filter((r) => (!r.ok && !r.pendingSlice) || (r.ae_pct != null && r.ae_pct > thresholdPct));
 const skipped = rows.filter((r) => !r.ok && r.pendingSlice);
 const compared = rows.filter((r) => r.ok);
+const coveredKeys = compared.map(sceneKey);
+const uncoveredKeys = ALL_KEYS.filter((k) => !runScenes.map(sceneKey).includes(k));
+const fullCoverage = runScenes.length === SCENES.length; // 未给 --only 时恒为真
+const degradeParts = [];
+if (skipped.length) {
+  degradeParts.push(`切片刻度未到：${skipped.map((r) => `${r.sample}（${r.pendingSlice}）`).join('、')}；已比对 ${compared.length}/${runScenes.length} 屏`);
+}
+if (!fullCoverage) {
+  degradeParts.push(`只覆盖 ${runScenes.length}/${SCENES.length} 屏（--only 生效），不能代表 ACC-008 全量；未覆盖 ${uncoveredKeys.length} 屏：${uncoveredKeys.join(', ')}`);
+}
 finish({
   acc: 'ACC-008',
   started,
-  expectRef: `ACC-008：${SCENES.length} 屏逐像素 AE 差异 ≤ ${thresholdPct}%（基线为本仓自产）`,
+  expectRef: onlyGiven
+    ? `ACC-008：${onlyNote}；逐像素 AE 差异 ≤ ${thresholdPct}%（基线为本仓自产）`
+    : `ACC-008：${SCENES.length} 屏逐像素 AE 差异 ≤ ${thresholdPct}%（基线为本仓自产）`,
   env: {
     dotnet_root: DOTNET_ROOT,
     mode: 'compare',
     threshold_pct: thresholdPct,
+    only: onlyKeys,          // `--only` 选中的场景键（未给 --only 时 = 全部 14）
+    scene_count: runScenes.length, // 本次真跑/真比的屏数（语义不变）
+    covered: coveredKeys,    // 真正产出 AE 比对的屏（抓帧/基线/尺寸失败的不算覆盖）
+    coverage: { covered: compared.length, selected: runScenes.length, total: SCENES.length, full: fullCoverage, missing: uncoveredKeys },
     baseline_source: exists('50-verify/render/baseline/manifest.json')
       ? (JSON.parse(fs.readFileSync(abs('50-verify/render/baseline/manifest.json'), 'utf8')).baseline_source || '本仓自产')
       : '本仓自产',
     scenes: rows,
   },
-  verdict: bad.length ? 'FAIL' : skipped.length ? 'DEGRADED' : 'PASS',
-  degrade: skipped.length
-    ? `切片刻度未到：${skipped.map((r) => `${r.sample}（${r.pendingSlice}）`).join('、')}；已比对 ${compared.length}/${SCENES.length} 屏`
-    : 'none',
+  verdict: bad.length ? 'FAIL' : degradeParts.length ? 'DEGRADED' : 'PASS',
+  degrade: degradeParts.length ? degradeParts.join('；') : 'none',
   diff: bad.map((r) => (r.ok ? `${r.sample}：AE ${r.ae_pct}% > ${thresholdPct}%` : `${r.sample}（${r.scr}）：${r.reason}`))
-    .concat(skipped.map((r) => `${r.sample}：切片未到（${r.pendingSlice}）—— ${r.reason}`)),
+    .concat(skipped.map((r) => `${r.sample}：切片未到（${r.pendingSlice}）—— ${r.reason}`))
+    .concat(fullCoverage ? [] : [`未覆盖 ${uncoveredKeys.length}/${SCENES.length} 屏（本次未跑、无读数，不能算通过）：${uncoveredKeys.join(', ')}`]),
 });
