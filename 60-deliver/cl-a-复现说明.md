@@ -72,7 +72,7 @@ env -i \
   DISPLAY=:10 \
   PATH=/usr/local/bin:/usr/bin:/bin \
   DOTNET_ROOT="$HOME/.local/share/ldp/dotnet" \
-  DOTNET_ReadyToRun=1 \
+  DOTNET_ReadyToRun=0 \
   WPF_LINUX_ATSPI=1 \
   WPF_LINUX_WIN32_SHIM="$FX/libwpfwin32.so" \
   LD_LIBRARY_PATH="$FX/native:$FX:" \
@@ -82,6 +82,12 @@ env -i \
 ```
 
 ### 3.3 启动后的固定交互
+
+> **R2R 口径（2026-12-01，D-005）**：上面这条必须是 `DOTNET_ReadyToRun=0`。早期版本这里是 `1`
+> （「全链路 R2R」：29 件 Windows R2R 剥成纯 IL + 3 件自建 Linux R2R），但上游 pack 的 R2R 件在本机
+> 加载会抛 `BadImageFormatException`（`0x8007000B`），`WpfMediaInk` 样本必现 ⇒ 判据侧
+> （`50-verify/lib/app-session.mjs`）与产线 `env.sh` 统一取 `0`，本复现说明随之改正；要做 R2R 实验时
+> 用 `LDP_READY_TO_RUN=1` 显式覆盖。
 
 1. **试用对话框**：每次启动先弹一个约 `662x292` 的小对话框（试用期提示 + 6 个按钮）。
    必须点一次 **「继续试用」**（首个按钮）才会进主窗口；未点之前主窗口不出现。
@@ -97,7 +103,7 @@ env -i \
 | `HOME` | 调用方的 `$HOME` | 应用数据目录（工作空间 `default.simWorkSpace`、日志、最近列表）靠它定位 | `env -i` 下缺失时应用找不到/建不出工作空间；主窗起不来或每次都要选工作空间 |
 | `DISPLAY` | `:10`（default）/ 调用方环境（rdp） | 指定 X server | 无窗口（进程在但连不上 X） |
 | `DOTNET_ROOT` | `~/.local/share/ldp/dotnet` | `dotnet` host 与共享框架根的定位 | 用错运行时：框架不匹配直接退出 |
-| `DOTNET_ReadyToRun` | `1` | 全链路 R2R（29 件 Windows R2R 已剥离为纯 IL + 3 件自建 Linux R2R）；关掉退化到 JIT | 启动/首帧明显变慢（仍可运行） |
+| `DOTNET_ReadyToRun` | `0`（D-005） | **关掉** R2R：`=1` 时上游 pack 的 R2R 件在本机会抛 `BadImageFormatException`（`0x8007000B`，`WpfMediaInk` 必现），故与产线 `env.sh` 同口径取 `0` | 维持 `=1` 会在初始化期抛 `TypeInitializationException`；`=0` 代价是启动/首帧变慢（仍可运行） |
 | `WPF_LINUX_ATSPI` | **`1`**（cl-a 必需，与 app-s 相反） | 开 AT-SPI 桥，导出 172 控件树 | 控件树为空，结构判据读不到（像素渲染不受影响） |
 | `AT_SPI_BUS_ADDRESS` | `unix:path=/run/user/1000/at-spi/bus`（uid=1000 时） | AT-SPI 总线地址 | a11y 注册失败/控件树为空 |
 | `XDG_RUNTIME_DIR` | `/run/user/1000`（实测；按 `$(id -u)` 推） | 会话运行目录，AT-SPI 总线 socket 所在 | `AT_SPI_BUS_ADDRESS` 推不出来；a11y 不可用 |

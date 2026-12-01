@@ -7,8 +7,8 @@
     <RootNamespace>LdpFix</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="WindowsBase"><HintPath><HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/WindowsBase.dll</HintPath><Private>false</Private></Reference>
-    <Reference Include="PresentationCore"><HintPath><HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/PresentationCore.dll</HintPath><Private>false</Private></Reference>
-    <Reference Include="PresentationFramework"><HintPath><HOME>/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/PresentationFramework.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="WindowsBase"><HintPath>$(HOME)/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/WindowsBase.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="PresentationCore"><HintPath>$(HOME)/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/PresentationCore.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="PresentationFramework"><HintPath>$(HOME)/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11/PresentationFramework.dll</HintPath><Private>false</Private></Reference>
   </ItemGroup>
 </Project>

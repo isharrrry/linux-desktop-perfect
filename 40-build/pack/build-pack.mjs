@@ -369,7 +369,9 @@ const argR2rFreeze = argv.indexOf('--r2r-freeze');
 const R2R_FREEZE =
   (argR2rFreeze >= 0 && argv[argR2rFreeze + 1]) ||
   process.env.LDP_R2R_FREEZE ||
-  path.join(os.homedir(), 'deploy-artifacts/pm-build/freeze/r2r-035f467d');
+  path.join(os.homedir(), 'deploy-artifacts/pm-build/freeze/r2r-f077084f');
+// 2026-12-01：从 r2r-035f467d 换到 r2r-f077084f——旧批次的 3 件 Linux R2R（PC/PF）落后于部署位
+//   现役件，整树安装后 check-versions 会 FAIL 2；新批次用部署位现役 PC(a0529f7c)/PF(1974f539)/WB(d57ebc37) 重冻。
 const USE_R2R = !argv.includes('--no-r2r');
 
 // B15-S4-AO（AN §3.1）：把 R2R 冻件 32 件覆盖进 linux-x64 lib 目录。

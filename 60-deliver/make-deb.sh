@@ -8,17 +8,19 @@
 #   bash 60-deliver/make-deb.sh --only sample      # 只出示例包
 #
 # 产物（全部落在 60-deliver/dist/，60-deliver/dist/ 已 gitignore；脚本可重跑、幂等）：
-#   60-deliver/dist/ldp-windowsdesktop-framework_10.0.11-preview2_amd64.deb
-#   60-deliver/dist/ldp-sample-firstwindow_10.0.11-preview2_amd64.deb
+#   60-deliver/dist/ldp-windowsdesktop-framework_10.0.11-preview3_amd64.deb
+#   60-deliver/dist/ldp-sample-firstwindow_10.0.11-preview3_amd64.deb
 #   60-deliver/dist/SHA256SUMS
 #   60-deliver/dist/self-contained-attempt.log                   # self-contained 可行性尝试的原始输出（失败原文）
 #   60-deliver/dist/appimage/LdpSampleFirstWindow.AppDir/        # 仅在 appimagetool 不可得时给组树 + 说明
 #
 # 依赖：dpkg-deb、node（跑 install-runtime.mjs）、unzip、dotnet（发样本）、ImageMagick convert（自产图标）
+#   打包前需先跑 node 40-build/appliers/winforms-a11y/build.mjs：否则框架树里没有托管钩子，
+#   install-runtime.mjs 只给 LDP-E-PACK-213 告警，包内 /opt/ldp/env.sh 也就不导出 DOTNET_STARTUP_HOOKS。
 # 不联网、不 push、不提交；不写私有绝对路径（日志与打包树在做完路径归一后落地）。
 set -euo pipefail
 
-LDP_VERSION='10.0.11-preview2'
+LDP_VERSION='10.0.11-preview3'
 LDP_UPSTREAM_VERSION='10.0.11'          # Runtime pack / shared 目录的版本（无 preview 后缀）
 LDP_ARCH='amd64'
 PKG_FW='ldp-windowsdesktop-framework'
@@ -39,6 +41,16 @@ NUPKG_REF="$REPO_ROOT/40-build/pack/out/Microsoft.WindowsDesktop.App.Ref.${LDP_U
 NUPKG_RT="$REPO_ROOT/40-build/pack/out/Microsoft.WindowsDesktop.App.Runtime.linux-x64.${LDP_UPSTREAM_VERSION}.nupkg"
 INSTALL_RUNTIME="$REPO_ROOT/40-build/pack/install-runtime.mjs"
 BRIDGE_PUB="$REPO_ROOT/40-build/milcore-bridge/bin/Release/net10.0/linux-x64/publish"
+# wpfgfx_cor3.so 的重建件与登记值**逐字节不等**（versions.lock 的 note：「重建只到 partial」），
+# 交付包必须用登记/冻结件，否则解包树 check-versions 会 FAIL（wpfgfx_cor3.so 有值但不符）。
+# 优先 LDP_WPFGFX_SRC，其次冻结件目录，最后才回落到重建产物。
+BRIDGE_SRC="${LDP_WPFGFX_SRC:-}"
+if [ -z "$BRIDGE_SRC" ]; then
+  for d in "$HOME/deploy-artifacts/pm-build/freeze/acc023-ink-wpfgfx-98006f9a"; do
+    if [ -f "$d/wpfgfx_cor3.so" ]; then BRIDGE_SRC="$d"; break; fi
+  done
+fi
+[ -n "$BRIDGE_SRC" ] || BRIDGE_SRC="$BRIDGE_PUB"
 INSTALL_SHIMS="$REPO_ROOT/40-build/install-shims.sh"
 SAMPLE_DIR="$REPO_ROOT/50-verify/samples/WpfFirstWindow"
 SAMPLE_PUBLISH="$CACHE/firstwindow"
@@ -122,7 +134,7 @@ preflight_framework() {
   need_file "$NUPKG_REF" '先跑 node 40-build/pack/build-pack.mjs'
   need_file "$NUPKG_RT" '先跑 node 40-build/pack/build-pack.mjs'
   need_file "$INSTALL_RUNTIME" '仓内安装器缺失'
-  need_file "$BRIDGE_PUB/wpfgfx_cor3.so" '渲染桥缺失：node 40-build/milcore-bridge/build-bridge.mjs'
+  need_file "$BRIDGE_SRC/wpfgfx_cor3.so" '渲染桥缺失：node 40-build/milcore-bridge/build-bridge.mjs（或用 LDP_WPFGFX_SRC 指向登记件）'
   need_file "$BRIDGE_PUB/libSkiaSharp.so" '渲染桥依赖缺失：node 40-build/milcore-bridge/build-bridge.mjs'
   need_file "$INSTALL_SHIMS" 'shim 部署脚本缺失'
   need_file "$LDP_SYS_DOTNET/dotnet" '系统 .NET 宿主缺失（本包复用系统 host，可用 LDP_SYS_DOTNET 覆盖）'
@@ -155,6 +167,11 @@ TXT
 }
 
 write_root_env() { # /opt/ldp/env.sh：把打包树的根接到当前 shell（source 用）
+  # 托管钩子（MOD-61/MOD-63）只在「打包前跑过 node 40-build/appliers/winforms-a11y/build.mjs」时
+  # 才被 install-runtime.mjs 装进框架树；缺产物时它只告警 LDP-E-PACK-213、不装 $FX/winforms-a11y.dll。
+  # 此时若硬写挂载点，source 这份 env.sh 的应用会因「启动钩子文件不存在」启动即崩，
+  # 故按树里的实情二选一（缺件不静默：打包日志给同码告警）。
+  local hook="$ROOT/opt/ldp/$LDP_FX_REL/winforms-a11y.dll"
   install_text "$ROOT/opt/ldp/env.sh" 0644 <<'SH'
 # 由 ldp-windowsdesktop-framework 打包时生成（系统安装版；用户目录版见 40-build/pack/install-runtime.mjs）
 # 用法：source /opt/ldp/env.sh
@@ -166,6 +183,25 @@ export WPF_LINUX_WIN32_SHIM="$FX/libwpfwin32.so"
 # 自产 pack 的 R2R 镜像在本机宿主上会 BadImageFormat（实测口径见仓内 50-verify 读数），故显式关掉
 export DOTNET_ReadyToRun=0
 SH
+  if [ -f "$hook" ]; then
+    cat >> "$ROOT/opt/ldp/env.sh" <<'SH'
+# MOD-61/MOD-63：AT-SPI 桥的托管钩子（WinForms 控件名只能从托管侧取；见 40-build/appliers/winforms-a11y/README.md）
+# 幂等：`source` 两次不能变成 "<路径>:<路径>"（.NET 会当成两个钩子重复加载）；已含该路径就跳过
+_LDP_STARTUP_HOOK="$FX/winforms-a11y.dll"
+case ":${DOTNET_STARTUP_HOOKS:-}:" in
+  *":$_LDP_STARTUP_HOOK:"*) ;;
+  *) export DOTNET_STARTUP_HOOKS="$_LDP_STARTUP_HOOK${DOTNET_STARTUP_HOOKS:+:$DOTNET_STARTUP_HOOKS}" ;;
+esac
+unset _LDP_STARTUP_HOOK
+# 不想要这个桥就 `unset DOTNET_STARTUP_HOOKS`（WPF 不受影响；WinForms 控件名会退化为空）
+SH
+  else
+    say "  WARN LDP-E-PACK-213 框架树里没有 winforms-a11y.dll：env.sh 不导出 DOTNET_STARTUP_HOOKS（打包前先跑 node 40-build/appliers/winforms-a11y/build.mjs）"
+    cat >> "$ROOT/opt/ldp/env.sh" <<'SH'
+# 托管钩子未安装（见 LDP-E-PACK-213），故不设 DOTNET_STARTUP_HOOKS；
+# 需要时先跑 node 40-build/appliers/winforms-a11y/build.mjs，再重跑本脚本
+SH
+  fi
 }
 
 write_reinstall_wrapper() { # /opt/ldp/bin/ldp-install-runtime：从随包 nupkg 重装/升级框架
@@ -342,8 +378,8 @@ build_framework() {
   [ -d "$fx" ] || die "框架树未生成：$fx"
 
   # 渲染桥（等价 build-bridge.mjs --install，但不重跑 AOT 构建）+ shim 库与 Win32 库名软链
-  cp -f "$BRIDGE_PUB/wpfgfx_cor3.so" "$fx/wpfgfx_cor3.so"
-  cp -f "$BRIDGE_PUB/wpfgfx_cor3.so" "$fx/wpfgfx_cor3.dll"   # DllImport 探测列表含裸名
+  cp -f "$BRIDGE_SRC/wpfgfx_cor3.so" "$fx/wpfgfx_cor3.so"
+  cp -f "$BRIDGE_SRC/wpfgfx_cor3.so" "$fx/wpfgfx_cor3.dll"   # DllImport 探测列表含裸名
   cp -f "$BRIDGE_PUB/libSkiaSharp.so" "$fx/libSkiaSharp.so"
   say "  渲染桥 → $(basename "$fx")/{wpfgfx_cor3.so,wpfgfx_cor3.dll,libSkiaSharp.so}"
   DOTNET_ROOT="$root/opt/ldp" sh "$INSTALL_SHIMS" | sed 's/^/  /'

@@ -5,6 +5,9 @@
 # 入库状态：**已移出仓库**（发布清理 M1）。本目录只留 SOURCES.txt + fetch.sh，4 件由 fetch.sh 取到本地。
 # 取件：bash 40-build/appliers/pm0138-fx/fetch.sh          # 取到本目录并按下面的 sha256 逐件校验
 # 校验：bash 40-build/appliers/pm0138-fx/fetch.sh --check  # 只校验，不写文件
+# 官方件（编译期替代，2026-12-01）：bash fetch.sh --from-nuget [--runtime]  # 微软 Ref / win-x64 Runtime 包 → $HOME/.cache/ldp/pm0138-fx
+#   该模式**不比对**下面 4 个自编快照 sha（官方件必然不同），校验值写 <目标>/SHA256SUMS.downloaded；工程侧用 PM0138_FX 指过去。
+#   三种取法与 ref/runtime 差异见同目录 README.md（DLL 一律不入库）。
 purpose: build-time-reference
 deploy: no（构建期引用、不入部署；运行期不加载这四件）
 tracked: no（M1 移出；取件后校验值见下方 file: 行）

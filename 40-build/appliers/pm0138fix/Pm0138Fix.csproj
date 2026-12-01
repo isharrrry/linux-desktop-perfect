@@ -1,20 +1,34 @@
 <Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    pm0138-fx 引用件目录（WPF 程序集不入库；取件见 40-build/appliers/pm0138-fx/fetch.sh 和同目录 README.md）。
+    PM0138_FX：存放 PresentationFramework.dll、PresentationCore.dll、WindowsBase.dll 的目录。
+      1) 未设置时回落到 $(MSBuildThisFileDirectory)..\pm0138-fx（仓库内同名目录，取件后才有 DLL）。
+      2) 推荐指到仓外缓存（DLL 不进仓），例如：
+           PM0138_FX=$HOME/.cache/ldp/pm0138-fx dotnet build <本工程> -c Release
+         该目录由 fetch.sh 的 NuGet 模式生成（见该脚本头部「NuGet 模式」段），取到的是微软官方引用程序集。
+      3) 也可指到 Windows 的 .NET Desktop Runtime 共享目录，或本仓自编 FX 重建产物目录。
+      4) 环境变量同名即生效；也可当 MSBuild 属性传：-p:PM0138_FX=<目录>。
+  -->
   <PropertyGroup>
     <OutputType>Library</OutputType>
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>disable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>Pm0138Fix</AssemblyName>
+    <PM0138_FX Condition="'$(PM0138_FX)' == ''">$(MSBuildThisFileDirectory)..\pm0138-fx</PM0138_FX>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="PresentationFramework">
-      <HintPath>$(MSBuildThisFileDirectory)..\pm0138-fx\PresentationFramework.dll</HintPath>
+      <HintPath>$(PM0138_FX)\PresentationFramework.dll</HintPath>
+      <Private>false</Private>
     </Reference>
     <Reference Include="PresentationCore">
-      <HintPath>$(MSBuildThisFileDirectory)..\pm0138-fx\PresentationCore.dll</HintPath>
+      <HintPath>$(PM0138_FX)\PresentationCore.dll</HintPath>
+      <Private>false</Private>
     </Reference>
     <Reference Include="WindowsBase">
-      <HintPath>$(MSBuildThisFileDirectory)..\pm0138-fx\WindowsBase.dll</HintPath>
+      <HintPath>$(PM0138_FX)\WindowsBase.dll</HintPath>
+      <Private>false</Private>
     </Reference>
   </ItemGroup>
 </Project>

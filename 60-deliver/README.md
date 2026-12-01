@@ -25,6 +25,12 @@
 （内含 `shared/Microsoft.WindowsDesktop.App/<版本>/` 的 WPF 程序集与 4 个原生 `.so`），
 以及**七个界面样本**（`50-verify/samples/`），用来证明界面能在上面跑、且结构可被断言。
 
+框架目录里另有 **9 件自建/改造件**（清单见[版本登记](../00-admin/版本登记.md) §7），其中
+`winforms-a11y.dll` 是**托管侧** AT-SPI 钩子，**来源=源码构建，不是二进制**：
+`node 40-build/appliers/winforms-a11y/build.mjs` 从 `40-build/appliers/winforms-a11y/` 的
+源码构建，`install-runtime.mjs` 装进 `$FX`，由 `env.sh` 的 `DOTNET_STARTUP_HOOKS` 挂载
+（WinForms 控件名/角色；见[托管钩子说明](../40-build/appliers/winforms-a11y/README.md)）。
+
 ## 2. 装什么（顺序不能变）
 
 ```bash
@@ -44,6 +50,11 @@ node 40-build/milcore-bridge/build-bridge.mjs --install ~/.local/share/ldp/dotne
 **顺序为什么不能变**：`install-runtime` 会重写框架目录，把第 ④ 步装进去的
 `wpfgfx_cor3.so` 清掉（已知坑 K-003）。第 ④ 步放最后是硬约束。
 
+**AT-SPI 托管钩子（可选，先于 ③ 构建）**：`node 40-build/appliers/winforms-a11y/build.mjs`
+产出 `winforms-a11y.dll`；③ 会把它 `install -m 644` 进 `$FX` 并写进 `env.sh` 的
+`DOTNET_STARTUP_HOOKS`。缺产物时 ③ 只告警 `LDP-E-PACK-213`，无 SDK 的机器照常装运行时
+（`env.sh` 此时不导出该变量）。
+
 派生树的重建用 `node 40-build/appliers/apply.mjs`（它会自动补建
 `PresentationBuildTasks`，见 K-002）。它同时按 `brush → minreq → seticon → noconfirm` 顺序给
 `app-s.Api.UI.Wpf.dll` 打**四处** IL 补丁（History 渲染 / 提交前置 / 确认框图标 / 跳过提交确认，
@@ -61,17 +72,32 @@ node 40-build/appliers/font-chain.mjs --rollback # 回滚到最近一次备份�
 判据：`--status` 显示「已替换」；启动后 stderr 出现 4 条 `[FONT_ALIAS]`、`[FONT_FALLBACK]` 的 `resolved` 全非 `none`（K-1423/K-1425/K-1435）。
 
 **shim 链（C 链）也要单独跑**：K-1437 的 `shlwapi!PathRelativePathTo` 生效依赖两处**运行环境**改动
-（共享框架里的 `libwpfwin32.so` 换成新构建件 + 两个小写别名 `shlwapi.dll.so` / `libshlwapi.dll.so`）。
+（共享框架里的 `libwpfwin32.so` 换成新构建件 + `$FX` 根下那 53 条 Win32 别名软链）。
 这两步不在 git 里，重建/换机后不做 ⇒ `DllNotFoundException: shlwapi.dll` ⇒ watcher 事件被丢（K-1436 现象）。
+别名只在 `40-build/install-shims.sh` 的 `WIN32_ALIASES` 一处维护，**都是不带 `.so` 后缀的 Win32 名**
+（`SHLWAPI.dll`/`SHLWAPI`/`shlwapi.dll`/`shlwapi` 四条都在里面）；旧的 `shlwapi.dll.so` / `libshlwapi.dll.so`
+那一对**在部署位不存在**（`shim-chain.mjs` 仍会建它们，但交付口径不依赖、`50-verify/deliver-check.mjs` 也不查它们）；
+K-1405 记的「63 件 `libwpfwin32.so` 字节副本」名单不可考，一律以部署位实测为准。
 
 ```bash
-node 40-build/appliers/shim-chain.mjs                 # 构建 libwpfwin32.so + 备份 + 替换共享框架 + 建小写别名（幂等）
-node 40-build/appliers/shim-chain.mjs --status        # 看当前/产物哈希、两个别名状态、备份目录
-node 40-build/appliers/shim-chain.mjs --check         # 只检查（不构建、不写盘）
-node 40-build/appliers/shim-chain.mjs --rollback      # 回滚到最近一次备份（默认同时移除别名链接）
+node 40-build/appliers/shim-chain.mjs                 # 构建 libwpfwin32.so + 备份 + 替换共享框架（幂等）
+node 40-build/appliers/shim-chain.mjs --status        # 看共享框架/产物哈希、备份目录
+node 40-build/appliers/shim-chain.mjs --rollback      # 回滚到最近一次备份
+sh 40-build/install-shims.sh --check                  # 别名与三个 .so 的唯一判据（WIN32_ALIASES）
 ```
 
-判据：`--status` 显示「已替换」且两个别名均为 `ok → libwpfwin32.so`；启动日志里 **`shlwapi` 报错 0 次**。
+核对别名（第一条应输出 `53`，第二条应列出 4 条 `shlwapi` 拼写）：
+
+```bash
+FX=~/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/10.0.11
+find "$FX" -maxdepth 1 -lname 'libwpfwin32.so' -printf '%f\n' | wc -l   # → 53
+ls "$FX" | grep -i shlwapi                                             # → shlwapi SHLWAPI shlwapi.dll SHLWAPI.dll
+```
+
+判据：`sh 40-build/install-shims.sh --check` 退出码 `0`；启动日志里 **`shlwapi` 报错 0 次**。
+`shim-chain.mjs --status` 的「共享框架」与「产物」两行哈希应一致（2026-12-01 实测同为新 shim）；
+它那行「已知哈希」是 K-1444 时代的旧钉点，会显示 `未替换/已改动`，当前登记值以 `40-build/versions.lock`
+的 `libwpfwin32.so` 条为准（`shim-chain.mjs --check` 同样在查那两条已不存在的 `.dll.so` 别名，会 WARN 报缺、rc 仍 `0`，属同一处旧口径）。
 
 > ✅ 已闭环（K-1439 → K-1445/K-1453）：C 链落地后「写文件后 UI 自动刷新」曾三次未复现（`staged` 恒 0）；
 > 根因是**监视器从未被激活**——`AddOrActivate` 不调 `RepositoryMonitorManager.ActivatedTab`（K-1445）。
@@ -107,7 +133,7 @@ node 50-verify/deliver-check.mjs --full        # L1 + L2 + L3 预留（远程三
 
 > 四类之外的其他已实测能力（远程三 / 储藏三 / 标签 / 合并冲突 / revert / 多仓库 / 子模块 / 工作树 / 大仓库性能 / reset，均带 K 号与进程外判据）见《交付清单》的「**其他已实测能力**」一节。
 >
-> 能力可达性自检：`node 50-verify/deliver-check.mjs`（L1 静态 15 项：四链哈希 + 别名 + wrapper + `ITagSupport`/`IStashSupport`/`IPushSupport`/`GetReverseCommitProcess`/`RunThis` 类型存在性 + 程序化清单第 ⑥ 条文档契约）；`--with-gui` 追加 6 项动态验收。
+> 能力可达性自检：`node 50-verify/deliver-check.mjs`（L1 静态 17 项：四链哈希 + `SHLWAPI.dll`/`SHLWAPI`/`shlwapi.dll`/`shlwapi` 四条别名 + wrapper + `ITagSupport`/`IStashSupport`/`IPushSupport`/`GetReverseCommitProcess`/`RunThis` 类型存在性 + 程序化清单第 ⑥ 条文档契约）；`--with-gui` 追加 6 项动态验收。
 
 ### 四链 + 四类能力索引（一条链对应一件产物）
 
@@ -115,7 +141,7 @@ node 50-verify/deliver-check.mjs --full        # L1 + L2 + L3 预留（远程三
 |---|---|---|---|
 | **A** | `node 40-build/appliers/apply.mjs` | `$APP/app-s.Api.UI.Wpf.dll` = `18e599a87059e1499f01cdc71c8e57c5`（四步 brush→minreq→seticon→noconfirm）| History 渲染、提交前置、确认框图标、跳过提交确认 |
 | **B** | `node 40-build/appliers/font-chain.mjs` | `$FX/PresentationCore.dll` = `a6a32d4c912e3b66…` | 4 个缺失族名别名（菜单栏/树文字） |
-| **C** | `node 40-build/appliers/shim-chain.mjs` | `$FX/libwpfwin32.so` = `9f4b635a2a3254fa…` + `shlwapi.dll.so`/`libshlwapi.dll.so` 别名 | `shlwapi!PathRelativePathTo`（watcher 事件不再被 DllNotFound 丢弃）|
+| **C** | `node 40-build/appliers/shim-chain.mjs` + `sh 40-build/install-shims.sh` | `$FX/libwpfwin32.so` **以 `40-build/versions.lock` 的 `libwpfwin32.so` 条为准**（本条照抄锁内值：`4dd1ad1467fd22ff…` / 871,752 B，2026-12-01；重建后须同步该条再改这里，`50-verify/deliver-check.mjs` 从那里取期望 sha256。核对：`sha256sum "$FX/libwpfwin32.so"` 与该条 `sha256` 逐字相等）+ 53 条 Win32 别名（`SHLWAPI.dll`/`SHLWAPI`/`shlwapi.dll`/`shlwapi` 等） | `shlwapi!PathRelativePathTo`（watcher 事件不再被 DllNotFound 丢弃）|
 | **D** | `node 40-build/appliers/dvcss-prereq.mjs` | `<home>/cmd\git.exe` wrapper（`sleep 0.15`）| 消除 `has exited` 竞态、让 `GetHandler` 可用路径稳定 |
 
 > `$FX` = `~/.local/share/ldp/dotnet/shared/Microsoft.WindowsDesktop.App/<ver>`；`$APP` = app-s 派生目录。
