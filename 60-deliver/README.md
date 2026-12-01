@@ -243,6 +243,19 @@ node 50-verify/index/gen-index.mjs             # 汇总全部判据读数
 `node 50-verify/window/clipboard.mjs`（剪贴板/XDND）、
 `node 50-verify/media/playback.mjs`（媒体，见 §5）。
 
+## 4.1 发布到 Gitee 发行版
+
+产物在 `dist/`（`bash 60-deliver/make-deb.sh` 生成），tag 先推：`git push origin v<版本>`。然后用一条命令建发行版并上传附件：
+
+```bash
+GITEE_TOKEN=<私人令牌> bash 60-deliver/publish-release.sh
+```
+
+- 版本号取自 [Directory.Build.props](../Directory.Build.props) 的 `<Version>`，tag = `v<版本>`；正文取自 [CHANGELOG](../CHANGELOG.md) 对应版本段；`prerelease=true`。
+- 附件是 `dist/*<版本>*.deb` 与 `dist/SHA256SUMS`；**幂等**：发行版或同名附件已存在就跳过，可反复跑。
+- 令牌只从环境变量取一次，脚本不回显、不落盘；Gitee「设置 → 私人令牌」勾选 `projects` 即可。
+- `SHA256SUMS` 按 `make-deb.sh` 口径会含历史版本的包；只需 `*<版本>*.deb` 两个文件时，在发行版页面上按文件名挑。
+
 ## 5. 未交付的部分（如实登记，不是"待办清单"）
 
 > **2026-10-31 大幅重写**：多条缺口的**原因被推翻或重新界定**。
